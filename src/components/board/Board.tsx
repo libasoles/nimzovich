@@ -94,7 +94,12 @@ export function Board({ fen, orientation = 'white', markers = NONE, highlights =
     const interactive = freeMovement || !!playable;
     const custom = new Map<Key, string>(highlights.map((sq) => [sq, 'highlight']));
     // Chessground marca origen y destino con la misma clase; el origen lleva además la trama.
-    if (lastMove) custom.set(lastMove[0], [custom.get(lastMove[0]), 'last-from'].filter(Boolean).join(' '));
+    if (lastMove) {
+      const from = lastMove[0];
+      // a1 es oscura: las casillas oscuras tienen columna y fila de igual paridad.
+      const dark = (from.charCodeAt(0) - 97 + Number(from[1]) - 1) % 2 === 0;
+      custom.set(from, [custom.get(from), 'last-from', dark ? 'last-from-dark' : ''].filter(Boolean).join(' '));
+    }
     return {
       fen,
       orientation,
