@@ -20,7 +20,7 @@ Los conceptos de ajedrez y de Nimzovich van en `src/data/glosario.ts`; las palab
 
 Después de la prueba de voces de Microsoft Edge, el usuario eligió **Jorge (México)**, con el identificador `es-MX-JorgeNeural`. Usá esa voz al generar o regenerar los audios de los párrafos, incluidos los de capítulos nuevos. La voz del lector se configura en [vozDeLectura.ts](src/lib/vozDeLectura.ts). Si delegás una tarea de audio a otro agente, incluí esta decisión en el encargo.
 
-Antes de generar o modificar audio, leé y seguí [Audio por párrafo](docs/audio-parrafos.md). Omití los números de jugada y conservá la numeración de las listas de prosa. Cada lista numerada lleva un solo botón y un solo audio con todos sus ítems, aunque sean cortos. Revisá las variantes y verificá que cada párrafo elegible y cada lista numerada tengan su MP3 y su botón.
+Antes de generar o modificar audio, leé y seguí [Audio por párrafo](docs/audio-parrafos.md). Omití los números de jugada y conservá la numeración de las listas de prosa. Entre jugadas seguidas dejá una pausa: «2… e5 3. c3 f6 4. c4? d5» se lee «e cinco, ce tres, efe seis, ce cuatro? de cinco». Cada lista numerada lleva un solo botón y un solo audio con todos sus ítems, aunque sean cortos. Revisá las variantes y verificá que cada párrafo elegible y cada lista numerada tengan su MP3 y su botón.
 
 ## Cierre del trabajo
 

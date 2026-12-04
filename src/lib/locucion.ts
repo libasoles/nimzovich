@@ -26,6 +26,10 @@ const notacion = new RegExp(
   'gu',
 );
 
+// Marcas internas que delimitan cada jugada para separar las consecutivas con una pausa.
+const inicio = '\uE000';
+const fin = '\uE001';
+
 export const inicioJugada = new RegExp(
   String.raw`^(?:[.…]+\s*,?\s*)?(?:${movimiento}|${enroque})${marcaDeJaque}[!?]*(?=\s|[.,;:]|$)`,
   'u',
@@ -75,7 +79,9 @@ export function paraLocucion(contenido: string): string {
     .replace(/(?<=[+#])(?=y\b)/g, ' ')
     .replace(numeroJugada, ' ')
     .replace(/(?<=[a-h][1-8])\s*[-–]\s*(?=(?:[a-h][1-8]\b|[♔-♟]))/g, ', ')
-    .replace(notacion, (_, ...grupos) => decirJugada(grupos.at(-1) as Record<string, string | undefined>))
+    .replace(notacion, (_, ...grupos) => `${inicio}${decirJugada(grupos.at(-1) as Record<string, string | undefined>)}${fin}`)
+    .replace(new RegExp(`${fin}([!?]*)\\s+${inicio}`, 'g'), (_, signos: string) => (signos ? `${signos} ` : ', '))
+    .replace(new RegExp(`[${inicio}${fin}]`, 'g'), '')
     .replace(/[♔-♟]/g, (figura) => piezas[figura] ?? figura)
     .replace(/\s+([,;:.)»”])/g, '$1')
     .replace(/([(«“])\s+/g, '$1')

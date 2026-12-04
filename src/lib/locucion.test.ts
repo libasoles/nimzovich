@@ -3,7 +3,9 @@ import { numeroDeLista, paraLocucion } from './locucion';
 
 describe('locución de los capítulos', () => {
   it.each([
-    ['1. e4 e5 2. ♘f3', 'e cuatro e cinco caballo efe tres'],
+    ['1. e4 e5 2. ♘f3', 'e cuatro, e cinco, caballo efe tres'],
+    ['2… e5 3. c3 f6 4. c4? d5', 'e cinco, ce tres, efe seis, ce cuatro? de cinco'],
+    ['5. Dxb4+ Re7 6. Cf3', 'dama por bé cuatro, jaque, rey e siete, caballo efe tres'],
     ['Si 38. ....., Ta1+?, sigue b1=D+.', 'Si torre a uno, jaque?, sigue bé uno corona dama, jaque.'],
     ['21… Dxb4++ seguido de 22. O–O–O.', 'dama por bé cuatro, jaque mate seguido de enroque largo.'],
     ['Peones en h2-g2-f2, o bien gxh.', 'Peones en áche dos, ge dos, efe dos, o bien ge por áche.'],
