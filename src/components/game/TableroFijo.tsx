@@ -32,11 +32,16 @@ export function TableroFijo() {
       raiz.style.removeProperty('--tablero-fijo-alto');
       return;
     }
-    const medir = () => raiz.style.setProperty('--tablero-fijo-alto', `${elemento.offsetHeight}px`);
+    // Desde el borde superior del panel hasta el pie de la ventana: en escritorio flota con un margen.
+    const medir = () => raiz.style.setProperty('--tablero-fijo-alto', `${Math.ceil(window.innerHeight - elemento.getBoundingClientRect().top)}px`);
     const observer = new ResizeObserver(medir);
     observer.observe(elemento);
+    addEventListener('resize', medir);
     medir();
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      removeEventListener('resize', medir);
+    };
   }, [!!pedido]);
 
   useEffect(() => () => {

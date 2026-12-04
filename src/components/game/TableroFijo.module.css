@@ -106,6 +106,29 @@
   color: var(--violet);
 }
 
+/* En escritorio, más angosto y flotando en la esquina inferior derecha de la ventana. */
+@media (min-width: 64rem) {
+  .panel {
+    inset-inline: auto 24px;
+    bottom: 24px;
+    width: auto;
+    max-width: 30rem;
+    padding: 12px 14px;
+    border-radius: 6px;
+    box-shadow: 0 6px 28px rgb(31 21 51 / 0.2);
+  }
+
+  .tablero {
+    width: min(34vh, 240px);
+    --board-max: 240px;
+  }
+
+  .lateral {
+    width: 10.5rem;
+    flex: none;
+  }
+}
+
 @media print {
   .panel { display: none; }
 }
