@@ -216,7 +216,7 @@ a:hover { text-decoration-color: currentColor; }
 .prose .lista-con-lectura { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; margin: 0 0 1em; }
 .prose .lista-con-lectura > ol { margin: 0; }
 .prose li::marker { color: var(--crimson); font-family: var(--f-display); font-weight: 600; }
-/* Mención «diagrama N»: subrayada, abre el diagrama en un diálogo (rehypeDiagramas + VisorDeDiagramas). */
+/* Mención «diagrama N»: subrayado discontinuo; abre el diagrama en un globo anclado (rehypeDiagramas + VisorDeDiagramas). */
 .prose .ref-diagrama {
   display: inline;
   padding: 0;
@@ -224,12 +224,13 @@ a:hover { text-decoration-color: currentColor; }
   background: none;
   font: inherit;
   color: inherit;
-  text-decoration: underline;
+  text-decoration: underline dashed;
   text-decoration-color: var(--crimson);
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.18em;
 }
-.prose .ref-diagrama:hover { background: none; color: var(--crimson); }
+.prose .ref-diagrama:hover,
+.prose .ref-diagrama[aria-expanded='true'] { background: none; color: var(--crimson); }
 .prose .ref-diagrama:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
 .prose blockquote { border-inline-start: 3px solid var(--crimson); margin-inline: 0; padding-inline-start: 1.1rem; font-style: italic; }
 

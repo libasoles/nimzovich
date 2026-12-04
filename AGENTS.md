@@ -8,7 +8,9 @@ Antes de crear o modificar una página, un capítulo, un tablero o una partida, 
 
 Escribí los subtítulos como encabezados Markdown. El lector genera los enlaces al `#id` y muestra el `#` como en Grau. El comportamiento está detallado en [Diseño](docs/diseno.md#capítulos).
 
-Toda mención a un diagrama en la prosa («diagrama 2», «véase diagrama 15», «diagramas 3 y 4») va subrayada y, al tocarla, abre ese diagrama en un diálogo, aunque esté en otro capítulo. No la escribas a mano como enlace ni como componente: dejá el texto del libro tal cual y asegurate de que el diagrama esté registrado. Cuenta como registrado si su pie empieza con «Diagrama N.» en un `<Diagram fen=… caption=…/>` de un capítulo, en el `title` de un ejemplo de `ejemplos.ts` o en `esquemas.ts`. Si el diagrama no existe todavía, la mención queda como texto plano. El detalle está en [Diseño](docs/diseno.md#capítulos).
+Toda mención a un diagrama en la prosa («diagrama 2», «véase diagrama 15», «diagramas 3 y 4») lleva un subrayado discontinuo y, al tocarla, abre ese diagrama en un globo anclado a la mención, aunque el diagrama esté en otro capítulo. No la escribas a mano como enlace ni como componente: dejá el texto del libro tal cual y asegurate de que el diagrama esté registrado. Cuenta como registrado si su pie empieza con «Diagrama N.» en un `<Diagram fen=… caption=…/>` de un capítulo, en el `title` de un ejemplo de `ejemplos.ts` o en `esquemas.ts`. Si el diagrama no existe todavía, la mención queda como texto plano. El detalle está en [Diseño](docs/diseno.md#capítulos).
+
+No bloquees la pantalla del lector. Nada de modales, fondos que tapen la página ni capas que impidan leer, scrollear o tocar el resto. Lo que se abre (diagramas, notas, menús, ayudas) va en un globo no modal anclado al elemento que lo abrió. Se cierra con Esc, con la cruz, tocando fuera o tocando de nuevo el origen. Ver [Diseño](docs/diseno.md#interacción).
 
 ## Voz de lectura
 

@@ -1,26 +1,27 @@
-.dialogo {
-  width: min(100% - 2rem, 34rem);
-  max-height: calc(100dvh - 2rem);
-  padding: 0;
+/* Globo anclado a la mención. Popover manual en la capa superior, sin fondo: no bloquea la página.
+   Se posiciona en coordenadas del documento (position: absolute), así acompaña el scroll. */
+.globo {
+  position: absolute;
+  inset: auto;
+  margin: 0;
+  width: min(100vw - 1rem, 22rem);
+  padding: 0.25rem 0.75rem 0.75rem;
   border: 3px solid var(--ink);
   background: var(--paper);
   color: var(--ink);
-  /* El tablero no pasa del alto disponible: deja lugar a la barra y al pie. */
-  --board-max: min(500px, 100dvh - 12rem);
+  box-shadow: 0 10px 24px -12px rgb(31 21 51 / 0.45);
+  --board-max: min(19rem, 55dvh);
 }
-.dialogo::backdrop { background: rgb(31 21 51 / 0.55); }
+.globo figure { margin: 0; }
 
-.caja { padding: 0.5rem 1rem 1.25rem; }
-.caja figure { margin: 0; }
-
-.barra { display: flex; justify-content: flex-end; }
+.barra { display: flex; justify-content: flex-end; margin-inline-end: -0.4rem; }
 
 .cerrar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
   padding: 0;
   border: 0;
   border-radius: 50%;

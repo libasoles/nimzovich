@@ -17,7 +17,7 @@ const texto = (value: string): Nodo => ({ type: 'text', value });
 const referencia = (numero: string, contenido: string): Nodo => ({
   type: 'element',
   tagName: 'button',
-  properties: { type: 'button', className: ['ref-diagrama'], dataDiagrama: numero, ariaHaspopup: 'dialog' },
+  properties: { type: 'button', className: ['ref-diagrama'], dataDiagrama: numero, ariaHaspopup: 'dialog', ariaExpanded: 'false', ariaControls: 'visor-de-diagramas' },
   children: [texto(contenido)],
 });
 
