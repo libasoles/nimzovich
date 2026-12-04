@@ -19,6 +19,8 @@ export interface BoardProps {
   /** Position, as a full FEN or just the piece-placement field. */
   fen: string;
   orientation?: 'white' | 'black';
+  /** Columna a cuyo lado se separan dos posiciones impresas en un mismo tablero. */
+  dividerAfterFile?: (typeof FILES)[number] | undefined;
   /** ✓ ✕ ? drawn over squares. */
   markers?: readonly Marker[];
   /** Squares tinted as highlights. */
@@ -82,7 +84,7 @@ const NONE: readonly never[] = [];
 /** Piece slide duration; also applies to read-only boards (e.g. game replay). */
 export const ANIMATION_MS = 350;
 
-export function Board({ fen, orientation = 'white', markers = NONE, highlights = NONE, label, lastMove, onMove, freeMovement = false }: BoardProps) {
+export function Board({ fen, orientation = 'white', dividerAfterFile, markers = NONE, highlights = NONE, label, lastMove, onMove, freeMovement = false }: BoardProps) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
 
@@ -137,9 +139,13 @@ export function Board({ fen, orientation = 'white', markers = NONE, highlights =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fen, orientation, markers, highlights, lastMove, !!onMove, freeMovement]);
 
+  const fileBoundary = dividerAfterFile === undefined ? undefined : FILES.indexOf(dividerAfterFile) + 1;
+  const dividerPosition = fileBoundary === undefined ? undefined : (orientation === 'white' ? fileBoundary : 8 - fileBoundary) * 12.5;
+
   return (
     <div className="grau-board" role="img" aria-label={label ?? describePosition(fen)}>
       <div ref={host} aria-hidden="true" />
+      {dividerPosition !== undefined && <span className="board-divider" style={{ left: `${dividerPosition}%` }} aria-hidden="true" />}
       <Coords orientation={orientation} />
     </div>
   );

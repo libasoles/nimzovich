@@ -33,6 +33,15 @@
   position: relative;
 }
 
+.grau-board .board-divider {
+  position: absolute;
+  inset-block: 0;
+  border-left: 2px solid var(--ink);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
 /* Casillas: 8×8 exactas, a1 oscura (cuadrante inferior izquierdo de cada mosaico de 2×2). Sin imágenes. */
 .grau-board cg-board {
   background: repeating-conic-gradient(var(--sq-dark) 0 25%, var(--sq-light) 0 50%) 0 0 / 25% 25%;

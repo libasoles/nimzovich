@@ -3,12 +3,14 @@ import { join } from 'node:path';
 import { ESQUEMAS, type ModoEsquema } from '../components/board/esquemas';
 import { replayGame } from '../components/game/replayGame';
 import { ejemplos } from '../data/ejemplos';
+import type { BoardProps } from '../components/board/Board';
 
 /** Lo necesario para mostrar un diagrama del libro fuera de su lugar (al tocar «diagrama N»). */
 export interface DiagramaDelIndice {
   caption: string;
   fen?: string;
   esquema?: ModoEsquema;
+  dividerAfterFile?: BoardProps['dividerAfterFile'];
 }
 
 const CAPITULOS = join(process.cwd(), 'src/content/capitulos');
@@ -51,7 +53,16 @@ export function diagramasDelLibro(): ReadonlyMap<string, DiagramaDelIndice> {
     for (const [etiqueta] of fuente.matchAll(/<Diagram\s[^>]*?\/>/g)) {
       const fen = atributo(etiqueta, 'fen');
       const caption = atributo(etiqueta, 'caption');
-      if (fen && caption) agregar(indice, { caption, fen });
+      const dividerAfterFile = atributo(etiqueta, 'dividerAfterFile');
+      if (fen && caption) {
+        agregar(indice, {
+          caption,
+          fen,
+          ...(/^[a-g]$/.test(dividerAfterFile ?? '') && {
+            dividerAfterFile: dividerAfterFile as BoardProps['dividerAfterFile'],
+          }),
+        });
+      }
     }
   }
 

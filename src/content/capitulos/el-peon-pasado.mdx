@@ -1,0 +1,1035 @@
+---
+title: El peón pasado
+part: los-elementos
+order: 4
+pdfPages: [57, 82]
+printedPages: [55, 80]
+status: completo
+examples:
+  - te-kolste-nimzovich
+  - alekhine-treybal
+  - leonhardt-nimzovich
+  - leonhardt-nimzovich-invasion
+  - torre-bloqueadora
+  - bloqueador-sostenido
+  - relevo-del-alfil
+  - relevo-de-la-torre
+  - nimzovich-von-gottschall
+  - peones-unidos-estocolmo
+  - perlis-nimzovich
+  - peon-pasado-alejado
+  - nimzovich-rubinstein-breslau
+  - ataque-frontal-a-los-peones
+  - hansen-nimzovich
+  - tarrasch-berger-final
+  - nimzovich-alapin
+  - nimzovich-aficionado-nuremberg
+  - nimzovich-nilsson
+  - nimzovich-behting
+  - nimzovich-von-freymann
+---
+
+import { Diagram } from '../../components/board/Diagram';
+import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+
+## 1. A modo de orientación
+
+### El molesto vecino de al lado y el absolutamente insoportable de enfrente. La mayoría de peones. El candidato. El nacimiento de un peón pasado. La regla para candidatos
+
+Un peón es pasado (o libre) cuando no existe un peón enemigo frente a él, es decir, en la misma columna, ni tampoco en una de las columnas vecinas, y cuyo camino hacia la casilla de promoción se encuentra, por tanto, abierto (véase diagrama 46). Si un peón sólo puede ser detenido (bloqueado) en su avance por piezas enemigas, eso no altera nuestra concepción.
+
+El peón pasado merece especial reconocimiento por el hecho de que las piezas enemigas deban sacrificar parte de su efectividad a fin de mantenerlo vigilado o, mejor sería decir, bajo continua observación. Si, además, tenemos presente que el peón disfruta de otra ventaja sobre las piezas, a saber, que es un tenaz defensor, pronto descubriremos que incluso en el mundo de las 64 casillas, nuestro soldado de infantería es digno del máximo respeto. ¿Quién controla mejor un ambicioso peón enemigo? El peón. ¿Quién protege mejor nuestras propias piezas? El peón. ¿Y qué pieza trabaja por menos retribución? El peón, una vez más. Pues una tarea constante, como proteger uno de nuestros efectivos o mantener a raya a una pieza enemiga, no es algo que seduzca en absoluto a una pieza. Por otra parte, una ocupación así distrae a los efectivos de un ejército que se propone emprender acciones concretas. Cuando un peón es destinado a una misión así, esa distracción se reduce al mínimo.
+
+En la posición del diagrama 46, ni el peón "b" ni el peón "g" son pasados, aunque el primero parece menos obstaculizado que el otro, pues el peón "b" no tiene un oponente directo en su columna. Puede compararse con el peón "g". Mientras que el peón de la columna contigua nos recuerda a un vecino amable pero que, como suele ser el caso, nos crea molestias. Si, por ejemplo, corremos escaleras abajo para algún compromiso importante, y un vecino de pronto nos saluda y nos implica en una conversación no deseada, que trata del tiempo, de la política y de lo que subió el precio de la cerveza, nos impide que cumplamos con nuestras obligaciones.
+
+<Diagram client:visible fen="8/6p1/2p1n3/P2pP2P/6P1/1P6/8/8 w - - 0 1" caption={"Diagrama 46. Los peones de \"a5\", \"e5\" y \"d5\" son pasados. El peón \"e\" blanco, aunque pasado, está bloqueado"} />
+
+Así, en el diagrama 46, el peón negro de "c6" puede constituir una molestia para el peón "b" blanco. No obstante, una charla ocasional con el vecino dista de ser un acontecimiento temible o, por analogía con nuestro caso, un peón molesto en una columna contigua no es un enemigo directo. En el diagrama, las aspiraciones del peón blanco "g" a un alto destino nunca podrán ser satisfechas, mientras que el peón "b" sí puede soñar con el avance.
+
+Consideremos ahora a la familia del peón pasado. En este sentido, debemos considerar primero la cuestión de la mayoría en uno u otro flanco. Al comienzo de la partida, tras el primer cambio de peones en el centro (por ejemplo: 1. e4 e5 2. d4 exd4 3. ♕xd4), se perfilan las respectivas mayorías. En este caso, las blancas tienen una mayoría en el flanco de rey de 4 contra 3, y la misma proporción, favorable a las negras, en el flanco de dama. En el curso de la partida, si las negras juegan ...f5, eliminando el peón blanco central, la mayoría se pondrá claramente en evidencia (peones blancos en "f2", "g2" y "h" contra peones negros en "h7" y "g7").
+
+*Ver diagrama siguiente*
+
+<Diagram client:visible fen="8/6pp/1pk5/8/1KP5/8/5PPP/8 w - - 0 1" caption={"Diagrama 47. Mayoría de peones blancos en el flanco de rey"} />
+
+Regla: Toda mayoría sana de peones, no comprometida, debe poder crear un peón pasado. En el diagrama 47, de los tres peones blancos del ala de rey, el peón "f" es el único que no tiene oponente en la columna. Por consiguiente, es el que menos trabas tiene a priori para convertirse en libre o pasado. De modo que es el legítimo candidato a convertirse en peón pasado. Dicho en otras palabras, la regla adopta la forma siguiente: el candidato toma la iniciativa, es decir, es el primer peón en avanzar, mientras que los demás peones se consideran soportes del mismo. De modo que el método es: f2-f4-f5, g4-g5, f5-f6. Si los peones negros están situados en "g6" y "h5", entonces las blancas deben jugar en este orden: f2-f4, g2-g3 (no h2-h3, porque entonces seguiría ...h5-h4, y la mayoría blanca es neutralizada), h2-h3, g3-g4 y f4-f5. ¡Muy sencillo! Sin embargo, en una posición como ésta, muy a menudo los aficionados avanzan primero el peón "g", ante lo cual las negras responden ...g7-g5, y la mayoría blanca es inocua.
+
+Los jugadores inexpertos dudan entre comenzar el avance por la derecha (h2-h4) o por la izquierda (f2-f4), así que se deciden por el centro, según la respetable costumbre que supone tener un valor de oro.
+
+## 2. El bloqueo del peón pasado
+
+### Justificación de la necesidad de bloquear y por qué tal justificación es de la mayor importancia, tanto para el jugador práctico como para el teórico (o filósofo del ajedrez). Las complejas relaciones entre el peón pasado y el bloqueador. Acerca de bloqueadores eficaces e ineficaces, flexibles y rígidos.
+
+En la posición del diagrama 48 las negras tienen un peón pasado que, sin embargo, puede ser bloqueado con ♘d4 o ♗d4. Por bloqueo entendemos la inmovilización mecánica de un peón en su avance, lo que se consigue situando una pieza contraria enfrente de dicho peón.
+
+Aquí, y en casos similares, se plantea esta cuestión: ¿no significa el bloqueo una inversión innecesaria de energía? ¿No bastaría con mantener el peón controlado, puesto que caballo y alfil dominan la casilla "d4"? ¿Vale la pena destinar una pieza al bloqueo de un peón? ¿No se sentirá el señor oficial disminuido en su dignidad al tener que desempeñar una función subalterna? Pues, en efecto, ¿no tiene motivos para sentirse degradado ante la tarea de detener un peón inmóvil? En otras palabras, ¿es económico el bloqueo? Me complace poder ofrecer al lector una respuesta exhaustiva al problema planteado. El crítico mediocre zanjaría rápidamente la cuestión, aludiendo a la tesis general de que los peones deben ser detenidos, pero a mis ojos esto es prueba de un pobre entendimiento. El porqué y el cómo son de la mayor importancia, pues igual que sería ridículo escribir una novela sin plantear un entramado psicológico, también lo sería escribir un libro sobre estrategia ajedrecística sin poder aportar las razones de los métodos de acción propuestos.
+
+Antes de nada, me permito aclarar que para mí el peón pasado, como los demás actores de este drama, tiene alma, deseos en ella contenidos y temores cuya existencia apenas sospecha.
+
+Dicho esto, la obligación de bloquear un peón pasado tiene mayores implicaciones prácticas de lo que podría creerse a priori (o de lo que pudiera creer alguien que desprecia la teoría en un sentido filosófico, y no sólo referida a las aperturas).
+
+<Diagram client:visible fen="3r3k/1b6/5n2/3p4/8/1N6/5B2/6K1 b - - 0 1" caption={"Diagrama 48. El problema del bloqueo"} />
+
+Pasemos a continuación al estudio concreto del tema. Hay tres razones que fuerzan la necesidad del bloqueo, que analizaremos detalladamente en los puntos 2a), 2b) y 2c), mientras que en el punto 3, nos detendremos con igual minuciosidad en el dinamismo que irradia el bloqueador.
+
+### 2a. Primera razón:
+
+#### El peón pasado es un criminal que debe ser encerrado bajo llave. Las medidas preventivas, como la vigilancia policial, no bastan. El ansia expansiva del peón pasado. El despertar de su retaguardia.
+
+Volvamos de nuevo al diagrama 48. Las tropas negras (torre, alfil y caballo) están, por así decir, agrupadas en torno al peón pasado. Conforman un complejo del que el peón es el núcleo. Caballo y alfil defienden el peón pasado. La torre, por otro lado, le aporta un cierto ímpetu, un indiscutible impulso. Tan poderoso es aquí el deseo del peón de avanzar, de expandirse (de cuyo hecho, existe el visible reconocimiento por parte de sus oficiales que, renunciando a su orgullo elitista, se agrupan en torno al simple soldado raso), que el peón "d" parece dispuesto a avanzar por su cuenta, aunque le cueste su propia vida. Así, por ejemplo, 1... d4 2. ♘(♗)xd4 y, de pronto, todas las fuerzas negras cobran nueva vida. El alfil de "b7" domina una diagonal que lleva hasta el rey enemigo, la torre dispone de toda la columna despejada, y el caballo tiene a su disposición una nueva casilla central. Un avance así, aun a costa del propio sacrificio, con el fin, por ejemplo, de abrir una columna, es una característica del rodillo de peones (una masa compacta de peones que avanza en el centro) y, por consiguiente, aporta una brillante prueba del ansia expansiva inherente al peón pasado, pues el centro móvil (o rodillo) está dotado de una energía casi increíble. La evacuación de una casilla para un caballo propio es una característica muy especial de un avance de ese tipo. Podemos decir, en consecuencia, que la primera consideración que, en buena lógica, nos obliga a bloquear, es que el peón pasado es un peligroso "criminal", a quien en modo alguno puede dejarse en libertad bajo fianza (por ejemplo, en el diagrama, no basta con la supervisión policial que ejercen alfil y caballo sobre la casilla "d4"). El criminal en cuestión debe encerrarse bajo llave, lo que en el tablero se consigue bloqueando la casilla "d4" con el caballo.
+
+En el ejemplo que acabamos de considerar, entendemos que el sacrificio del peón (pues se supone que sucumbirá en el avance), es perfectamente característico, aunque no es necesario que todo un grupo de piezas de la retaguardia se vea activado con la operación. A menudo basta con que una sola pieza trasera se beneficie del avance.
+
+<PartidaDelLibro client:visible id="te-kolste-nimzovich" />
+
+En el diagrama 49, las negras, cuyos centro y flanco de dama parecen estar amenazados, recurren a la inmediata movilización de su candidato. Puesto que el candidato es, en un 90%, un peón pasado, se le aplican las mismas reglas que si ya lo fuese. En consecuencia, siguió:
+
+**19... f4! 20. gxf4 g4! 21. ♗g2 ♘hf5**
+
+A raíz del sacrificio del candidato, se ha habilitado la casilla "f5" para el caballo de "h6". La continuación fue:
+
+**22. ♕b3 dxc4 23. ♕xc4+ ♔h8 24. ♕c3 h5**
+
+**25. ♖ad1 h4 26. ♖d3 ♘d5 27. ♕d2 ♖g8**
+
+Las negras apoyan su mayoría de peones.
+
+**28. ♗xd5 cxd5 29. ♔h1 g3**
+
+Las negras han logrado un ataque.
+
+<PartidaDelLibro client:visible id="alekhine-treybal" />
+
+En esta partida se produjo una interesante maniobra:
+
+**27. e4**
+
+El centro móvil de peones se pone en marcha.
+
+**27... f6**
+
+27... ♘c7 costaba el peón "c".
+
+**28. exd5 fxe5**
+
+Es obvio que el peón pasado que acaba de crearse tiene una vida efímera, está destinado a perecer rápidamente. Pero las apariencias suelen ser engañosas, y hasta esta criatura conoce las férreas leyes del ajedrez, de modo que prosiguió su avance:
+
+**29. d6!!**
+
+El propósito de este sacrificio de peón no es liberar la casilla que ocupaba y, sin embargo, el avance encaja perfectamente en el espíritu, si no en la letra, de las reglas. El peón está dispuesto a sucumbir con su avance. La variante principal sería ahora
+
+**29... e4+!,**
+
+para impedir 30. fxe5, que seguiría en caso de 29... ♖xd6.
+
+**30. ♔xe4 ♖xd6 31. ♔e5!! ♖cd8 32. ♗xe6.**
+
+Nótese que la penetración del rey en campo negro sólo fue posible gracias al sacrificio de peón.
+
+Hay una partida completa que nos permite comentar el total desarrollo de la importante operación que hemos estado describiendo.
+
+### Partida n.º 12 · Leonhardt – Nimzovich · San Sebastián 1912
+
+**1. e4 e5 2. ♘f3 d6 3. d4 ♘f6 4. ♘c3 exd4**
+
+Entrega del centro. Las negras quieren mantener bajo asedio el peón blanco de "e4" (véase partida n.º 2).
+
+**5. ♘xd4 ♗e7 6. ♗e2 O-O 7. O-O ♘c6 8. ♘xc6 bxc6**
+
+Este cambio crea ventajas para ambos bandos. Las negras obtienen una formación central de peones más compacta, protegiendo, por ejemplo, "d5" contra su posible ocupación como puesto avanzado por un caballo rival. Por otra parte, puesto que su peón "a" queda aislado, la casilla "c5", como sucederá en la partida, es susceptible de convertirse en un punto débil.
+
+**9. b3 d5**
+
+También sería jugable ...♖e8 y ...♗f8, con intención de restringir al peón "e" blanco.
+
+**10. e5 ♘e8 11. f4 f5**
+
+De otro modo, seguiría 12. f5, con fuerte ataque.
+
+**12. ♗e3 g6!**
+
+Es preciso bloquear el peón pasado, pero antes hay que decidir si conviene hacerlo con el alfil o con el caballo. El primero sería poco flexible (pues dispondría de escaso radio de acción, y sólo se vislumbra su utilidad en "g4", a fin de entorpecer la minoría de peones negros en el flanco de rey, con g2-g4), y podría ser atacado por un caballo desde "c5". El caballo, en cambio, no se limitaría a su papel de bloqueador (inatacable, por cierto) en "e6", sino que desde esta casilla desplegaría una gran actividad (apoyando, entre otras posibilidades, el avance ...g5). La conclusión es que el caballo sería un magnífico bloqueador, y a ese objeto responde la última jugada negra. Es de gran importancia saber elegir en cada posición el bloqueador idóneo.
+
+**13. ♘a4! ♘g7 14. ♕d2 ♕d7**
+
+Para seguir, lo antes posible, con ...♖d8.
+
+**15. ♕a5**
+
+Combina la presión sobre "c5" (véase comentario a la octava jugada negra) con juego sobre el débil peón aislado "a".
+
+**15... ♘e6 16. ♖ad1 ♖d8 17. ♘c5?**
+
+Error posicional. Las blancas deberían haber conservado el caballo para su eventual utilización como bloqueador o, al menos, para cambiarlo por el otro caballo. La situación es tal que en este drama ambos caballos son actores protagonistas (debido precisamente a que son las piezas más efectivas en el bloqueo), y quienquiera que entregue su valioso corcel por un alfil, lleva, en este caso, la peor parte del negocio. Era correcto hacer 17. ♗c5.
+
+**17... ♗xc5 18. ♗xc5 ♗b7 19. ♖f3 ♔f7 20. ♖h3 ♔g7 21. ♖f1 ♖e8 22. ♖hf3 ♖ad8**
+
+En caso de 23. ♕xa7?, continuaría 23... ♖a8 24. ♕xb7 ♖eb8. Las blancas no pueden emprender gran cosa.
+
+**23. ♖d1 a6 24. b4 ♔h8 25. ♕a3 ♖g8 26. ♕c3 ♖g7 27. ♔h1 ♖dg8**
+
+Las negras planean el avance ...g6-g5, a cuyo fin el caballo de "e6" rinde un precioso servicio. Si comparamos las dos piezas bloqueadoras, el caballo de "e6" y el alfil de "c5", está claro que la balanza se inclina a favor del caballo. La razón principal es que el alfil actúa como un bloqueador puro y simple, con un radio de acción muy limitado.
+
+**28. ♗e3 c5!**
+
+<PartidaDelLibro client:visible id="leonhardt-nimzovich" />
+
+¡El avance que tanto hemos comentado! Mediante este sacrificio de peón se abre la diagonal del alfil. Puede objetarse que este peón no es, en la posición dada, ni un peón pasado ni un candidato a serlo. Sin embargo, encaja en la categoría de peón con ansia expansiva, pues de no ser así las blancas no lo habrían mantenido bloqueado durante tanto tiempo. Ahora se toma cumplida revancha por la inmovilidad a que había sido sometido.
+
+**29. ♖g3**
+
+Lo mejor, tal y como señaló Schlechter, habría sido 29. bxc5 d4 30. ♖xd4 ♘xd4 31. ♗xd4 ♗xf3 32. ♗xf3, con dos alfiles y dos peones por las dos torres.
+
+**29... d4 30. ♕a3 g5 31. ♗c4 gxf4**
+
+También hubiera sido bueno 31... ♗d5, aunque sólo fuese para preservar el caballo.
+
+**32. ♗xe6**
+
+<PartidaDelLibro client:visible id="leonhardt-nimzovich-invasion" />
+
+**32... ♗xg2+**
+
+El alfil se sacrifica de forma inesperada, evidentemente rabioso por la desaparición de su caballo.
+
+**33. ♔g1**
+
+¡El alfil, sin embargo, sigue vivo! Después de la variante 33. ♔xg2 (en caso de 33. ♖xg2?, seguiría 33... ♕c6) 33... ♕c6+ 34. ♔f1 fxg3 35. ♗xg8 gxh2, habría sido debidamente vengado.
+
+**33... ♕xe6**
+
+Quien piense que la jugada 32... ♗xg2+! fue un rayo caído del cielo, demostrará que no ha captado la lógica subyacente en el repentino sacrificio de alfil, tapiado por sus peones durante tanto tiempo.
+
+**34. ♗xf4 ♗b7 35. bxc5 ♕d5**
+
+Las negras ganaron a continuación de la siguiente manera:
+
+**36. c6 ♗xc6 37. ♔f2 ♖xg3 38. hxg3 ♕g2+**
+
+**39. ♔e1 ♗f3 40. ♕xa6 ♕g1+**
+
+Esta partida ha puesto en evidencia los argumentos de la primera razón. A continuación analizaremos los que justifican la segunda razón.
+
+### 2b. Segunda razón
+
+#### El optimismo en ajedrez y la inmunidad del bloqueador ante ataques frontales. El peón enemigo como nuestro baluarte. La misión fundamental del bloqueador. La casilla de bloqueo es un punto débil para el contrario
+
+En mi libro El bloqueo escribí acerca de este punto como sigue: "La segunda razón que ahora analizaremos es de gran importancia, tanto desde el punto de vista estratégico como didáctico. En última instancia, en ajedrez el optimismo resulta decisivo. Quiero decir con esto que tiene un alto valor psicológico desarrollar en alto grado la facultad de poder disfrutar de las pequeñas ventajas. El principiante sólo disfruta cuando puede dar mate a su oponente, o quizá más aún si consigue ganarle la dama (pues a ojos del recién iniciado, ¡éste parece el mayor triunfo de los dos!) El maestro, por otra parte, está satisfecho, por no decir contento, si consigue vislumbrar la sombra de un peón débil enemigo, en un rincón u otro del tablero. El optimismo de que hablamos es la indispensable base psicológica del juego de posición. Este optimismo es también lo que nos da fuerza ante cada dificultad, por grande que sea, para tratar de descubrir un rayo de esperanza en el cuadro más sombrío. En el caso que estamos considerando, podemos decir, como algo demostrado, que un peón pasado enemigo representa una gran adversidad para nosotros, pero esa adversidad suele llevar aparejado el rayito de esperanza. La situación es tal que, al bloquear el peón, la pieza bloqueadora queda protegida de ataques frontales precisamente por el peón pasado enemigo. Supongamos, por ejemplo, que existe un peón pasado negro en "e4". En tal caso, un bloqueador blanco situado en "e3" no puede ser atacado por una torre contraria sobre la columna "e" (desde su campo, es decir, desde "e8" hasta "e3") y, por tanto, la casilla de bloqueo constituye un refugio bastante seguro para la pieza bloqueadora".
+
+Hasta aquí, el texto de mi libro El bloqueo. A estas observaciones quizá sólo podamos añadir que la relativa seguridad aquí mencionada, por fuerza debe ser sintomática de la profunda misión que tiene que llevar a cabo el bloqueador. Si la naturaleza, y también el enemigo, sí, están preocupados acerca de la seguridad del bloqueador, eso debe significar que está llamado a un gran destino. Esto no es incierto, pues a menudo la casilla de bloqueo se convierte en un punto débil para el adversario.
+
+Puedo imaginar que el camino hacia una verdadera concepción de los "puntos débiles" nos llevaría más allá del tema del bloqueo. El enemigo tenía un peón pasado. Detuvimos su avance y ahora, de pronto, resulta que la pieza a la que hemos asignado esa misión, ejerce una presión muy desagradable, y el peón enemigo aportó una posición defensiva natural que el bloqueador puede emplear como puesto de observación. Este concepto, una vez captado, ha sido posteriormente ampliado y desmaterializado. Ampliado, porque ahora catalogamos como débil toda casilla enfrente de un peón enemigo, esté o no pasado, si existe alguna posibilidad de que podamos situar en ella una de nuestras piezas, sin riesgo de que sea expulsada. Cuando, por ejemplo, Lasker se refirió a las casillas blancas débiles (acerca de la posición del diagrama 52a, partida Tartakower – Lasker, Petrogrado 1909), la presencia de un peón enemigo como baluarte de la pieza que ocupa una casilla débil no era, desde luego, una condición esencial.
+
+<Diagram client:visible fen="3r2k1/p2r1pp1/7p/1p6/1P2qP2/Pq1n2P1/2R2b1P/5RK1 w - - 0 1" caption={"Diagrama 52a. Casillas blancas débiles"} />
+
+### 2c. Tercera razón
+
+#### La parálisis producida por un bloqueo no es de carácter local. Transmisión del fenómeno paralizador a la retaguardia. La naturaleza dual del peón. La visión pesimista y cómo puede transformarse en la más sórdida melancolía
+
+En la partida Leonhardt – Nimzovich (comentada en la página 59), el alfil blanco de "c5" bloqueaba el peón de "c6", a consecuencias de lo cual el alfil negro de "b7" quedaba encerrado en su propio campo. Este estado de cosas parece ser típico, pues muy a menudo todo un complejo de piezas enemigas se ve afectado por la influencia del bloqueo, y amplios sectores del tablero se hacen así impracticables para rápidas acciones de maniobra. En ocasiones, toda la posición enemiga incluso adopta un carácter extrañamente rígido. En otras palabras, el efecto de parálisis se ha transmitido desde el peón bloqueado hasta su retaguardia. En el diagrama 53, los peones negros de "e6" y "d5" están completamente bloqueados, y toda la posición negra sufre la influencia del bloqueo. Torre y alfil se encuentran prisioneros dentro de su propio campo, y las blancas, a pesar de su inferioridad material, incluso tienen posibilidades de ganar.
+
+<Diagram client:visible fen="r1b3k1/pp6/4p3/PP1pN2P/3N4/6K1/8/8 w - - 0 1" caption={"Diagrama 53. El efecto paralizador del bloqueo se transmite a la retaguardia"} />
+
+Esta situación no debe sorprendernos, pues a menudo hemos señalado que un peón puede constituir un obstáculo para sus propias piezas, en cuyo caso desembarazarnos del peón sería nuestro más íntimo deseo, sobre todo si planeamos abrir una columna o evacuar una casilla para un caballo. Podemos ver entonces que el bloqueo no sólo es molesto para el propio peón, sino que lo es mucho más para sus compañeros de armas, como las torres y los alfiles. Podemos decir de paso que, en relación con el peón, es importante que el estudiante aprecie la naturaleza dual que posee. Por un lado, el peón, como antes hemos demostrado, está dispuesto a suicidarse, mientras que por otro se aferra desesperadamente a la vida. La presencia de peones, como sabemos, es de gran importancia no sólo en el final, sino durante el resto de la partida, pues ayuda a impedir que las piezas enemigas se sitúen dentro de nuestras propias líneas, lo que, de no ser por ellos, sería perfectamente posible. Dicho de otro modo, los peones impiden la creación de puntos débiles en su propio territorio. La movilidad de un peón pasado, sobre todo si se trata de un peón central, a menudo constituye el nervio vital de toda la posición. Hemos visto entonces que por razones de peso debe disponerse un bloqueo a la primera oportunidad, mientras que las razones que parecen oponerse a ello, como el aparente dispendio que significa designar a un oficial como mero vigilante (bloqueador) del peón pasado, se verán bajo un examen más detenido sólo en algunos casos. Para poder reconocer tales casos, estudiaremos ahora el bloqueador.
+
+## 3. El bloqueador
+
+### Funciones primarias y secundarias. El concepto de elasticidad en sus diversas formas. Bloqueadores fuertes y débiles. Cómo satisface el bloqueador las numerosas exigencias que se le plantean, en parte por iniciativa propia, y por qué veo en esto una prueba de su vitalidad. La "antieconómica utilización de una pieza como vigilante" es un concepto insostenible
+
+La función primaria de un bloqueador es, obviamente, bloquear de forma eficiente el peón en cuestión. Al asumir esta función, el bloqueador muestra una tendencia a permanecer inmóvil, pese a la maravillosa vitalidad que exhibe. A menudo, incluso da muestras de una marcada actividad, mediante: 1) las amenazas que puede plantear desde el lugar en que se encuentra (véase partida Leonhardt – Nimzovich, en la que el caballo negro de "e6" preparó las condiciones para el avance ...g6-g5); 2) una cierta elasticidad que en algunos casos le permite abandonar su posición, como si disfrutara de un permiso. Se diría que en tales casos puede efectuar un viaje de placer, en estas condiciones: a) si el viaje es prometedor en cuanto a resultados, cuando, por así decir, las conexiones pueden realizarse en trenes de gran velocidad; b) si está seguro de poder regresar rápidamente para recuperar su función de bloqueo en otra casilla (caso de que, entretanto, el peón enemigo haya avanzado); c) si está en condiciones de ser reemplazado por un nuevo bloqueador. El sustituto debe ser elegido entre las piezas que están protegiendo al actual bloqueador. Esta última consideración, pese a su aparente insignificancia, es de gran utilidad, pues demuestra con claridad, al menos en los casos que encajan en este punto, que la elasticidad depende directamente del grado de eficacia del bloqueo.
+
+Como ejemplos, veamos a continuación los siguientes:
+
+Para el apartado a), véase la partida entre Nimzovich – Nilsson (página 77)
+
+En cuanto al apartado b), consideremos la siguiente posición (blancas: ♔d1,♖h4; negras: ♔a8,♖h8, ♙h5, ♙b4). En esta sencilla posición, la torre bloqueadora se toma unas breves vacaciones.
+
+**1. ♖hb4**
+
+No hay que decir que ahora el peón pasado tiene la posibilidad de avanzar.
+
+**1... h4 2. ♖b2 h3 3. ♖h2**
+
+Por una buena razón, la torre ha decidido trasladar su casilla inicial de bloqueo ("h4") a otra ("h2"). Esta maniobra se ha visto en numerosos ejemplos.
+
+En cuanto al apartado c), podemos ver el papel jugado por el alfil blanco de "f4", en la partida Nimzovich – Freymann, (página 79).
+
+Del debate anterior (puntos a, b y c), vemos que la elasticidad es escasa si el peón pasado a bloquear está muy avanzado. La máxima elasticidad, por otra parte, se despliega cuando un peón semipasado en el centro del tablero es objeto de la atención del bloqueador. En una posición así (por ejemplo, blancas: ♘d4, ♙e3, ♙f2; negras: ♗b7, ♙d5), el caballo que está en "d4" es muy elástico, pues puede emprender largos viajes, desde su puesto, en todas direcciones, sin por ello descuidar su obligación primaria de impedir el avance del peón "d" negro.
+
+Creo que es suficiente en cuanto a la elasticidad. A continuación trataremos de analizar el efecto real del bloqueo en sí.
+
+### El efecto (eficacia, acción) del bloqueo
+
+Las fuerzas que deben mantener el bloqueo han de desarrollarse de forma sistemática, distinta a la que se deriva de la elasticidad. La acción bloqueadora se intensifica con la incorporación de refuerzos que, a su vez, deben quedar bien asentados. Compárense los dos diagramas 54 y 54a.
+
+<PartidaDelLibro client:visible id="torre-bloqueadora" />
+
+<PartidaDelLibro client:visible id="bloqueador-sostenido" />
+
+El alfil de "e4" emigrará, por razones de seguridad personal, a "g6", aunque de esta forma la torre bloqueadora perderá un importante apoyo. No obstante, si el alfil se desplazase por la gran diagonal, correría un gran riesgo, pues el ojo de la ley (la dama blanca) lo estaría vigilando.
+
+**1... ♗g6 2. ♔b5**
+
+Ahora el intento de restablecer la conexión estratégica, con el alfil en "e8", falla.
+
+**2... ♗e8 3. ♕e5+ ♔d7 4. ♕xe8+ ♔xe8 5. ♔xc6**
+
+Por otra parte, en el diagrama 54a, el alfil puede desplazarse a "f3", donde estará seguro y de cuya casilla no puede ser desalojado, por lo que la torre de "c6" cobra entonces mucha importancia, casi garantizando las tablas. Hemos mostrado un caso similar en nuestro estudio de los puestos avanzados. De igual modo, obtiene aquí el bloqueador nueva fuerza, no tanto de sí mismo como de la conexión estratégica con su retaguardia. Un bloqueador que no está bien protegido, no podrá defenderse de las piezas enemigas que le están acechando. Entonces se verá obligado a emigrar, siendo, bien capturado, bien expulsado de la acción, cuando el peón se abrirá paso, rompiendo el bloqueo y prosiguiendo su avance. En relación con este problema de la defensa, el lector encontrará las reglas (formuladas en la segunda parte del libro) acerca de la sobreprotección de los puntos estratégicos valiosos. La casilla de bloqueo es, por lo general, una casilla estratégicamente importante y, por ende, es de sentido común protegerla incluso más de lo necesario. De modo que no espere el lector que los ataques se produzcan gradualmente, sino anticípese a la acumulación de fuerzas atacantes, previéndolas de antemano.
+
+Así se produce una circunstancia curiosa, a saber, que mientras que el efecto del bloqueo sólo puede intensificarse o incluso mantenerse con la laboriosa incorporación de refuerzos, las virtudes secundarias del bloqueador, como la elasticidad, y las amenazas que puede ejercer desde su puesto, se desarrollan por sí solas, sin particular esfuerzo de su parte. Esto es explicable por:
+
+1. las circunstancias en que una pieza protectora releva al bloqueador que se ha embarcado en un viaje.
+2. el hecho (explicado en 2b) de que la casilla de bloqueo tiende a ser un punto débil para el enemigo. Mantener el contacto con una casilla estratégicamente importante debe hacer maravillas según mi sistema. Esto se considerará en mayor detalle al tratar del juego posicional.
+
+Podemos formular ahora el siguiente principio:
+
+Aunque al elegir un bloqueador deben tenerse presentes la elasticidad y las amenazas que pueda plantear, a menudo basta con reforzar el bloqueo. La elasticidad y el resto se darán por añadidura.
+
+Debe estar claro que un "oficial" (una pieza) no compromete en modo alguno su dignidad al actuar como bloqueador, ya que el puesto resulta ser muy honorable, seguro y, al mismo tiempo, con lugar para desarrollar la iniciativa. El estudiante tendría que comprobar la verdad de esta observación en partidas magistrales o en las suyas propias. Debería comparar igualmente los bloqueadores, sus méritos respectivos, su destino y cómo consiguen tener éxito o fracasar en sus obligaciones, y así podrá beneficiarse de un valioso conocimiento de primera mano, en lugar de un conocimiento adquirido con una inclinación de cabeza. Es entonces, bajo ciertas limitaciones, cuando el maestro se revela. Esto es aplicable tanto al aspirante a maestro como al estudiante que desea jugar seriamente.
+
+## 4. La lucha contra el bloqueador
+
+### El desarraigo. Changez les bloqueurs!¹ ¿Cómo cambiar un bloqueador de mal carácter por otro más amable?
+
+Cuando dijimos que el bloqueador obtenía su fuerza efectiva de su relación con las fuerzas de la retaguardia, pronunciábamos una verdad indiscutible. Pero lo cierto es que también puede, y debería, contribuir por sí mismo a proteger el bastión de bloqueo. Eso es posible gracias a su radio de acción, que le permite mantener a raya por sí solo a las fuerzas enemigas. También tiene mérito que su origen sea humilde, cuanto más humilde, mejor. Con esto quiero decir que el bloqueador debe tener la piel "dura", pues la excesiva sensibilidad, por ejemplo, que muestran el rey o la dama, no les hace piezas idóneas para el papel de bloqueadores. En cambio, una pieza menor (alfil o caballo) puede resistir el ataque contrario, o en caso de necesidad, puede requerir ayuda, mientras que la dama reacciona al menor ataque sobre su persona –aunque con la cabeza erguida, eso es cierto– huyendo a toda prisa del mismo. En general, el rey también es un mal bloqueador, pero en el final su regio atributo de cambiar de color es una ventaja considerable, de modo que si es expulsado de una casilla de bloqueo negra, aún puede intentar restaurar el bloqueo en otra casilla blanca. Por ejemplo: ♔g4, ♗d1, ♙g5 (blancas); ♔g6, ♘a7 (negras). El jaque; 1. ♗c2+ expulsa al rey negro de "g6", pero nada impide que renueve el bloqueo en "g7".
+
+Dado que, como hemos visto, los bloqueadores pueden ser de distinta condición: fuertes o débiles, elásticos o rígidos, la maniobra evidente es reemplazar un bloqueador por otro, si creemos que éste nos servirá mejor. Si capturamos un bloqueador, la pieza que retoma ocupa su puesto (y su papel), y al así hacerlo resulta que la orden *changez les bloqueurs!* viene a ser un *fait accompli*.²
+
+*1. ¡Cambien los bloqueadores! (en el sentido de reemplazarlos). En francés en el original. N.d.T.*
+
+*2. Hecho consumado. En francés en el original. N.d.T.*
+
+<PartidaDelLibro client:visible id="relevo-del-alfil" />
+
+En el diagrama 55 la siguiente combinación es típica:
+
+**1. ♖b8+ ♖f8**
+
+El radio de ataque del alfil hace difícil el acercamiento del rey blanco, pero siguió:
+
+**2. ♖xa8 ♖xa8 3. ♔b7**
+
+El nuevo bloqueador, la torre de "a8", demuestra ser muy sociable, porque no descarta el intento de aproximación
+
+**3... ♖f8 4. a8♕ ♖xa8 5. ♔xa8**
+
+El final de peones es insostenibles para las negras.
+
+**5... ♔g7 6. ♔b7 ♔g6 7. ♔c6 ♔g5 8. ♔d7! ♔f5**
+
+**9. ♔d6**
+
+Las blancas ganan. Por otro lado, si en la misma posición el blanco sigue con 2. ♔b6? (en lugar de 2. ♖xa8), después de 2... ♗d5,
+
+3. ♔c7 ♔f7 4. ♖xf8+ ♔xf8 5. ♔b8 sería una continuación fallida, en vista de la respuesta
+
+**5... ♔f7 6. a8♕ ♗xa8 7. ♔xa8 ♔g6**, y esta vez ganan las negras.
+
+<PartidaDelLibro client:visible id="relevo-de-la-torre" />
+
+En el diagrama 56, las negras estarían perfectamente a salvo, si su rey no estuviese tan alejado de la acción. Las blancas hacen que la acomodaticia torre ocupe el lugar de su alfil como pieza bloqueadora.
+
+**1. ♖xf5 ♖xf5 2. ♔g4**
+
+Los peones blancos se vuelven móviles, y el rey negro llega demasiado tarde al teatro de operaciones.
+
+**2... ♖f8 3. g6 ♔b5 4. f5 ♔c6 5. g7 ♖g8 6. f6 ♔d6 7. ♔f5!**
+
+Impidiendo ...♔e6, y las blancas ganan. La idea es ésta: el bando atacante está dispuesto a llegar a un entendimiento con la oposición bloqueadora, pero antes prefiere que un interlocutor antipático sea reemplazado por otro más dialogante. Una vez conseguido eso, ¡dan comienzo las negociaciones!
+
+### Las "negociaciones" o el desarraigo.
+
+¿Cómo deben llevarse a cabo las "negociaciones"? Concentramos toda la fuerza atacante posible sobre el bloqueador. Este último se reserva, naturalmente, la posibilidad de incorporar refuerzos a su causa. En la lucha que se produce en torno al bloqueador, debemos procurar, según la práctica, que nuestras fuerzas sean superiores, a fin de eliminar las piezas defensoras mediante cambios, o bien desviarlas. Por último, el bloqueador tendrá que retirarse y nuestro peón podrá seguir su camino. En el final, en caso de un bloqueo, normalmente pueden desviarse las piezas que apoyan al bloqueador, mientras que en el medio juego procuramos, por otra parte, mantenerlas ocupadas. Un ejemplo muy instructivo al respecto lo tenemos en la siguiente partida.
+
+### Partida n.º 13 · Nimzovich – von Gottschall · Breslau 1925
+
+**1. ♘f3 e6 2. d4 d5 3. e3 ♘f6 4. b3 ♘bd7**
+
+El negro debió jugar 4... c5 y ...♘c6.
+
+**5. ♗d3 c6 6. O-O ♗d6 7. ♗b2 ♕e7**
+
+A fin de jugar ...e6-e5, abriendo líneas. Para impedirlo, las blancas contraatacan.
+
+**8. c4 b6**
+
+Si 8... e5, la continuación hubiera sido 9. c5 ♗e7 (9... e4 10. cxd6 ♕xd6 11. ♗a3) 10. dxe5 ♘g4 11. b4 ♘dxe5 12. ♘xe5 ♘xe5 13. f4 ♘xf3 14. ♕xd3, y las blancas dominan la gran diagonal "a1-h8".
+
+**9. ♘c3 ♗b7 10. ♖c1 ♖c8 11. cxd5 exd5 12. e4**
+
+Abriendo todas las líneas.
+
+**12... dxe4 13. ♘xe4 ♘xe4 14. ♗xe4 O-O 15. d5 c5**
+
+Los dos alfiles tienen ahora una clara línea de fuego hacia el enroque enemigo. Bajo esta impresión, las negras subestiman el hecho de que el peón "d" es ahora pasado. Incluso lo olvidan del todo. Desde luego, ¿qué papel podría jugar este peón pasado, cuidadosamente bloqueado? ¡En realidad, incluso tienen un bloqueador de reserva en "d7"! Pero las cosas sucederán de otro modo.
+
+**16. ♖e1 ♕d8 17. ♗b1**
+
+El instructivo desenlace del ataque, demostrará que las piezas bloqueadoras (♗d6 y ♘d7) o quedan cortadas, o desaparecen del tablero.
+
+**17... ♖e8 18. ♕d3**
+
+Hubiera sido más preciso 18. ♖xe8+.
+
+**18... ♘f8**
+
+Aquí también hubiera sido mejor hacer 18... ♖xe1+.
+
+**19. ♖xe8 ♕xe8 20. ♘h4! f6 21. ♘f5 ♖d8**
+
+Las negras están a punto de subrayar la debilidad del peón "d" blanco, pero un sacrificio repentino les hará despertar de su sueño.
+
+**22. ♗xf6 ♗xh2+!**
+
+Para no perder un peón, las negras proponen este cambio indirecto de alfiles. Si 22... gxf6, sigue 23. ♘xd6 ♖xd6 24. ♕g3+ y 25. ♕xd6.
+
+**23. ♔xh2 gxf6**
+
+¡Vaya cambio! El alfil de "d6" ha desaparecido y el bloqueador reserva, el caballo, pronto aparcará en "g6", dejando el peón "d" blanco libre.
+
+**24. ♕g3+ ♘g6 25. f4**
+
+Para proteger el acceso de la torre a "e1 ". El peón "d" está indirectamente protegido.
+
+**25... ♔h8**
+
+La captura del peón "d" (por torre o alfil) no es posible, debido a las jugadas 26. ♖e1 y 27. ♘e7+.
+
+**26. ♖e1**
+
+<PartidaDelLibro client:visible id="nimzovich-von-gottschall" />
+
+**26... ♕f8!**
+
+En caso de 26... ♕g8, el peón pasado habría hecho acto de presencia de forma muy interesante: 27. ♘e7 ♘xe7 28. ♖xe7 (séptima fila) 28... ♕xg3+ 29. ♔xg3 ♖g8+ 30. ♔f2 ♖g7. Parece que la séptima fila está ahora neutralizada, pero el peón pasado tiene algo que decir al respecto. 31. d6 ♖xe7 32. dxe7 ♗c6 33. ♗e4 ♗e8 34. f5!! ♔g7 35. ♗d5, y "e7" es inexpugnable. 35... ♔h6 36. ♔f3 ♔g5 37. ♔e4, y las negras no pueden parar la amenaza ♗b7, seguido de ♔d5 y ♗c6. El alfil bloqueador debe sucumbir.
+
+**27. d6! ♖d7**
+
+¿Por qué no 27... ♗c8? ¿No se ganaba con esta jugada el peón pasado? La respuesta es no, pues en tal caso el juego seguiría con 28. ♘e7 (al situar el peón en "d6", las blancas le han dado al caballo un puesto avanzado en "e7") 28... ♕h6+ (lo mejor) 29. ♔g1 ♘xf4, y ahora 30. ♘xc8 ♖xc8 31. d7, ganando.
+
+**28. ♕c3**
+
+Amenaza 29. ♖e8! ♕xe8 30. ♕xf6+ ♔g8 31. ♘h6++. En consecuencia, la octava fila debe ser protegida mediante la retirada 28... ♖d8, pero entonces quedará sin protección la séptima fila, y las blancas situarán su torre en "e7". Nótese que las jugadas ganadoras ♖e7 o ♘e7 (como en el último comentario) deben considerarse una consecuencia directa del avance del peón "d".
+
+**28... ♖xd6**
+
+Una captura desesperada. Si 28... ♖f7, resultaría decisivo 29. d7 ♖xd7 30. ♖e8!
+
+**29. ♘xd6 ♕xd6 30. ♗xg6 hxg6 31. ♖e8+ ♔g7**
+
+**32. ♕g3**
+
+Y las blancas ganaron como sigue:
+
+**32... ♗c6 33. ♖e3 ♗d7 34. f5 ♕xg3+ 35. ♔xg3 ♗xf5 36. ♖e7+ ♔h6 37. ♖xa7 ♗b1 38. ♖a6 b5**
+
+**39. a4 bxa4 40. bxa4 ♔g5 41. ♖b6 ♗e4 42. a5 f5 43. a6 c4 44. a7 c3 45. ♖b3 f4+ 46. ♔f2 c2**
+
+**47. ♖c3**
+
+Las negras se rindieron.
+
+## 5. El ataque frontal del rey a un peón aislado como ideal monárquico
+
+### El movimiento de rodeo. El papel de líder. La maniobra en tres fases: 1) ataque frontal, 2) retirada forzosa del adversario y 3) movimiento de rodeo final
+
+### El punto de bloqueo "reserva". ¡La oposición rehusada!
+
+Muchos colegas ajedrecistas que ya peinan canas, se llevarán las manos a la cabeza al leer esto: ¿Qué? ¿Ahora también hay que abolir la oposición? Sí, lo siento, pero no puedo evitarles este golpe. Para ceñirnos al tema, permítasenos observar que concebir el centro de forma aritmética significa contar los peones que en él se encuentran, considerando que una mayoría numérica es garantía de superioridad. Ésta es una concepción absolutamente insostenible. En realidad, sólo es el mayor o menor grado de movilidad lo que puede ejercer un peso decisivo al evaluar la posición en el centro. Ahora bien, si profundizamos más, descubriremos que la oposición guarda en verdad una relación con el centro, "aritméticamente" concebido, y el significado interno de una y otro resulta que son enjuiciados en cuanto a características solo externas. A continuación, expondré mi nueva teoría que, al eliminar la oposición, analiza el significado interno de lo que está sucediendo.
+
+En el diagrama 57 (figura derecha), la creación de un peón pasado, mediante h3, f3 y g4, no sería suficiente para ganar, puesto que el rey blanco se encontraría detrás de su peón.
+
+<Diagram client:visible fen="6k1/8/2p1K3/k1P2p1p/8/6P1/5PKP/8 w - - 0 1" caption={"Diagrama 57. Derecha: Las blancas ganan los peones enemigos. Izquierda: Las blancas, amenazadas por un movimiento de rodeo, rodean a su vez al rey contrario, ganando su objetivo de \"c6\". ¿Cómo lo consiguen?"} dividerAfterFile="e" />
+
+El rey debe jugar aquí el papel de líder, algo así como el que marca el ritmo en una carrera ciclista, en lugar de quedarse tranquilamente en casa viendo en el televisor¹ la evolución de la carrera. El estudiante debe ser consciente aquí de una cuestión clave: el rey del medio juego y el rey del final son dos reyes totalmente distintos. En el medio juego el rey es un alma cándida que se esconde en su fortaleza (enroque), y sólo cuando se ve junto a su torre y rodeado de alfiles y caballos propios, empieza el monarca a sentirse tranquilo. En el final, en cambio, el rey se convierte en un héroe (lo que no es tan difícil, ¡pues el tablero se ha quedado casi vacío de enemigos!), y apenas ha comenzado la última fase, abandona su castillo y avanza, con paso lento pero majestuoso, hacia el centro para sumarse a la batalla. Volveremos sobre esta cuestión en el capítulo 6. El rey muestra especial coraje en la lucha contra el peón aislado. Una lucha así debe comenzar por un ataque frontal. Por ejemplo: ♔f5 (blancas); ♙f6 (negras). Esta posición frontal es el ideal que pretende alcanzar el rey que ataca y, realmente, vale la pena luchar por conseguirla, pues culminar con la ganancia de ese peón puede reportar la victoria en un final de peones, o hacer que la posición enemiga se derrumbe en otro con más piezas.
+
+Si sigue habiendo más fuerzas en combate, el peón negro de "f6" quedará expuesto a múltiples ataques, que pueden obligar a las fuerzas defensoras a adoptar posiciones incómodas. Cuando se trata de un duelo mano a mano entre ambos reyes, sin otras piezas sobre el tablero, el arma exhaustiva, el Zugzwang, estará a disposición del atacante.
+
+Como ejemplo, supongamos que en la figura derecha del diagrama 57 se añade un alfil blanco en "f1" y otro negro en "f7".
+
+**1. ♔f3 ♔g7 2. ♔f4**
+
+La posición ideal.
+
+**2... ♔f6 3. ♗d3 ♗e6**
+
+La diferencia cualitativa entre el alfil blanco (en "d3") y su contrapartida, el negro (en "e6"), dedicado a la defensa del peón de "f5", ejerce un considerable peso en la balanza.
+
+Ahora detengámonos de nuevo en la figura derecha del diagrama 57.
+
+**1. ♔f3 ♔g7 2. ♔f4 ♔f6 3. h4**
+
+Ésta es la primera fase de la maniobra.
+
+**3... ♔g6**
+
+La segunda fase. El rey enemigo debe desplazarse a un lado, como consecuencia directa del Zugzwang. Ahora sigue la tercera y última fase, es decir, un movimiento de rodeo.
+
+**4. ♔e5**
+
+Las blancas ganan. El ataque frontal se ha convertido en un movimiento de rodeo, lo que es todo un éxito, pues, como ya sabemos, el movimiento de rodeo es la forma más efectiva de ataque (en orden ascendente: frontal, lateral y de rodeo).
+
+<Diagram client:visible fen="8/5k2/1k2p3/4P2K/2K5/1P6/8/8 w - - 0 1" caption={"Diagrama 58. Derecha: el rey blanco \"rodea\" al rey enemigo. Izquierda: el rey blanco logra conquistar la casilla \"b5\""} dividerAfterFile="d" />
+
+Que el ataque de rodeo es muy fuerte en el final podemos ilustrarlo con los ejemplos de los diagramas 57 (figura izquierda) y 58 (figura derecha). En este último caso sigue:
+
+**1. ♔h6 ♔f8 2. ♔g6 ♔e7 3. ♔g7 ♔e8 4. ♔f6 ♔d7 5. ♔f7**
+
+Obsérvese la manera tortuosa en que se acerca el rey blanco, operando con el Zugzwang como arma.
+
+En el diagrama 57 (figura izquierda), la continuación es ésta:
+
+**1. ♔d7! ♔b5 2. ♔d6,**
+
+ganando. No sirve, en cambio, 1. ♔d6?, porque entonces sigue 1... ♔b5, y las blancas no tienen una buena jugada, encontrándose, a su vez, en Zugzwang, o lo que es lo mismo –diríamos–, en una camisa de fuerza.
+
+*1. En el original, leyendo las noticias. Es obvio que la traducción es anacrónica, puesto que en la fecha en que se publicó el libro no existía la televisión. Pero sería extraño para un lector actual que se le hable de "leer las noticias" acerca del Tour, cuando la carrera se ve en directo por TV. Estoy seguro de que el autor me perdonaría. N.d.T.*
+
+Por último, consideremos la posición siguiente: ♔h5, ♙a4, ♙a5, ♙f5 (blancas) – ♔d4, ♙b7, ♙f6 (negras).
+
+**1. ♔g6 ♔e5 2. a6! bxa6 3. a5**
+
+Aquí las blancas sacrificaron un peón para pasar el turno a su oponente, que se ve ahora en la desagradable obligación de tener que jugar.
+
+Ahora que hemos visto la importancia de la maniobra de rodeo, que, por cierto, sólo puede tener éxito contra un objeto inmovilizado (¡lo que a su vez limita los movimientos de su propio rey!), nos resultará comprensible por qué debemos tomarnos la molestia de ejecutar esta maniobra en tres fases, que incluye ese tipo de ataque.
+
+Consideraremos ahora esa maniobra en tres fases, en una posición en la que no hay peones contrarios (véase diagrama 58, figura izquierda). La cuestión aquí radica en cómo ganar la casilla "b5" para el rey blanco. ¿Por qué precisamente la casilla "b5"? Porque con el rey en "b5", las blancas se aseguran el avance de su peón hasta "b6". Si el rey alcanza dicho punto, sólo tiene que efectuar un movimiento lateral (digamos, a "c5"), y el peón llegará sin problemas a la casilla "b6". Así pues, la casilla "b6" es la primera casilla no controlada por las blancas, en el camino del peón hacia su destino final. Las casillas "b4" y "b5" ya están dominadas por el rey blanco en "c4". Procedemos, por tanto, a lanzar un ataque frontal a la casilla "b5".
+
+**1. ♔b4**
+
+Primera fase.
+
+**1... ♔a6**
+
+O bien 1... ♔c6. Retirada forzosa del rey negro (segunda fase).
+
+**2. ♔c5**
+
+O 2. ♔a5 (tercera fase, completando el movimiento de rodeo). Ahora el rey blanco alcanza "b5". Por ejemplo:
+
+**2... ♔b7 3. ♔b5!**
+
+En la posición a que hemos llegado, la última jugada puede considerarse como un ataque frontal al siguiente objetivo: la casilla "b6". La maniobra en tres fases, dirigida contra "b6", tendrá un desarrollo análogo:
+
+**3... ♔a7 4. ♔c6**
+
+Seguido de ♔b6.
+
+La aplicación de este método a la defensa aún es más sencillo. En la posición ♔c4, ♙b4 (blancas) – ♔c6 (negras), el bando defensor puede hacer tablas porque el rey blanco no se encuentra delante de su peón. Lo único que tienen que hacer las negras es impedir que el rey blanco asuma el papel de líder, y también que después de la casilla de bloqueo, la casilla "reserva" de bloqueo es la posición más segura (con un peón blanco en "b4", la casilla de bloqueo es "b5", siendo "b6" la casilla de bloqueo "reserva"). En la posición mencionada, seguiría:
+
+**1. b5+ ♔b6**
+
+Bloqueo.
+
+**2. ♔b4 ♔b7**
+
+Bloqueo reserva.
+
+**3. ♔c5 ♔c7**
+
+Pero no 3... ♔b8? ni 3... ♔c8?, pues estas retiradas permiten al rey blanco ganar terreno.
+
+**4. b6+ ♔b7**
+
+Bloqueo.
+
+**5. ♔b5 ♔b8**
+
+Bloqueo reserva.
+
+**6. ♔c6 ♔c8 7. b7+ ♔b8 8. ♔b6**
+
+Ahogado.
+
+Para evitar toda posibilidad de malentendidos, repitamos que con un peón blanco en "b6", la casilla de bloqueo reserva es "b8". Si el peón está en "b5", la casilla de bloqueo reserva es "b7".
+
+En la posición ♔c5, ♙b5 (blancas) – ♔b7 (negras), 1... ♔b8?? sería una horrible jugada, porque dejaría todo el campo libre al rey blanco, que podría entonces asumir su papel de líder.
+
+**1... ♔b8?? 2. ♔b6**
+
+Con ataque frontal decisivo al punto "b7".
+
+La teoría de la oposición, pese a sus pretensiones de claridad, sólo puede calificarse de oscurantista, mientras que la verdad es muy clara. El rey atacante busca ganar terreno por delante del peón, mientras que su rival trata de impedirlo con ayuda del bloqueo de reserva.
+
+## 6. El peón pasado privilegiado
+
+### a) Dos peones unidos. b) El peón protegido. c) El peón alejado. El rey fontanero. Acerca de los preparativos del viaje. El principiante a la caza y captura de un peón pasado inalcanzable
+
+En el tablero de ajedrez, como en la vida, las cosas buenas del mundo no están repartidas por igual, de modo que hay algunos peones pasados que ejercen una influencia mucho mayor que otros peones igualmente pasados. Tales peones "privilegiados" merecen ser claramente distinguidos por el estudiante, para que no deje escapar la oportunidad de crear uno para sí. A continuación trataremos de explicar el efecto de los peones privilegiados, considerando sus características, de las cuales pueden extraerse reglas, es decir, los pros y los contras en torno a los mismos.
+
+<Diagram client:visible fen="8/8/8/1pP5/1P4PP/8/8/8 w - - 0 1" caption={"Diagrama 59. El peón \"c\" es un peón pasado y protegido. Los peones \"g\" y \"h\" son peones pasados y unidos"} />
+
+a) La típica posición ideal de dos peones pasados y unidos puede verse en el diagrama 59. La relación entre ellos es de pura camaradería y, por tanto, la posición en que los dos peones se hallan en la misma fila debe considerarse como la más natural.
+
+La fuerza de los peones pasados así dispuestos radica en la imposibilidad de bloquearlos, pues sus respectivas posiciones (en "g4" y "h4") impiden todo bloqueo en "h5" o "g5". Sin embargo, el curso de los acontecimientos puede obligar a que los dos peones pasados abandonen su posición ideal, pues aunque están haciendo un gran trabajo en "g4" y "h4", la innata ambición a metas más altas, común a todos los peones pasados, les obligará a avanzar. En el momento en que uno de ellos avance, surgirán opciones de bloqueo. Por ejemplo, tras 1. h5, las piezas negras podrían bloquear a la pareja en "h6" y "g5". A partir de esta consideración, junto con el hecho de que estos peones pasados y unidos no pueden tener mayor deseo que el de avanzar juntos a "g5" y "h5", se derivan estas reglas:
+
+Primera. El avance de un peón pasado desde su posición ideal debe producirse sólo en el momento en que es imposible ejecutar un fuerte bloqueo por parte de las piezas rivales.
+
+Segunda. Si el peón apropiado ha avanzado en el momento oportuno, cualquier bloqueo que pueda ejecutarse será débil y fácilmente soslayable, por lo que su compañero podrá entonces avanzar lo antes posible, a fin de recuperar la posición ideal.
+
+En consecuencia, supongamos que, en el diagrama 59, el peón apropiado (tal vez el peón "g") avance a "g5", una jugada que permite al enemigo disponer un bloqueo en "h5". Pero la pieza bloqueadora estará, por definición, mal apoyada (por eso empleamos la expresión bloqueo débil), así que será desplazada y el avance del otro peón, h5, restablecerá la posición ideal para ambos peones.
+
+El rey blanco puede prestar un servicio muy importante cubriendo la brecha causada por el avance del primer peón. Así, en el diagrama 59, después de 1. g5, podría existir la jugada de bloqueo 1... ♘h5, y el rey blanco, a quien imaginamos estar cerca, juega 2. ♔g4, ocupando la brecha entre ambos peones. A la maniobra aquí descrita la llamaremos tapar agujeros, y nuestro rey no debe temer quedarse sin trabajo, pues en el peor de los casos siempre podrá actuar como dentista ambulante, reparando caries.
+
+<PartidaDelLibro client:visible id="peones-unidos-estocolmo" />
+
+El diagrama 59a refleja una posición de una partida amistosa, disputada en Estocolmo en 1921. Las blancas jugaron 1. b6+?, permitiendo así a las negras establecer un bloqueo absoluto, con 1... ♔b7. Absoluto porque, dadas las circunstancias, el rey negro nunca podrá ser expulsado de su posición. Siguió 2. ♔d6, y el rey blanco deambuló hasta "g7", regalándose el peón "h", pero en ese momento las negras jugaron ...♗h5, y el rey ya no pudo comer nada más en su flanco. Así pues, Su Majestad regresó al flanco opuesto, pero tampoco pudo conseguir nada, pues el alfil enemigo, una vez liberado de la obligación de defender su peón "g", se deslizó a sus anchas por todo el tablero. Un justo castigo para las blancas, por haber incumplido las reglas del avance de los peones pasados y unidos. Lo correcto era lo siguiente:
+
+**1. a6 ♗d3 2. ♗d4 ♗f1 3. ♔b4+!**
+
+Para parchear la brecha de "a5". 3... ♔a8 4. ♔a5 ♗e2 5. b6
+
+Todo según el programa: el peón "a" avanzó antes, porque el obstáculo que ahora puede oponerse a las blancas (bloqueo es una palabra demasiado fuerte) es superable. El rey repara el agujero causado por el avance, el peón "b" avanza a su vez, y los dos compinches nuevamente están unidos en la misma fila.
+
+La canción *Yo tenía un camarada*¹ es aquí una bonita ilustración de la colaboración entre peones pasados y unidos, que avanzan codo con codo, y rara vez sucede que uno de ellos avance intrépidamente solo, dejando a su compañero retrasado. Un caso así de excepcional se encuentra en el diagrama que sigue a continuación.
+
+<PartidaDelLibro client:visible id="perlis-nimzovich" />
+
+Juegan negras. El peón de "g5" deja en la estacada a su camarada de "h4", olvidándose de sus vínculos de amistad. Convencido de su protagonismo, avanza 1... g4!
+
+2. ♖xh4 g3 y gana.
+
+b) La diferencia de valor entre un peón pasado protegido y un peón pasado normal puede comprobarse en el siguiente ejemplo.
+
+*Ver diagrama siguiente*
+
+Las blancas abren fuego contra la mayoría enemiga de peones.
+
+**1. a4 ♔e5 2. axb5**
+
+Hacer ahora 2. c4? sería un error, a causa de la respuesta 2... b4, con un peón pasado y protegido; los dos reyes tendrían entonces la desagradable tarea de caminar con pies de plomo, vigilando a los peones, ¡lo que difícilmente puede considerarse una tarea digna de un rey!
+
+*1. Ich hatt einen Kameraden es el título de una popular canción alemana (que posiblemente data de la Primera Guerra Mundial). Nimzovich, que publicó este libro en 1925 y murió en 1935, apenas podía imaginar lo apreciada que esa canción llegaría a ser por las juventudes hitlerianas y el ejército nazi (pues él mismo era judío). N.d.T.*
+
+**2... cxb5 3. c4 bxc4+**
+
+Captura forzada, pues el avance 3... b4 no serviría de ayuda, ya que uno de los peones alcanzaría la casilla de coronación, y ahora tenemos una posición característica en cuanto a la diferencia de valor entre los peones, pues está claro que el rey de las blancas podrá devorar sin problemas los peones negros, uno tras otro, mientras que la inmunidad del peón "f" a cualquier ataque del rey negro resulta evidente.
+
+<Diagram client:visible fen="8/8/2p2k2/pp3Pp1/6P1/PKP5/8/8 w - - 0 1" caption={"Diagrama 61. Las blancas ganan, gracias a la diferencia entre un peón pasado protegido y un peón pasado normal"} />
+
+Cierto que hemos visto en nuestros días a jugadores de poca experiencia que ignoran esa inmunidad.
+
+En la posición siguiente: ♔a1, ♙f5, ♙g4 (blancas) – ♔e5, ♙g5 (negras), el segundo jugador, con una mueca agradable en su cara, iluminado con el fragor de la batalla, se dirige al peón "g" blanco. Después de los movimientos:
+
+**1... ♔f4 2. f6,**
+
+ve el error y comienza a perseguir el peón que se escapa. La última escena de la comedia sigue así:
+
+**2... ♔e5!! 3. f7 ♔e6!! 4. f8♕**
+
+Las negras se rinden.
+
+Podemos formular un caso así del siguiente modo: La fuerza de un peón pasado protegido radica en su inmunidad al ataque del rey enemigo.
+
+<PartidaDelLibro client:visible id="peon-pasado-alejado" />
+
+En el diagrama 62, tenemos que el peón libre "h" es alejado (es decir, el más distante del centro del tablero).
+
+Tras el cambio indirecto de los dos peones pasados (después de las jugadas 1. h5+ ♔h6 2. ♔f5 ♔xh5 3. ♔xf6), el rey negro queda fuera de juego y el blanco, por el contrario, está centralizado, lo que resulta decisivo. Cuánto más distante se encuentre el peón pasado, mayor triunfo constituye, por las posibilidades de desviar las fuerzas enemigas. Pero lo mismo que cualquier triunfo, es una carta que debe reservarse y no ser jugada con precipitación. Tal será nuestra regla al respecto. El cambio de peones que dejó descolocado el rey negro sólo es la parte preliminar del viaje del rey blanco que siguió. Ese viaje, sin embargo, debería ser minuciosamente planificado antes de que se produzca el avance del peón. Compárese con la siguiente posición: ♔e4, ♙a4, ♙c4, ♙h2 (blancas) – ♔d6, ♙a5, ♙e5, ♙g7 (negras). Las blancas tienen el peón pasado distante "c". Su inmediato avance, sin embargo, sería un claro error, ya que tras los movimientos 1. c5+ ♔xc5 2. ♔xe5, el viaje del rey a "g7" sería una pura pérdida de tiempo, puesto que su compañero de viaje, el peón "h", no llega a tiempo. La jugada correcta es la siguiente:
+
+**1. h4**
+
+¡El compañero de viaje se da prisa! Esto induce al avance del peón "g".
+
+**1... g6**
+
+Por este cumplido avance debemos dar las gracias a nuestra arma secreta, el Zugzwang, de la que haremos debido uso, en particular en el caso del peón libre alejado. Ahora sigue un fuerte movimiento:
+
+**2. c5+! ♔xc5 3. ♔xe5 ♔b4**
+
+Las negras llegan demasiado tarde a la defensa.
+
+**4. ♔f6 ♔xa4 5. ♔xg6 ♔b3 6. h5**
+
+Ganando. Reglas a observar: Conviene planificar el viaje del rey antes del sacrificio (o cambio de peones), con el fin de desviar el rey enemigo; Utilice el arma del Zugzwang siempre que sea posible; Acuérdese de avanzar el compañero de viaje. Los impedimentos del viaje (peones enemigos en los flancos adonde el rey puede viajar), deben ser resueltos provocando su avance. Todo esto antes de efectuar la maniobra que habrá de desviar al rey enemigo.
+
+## 7. ¿Cuándo debe avanzar un peón pasado?
+
+- a) Cuando se revaloriza
+- b) Para ceder terreno a su rey, que le acompaña (tapando agujeros)
+- c) Para ofrecerse en sacrificio
+
+### Acerca de medir la distancia entre el rey enemigo y el sacrificio que se le ofrece como cebo. Acerca del joven que sale a la conquista del mundo
+
+Es bien sabido que el aficionado con poca experiencia suele avanzar su peón pasado en el momento menos oportuno. Con dos peones pasados y unidos, como los que hemos visto en el diagrama 59a, puede optar por el avance 59.b6+?, y permitir así un férreo bloqueo. Por consiguiente, y dada su utilidad práctica, no está de más precisar en qué casos es conveniente avanzar el peón.
+
+Debemos preguntarnos: ¿cuándo está un peón pasado listo para avanzar? Podemos diferenciar tres casos.
+
+a) Cuando el avance sitúa el peón cerca de su objetivo (lo que sólo sucederá cuando el bloqueo sea débil), o cuando el peón pasado se revaloriza con el avance, ya que en el tal caso colabora en la protección de casillas importantes (véase mi partida contra von Gottschall, (página 66) en la que el avance 27. d6 sirvió para dominar el punto "e7", con la amenaza de penetración ♘e7 o también♖e7). Por otra parte, es un error avanzar un peón si puede ser eficazmente bloqueado por el adversario, y en su nueva posición sólo domina casillas inesenciales. Es fácil traer al mundo un peón pasado. Mucho más difícil es construirle un futuro.
+
+b) Cuando el peón pasado habilita, al avanzar, la casilla evacuada para otra pieza, en particular cuando permite que su propio rey se acerque a un peón contrario (véase diagrama 63, figura derecha).
+
+<Diagram client:visible fen="8/p7/2k2k2/7p/2PKKP1P/8/P7/8 w - - 0 1" caption={"Diagrama 63. Derecha: El avance del peón \"f\" Cede la casilla \"f4\" a su rey. Izquierda: ¡Una sesión de espiritismo!"} dividerAfterFile="d" />
+
+El juego sigue así:
+
+**1. f5 ♔f7 2. ♔e5 ♔e7 3. f6+ ♔f7 4. ♔f5 ♔f8!**
+
+El peón "f" no tiene futuro.
+
+**5. ♔g6!**
+
+Ganando el peón "h". Aquí el avance sólo fue hecho para desviar al rey negro, a fin de que el rey blanco pudiese entrar en contacto con el peón "h" enemigo.
+
+c) Cuando el avance se produce con intención de sacrificar el peón, de forma que el rey contrario sea decisivamente alejado del teatro de la acción (véase diagrama 62). Otro ejemplo es el siguiente: ♔g3, ♙a4, ♙h2 (blancas) – ♔h5, ♙a5 (negras). Aquí el peón "h" se ofrece en sacrificio, a morir por la Patria. Sólo queda decidir cómo y, sobre todo, dónde, puesto que el efecto del sacrificio de desviación varía en relación directa en función de la distancia entre el cebo y el rey enemigo, ya que no resultaría ventajoso avanzar el peón "h", porque entonces la distancia sería menor. El camino directo es jugar el rey de inmediato hacia el otro flanco: 1. ♔f4 ♔h4 2. ♔e5 ♔h3 3. ♔d6, etc. Sería muy malo 1. h4?? (¡no contento con sacrificarse, el peón se sirve en bandeja! Considero esto una gentileza excesiva). Después de 1. h4?? seguiría 1... ♔g6 2. ♔f4 ♔h5 3. ♔e5 ♔xh4 4. ♔d5 ♔g5 5. ♔c4 ♔f5 6. ♔b5 ♔e6 7. ♔xa5 ♔d7 8. ♔b6 (amenazando 9. ♔b7) 8... ♔c8 9. ♔a7 ♔c7, conteniendo al rey blanco y sellando tablas tras:
+
+**1. ♔f4! ♔h4 2. ♔e5 ♔h3**
+
+Su Majestad Negra puede consolarse con el hecho de que su recorrido de "h4" a "h2" le ha abierto el apetito, de modo que el peón "h" se convierte en una agradable comida tras las fatigas de la jornada, pero ése será su único consuelo. El estudiante debe grabarse bien este procedimiento, en el sentido de que aunque el sacrificio para desviar el rey enemigo se haga de buen grado, debe producirse en circunstancias en las que cause la mayor pérdida de tiempo posible al oponente.
+
+No siempre es fácil reconocer los motivos de un avance de peón (véase diagrama 63, figura izquierda). El juego sigue así:
+
+**1. c5 ♔e7 2. ♔d5 ♔d7 3. c6+ ♔c7 4. ♔c5 ♔c8**
+
+Bloqueo reserva.
+
+**5. ♔d6 ♔d8 6. c7+ ♔c8 7. ♔c6**
+
+El avance de peón no parece estar justificado, ni tampoco parecen ser de aplicación los casos a), b) y c) anteriores.
+
+**7... a5**
+
+De no ser así, las negras caen en Zugzwang. Así que deben enviar su peón hacia adelante, con lo que se levanta el telón y vamos a presenciar un emocionante drama. El peón negro da un doble paso, pleno de energía y juvenil arrogancia, pero nosotros elegimos, en cambio, una jugada tranquila.
+
+**8. a3**
+
+Con el fin de demostrar a nuestro joven oponente que la calma es una valiosa cualidad. Después de los movimientos: 8... a4 9. ♔d6, o 9. ♔b6, la lucha está sentenciada. Supongamos que nuestro joven amigo, el peón "a" negro, hubiese reconsiderado la situación, frenando su ímpetu, y optase por el camino más modesto 7... a6. Entonces le demostraríamos a la juventud que la energía también es un triunfo, así que jugaríamos 8. a4. De nuevo, después de 8... a5 9. ♔d6, las negras están perdidas. La idea era la siguiente: el ahogo del rey negro fuerza el avance de su peón "a", y luego las blancas avanzarán su peón "a", de forma que cuando ambos peones hayan recorrido su camino, jueguen blancas, que con ♔d6 o ♔b6 ganan. El avance del peón "c" puede clasificarse dentro del punto a). Ha avanzado por su propia cuenta, pues la relación entre tiempos de los peones "a" lo convierte en un peón ganador que, de otro modo, y considerando la mala posición del rey de las blancas, sólo podría considerarse un peón tablífero.
+
+Suelo calificar este final como sesión de espiritismo, a causa de los fenómenos a primera vista inexplicables que en él se dan cita. Pues no parece explicable que las blancas puedan ganar por el solo hecho de tener el peón situado en "a2", en lugar de "a3", en cuyo caso el resultado sería de tablas.
+
+Cerramos este capítulo sobre el peón pasado con algunos estudios compuestos, recordándole al lector que el capítulo debe considerarse una introducción al juego de posición.
+
+## Finales y partidas con el peón pasado como tema
+
+En el siguiente diagrama juegan las blancas, que deciden sacrificar calidad.
+
+<PartidaDelLibro client:visible id="nimzovich-rubinstein-breslau" />
+
+Toda la idea de la combinación, pese a su considerable extensión (no hay otro término para definirla), radica en que el rey debe procurar alcanzar la posición ideal, a saber, ataque frontal al peón aislado (véase punto 5). Conseguí ejecutar este oculto plan, aunque podía haber sido frustrado, porque Rubinstein parecía no estar familiarizado con los postulados de mi sistema que, obviamente, yo sí dominaba. No conozco ningún otro final en el que esta lucha del rey por alcanzar la posición ideal se ponga tan radicalmente de manifiesto. La partida siguió así:
+
+**1. ♖e6+ ♔d5 2. ♖xf6 gxf6 3. axb5 c4**
+
+Ahora las blancas toman el peón "h", aunque tengan que entregar, a cambio, sus peones "b" y "h". Siguió:
+
+**4. ♗xh6 ♖h8 5. ♗g7 ♖xh5 6. ♗xf6 ♔c5 7. ♔d2!**
+
+La clave. Todo lo que ha sucedido hasta ahora respondía, única y simplemente, a este objetivo: preparar la ruta del rey hacia la casilla "f4".
+
+*Ver diagrama siguiente*
+
+**7... ♔xb5?**
+
+Un error. El segundo jugador podía haber impedido el periplo del rey blanco con la siguiente variante: 7... ♖h6 8. ♗d4+ ♔xb5 9. ♔e3 ♖e6+ 10. ♔f4? ♖e4+, seguido de ...♖xd4, ganando.
+
+<PartidaDelLibro client:visible id="ataque-frontal-a-los-peones" />
+
+El estudiante puede observar que 10. ♔f3 (en lugar de 10. ♔f4) tampoco habría salvado a las blancas, pues las negras jugarían entonces a placer ...♖e4. El rey negro llegaría tranquilamente a "e1 ", y la torre se trasladaría a la séptima fila.
+
+La continuación de la partida fue la siguiente:
+
+**8. ♔e3 ♔c5 9. ♔f4!**
+
+Ahora las blancas se han reconciliado con el mundo. 9....m d5 10. f3
+
+y tablas en pocas jugadas, puesto que torre y rey negros no pueden liberarse al mismo tiempo. Si fuera posible, un ataque doble al peón "c", con el consiguiente sacrificio de calidad, sería factible. Un final instructivo. Si el lector me pregunta por qué el rey blanco luchó de forma tan obstinada por plantear el ataque frontal, le responderé que una lucha así responde a un instinto en él innato y que, por otro lado, debe recordarse que en su acción obedecía a una ley del bloqueo.
+
+Nuestro segundo ejemplo muestra un caso sencillo de movimiento de rodeo.
+
+<PartidaDelLibro client:visible id="hansen-nimzovich" />
+
+**1... ♔c7**
+
+Deben hacer algo para responder a la amenaza c3, que dejaría a las blancas con un peón libre alejado. Ahora el final tomó un rumbo sencillo, pero efectivo:
+
+**2. c3**
+
+Si 2. c4, ♔b6 3. cxd5 cxd5 4. ♔c2 ♔a5!, ganando un tiempo.
+
+**2... ♔b6 3. cxb4 ♔b5 4. ♔c3 ♔a4**
+
+El movimiento de rodeo tiene éxito, pese a la pérdida de un peón como consecuencia de la parálisis de las fuerzas blancas.
+
+<PartidaDelLibro client:visible id="tarrasch-berger-final" />
+
+El tercer ejemplo ilustra la desviación que puede provocar un peón libre alejado. La fase precedente de la partida, hasta el cambio de damas, puede verse en la partida n.º 6.
+
+**37. ♔g1 ♔e7 38. ♔f2 d5 39. e5**
+
+También habría ganado fácilmente la sencilla 39. exd5 ♔d6 40. ♔e2 ♔xd5 41. a3 ♔c5 42. f4 y, eventualmente, la desviación b4+.
+
+**39... ♔e6 40. ♔e2**
+
+40. f4 sería flojo, debido a 40... g5 41. g3 gxf4 42. gxf4 ♔f5.
+
+**40... ♔xe5 41. ♔d3 h5 42. a3**
+
+Era preferible jugar antes 43. h4.
+
+**42... h4!**
+
+Se crea una posibilidad para más adelante.
+
+**43. b4 axb4 44. axb4 ♔d6 45. ♔xd4 ♔c6**
+
+**46. b5+**
+
+Las blancas desdeñan el arma del Zugzwang, que tenían en sus manos; 46. f4, una vez agotadas las jugadas negras, habría desembocado en la obligación de jugar, permitiendo la subsiguiente excursión del rey blanco, que ejecutaría a los peones negros.
+
+**46... ♔xb5 47. ♔xd5 ♔b4!**
+
+Ahora esta desviación es menos significativa que en el caso mencionado, pues tras la captura de los peones "g" y "h", las negras necesitan menos tiempos para promover a su peón "h". El final es interesante gracias a los errores cometidos. El final, en definitiva, fue ganado por las blancas, una vez omitida por las negras una posibilidad de tablas.
+
+<PartidaDelLibro client:visible id="nimzovich-alapin" />
+
+Este ejemplo ilustra un método de avanzar peones pasados y unidos (véase punto 6).
+
+**1. c6!**
+
+Aquí, la elección del primer peón que debe avanzar no descansa sobre la consideración de mayor o menor peligro de bloqueo, sino en el simple hecho que, de otro modo, el peón "c" se perdería.
+
+**1... ♕b6**
+
+Si 1... ♖xc6 2. bxc6 ♕xb1 3. ♖xb1 ♘xe5, entonces 4. c7, con peón pasado y séptima absoluta; por ejemplo: 4... ♘d7 5. ♘c6, ganando.
+
+**2. ♕e3**
+
+Ahora, el problema es expulsar al bloqueador de "b6", de modo que el peón "b", que ha quedado retrasado, pueda alcanzar a su amigo (véase punto 6).
+
+**2... f4**
+
+Se amenazaba 3. ♘xf5.
+
+**3. ♕e4 ♖cd8 4. ♘f3 ♖d6 5. h4!**
+
+Con el centro bien sostenido por una fuerte dama, las blancas tratan ahora de demostrar que las piezas defensoras negras se encuentran un tanto en el aire.
+
+**5... ♕c5.**
+
+La idea ha funcionado, pues la dama bioqueadora ha cedido su puesto.
+
+**6. ♘e5**
+
+También daba resultado 6. h5 ♕xh5 7. b6, y los dos camaradas vuelven a estar unidos.
+
+**6... ♖d4**
+
+La variante principal sería 6... ♖d2 7. ♘d3 ♕xc2 8. b6! y, pese a la caída del caballo, los peones llegan a su destino final.
+
+**7. ♕e2 ♘xh4 8. b6**
+
+¡Todo conforme al libro!
+
+**8... ♖b4 9. ♖xb4 axb4 10. b7 ♕c3 11. ♕e4 ♘f5**
+
+**12. ♘d7**
+
+Las negras se rindieron.
+
+<PartidaDelLibro client:visible id="nimzovich-aficionado-nuremberg" />
+
+El quinto ejemplo (diagrama 68) demuestra lo impetuoso que puede llegar a ser un peón pasado. En líneas generales no lo consideramos temperamental, pero conociendo su ambiciosa naturaleza, este ejemplo difícilmente podría sorprendernos. Siguió:
+
+**1. g4 ♗xg4 2. exf6+ ♔f7**
+
+El rey es aquí un mal bloqueador, por excesivamente sensible. El peligro de mate hace que su efecto de bloqueo resulte ilusorio.
+
+**3. ♗d5+!**
+
+Para dar a la torre una mayor capacidad de ataque, sin pérdida de tiempo, pues podrá apoyar así sin condiciones al peón pasado.
+
+**3... cxd5 4. ♕xe8+ ♔xe8 5. f7+ ♔f8**
+
+La última tentativa de bloqueo. Pero ahora se ha activado uno de los soportes del peón, el alfil dama, pues 5. f7+ ha ampliado su diagonal.
+
+**6. ♗g7+! ♔xg7 7. f8♕++**
+
+Este final ilustra a las mil maravillas la ambición que subyace en el peón pasado.
+
+<PartidaDelLibro client:visible id="nimzovich-nilsson" />
+
+El sexto ejemplo (diagrama 69) es un ejemplo de bloqueo elástico. Este final fue ampliamente comentado en mi libro El bloqueo, de modo que aquí sólo consideraremos los aspectos más importantes. Las blancas proyectan operar en la columna "f", y podrían comenzar por 1. ♔g3 y 2. ♖f1. El punto de invasión, "f6", puede habilitarse mediante el avance h4-h5-h6, y por esta razón, se requiere la presencia del rey de las blancas en su flanco. A pesar de que la columna "f" domina todo el juego, las blancas tuvieron el coraje de resistir al impulso de ocuparla, y jugar tranquilamente:
+
+**1. ♖a5!!,**
+
+dedicándose más tarde a la lucha por la columna "f". El bloqueo con ♖a5 es aquí posible debido a que el bloqueador es elástico, pues en cualquier momento las blancas pueden trasladar sus torres al flanco de rey.
+
+La partida siguió así:
+
+**1... ♔c6 2. ♔g3 ♔b7 3. ♖f1 ♔c6 4. ♖f5 ♖e7**
+
+**5. h4 ♖aa7 6. h5 ♖e6 7. ♖f8.**
+
+La penetración, aunque la torre bloqueadora sigue en "a5", manteniendo la vigilancia en silencio. Pero la inmóvil vigilante está preparada para intervenir en cualquier momento, ya sea con la maniobra ♖a2-f2 (demostrando su elasticidad), o con ♖xa6, si la torre negra abandona la defensa de su peón "a". Conviene observar que la posibilidad ♖xa6 debe clasificarse como amenaza ejercida desde el punto de bloqueo. Siguió:
+
+**7... g6 8. h6 g5 9. ♖b8 ♔c7 10. ♖bxb5 ♖xh6**
+
+**11. ♖a4 ♖f6 12. ♖ba5 ♔c8 13. ♔g4 h6 14. ♖a2 ♖af7 15. ♖xa6**
+
+Las blancas ganaron siete jugadas después.
+
+Con este ejemplo nos hemos encontrado con el tema de los bloqueadores, y pido al lector que juntos nos detengamos en esta compañía mixta. Como ya sabemos, un bloqueador debería: a) bloquear; b) amenazar; c) ser elástico (¡la gimnasia matinal es muy recomendable!). Al estudiar las siguientes partidas, se sorprenderá de la eficacia del bloqueador. Aquí puedo imaginar ya al crítico bienintencionado pergeñar algunas notas cáusticas acerca del autobombo, pero lo cierto es que no llamo la atención de nadie sobre la conducción de la partida en sí, sino sólo acerca de la admirable actividad del bloqueador, al margen de mi propio juego, del que hago abstracción. Pero ¿qué significa abstracción para un crítico mediocre? Para él, su mundo está regido por algo muy concreto: la envidia, y de eso sí que es difícil abstraerse.
+
+### Partida n.º 14 · Nimzovich – Behting · Riga 10.7.1919
+
+**1. e4 e5 2. ♘f3 f5**
+
+En opinión de C. Behting, que tiendo a compartir, este avance es perfectamente jugable. En cualquier caso, no conozco una refutación concreta del mismo.
+
+**3. ♘xe5 ♕f6 4. d4 d6 5. ♘c4 fxe4**
+
+La "teoría" (es decir, la práctica de los demás maestros) recomienda ahora 6. ♘c3 ♕g6 7. f3, pero después de 7... exf3 8. ♕xf3 ♘f6
+
+**9. ♗d3 ♕g4 10. ♕e3+ ♗e7 11. O-O ♘c6 12. d5**
+
+♘b4 13. ♖f4 ♕d7 14. ♘b6 axb6 15. ♖xb4, el juego está igualado.
+
+<PartidaDelLibro client:visible id="nimzovich-behting" />
+
+**6. ♘e3!**
+
+Contra esta jugada hablan 1) la tradición, que pide 6. ♘c3; 2) el principio de desarrollo económico, que recomienda mover cada pieza sólo una vez en la apertura; y 3) el, en apariencia, pequeño efecto intimidatorio del bloqueador.
+
+Y sin embargo, 6. ♘e3, en conexión con la jugada siguiente, es, desde todos los aspectos, una jugada magistral. Aunque todo el resto del mundo jugase aquí 6. ♘c3, yo sostendría que es más correcta 6. ♘e3, por razones basadas en mi sistema.
+
+**6... c6 7. ♗c4!!**
+
+La clave. A fin de poder enrocar, las negras deberán jugar 7... d5, pero este avance creará, entonces, otro objetivo de ataque para el caballo, en conjunción con ♗b3 y c2-c4.
+
+**7... d5 8. ♗b3 ♗e6**
+
+O bien 8... b5 9. a4 b4 10. c4, etc.
+
+**9. c4 ♕f7 10. ♕e2 ♘f6 11. O-O**
+
+No 11. ♘c3, por 11... ♗b4. Las blancas quieren crear la mayor presión posible sobre "d5". Si nos preguntamos si el caballo de "e3" cumple los requisitos que se le piden a un bloqueador, la respuesta es sí, por: 1) ha establecido un fuerte bloqueo, dificultando el acercamiento de las piezas contrarias a "g4"; 2) desde su puesto ejerce amenazas concretas; 3) es elástico, como luego veremos. En otras palabras: el caballo de "e3" es un bloqueador ideal.
+
+**11... ♗b4! 12. ♗d2 ♗xd2 13. ♘xd2 O-O 14. f4**
+
+Amenaza el avance f4-f5, ganando el peón "d5".
+
+**14... dxc4 15. ♘dxc4 ♕e7 16. f5 ♗d5**
+
+Las negras tratan de mantener la casilla "d5".
+
+**17. ♘xd5 cxd5 18. ♘e3**
+
+Apenas ha desaparecido el caballo de "e3", cuando el otro lo reemplaza en la misma casilla. Contra tal elasticidad, ni siquiera la Muerte se impone.
+
+**18... ♕d7 19. ♘xd5!**
+
+El efecto intimidatorio que el bloqueador ejerce desde su puesto culmina con este sacrificio decisivo.
+
+**19... ♘xd5 20. ♕xe4 ♖d8 21. f6!**
+
+La clave de la combinación y, al mismo tiempo, una ilustración adicional del ansia expansiva del peón, pues el peón "f" era un candidato.
+
+**21... gxf6**
+
+Si 21... ♘c6, 22. f7+ ♔h8 23. ♗xd5 ♕xd5? 24. f8♕+, seguido de 25. ♕xd5. Si 22... ♔f8, entonces 23. ♗xd5 ♕xd5 24. ♕xh7, ganando.
+
+**22. ♖f5 ♔h8 23. ♖xd5 ♖e8**
+
+Si 23... ♕e8, seguiría 24. ♗c2!, y gana toda una torre.
+
+**24. ♖xd7 ♖xe4 25. ♖d8+ ♔g7 26. ♖g8+ ♔h6**
+
+**27. ♖f1**
+
+Las negras se rindieron.
+
+Ahora, para concluir (con respecto al "ansia expansiva del peón pasado", ¡tan alabada en este libro!), veremos una contrapartida de la anterior.
+
+### Partida n.º 15 · Nimzovich – von Freymann · Vilnius 1912
+
+<PartidaDelLibro client:visible id="nimzovich-von-freymann" />
+
+**1. e4 e6 2. d4 d5 3. e5 c5 4. ♘f3 cxd4**
+
+Parece mejor 4... ♕b6.
+
+**5. ♘xd4 ♘c6 6. ♘xc6 bxc6 7. ♗d3 ♕c7 8. ♗f4 g5**
+
+Esto no es muy sólido, pero produce un juego interesante.
+
+**9. ♗g3 ♗g7 10. ♕e2 ♘e7 11. O-O h5 12. h3 ♘f5**
+
+**13. ♗h2**
+
+Era malo 13. ♗xf5 exf5 14. e6 f4 15. exf7+ ♔xf7, y las negras están mejor.
+
+**13... g4**
+
+Bonita clave del ataque iniciado con 8... g5.
+
+**14. ♖e1**
+
+La respuesta a 14. hxg4 hxg4 15. ♕xg4, sería 15... ♖hh2 16. ♔xh2 ♗xe5+, y ...♗xb2.
+
+**14... ♔f8 15. ♘c3!**
+
+El caballo se propone llegar a "f4", después de haberse cambiado el caballo negro de "f5".
+
+**15... ♕e7 16. ♗xf5 exf5 17. ♕e3 ♖h6 18. ♘e2 c5 19. ♘f4!**
+
+Este caballo debe considerarse, en esencia, como bloqueador de "f5" y la masa de peones con él relacionada. Pero, además, actúa como un "antibloqueador" de su peón de "e5".
+
+**19... d4 20. ♕d3 ♕d7 21. ♕e4 ♕e6 22. hxg4!**
+
+El preludio necesario a ♘d3. Si, de inmediato, 22. ♘d3, habría continuado 22... gxh3 23. ♕xc5+ ♕xc5 24. ♘xc5 ♖g6 25. g3, y las blancas no están bien.
+
+**22... ♗a6 23. ♕d5!! ♕xd5**
+
+Más interesante hubiera sido 23... hxg4, que tendría como consecuencia la marcha triunfal del peón "e". Por ejemplo: 23... hxg4 24. e6, con ataque a la dama, 24... ♕xd5 25. e7+ ♔e8 26. ♘xd5, seguido de jaque en "c7". El "inesperado avance del peón imparable".
+
+**24. ♘xd5 ♗c4 25. ♘f6 hxg4 26. ♗f4 ♖g6 27. ♘d7+**
+
+Las blancas ganaron el peón "c" y, tras otras veinte jugadas, la partida. Lo que nos interesa, sobre todo, de esta lucha, es el papel interpretado por el caballo de "f4". Como bloqueador, ocupaba un fuerte puesto, magníficamente respaldado por el alfil de "h2". También aquí, ejerció un efecto restrictivo sobre el alfil negro de "g7" y la torre de "h6". Por otro lado, su efecto amenazador fue considerable, en particular sobre las casillas "d5" y "e6". La movilidad del peón "e" blanco aporta una sabrosa antítesis al peón negro de "f5". Por último, fue asombrosa la elasticidad del caballo, de modo que pudo efectuar sus viajes, dejando que el alfil lo relevase en su puesto.
+
+## Esquema sobre los peones pasados
+
+### Preguntas y respuestas
+
+#### I. ¿Cómo se crea un peón pasado?
+
+Gracias a una mayoría. Recuerde la regla del candidato.
+
+#### II. ¿Por qué es necesario bloquear un peón pasado?
+
+1. Porque de no ser así, amenaza con avanzar, y es un suicidio permitir tal amenaza. El símil del criminal (la vigilancia policial no basta).
+2. Porque la casilla de bloqueo está a cubierto de ataques frontales, y porque tiende a convertirse en un punto débil para el bando contrario.
+3. Porque gracias al bloqueo, es posible paralizar todo un complejo de piezas y casillas contrarias.
+
+#### III. ¿Cuáles son los requisitos que debe cumplir un bloqueador?
+
+1. Acción efectiva de bloqueo.
+2. Capacidad de amenaza desde su casilla.
+3. Elasticidad.
+
+#### IV. ¿Por qué medios pueden incrementarse la acción de bloqueo y la elasticidad?
+
+Manteniendo contacto con la retaguardia (¡se recomienda la superprotección!). La elasticidad se incrementa, de forma automática, al intensificarse la acción de bloqueo. Pero hay que procurar que el peón a bloquear no avance demasiado.
+
+#### V. ¿En qué radica la clave del bloqueo?
+
+En el entendimiento de que las casillas de bloqueo son todas buenas, en general, lo que se explica por su tendencia a convertirse en puntos débiles para el enemigo.
+
+#### VI. ¿Cómo se desarrolla el juego contra el bloqueador?
+
+1. Tratando de expulsarlo.
+2. Forzando su relevo, según el lema Changez les bloqueurs!
+
+#### VII. ¿Por qué es obsoleto el concepto de oposición?
+
+Porque evalúa la posición de acuerdo a síntomas externos. Recuerde mi maniobra en tres fases.
+
+#### VIII. ¿Qué peones pasados son privilegiados y cómo deben tratarse?
+
+1. Los unidos entre sí. Avance de los dos camaradas. El fontanero.
+2. El peón pasado protegido.
+3. El peón pasado distante.
+
+#### IX. ¿Cuál es el alma y la esencia del avance de un peón pasado?
+
+1. Que su avance se acerca mucho a la casilla de promoción, o que sirva para controlar casillas esenciales.
+2. Cuando la casilla que ocupaba es evacuada en beneficio del propio rey.
+3. Para inmolarse como cebo. La distancia entre el rey enemigo y el peón sacrificado debe ser la mayor posible.

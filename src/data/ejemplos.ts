@@ -527,4 +527,181 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: '46. ♕d7+', moves: ['Qe5', 'Qd1+', 'Kf2', 'Qd5', 'Qf4+', 'Kg6', 'Ke1', 'Qf5', 'Qg3+', 'Kh5', 'Qg7', 'Qe4', 'Qf7+', 'Kg4', 'Qd7+', 'Kh4'] },
     ],
   },
+  'te-kolste-nimzovich': {
+    title: 'Diagrama 49. té Kolsté – Nimzovich Baden-Baden 1925 Las negras sacrifican un candidato y una pieza trasera se activa. ¿Cómo se consigue?',
+    pdfPage: 60,
+    startFen: '3r1rk1/1p2n1qp/p1p4n/3pPpp1/1QPP4/5BP1/PP2N2P/R4RK1 b - - 0 19',
+    lines: [
+      { title: 'Línea del libro', moves: ['f4', 'gxf4', 'g4', 'Bg2', 'Nhf5', 'Qb3', 'dxc4', 'Qxc4+', 'Kh8', 'Qc3', 'h5', 'Rad1', 'h4', 'Rd3', 'Nd5', 'Qd2', 'Rg8', 'Bxd5', 'cxd5', 'Kh1', 'g3'] },
+    ],
+  },
+  'alekhine-treybal': {
+    title: 'Diagrama 50. Alekhine – Treybal Baden-Baden 1925',
+    pdfPage: 60,
+    startFen: '2rrbk2/p3np1p/Npp1p1p1/3nN3/3P1PP1/1B2PK2/PP5P/2RR4 w - - 0 27',
+    lines: [
+      { title: 'Línea del libro', moves: ['e4', 'f6', 'exd5', 'fxe5', 'd6', 'e4+', 'Kxe4', 'Rxd6', 'Ke5', 'Rcd8', 'Bxe6'] },
+      { title: '29… ♖xd6', moves: ['e4', 'f6', 'exd5', 'fxe5', 'd6', 'Rxd6', 'fxe5'] },
+    ],
+  },
+  'leonhardt-nimzovich': {
+    title: 'Diagrama 51. La fuerza expansiva de los peones móviles se pone de relieve',
+    pdfPage: 61,
+    diagramPly: 56,
+    lines: [
+      { title: 'Línea del libro', moves: ['e4', 'e5', 'Nf3', 'd6', 'd4', 'Nf6', 'Nc3', 'exd4', 'Nxd4', 'Be7', 'Be2', 'O-O', 'O-O', 'Nc6', 'Nxc6', 'bxc6', 'b3', 'd5', 'e5', 'Ne8', 'f4', 'f5', 'Be3', 'g6', 'Na4', 'Ng7', 'Qd2', 'Qd7', 'Qa5', 'Ne6', 'Rad1', 'Rd8', 'Nc5', 'Bxc5', 'Bxc5', 'Bb7', 'Rf3', 'Kf7', 'Rh3', 'Kg7', 'Rf1', 'Re8', 'Rhf3', 'Rad8', 'Rd1', 'a6', 'b4', 'Kh8', 'Qa3', 'Rg8', 'Qc3', 'Rg7', 'Kh1', 'Rdg8', 'Be3', 'c5', 'Rg3', 'd4', 'Qa3', 'g5', 'Bc4', 'gxf4', 'Bxe6', 'Bxg2+', 'Kg1', 'Qxe6', 'Bxf4', 'Bb7', 'bxc5', 'Qd5', 'c6', 'Bxc6', 'Kf2', 'Rxg3', 'hxg3', 'Qg2+', 'Ke1', 'Bf3', 'Qxa6', 'Qg1+'] },
+      { title: '29. bxc5', moves: ['e4', 'e5', 'Nf3', 'd6', 'd4', 'Nf6', 'Nc3', 'exd4', 'Nxd4', 'Be7', 'Be2', 'O-O', 'O-O', 'Nc6', 'Nxc6', 'bxc6', 'b3', 'd5', 'e5', 'Ne8', 'f4', 'f5', 'Be3', 'g6', 'Na4', 'Ng7', 'Qd2', 'Qd7', 'Qa5', 'Ne6', 'Rad1', 'Rd8', 'Nc5', 'Bxc5', 'Bxc5', 'Bb7', 'Rf3', 'Kf7', 'Rh3', 'Kg7', 'Rf1', 'Re8', 'Rhf3', 'Rad8', 'Rd1', 'a6', 'b4', 'Kh8', 'Qa3', 'Rg8', 'Qc3', 'Rg7', 'Kh1', 'Rdg8', 'Be3', 'c5', 'bxc5', 'd4', 'Rxd4', 'Nxd4', 'Bxd4', 'Bxf3', 'Bxf3'] },
+    ],
+  },
+  'leonhardt-nimzovich-invasion': {
+    title: 'Diagrama 52. Tras la última jugada de las blancas, ¿cómo prosiguen las negras con su plan de invasión?',
+    pdfPage: 62,
+    startFen: '6rk/1bpq2rp/p3B3/2p1Pp2/1P1p1p2/Q3B1R1/P1P3PP/3R3K b - - 0 32',
+    lines: [
+      { title: 'Línea del libro', moves: ['Bxg2+', 'Kg1', 'Qxe6', 'Bxf4', 'Bb7', 'bxc5', 'Qd5', 'c6', 'Bxc6', 'Kf2', 'Rxg3', 'hxg3', 'Qg2+', 'Ke1', 'Bf3', 'Qxa6', 'Qg1+'] },
+      { title: '33. ♔xg2', moves: ['Bxg2+', 'Kxg2', 'Qc6+', 'Kf1', 'fxg3', 'Bxg8', 'gxh2'] },
+    ],
+  },
+  'torre-bloqueadora': {
+    title: 'Diagrama 54. Juegan negras. ¿Es la torre de "c6" una buena bloqueadora?',
+    pdfPage: 65,
+    startFen: '8/2k5/2r5/2P5/1K1Qb3/8/8/8 b - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Bg6', 'Kb5', 'Be8', 'Qe5+', 'Kd7', 'Qxe8+', 'Kxe8', 'Kxc6'] },
+    ],
+  },
+  'bloqueador-sostenido': {
+    title: 'Diagrama 54a. Juegan negras. ¿Puede el bloqueador sostenerse?',
+    pdfPage: 65,
+    startFen: '8/2k5/2r5/2P5/1K1Qb1p1/6P1/8/8 b - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Bf3'] },
+    ],
+  },
+  'relevo-del-alfil': {
+    title: 'Diagrama 55. De una de mis partidas. El bloqueador (♗a8) será reemplazado por la torre',
+    pdfPage: 67,
+    startFen: 'b5k1/P7/K3p3/4Pr2/8/8/8/1R6 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Rb8+', 'Rf8', 'Rxa8', 'Rxa8', 'Kb7', 'Rf8', 'a8=Q', 'Rxa8', 'Kxa8', 'Kg7', 'Kb7', 'Kg6', 'Kc6', 'Kg5', 'Kd7', 'Kf5', 'Kd6'] },
+      { title: '2. ♔b6?', moves: ['Rb8+', 'Rf8', 'Kb6', 'Bd5', 'Kc7', 'Kf7', 'Rxf8+', 'Kxf8', 'Kb8', 'Kf7', 'a8=Q', 'Bxa8', 'Kxa8', 'Kg6'] },
+    ],
+  },
+  'relevo-de-la-torre': {
+    title: 'Diagrama 56. Changez les bloqueurs!',
+    pdfPage: 67,
+    startFen: '8/5r2/8/4RbP1/k4P2/6K1/8/8 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Rxf5', 'Rxf5', 'Kg4', 'Rf8', 'g6', 'Kb5', 'f5', 'Kc6', 'g7', 'Rg8', 'f6', 'Kd6', 'Kf5'] },
+    ],
+  },
+  'nimzovich-von-gottschall': {
+    title: 'Diagrama 56a',
+    pdfPage: 68,
+    diagramPly: 51,
+    lines: [
+      { title: 'Línea del libro', moves: ['Nf3', 'e6', 'd4', 'd5', 'e3', 'Nf6', 'b3', 'Nbd7', 'Bd3', 'c6', 'O-O', 'Bd6', 'Bb2', 'Qe7', 'c4', 'b6', 'Nc3', 'Bb7', 'Rc1', 'Rc8', 'cxd5', 'exd5', 'e4', 'dxe4', 'Nxe4', 'Nxe4', 'Bxe4', 'O-O', 'd5', 'c5', 'Re1', 'Qd8', 'Bb1', 'Re8', 'Qd3', 'Nf8', 'Rxe8', 'Qxe8', 'Nh4', 'f6', 'Nf5', 'Rd8', 'Bxf6', 'Bxh2+', 'Kxh2', 'gxf6', 'Qg3+', 'Ng6', 'f4', 'Kh8', 'Re1', 'Qf8', 'd6', 'Rd7', 'Qc3', 'Rxd6', 'Nxd6', 'Qxd6', 'Bxg6', 'hxg6', 'Re8+', 'Kg7', 'Qg3', 'Bc6', 'Re3', 'Bd7', 'f5', 'Qxg3+', 'Kxg3', 'Bxf5', 'Re7+', 'Kh6', 'Rxa7', 'Bb1', 'Ra6', 'b5', 'a4', 'bxa4', 'bxa4', 'Kg5', 'Rb6', 'Be4', 'a5', 'f5', 'a6', 'c4', 'a7', 'c3', 'Rb3', 'f4+', 'Kf2', 'c2', 'Rc3'] },
+      { title: '26… ♕g8', moves: ['Nf3', 'e6', 'd4', 'd5', 'e3', 'Nf6', 'b3', 'Nbd7', 'Bd3', 'c6', 'O-O', 'Bd6', 'Bb2', 'Qe7', 'c4', 'b6', 'Nc3', 'Bb7', 'Rc1', 'Rc8', 'cxd5', 'exd5', 'e4', 'dxe4', 'Nxe4', 'Nxe4', 'Bxe4', 'O-O', 'd5', 'c5', 'Re1', 'Qd8', 'Bb1', 'Re8', 'Qd3', 'Nf8', 'Rxe8', 'Qxe8', 'Nh4', 'f6', 'Nf5', 'Rd8', 'Bxf6', 'Bxh2+', 'Kxh2', 'gxf6', 'Qg3+', 'Ng6', 'f4', 'Kh8', 'Re1', 'Qg8', 'Ne7', 'Nxe7', 'Rxe7', 'Qxg3+', 'Kxg3', 'Rg8+', 'Kf2', 'Rg7', 'd6', 'Rxe7', 'dxe7', 'Bc6', 'Be4', 'Be8', 'f5', 'Kg7', 'Bd5', 'Kh6', 'Kf3', 'Kg5', 'Ke4'] },
+    ],
+  },
+  'peones-unidos-estocolmo': {
+    title: 'Diagrama 59a',
+    pdfPage: 73,
+    startFen: '8/k6p/6p1/PPK1Bp2/5P1P/8/4b3/8 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['a6', 'Bd3', 'Bd4', 'Bf1', 'Kb4+', 'Ka8', 'Ka5', 'Be2', 'b6'] },
+      { title: '1. b6+?', moves: ['b6+', 'Kb7', 'Kd6'] },
+    ],
+  },
+  'perlis-nimzovich': {
+    title: 'Diagrama 60. Perlis – Nimzovich Karlsbad 1911',
+    pdfPage: 73,
+    startFen: '7R/8/3kp3/P4pp1/1PP4p/3KP3/8/r7 b - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['g4', 'Rxh4', 'g3'] },
+    ],
+  },
+  'peon-pasado-alejado': {
+    title: 'Diagrama 62. El peón libre "alejado", cuya captura aleja al rey negro del centro del tablero',
+    pdfPage: 74,
+    startFen: '8/8/5pk1/3p4/3P2KP/8/8/8 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['h5+', 'Kh6', 'Kf5', 'Kxh5', 'Kxf6'] },
+    ],
+  },
+  'nimzovich-rubinstein-breslau': {
+    title: 'Diagrama 64. Nimzovich – Rubinstein Breslau 1925',
+    pdfPage: 77,
+    startFen: '3r4/6p1/2k2b1p/1pp2p1P/P4B2/2P3P1/2K2P2/4R3 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Re6+', 'Kd5', 'Rxf6', 'gxf6', 'axb5', 'c4', 'Bxh6', 'Rh8', 'Bg7', 'Rxh5', 'Bxf6', 'Kc5', 'Kd2', 'Kxb5', 'Ke3', 'Kc5', 'Kf4', 'Kd5', 'f3'] },
+    ],
+  },
+  'ataque-frontal-a-los-peones': {
+    title: 'Diagrama 64a. Disposición del rey blanco para atacar frontalmente los peones aislados Juegan negras y ganan',
+    pdfPage: 77,
+    startFen: '8/8/5B2/1Pk2p1r/2p5/2P3P1/3K1P2/8 b - - 0 7',
+    lines: [
+      { title: 'Línea del libro', moves: ['Rh6', 'Bd4+', 'Kxb5', 'Ke3', 'Re6+', 'Kf4', 'Re4+'] },
+    ],
+  },
+  'hansen-nimzovich': {
+    title: 'Diagrama 65. Hansen – Nimzovich Simultáneas, Randers (Dinamarca)',
+    pdfPage: 78,
+    startFen: '8/8/2pk4/3p2p1/1p1P2P1/3K4/P1P5/8 b - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Kc7', 'c3', 'Kb6', 'cxb4', 'Kb5', 'Kc3', 'Ka4'] },
+      { title: '2. c4', moves: ['Kc7', 'c4', 'Kb6', 'cxd5', 'cxd5', 'Kc2', 'Ka5'] },
+    ],
+  },
+  'tarrasch-berger-final': {
+    title: 'Diagrama 66. Tarrasch – Berger Breslau 1889',
+    pdfPage: 78,
+    startFen: '5k2/5ppp/3p4/p7/3pP3/1P3P2/P5PP/7K w - - 0 37',
+    lines: [
+      { title: 'Línea del libro', moves: ['Kg1', 'Ke7', 'Kf2', 'd5', 'e5', 'Ke6', 'Ke2', 'Kxe5', 'Kd3', 'h5', 'a3', 'h4', 'b4', 'axb4', 'axb4', 'Kd6', 'Kxd4', 'Kc6', 'b5+', 'Kxb5', 'Kxd5', 'Kb4'] },
+      { title: '39. exd5', moves: ['Kg1', 'Ke7', 'Kf2', 'd5', 'exd5', 'Kd6', 'Ke2', 'Kxd5', 'a3', 'Kc5', 'f4'] },
+    ],
+  },
+  'nimzovich-alapin': {
+    title: 'Diagrama 67. Nimzovich – Alapin San Petersburgo 1914',
+    pdfPage: 78,
+    startFen: '2r1r1k1/1q4pp/4p1n1/pPP1Qp2/3N4/8/2P2PPP/1R2R1K1 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['c6', 'Qb6', 'Qe3', 'f4', 'Qe4', 'Rcd8', 'Nf3', 'Rd6', 'h4', 'Qc5', 'Ne5', 'Rd4', 'Qe2', 'Nxh4', 'b6', 'Rb4', 'Rxb4', 'axb4', 'b7', 'Qc3', 'Qe4', 'Nf5', 'Nd7'] },
+      { title: '1… ♖xc6', moves: ['c6', 'Rxc6', 'bxc6', 'Qxb1', 'Rxb1', 'Nxe5', 'c7', 'Nd7', 'Nc6'] },
+    ],
+  },
+  'nimzovich-aficionado-nuremberg': {
+    title: 'Diagrama 68. Nimzovich – Aficionado Nüremberg 1904 El triunfo del peón "e"',
+    pdfPage: 79,
+    startFen: 'r2br3/1p4kp/1Pp2pp1/p1P1Pb2/8/4QBPq/1B1R3P/5RK1 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['g4', 'Bxg4', 'exf6+', 'Kf7', 'Bd5+', 'cxd5', 'Qxe8+', 'Kxe8', 'f7+', 'Kf8', 'Bg7+', 'Kxg7', 'f8=Q#'] },
+    ],
+  },
+  'nimzovich-nilsson': {
+    title: 'Diagrama 69. Nimzovich – A. Nilsson Torneo Nórdico de maestros, 1924',
+    pdfPage: 79,
+    startFen: 'r7/r2k2pp/p7/1pPp4/1P1Pp3/4P3/R4KPP/R7 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Ra5', 'Kc6', 'Kg3', 'Kb7', 'Rf1', 'Kc6', 'Rf5', 'Re7', 'h4', 'Raa7', 'h5', 'Re6', 'Rf8', 'g6', 'h6', 'g5', 'Rb8', 'Kc7', 'Rbxb5', 'Rxh6', 'Ra4', 'Rf6', 'Rba5', 'Kc8', 'Kg4', 'h6', 'Ra2', 'Raf7', 'Rxa6'] },
+    ],
+  },
+  'nimzovich-behting': {
+    title: 'Diagrama 70. ¿Es realmente efectivo el bloqueo ♘e3?',
+    pdfPage: 80,
+    diagramPly: 10,
+    lines: [
+      { title: 'Línea del libro', moves: ['e4', 'e5', 'Nf3', 'f5', 'Nxe5', 'Qf6', 'd4', 'd6', 'Nc4', 'fxe4', 'Ne3', 'c6', 'Bc4', 'd5', 'Bb3', 'Be6', 'c4', 'Qf7', 'Qe2', 'Nf6', 'O-O', 'Bb4', 'Bd2', 'Bxd2', 'Nxd2', 'O-O', 'f4', 'dxc4', 'Ndxc4', 'Qe7', 'f5', 'Bd5', 'Nxd5', 'cxd5', 'Ne3', 'Qd7', 'Nxd5', 'Nxd5', 'Qxe4', 'Rd8', 'f6', 'gxf6', 'Rf5', 'Kh8', 'Rxd5', 'Re8', 'Rxd7', 'Rxe4', 'Rd8+', 'Kg7', 'Rg8+', 'Kh6', 'Rf1'] },
+      { title: '6. ♘c3', moves: ['e4', 'e5', 'Nf3', 'f5', 'Nxe5', 'Qf6', 'd4', 'd6', 'Nc4', 'fxe4', 'Nc3', 'Qg6', 'f3', 'exf3', 'Qxf3', 'Nf6', 'Bd3', 'Qg4', 'Qe3+', 'Be7', 'O-O', 'Nc6', 'd5', 'Nb4', 'Rf4', 'Qd7', 'Nb6', 'axb6', 'Rxb4'] },
+    ],
+  },
+  'nimzovich-von-freymann': {
+    title: 'Nimzovich – von Freymann',
+    pdfPage: 81,
+    lines: [
+      { title: 'Línea del libro', moves: ['e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Nf3', 'cxd4', 'Nxd4', 'Nc6', 'Nxc6', 'bxc6', 'Bd3', 'Qc7', 'Bf4', 'g5', 'Bg3', 'Bg7', 'Qe2', 'Ne7', 'O-O', 'h5', 'h3', 'Nf5', 'Bh2', 'g4', 'Re1', 'Kf8', 'Nc3', 'Qe7', 'Bxf5', 'exf5', 'Qe3', 'Rh6', 'Ne2', 'c5', 'Nf4', 'd4', 'Qd3', 'Qd7', 'Qe4', 'Qe6', 'hxg4', 'Ba6', 'Qd5', 'Qxd5', 'Nxd5', 'Bc4', 'Nf6', 'hxg4', 'Bf4', 'Rg6', 'Nd7+'] },
+    ],
+  },
 };
