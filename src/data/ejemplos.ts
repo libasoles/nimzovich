@@ -9,6 +9,8 @@ export interface Ejemplo {
   pdfPage: number;
   startFen?: string;
   diagramPly?: number;
+  /** FEN impreso de un diagrama parcial o compuesto. */
+  diagramFen?: string;
   lines: readonly Linea[];
 }
 
@@ -702,6 +704,644 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     pdfPage: 81,
     lines: [
       { title: 'Línea del libro', moves: ['e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Nf3', 'cxd4', 'Nxd4', 'Nc6', 'Nxc6', 'bxc6', 'Bd3', 'Qc7', 'Bf4', 'g5', 'Bg3', 'Bg7', 'Qe2', 'Ne7', 'O-O', 'h5', 'h3', 'Nf5', 'Bh2', 'g4', 'Re1', 'Kf8', 'Nc3', 'Qe7', 'Bxf5', 'exf5', 'Qe3', 'Rh6', 'Ne2', 'c5', 'Nf4', 'd4', 'Qd3', 'Qd7', 'Qe4', 'Qe6', 'hxg4', 'Ba6', 'Qd5', 'Qxd5', 'Nxd5', 'Bc4', 'Nf6', 'hxg4', 'Bf4', 'Rg6', 'Nd7+'] },
+    ],
+  },
+  // Capítulo 7. La clavada.
+  'clavada-88': {
+    title: "Diagrama 88. La torre de \"h4\" clava el peón de \"h6\" (clavada relativa). El alfil de \"g1\" clava el caballo de \"c5\" (clavada absoluta). La torre de \"h7\" y el rey de \"a7\" son las piezas tapadas",
+    pdfPage: 100,
+    startFen: "8/k6r/7p/2n5/7R/8/8/4K1B1 b - - 0 1",
+    diagramFen: "8/k6r/7p/2n5/7R/8/8/6B1 b - - 0 1",
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: ["h5"],
+      },
+    ],
+  },
+  'clavada-89': {
+    title: "Diagrama 89. Izquierda: 1. ♕xa6+ y ganan\nDerecha: 1. ♕xg3+ y ganan",
+    pdfPage: 100,
+    diagramFen: "k5q1/1p6/p7/Q2Bp1k1/5b2/4BQp1/8/8 w - - 0 1",
+    lines: [
+      {
+        title: "Izquierda",
+        startFen: "k7/1p6/p7/Q2B4/8/8/8/3K4 w - - 0 1",
+        moves: ["Qxa6+"],
+      },
+      {
+        title: "Derecha",
+        startFen: "6q1/8/8/4p1k1/5b2/4BQp1/8/3K4 w - - 0 1",
+        moves: ["Qxg3+"],
+      },
+    ],
+  },
+  'clavada-90': {
+    title: "Diagrama 90. Dos ejemplos elementales para ganar una pieza clavada mediante el ataque de un peón",
+    pdfPage: 101,
+    diagramFen: "1k5k/1rr3p1/1p1Q4/bP5n/8/R7/6P1/5R2 w - - 0 1",
+    lines: [
+      {
+        title: "Izquierda",
+        startFen: "1k6/1rr5/1p1Q4/bP6/8/R7/8/3K4 w - - 0 1",
+        moves: ["Rxa5", "bxa5", "b6"],
+      },
+      {
+        title: "Derecha",
+        startFen: "7k/6p1/8/7n/8/8/6P1/3K1R2 w - - 0 1",
+        moves: ["Rh1", "g6", "g4"],
+      },
+    ],
+  },
+  'clavada-92': {
+    title: "Diagrama 92. La combinación de cambio\nDerecha: primer tema\nIzquierda: segundo tema",
+    pdfPage: 101,
+    diagramFen: "kr3bk1/1nb2ppp/p1B5/1R3P1N/3p4/8/8/3R2R1 w - - 0 1",
+    lines: [
+      {
+        title: "Derecha",
+        startFen: "5bk1/5ppp/8/5P1N/8/8/8/3K2R1 w - - 0 1",
+        moves: ["Nxg7", "Bxg7", "f6"],
+      },
+      {
+        title: "1. f6 g6",
+        startFen: "5bk1/5ppp/8/5P1N/8/8/8/3K2R1 w - - 0 1",
+        moves: ["f6", "g6"],
+      },
+      {
+        title: "Izquierda",
+        startFen: "kr6/1nb5/p1B5/1R6/3p4/8/8/3R3K w - - 0 1",
+        moves: ["Rxb7", "Rxb7", "Rb1"],
+      },
+      {
+        title: "1. Tb2",
+        startFen: "kr6/1nb5/p1B5/1R6/3p4/8/8/3R3K w - - 0 1",
+        moves: ["Rb2", "Ka7", "Rdb1", "Nd6"],
+      },
+    ],
+  },
+  'clavada-93': {
+    title: "Diagrama 93. El segundo tema",
+    pdfPage: 102,
+    diagramPly: 24,
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "e4", "e5", "Nf3", "d6", "d4", "Bg4", "dxe5", "Bxf3", "Qxf3", "dxe5", "Bc4", "Nf6",
+          "Qb3", "Qe7", "Nc3", "c6", "Bg5", "b5", "Nxb5", "cxb5", "Bxb5+", "Nbd7", "O-O-O", "Rd8",
+          "Rxd7", "Rxd7", "Rd1", "Qe6", "Bxd7+", "Nxd7", "Qb8+", "Nxb8", "Rd8#",
+        ],
+      },
+      {
+        title: "15. Axf6",
+        moves: [
+          "e4", "e5", "Nf3", "d6", "d4", "Bg4", "dxe5", "Bxf3", "Qxf3", "dxe5", "Bc4", "Nf6",
+          "Qb3", "Qe7", "Nc3", "c6", "Bg5", "b5", "Nxb5", "cxb5", "Bxb5+", "Nbd7", "O-O-O", "Rd8",
+          "Rxd7", "Rxd7", "Rd1", "Qe6", "Bxf6",
+        ],
+      },
+    ],
+  },
+  'clavada-94': {
+    title: "Diagrama 94. En esta combinación confluyen los dos temas",
+    pdfPage: 103,
+    startFen: "8/p4rk1/5b2/P7/8/1P3R2/1B6/7K w - - 0 1",
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: ["Rxf6", "Rxf6", "b4", "Kf7", "Bxf6", "Kxf6", "b5"],
+      },
+      {
+        title: "1. Axf6+",
+        moves: ["Bxf6+", "Rxf6", "Rxf6", "Kxf6", "b4", "Ke5"],
+      },
+    ],
+  },
+  'clavada-95': {
+    title: "Diagrama 95",
+    pdfPage: 103,
+    startFen: "8/8/4pk2/3rbpp1/8/2B5/4R1P1/7K w - - 0 1",
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: ["Rxe5", "Rxe5", "g3", "g4"],
+      },
+      {
+        title: "2… Rg6",
+        moves: ["Rxe5", "Rxe5", "g3", "Kg6", "Bxe5", "Kh5"],
+      },
+      {
+        title: "2… f4",
+        moves: ["Rxe5", "Rxe5", "g3", "f4", "g4"],
+      },
+    ],
+  },
+  'clavada-96': {
+    title: "Diagrama 96. Después de la sexta jugada blanca, surge el problema de la desclavada",
+    pdfPage: 104,
+    diagramPly: 11,
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3",
+        ],
+      },
+      {
+        title: "6… Ag4",
+        moves: ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "Bg4"],
+      },
+      {
+        title: "6… Cd4",
+        moves: ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "Nd4"],
+      },
+      {
+        title: "6… Ca5",
+        moves: ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "Na5"],
+      },
+      {
+        title: "6… 0-0",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "O-O",
+          "Nd5", "Be6", "Nxf6+", "gxf6", "Bh6", "Re8", "Nh4", "Kh8",
+        ],
+      },
+      {
+        title: "8. Axf6",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "O-O",
+          "Nd5", "Be6", "Bxf6", "gxf6", "Nh4",
+        ],
+      },
+      {
+        title: "8. Dd2",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "O-O",
+          "Nd5", "Be6", "Qd2", "Bxd5", "Bxd5", "h6", "Bh4", "g5", "Bxc6", "bxc6", "Nxg5",
+        ],
+      },
+      {
+        title: "6… Ae6",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "Be6",
+          "Bb5", "h6", "Bh4", "Bb4", "d4", "Bd7", "O-O", "Bxc3", "bxc3", "g5", "Bg3", "Nxe4",
+          "Bxc6", "Bxc6", "dxe5", "dxe5", "Bxe5", "Qxd1", "Raxd1", "f6", "Bd4", "Kf7", "Nd2", "Rhe8",
+        ],
+      },
+      {
+        title: "11. Axf6",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "Be6",
+          "Bb5", "h6", "Bh4", "Bb4", "d4", "Bd7", "O-O", "Bxc3", "Bxf6",
+        ],
+      },
+      {
+        title: "15. Cxe5",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "Be6",
+          "Bb5", "h6", "Bh4", "Bb4", "d4", "Bd7", "O-O", "Bxc3", "bxc3", "g5", "Bg3", "Nxe4",
+          "Bxc6", "Bxc6", "dxe5", "dxe5", "Nxe5",
+        ],
+      },
+    ],
+  },
+  'clavada-escocesa': {
+    title: "Apertura Escocesa",
+    pdfPage: 104,
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "d4", "exd4", "Nxd4", "Nf6", "Nc3", "Bb4", "Nxc6", "bxc6",
+          "Bd3", "d5", "exd5", "cxd5", "O-O", "O-O", "Bg5", "c6", "Ne2", "h6", "Bh4", "g5",
+          "Bg3",
+        ],
+      },
+    ],
+  },
+  'clavada-cohn': {
+    title: "E. Cohn – Nimzovich, Karlsbad 1907",
+    pdfPage: 104,
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "e4", "e5", "Nc3", "Bc5", "Nf3", "d6", "d4", "exd4", "Nxd4", "Nf6", "Be2", "O-O",
+          "O-O", "Re8", "Bg5", "h6", "Bh4", "g5", "Bg3", "Nxe4", "Nxe4", "Rxe4", "Nb3", "Bb6",
+          "Bd3", "Bg4", "Qd2", "Re8",
+        ],
+      },
+      {
+        title: "8. Af3",
+        moves: [
+          "e4", "e5", "Nc3", "Bc5", "Nf3", "d6", "d4", "exd4", "Nxd4", "Nf6", "Be2", "O-O",
+          "O-O", "Re8", "Bf3",
+        ],
+      },
+    ],
+  },
+  'clavada-97': {
+    title: "Diagrama 97. El interrogante y sus consecuencias",
+    pdfPage: 105,
+    diagramPly: 15,
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "hxg5", "Nd4",
+        ],
+      },
+      {
+        title: "8… a6",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "a6", "Nd5", "Be6", "c3", "Bxd5", "exd5", "Ne7", "d4", "exd4",
+          "Nxd4", "Nfxd5", "O-O",
+        ],
+      },
+      {
+        title: "9… Tg8",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Rg8",
+        ],
+      },
+      {
+        title: "9… Cd7",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nd7",
+        ],
+      },
+      {
+        title: "10. Cd5",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "Nd5",
+        ],
+      },
+      {
+        title: "10… Cxg3 12. Txh6",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "hxg5", "Nxg3", "fxg3", "Nd4", "Rxh6", "Rxh6",
+          "gxh6", "Bxf3", "gxf3", "Qg5",
+        ],
+      },
+      {
+        title: "10… Cxg3 12. Cd5",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "Nc3", "Nf6", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "hxg5", "Nxg3", "fxg3", "Nd4", "Nd5", "Bxf3",
+          "gxf3", "Qxg5", "g4", "c6", "Rh5", "cxd5",
+        ],
+      },
+    ],
+  },
+  'clavada-metger': {
+    title: "Defensa Metger",
+    pdfPage: 106,
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bb5", "Bb4", "O-O", "O-O", "d3", "d6",
+          "Bg5", "Bxc3", "bxc3", "Qe7", "Re1", "Nd8", "d4", "Ne6", "Bc1", "c5",
+        ],
+      },
+      {
+        title: "11… c6",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bb5", "Bb4", "O-O", "O-O", "d3", "d6",
+          "Bg5", "Bxc3", "bxc3", "Qe7", "Re1", "Nd8", "d4", "Ne6", "Bc1", "c6",
+        ],
+      },
+    ],
+  },
+  'clavada-petrov': {
+    title: "Defensa Petrov",
+    pdfPage: 106,
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "e4", "e5", "Nf3", "Nf6", "Nxe5", "d6", "Nf3", "Nxe4", "d4", "Be7", "Bd3", "Nf6",
+          "O-O", "Bg4", "Re1",
+        ],
+      },
+    ],
+  },
+  'clavada-98': {
+    title: "Diagrama 98. Desclavada, ocupando una de las casillas del corredor, con 1… ♘b6 ó 1… ♘b4",
+    pdfPage: 107,
+    startFen: "8/1k6/p7/1npn4/8/8/8/1R5K b - - 0 1",
+    diagramFen: "8/1k6/p7/1npn4/8/8/8/1R6 b - - 0 1",
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: ["Nb6"],
+      },
+      {
+        title: "1… Cb4",
+        moves: ["Nb4"],
+      },
+      {
+        title: "1… Rc6",
+        moves: ["Kc6"],
+      },
+      {
+        title: "1… Rc7",
+        moves: ["Kc7"],
+      },
+    ],
+  },
+  'clavada-99': {
+    title: "Diagrama 99. Coalición militar de las piezas amenazadas",
+    pdfPage: 107,
+    startFen: "1r5k/3b4/1r6/1p6/1R6/P7/R1B4K/8 w - - 0 1",
+    diagramFen: "1r6/3b4/1r6/1p6/1R6/P7/R1B5/8 w - - 0 1",
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: ["Rab2", "R6b7", "Bd3", "Bc6", "a4"],
+      },
+    ],
+  },
+  'clavada-100': {
+    title: "Diagrama 100. Las negras se desclavan",
+    pdfPage: 107,
+    startFen: "N6k/1R6/1b6/1r5p/8/P7/8/7K b - - 0 1",
+    diagramFen: "N7/1R6/1b6/1r5p/8/P7/8/7K b - - 0 1",
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: ["Rb1+", "Kg2", "Rb2+"],
+      },
+    ],
+  },
+  'clavada-101': {
+    title: "Diagrama 101. Nimzovich – Vidmar, Karlsbad 1911",
+    pdfPage: 108,
+    startFen: "1rr3k1/p1p2ppp/3p4/1b5N/8/2P2Q2/1qP2PPP/3RR1K1 w - - 0 22",
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "Re4", "Bc6", "Nf6+", "gxf6", "Rg4+", "Kf8", "Qxf6", "Bd7", "Rg7", "Be6", "Rxh7", "Ke8",
+          "Re1", "Kd7", "Qxe6+",
+        ],
+      },
+      {
+        title: "22. Tb1",
+        moves: ["Rb1", "Re8"],
+      },
+      {
+        title: "23… Rh8",
+        moves: ["Re4", "Bc6", "Nf6+", "Kh8", "Rh4", "Qxc2", "Nxh7"],
+      },
+      {
+        title: "26. Tf4 Ae6",
+        moves: ["Re4", "Bc6", "Nf6+", "gxf6", "Rg4+", "Kf8", "Qxf6", "Bd7", "Rf4", "Be6", "Qxe6"],
+      },
+      {
+        title: "26. Tf4 Ae8",
+        moves: ["Re4", "Bc6", "Nf6+", "gxf6", "Rg4+", "Kf8", "Qxf6", "Bd7", "Rf4", "Be8", "Re1"],
+      },
+      {
+        title: "26. Tf4 Rg8",
+        moves: [
+          "Re4", "Bc6", "Nf6+", "gxf6", "Rg4+", "Kf8", "Qxf6", "Bd7", "Rf4", "Kg8", "Qxf7+", "Kh8",
+          "Qf6+", "Kg8", "Rf3",
+        ],
+      },
+    ],
+  },
+  'clavada-leonhardt': {
+    title: "Nimzovich – Leonhardt, San Sebastián 1911",
+    pdfPage: 108,
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bb5", "Bb4", "O-O", "O-O", "Bxc6", "dxc6",
+          "d3", "Bg4", "h3", "Bh5", "Bg5", "Qd6", "Bxf6", "Qxf6", "g4", "Bg6", "Kg2", "Rad8",
+          "Qe2", "Bxc3", "bxc3", "c5", "Nd2", "Qe7", "Nc4", "b6", "Ne3", "f6", "Rg1", "Qd7",
+          "Kh2", "Kh8", "Rg3", "Qb5", "Qe1", "Qa4", "Qc1", "Rd7", "h4", "Bf7", "c4", "Be6",
+          "Qb2", "a5", "Rag1", "Qc6", "R1g2", "Qd6", "Qc1", "Qd4", "Nd5", "Rxd5", "c3", "Qxd3",
+          "exd5", "Qxc4", "dxe6", "Qxe6", "Qc2", "c4", "Qf5", "Qxf5", "gxf5",
+        ],
+      },
+      {
+        title: "9. g4",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bb5", "Bb4", "O-O", "O-O", "Bxc6", "dxc6",
+          "d3", "Bg4", "h3", "Bh5", "g4", "Nxg4", "hxg4", "Bxg4",
+        ],
+      },
+      {
+        title: "31. cxd5",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bb5", "Bb4", "O-O", "O-O", "Bxc6", "dxc6",
+          "d3", "Bg4", "h3", "Bh5", "Bg5", "Qd6", "Bxf6", "Qxf6", "g4", "Bg6", "Kg2", "Rad8",
+          "Qe2", "Bxc3", "bxc3", "c5", "Nd2", "Qe7", "Nc4", "b6", "Ne3", "f6", "Rg1", "Qd7",
+          "Kh2", "Kh8", "Rg3", "Qb5", "Qe1", "Qa4", "Qc1", "Rd7", "h4", "Bf7", "c4", "Be6",
+          "Qb2", "a5", "Rag1", "Qc6", "R1g2", "Qd6", "Qc1", "Qd4", "Nd5", "Rxd5", "c3", "Qxd3",
+          "cxd5",
+        ],
+      },
+    ],
+  },
+  'clavada-fluss': {
+    title: "Nimzovich – Fluss, Correspondencia 1913",
+    pdfPage: 109,
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bc4", "Bc5", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "hxg5", "Nd4", "Bxe5", "Bxf3", "gxf3", "dxe5",
+          "Rxh5", "Rg8", "f4", "exf4", "Qg4", "Nxc2+", "Kd2", "Nxa1", "Bxf7+",
+        ],
+      },
+      {
+        title: "7. Ae3",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bc4", "Bc5", "d3", "d6", "Bg5", "h6",
+          "Be3",
+        ],
+      },
+      {
+        title: "7… Ae6",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bc4", "Bc5", "d3", "d6", "Bg5", "h6",
+          "Bh4", "Be6",
+        ],
+      },
+      {
+        title: "10. Cd5",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bc4", "Bc5", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "Nd5", "Nd4", "c3",
+        ],
+      },
+      {
+        title: "10… Cxg3 12. Cd5",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bc4", "Bc5", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "hxg5", "Nxg3", "fxg3", "Nd4", "Nd5", "Bxf3",
+          "gxf3", "Qxg5", "g4", "c6", "Rh5", "cxd5",
+        ],
+      },
+      {
+        title: "10… Cxg3 12. Axf7+",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bc4", "Bc5", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "hxg5", "Nxg3", "fxg3", "Nd4", "Bxf7+", "Kxf7",
+          "Nxe5+", "dxe5", "Qxg4", "Qxg5", "Qd7+", "Kg6",
+        ],
+      },
+      {
+        title: "11… dxe5",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bc4", "Bc5", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "hxg5", "Nd4", "Bxe5", "dxe5", "Bxf7+", "Kxf7",
+          "Nxe5+", "Kg8", "Qxg4",
+        ],
+      },
+      {
+        title: "15… Txg5",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bc4", "Bc5", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "hxg5", "Nd4", "Bxe5", "Bxf3", "gxf3", "dxe5",
+          "Rxh5", "Rg8", "f4", "exf4", "Qg4", "Rxg5", "Qxf4",
+        ],
+      },
+      {
+        title: "19… Rf8",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bc4", "Bc5", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "hxg5", "Nd4", "Bxe5", "Bxf3", "gxf3", "dxe5",
+          "Rxh5", "Rg8", "f4", "exf4", "Qg4", "Nxc2+", "Kd2", "Nxa1", "Bxf7+", "Kxf7", "Qf5+", "Ke8",
+          "Qe6+", "Kf8", "g6",
+        ],
+      },
+      {
+        title: "22… Dxh7",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bc4", "Bc5", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "hxg5", "Nd4", "Bxe5", "Bxf3", "gxf3", "dxe5",
+          "Rxh5", "Rg8", "f4", "exf4", "Qg4", "Nxc2+", "Kd2", "Nxa1", "Bxf7+", "Kxf7", "Qf5+", "Ke8",
+          "Qe6+", "Qe7", "Qxg8+", "Qf8", "Qh7", "Qe7", "g6", "Qxh7", "gxh7", "Bd4", "Nb5",
+        ],
+      },
+      {
+        title: "22… Ad4",
+        moves: [
+          "e4", "e5", "Nf3", "Nc6", "Nc3", "Nf6", "Bc4", "Bc5", "d3", "d6", "Bg5", "h6",
+          "Bh4", "g5", "Bg3", "Bg4", "h4", "Nh5", "hxg5", "Nd4", "Bxe5", "Bxf3", "gxf3", "dxe5",
+          "Rxh5", "Rg8", "f4", "exf4", "Qg4", "Nxc2+", "Kd2", "Nxa1", "Bxf7+", "Kxf7", "Qf5+", "Ke8",
+          "Qe6+", "Qe7", "Qxg8+", "Qf8", "Qh7", "Qe7", "g6", "Bd4", "Nb5", "Qb4+", "Kd1",
+        ],
+      },
+    ],
+  },
+  'clavada-rubinstein': {
+    title: "Rubinstein – Nimzovich, Marienbad 1925",
+    pdfPage: 110,
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "d4", "Nf6", "Nf3", "b6", "g3", "c5", "Bg2", "Bb7", "dxc5", "bxc5", "c4", "g6",
+          "b3", "Bg7", "Bb2", "O-O", "O-O", "Nc6", "Nc3", "a5", "Qd2", "d6", "Ne1", "Qd7",
+          "Nc2", "Nb4", "Ne3", "Bxg2", "Kxg2", "Qb7+", "f3", "Bh6", "Ncd1", "a4", "bxa4", "Rfe8",
+          "Bxf6", "exf6", "Kf2", "f5", "Qxd6", "Bg7", "Rb1", "Bd4", "Kg2", "Bxe3", "Nxe3", "Rxe3",
+          "Qxc5", "Rxe2+", "Rf2", "Rxf2+", "Qxf2", "Rxa4", "a3", "Rxa3", "Qe2", "Ra8", "c5", "Qa6",
+          "Qxa6", "Nxa6", "Ra1", "Nc7", "Rxa8+", "Nxa8",
+        ],
+      },
+      {
+        title: "12. Cd5",
+        moves: [
+          "d4", "Nf6", "Nf3", "b6", "g3", "c5", "Bg2", "Bb7", "dxc5", "bxc5", "c4", "g6",
+          "b3", "Bg7", "Bb2", "O-O", "O-O", "Nc6", "Nc3", "a5", "Qd2", "d6", "Nd5", "Nxd5",
+          "Bxg7", "Kxg7", "cxd5",
+        ],
+      },
+      {
+        title: "16. Rg1",
+        moves: [
+          "d4", "Nf6", "Nf3", "b6", "g3", "c5", "Bg2", "Bb7", "dxc5", "bxc5", "c4", "g6",
+          "b3", "Bg7", "Bb2", "O-O", "O-O", "Nc6", "Nc3", "a5", "Qd2", "d6", "Ne1", "Qd7",
+          "Nc2", "Nb4", "Ne3", "Bxg2", "Kxg2", "Qb7+", "Kg1", "Ne4", "Nxe4", "Qxe4",
+        ],
+      },
+      {
+        title: "19. a3",
+        moves: [
+          "d4", "Nf6", "Nf3", "b6", "g3", "c5", "Bg2", "Bb7", "dxc5", "bxc5", "c4", "g6",
+          "b3", "Bg7", "Bb2", "O-O", "O-O", "Nc6", "Nc3", "a5", "Qd2", "d6", "Ne1", "Qd7",
+          "Nc2", "Nb4", "Ne3", "Bxg2", "Kxg2", "Qb7+", "f3", "Bh6", "Ncd1", "a4", "bxa4", "Rfe8",
+          "a3", "Nc6", "Bxf6", "exf6", "Qd3", "f5", "Nd5", "Bg7", "Ra2",
+        ],
+      },
+      {
+        title: "23. Tb3",
+        moves: [
+          "d4", "Nf6", "Nf3", "b6", "g3", "c5", "Bg2", "Bb7", "dxc5", "bxc5", "c4", "g6",
+          "b3", "Bg7", "Bb2", "O-O", "O-O", "Nc6", "Nc3", "a5", "Qd2", "d6", "Ne1", "Qd7",
+          "Nc2", "Nb4", "Ne3", "Bxg2", "Kxg2", "Qb7+", "f3", "Bh6", "Ncd1", "a4", "bxa4", "Rfe8",
+          "Bxf6", "exf6", "Kf2", "f5", "Qxd6", "Bg7", "Rb1", "Bd4", "Rb3", "Re6", "Qf4", "Qe7",
+          "Kg2", "Re8",
+        ],
+      },
+      {
+        title: "27. Rxf2",
+        moves: [
+          "d4", "Nf6", "Nf3", "b6", "g3", "c5", "Bg2", "Bb7", "dxc5", "bxc5", "c4", "g6",
+          "b3", "Bg7", "Bb2", "O-O", "O-O", "Nc6", "Nc3", "a5", "Qd2", "d6", "Ne1", "Qd7",
+          "Nc2", "Nb4", "Ne3", "Bxg2", "Kxg2", "Qb7+", "f3", "Bh6", "Ncd1", "a4", "bxa4", "Rfe8",
+          "Bxf6", "exf6", "Kf2", "f5", "Qxd6", "Bg7", "Rb1", "Bd4", "Kg2", "Bxe3", "Nxe3", "Rxe3",
+          "Qxc5", "Rxe2+", "Rf2", "Rxf2+", "Kxf2", "Nd3+",
+        ],
+      },
+    ],
+  },
+  'clavada-103': {
+    title: "Diagrama 103",
+    pdfPage: 111,
+    startFen: "r5k1/1q3p1p/6p1/5p2/PnP5/5PP1/P4QKP/1R6 b - - 0 27",
+    lines: [
+      {
+        title: "Línea del libro",
+        moves: [
+          "Rxa4", "a3", "Rxa3", "Qe2", "Ra8", "c5", "Qa6", "Qxa6", "Nxa6", "Ra1", "Nc7", "Rxa8+",
+          "Nxa8",
+        ],
+      },
+      {
+        title: "27… De7",
+        moves: ["Qe7"],
+      },
+      {
+        title: "28. Db2 Dc8",
+        moves: ["Rxa4", "Qb2", "Qc8"],
+      },
+      {
+        title: "28. Db2 Dc7",
+        moves: ["Rxa4", "Qb2", "Qc7", "Re1"],
+      },
+      {
+        title: "28. Db2 Dc6",
+        moves: ["Rxa4", "Qb2", "Qc6", "Rd1"],
+      },
+      {
+        title: "28. Db2 Txa2",
+        moves: ["Rxa4", "Qb2", "Rxa2", "Qxa2"],
+      },
     ],
   },
 };

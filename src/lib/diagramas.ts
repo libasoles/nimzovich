@@ -42,6 +42,10 @@ export function diagramasDelLibro(): ReadonlyMap<string, DiagramaDelIndice> {
   }
 
   for (const ejemplo of Object.values(ejemplos)) {
+    if (ejemplo.diagramFen) {
+      agregar(indice, { caption: ejemplo.title, fen: ejemplo.diagramFen });
+      continue;
+    }
     const linea = ejemplo.lines[0];
     if (!linea || !NUMERO.test(ejemplo.title)) continue;
     const fen = replayGame(linea.moves, linea.startFen ?? ejemplo.startFen).fens[ejemplo.diagramPly ?? 0];

@@ -1,0 +1,12 @@
+.dividido figcaption {
+  white-space: pre-line;
+}
+
+.dividido :global(.grau-board)::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--division) - 1px);
+  border-inline-start: 2px solid var(--ink);
+  pointer-events: none;
+}
