@@ -193,7 +193,8 @@
 
 .move[aria-current='step'] {
   text-decoration-line: underline;
-  text-decoration-color: var(--vermilion);
+  /* El mismo rosa que marca la última jugada en el tablero. */
+  text-decoration-color: var(--last-move);
   text-decoration-thickness: 0.2em;
 }
 
@@ -275,7 +276,7 @@
     display: flex;
     flex-direction: column;
     border: 2px solid var(--ink);
-    background: color-mix(in srgb, #f5d76e 45%, var(--paper));
+    background: var(--sand);
     color: var(--ink);
     font: calc(1.25rem * var(--font-scale)) / 1.5 var(--f-body);
   }
@@ -289,9 +290,16 @@
 }
 
 .comentarioIcono {
+  /* Del alto de una línea de texto: el ícono queda centrado en la primera. */
   flex: none;
-  margin-top: 0.3em;
+  display: flex;
+  align-items: center;
+  height: 1.5em;
   color: var(--violet);
+}
+
+.comentarioIcono svg {
+  margin-top: 0 !important;
 }
 
 .comentarioTexto {

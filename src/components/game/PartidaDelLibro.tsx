@@ -59,7 +59,7 @@ function Comentario({ clave }: { clave: string | undefined }) {
   return (
     <aside className={styles.comentario} aria-label="Comentario del libro" aria-live="polite" hidden={vacio}>
       <div className={styles.comentarioFila}>
-        <span className={styles.comentarioIcono}><Icon name="comment" size={22} /></span>
+        <span className={styles.comentarioIcono}><Icon name="comment" size={26} /></span>
         <div ref={cuerpo} id={cuerpoId} className={styles.comentarioTexto} onScroll={medir} />
       </div>
       {desborda && (
