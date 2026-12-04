@@ -38,6 +38,7 @@ Todo lo visual de los tableros está en `src/components/board/boardTheme.css`.
 - **Archivo** (`--f-display`) para títulos, botones, controles y pies de diagrama. Se usa el eje de ancho (`font-stretch` 108–125%) en los títulos grandes.
 - **Newsreader** (`--f-body`) para el texto del libro, con interlineado 1,68; en pantallas de hasta 45rem baja a 1,5 para que los renglones no queden separados.
 - **La portada** repite la tapa: «mi sistema» en minúscula blanca y «NIMZOVICH» en mayúsculas anchas, en violeta. Fuera del nombre del autor no hay rótulos en mayúsculas.
+- **Logo e íconos de la PWA:** «NIM / ZOV / ICH» en tres renglones, en Archivo blanca (peso 800, ancho 112), cada renglón justificado al mismo ancho, sobre el degradé de la tapa. El texto va en trazos, así que no depende de fuentes. `scripts/generar-iconos.py` (con fonttools, en Docker) genera los SVG: el común con esquinas redondeadas, el maskable y el apple-touch sin redondeo y con el bloque dentro de la zona segura, y `public/favicon.svg`. Los PNG de `public/icons/` salen de esos SVG con `rsvg-convert`.
 
 ## Capítulos
 
