@@ -4,3 +4,5 @@ dist/
 .DS_Store
 mi_sistema.pdf
 ocr/
+.claude/
+scripts/__pycache__/
