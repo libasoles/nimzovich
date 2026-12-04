@@ -35,5 +35,6 @@ describe('diagramasDelLibro', () => {
     expect(diagramas.get('5')?.fen).toBeTruthy();
     expect(diagramas.get('14')?.fen).toBe('8/1p4pp/5p2/8/8/3P3R/1R5P/3q1R2 w - - 0 1');
     expect(diagramas.get('18')?.caption).toMatch(/^Diagrama 18\. Izquierda/);
+    expect(diagramas.get('26')?.fen).toBe('r6r/pppbk1p1/2p2pP1/5P2/4P3/8/PPP1N3/2KR3R w - - 0 1');
   });
 });

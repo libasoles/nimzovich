@@ -200,7 +200,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     ],
   },
   'nimzovich-aficionado-columnas': {
-    title: 'Diagrama 26. Nimzovich – Aficionado',
+    title: 'Nimzovich – Aficionado',
     pdfPage: 32,
     // El impreso sitúa el peón en e4. Se parte de e3 para poder reproducir 8.e4.
     startFen: 'r6r/pppbk1p1/2p2pP1/5P2/8/4P3/PPP1N3/2KR3R w - - 0 1',
