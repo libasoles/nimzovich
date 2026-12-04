@@ -1906,4 +1906,39 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       ] },
     ],
   },
+  // Capítulo 5. El cambio.
+  'serie-de-cambios': {
+    title: 'Diagrama 71',
+    pdfPage: 84,
+    startFen: '1br3k1/5pp1/2p4p/3p4/4P3/Pr3P1N/1P2R1Pn/2B1R2K w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['exd5', 'cxd5', 'Re8+', 'Rxe8', 'Rxe8+', 'Kh7', 'Rxb8', 'Rxb8', 'Kxh2'] },
+    ],
+  },
+  'bernstein-perlis': {
+    title: 'Diagrama 72. Bernstein – Perlis, San Petersburgo 1909',
+    pdfPage: 85,
+    startFen: '3r2k1/1p4p1/3q3p/3Pp3/1p2Q3/3R2KP/PP4P1/8 b - - 0 31',
+    lines: [
+      { title: 'Línea del libro', moves: ['Ra8', 'Rb3', 'Rxa2', 'Rxb4', 'Ra5', 'Rxb7', 'Rxd5', 'Rb8+', 'Qxb8', 'Qxd5+', 'Kh8', 'b3'] },
+    ],
+  },
+  'rosselli-rubinstein': {
+    title: 'Diagrama 73. Rosselli – Rubinstein, Baden-Baden 1925',
+    pdfPage: 85,
+    startFen: '4r2r/ppnk4/2pb1p2/3p2pp/3P4/2P1RNP1/PPR2PP1/2B3K1 b - - 0 21',
+    lines: [
+      { title: 'Línea del libro', moves: ['Rxe3', 'Bxe3', 'Ne8', 'Re2', 'Ng7', 'Bd2', 'Nf5', 'Re1', 'c5', 'dxc5', 'Bxc5', 'Kf1', 'h4', 'gxh4', 'g4', 'Nd4', 'Bxd4', 'cxd4', 'Rxh4', 'Bc3', 'Rh1+', 'Ke2', 'Rh2', 'Rg1', 'Nh4', 'g3', 'Nf5', 'b3', 'Ke6', 'Bb2', 'a6', 'Bc3', 'Nd6', 'Ke3', 'Ne4', 'Be1'] },
+      { title: '55… f4!', startFen: '8/4r3/p5k1/Bp1p1p2/P2Pn1p1/1P1K2P1/5P2/5R2 b - - 0 55', moves: ['f4', 'gxf4', 'Rh7', 'Bd2', 'Nxd2', 'Kxd2', 'Rh3', 'f3', 'gxf3', 'Rf2', 'Kf5', 'Ke3', 'Kg4', 'b4', 'Rh1', 'f5', 'Re1+', 'Kd3', 'Re4'] },
+      { title: '62. f5', startFen: '8/4r3/p5k1/Bp1p1p2/P2Pn1p1/1P1K2P1/5P2/5R2 b - - 0 55', moves: ['f4', 'gxf4', 'Rh7', 'Bd2', 'Nxd2', 'Kxd2', 'Rh3', 'f3', 'gxf3', 'Rf2', 'Kf5', 'Ke3', 'Kg4', 'f5', 'Kxf5', 'Rxf3+', 'Rxf3+', 'Kxf3', 'bxa4', 'bxa4', 'a5'] },
+    ],
+  },
+  'nimzovich-druwa': {
+    title: 'Diagrama 74. Nimzovich – Druwa, Riga 1919',
+    pdfPage: 86,
+    startFen: 'r2qk2r/ppp2p2/1nb1p2p/4P3/2PP4/b3BN2/P2NB1PP/4RRK1 w kq - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['d5', 'exd5', 'e6', 'fxe6', 'Ne5', 'Nxc4', 'Bh5+', 'Ke7', 'Nxc6+', 'bxc6', 'Rf7+', 'Kd6', 'Nxc4+', 'dxc4', 'Rd1+', 'Ke5', 'Bf4+', 'Ke4', 'Bf3#'] },
+    ],
+  },
 };

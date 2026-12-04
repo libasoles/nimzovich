@@ -38,6 +38,11 @@ Edición de La Casa del Ajedrez, traducción de Antonio Gude. Las páginas del P
 - [La séptima y octava filas](01-los-elementos/03-la-septima-y-octava-filas.md) · PDF 34–42, impresas 32–40. La página 42 es el esquema final; las partidas ilustrativas empiezan en PDF 43.
 - [Cotejo del capítulo 3](cotejo-capitulo-3.md).
 
+## Capítulo 5
+
+- [El cambio](01-los-elementos/05-el-cambio.md) · PDF 83–86, impresas 81–84.
+- [Cotejo del capítulo 5](cotejo-capitulo-5.md).
+
 ## Capítulo 6
 
 - [Los elementos estratégicos en el final](01-los-elementos/06-los-elementos-estrategicos-en-el-final.md) · PDF 87–98, impresas 85–96. El esquema empieza en PDF 94 y las partidas ilustrativas en PDF 96.
