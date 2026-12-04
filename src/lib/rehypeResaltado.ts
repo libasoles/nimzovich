@@ -19,6 +19,8 @@ const OBRAS = [
   'La partida de ajedrez hipermoderna',
   'la séptima y octava filas',
   '¿Tiene ‘La partida moderna de ajedrez’',
+  'La partida moderna de ajedrez',
+  'Nuevos conceptos acerca del ajedrez moderno',
 ];
 
 function texto(nodo: Nodo): string {

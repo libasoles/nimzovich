@@ -62,3 +62,8 @@ Edición de La Casa del Ajedrez, traducción de Antonio Gude. Las páginas del P
 
 - [La cadena de peones](01-los-elementos/09-la-cadena-de-peones.md) · PDF 118–140, impresas 116–138. El esquema está en PDF 132 y las partidas ilustrativas 21–26 ocupan PDF 133–140.
 - [Cotejo del capítulo 9](cotejo-capitulo-9.md).
+
+## Apéndice
+
+- [Historia de la revolución ajedrecística entre 1911 y 1914](apendice/01-historia-de-la-revolucion-ajedrecistica.md) · PDF 215–228, impresas 213–226. Los diagramas del artículo van en números romanos (I–VII); las partidas n° 47–50 empiezan en PDF 223.
+- [Cotejo del apéndice](cotejo-apendice.md).

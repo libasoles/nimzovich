@@ -1941,4 +1941,278 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: 'Línea del libro', moves: ['d5', 'exd5', 'e6', 'fxe6', 'Ne5', 'Nxc4', 'Bh5+', 'Ke7', 'Nxc6+', 'bxc6', 'Rf7+', 'Kd6', 'Nxc4+', 'dxc4', 'Rd1+', 'Ke5', 'Bf4+', 'Ke4', 'Bf3#'] },
     ],
   },
+  // Apéndice. Historia de la revolución ajedrecística entre 1911 y 1914.
+  'revolucion-diagrama-i': {
+    title: 'Diagrama I',
+    pdfPage: 217,
+    diagramPly: 6,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'dxe4', 'Nxe4', 'Bd7',
+      ] },
+      { title: '4… ♘bd7', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'dxe4', 'Nxe4', 'Nbd7',
+      ] },
+    ],
+  },
+  'revolucion-diagrama-ii': {
+    title: 'Diagrama II',
+    pdfPage: 218,
+    diagramPly: 5,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5',
+      ] },
+    ],
+  },
+  'revolucion-diagrama-iv': {
+    title: 'Diagrama IV',
+    pdfPage: 220,
+    diagramPly: 17,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'a6', 'Ba4', 'Nf6', 'O-O', 'Be7', 'Re1', 'd6', 'c3', 'Bg4', 'd4',
+        'Nd7', 'd5',
+      ] },
+    ],
+  },
+  'revolucion-diagrama-vi': {
+    title: 'Diagrama VI',
+    pdfPage: 221,
+    diagramPly: 17,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'd4', 'd5', 'c4', 'e6', 'Nc3', 'c5', 'cxd5', 'exd5', 'Nf3', 'Nc6', 'g3', 'Be6', 'Bg2', 'Be7', 'O-O',
+        'Nf6', 'b3',
+      ] },
+    ],
+  },
+  'revolucion-diagrama-vii': {
+    title: 'Diagrama VII',
+    pdfPage: 222,
+    diagramPly: 13,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'c6', 'd4', 'd5', 'e5', 'Bf5', 'Bd3', 'Bxd3', 'Qxd3', 'e6', 'Nf3', 'Qb6', 'O-O', 'Qa6',
+      ] },
+    ],
+  },
+  'gregory-nimzovich': {
+    title: 'Gregory – Nimzovich',
+    pdfPage: 223,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'd4', 'Nf6', 'Nf3', 'e6', 'Bg5', 'h6', 'Bxf6', 'Qxf6', 'e4', 'g6', 'Nc3', 'Qe7', 'Bc4', 'Bg7', 'O-O',
+        'd6', 'Qd3', 'O-O', 'Rae1', 'a6', 'a4', 'b6', 'Ne2', 'c5', 'c3', 'Bd7', 'b3', 'Qe8', 'Qc2', 'b5',
+        'axb5', 'axb5', 'Bd3', 'Qc8', 'dxc5', 'dxc5', 'e5', 'Nc6', 'Bxb5', 'Nxe5', 'Nxe5', 'Bxb5', 'Nf3', 'Qb7',
+        'Nd2', 'Bc6', 'f3', 'Rfb8', 'Ng3', 'Qa7', 'Rf2', 'Bd5', 'Kf1', 'Qa2', 'Qxa2', 'Rxa2', 'c4', 'Bd4',
+        'Rfe2', 'Bc6', 'Rd1', 'Rb2', 'Rc1', 'h5', 'Ke1', 'Ra8', 'Nh1', 'Raa2', 'Nf2', 'Rxd2', 'Rxd2', 'Rxd2',
+        'Kxd2', 'Bxf2', 'Rb1', 'Kf8', 'b4', 'cxb4', 'Rxb4', 'Ke7', 'Rb8', 'Bd4', 'Rc8', 'Bd7', 'Ra8', 'e5',
+        'Kc2', 'Bc6', 'Rc8', 'Ba4+', 'Kd3', 'Bd7', 'Rc7', 'Kd6', 'Rb7', 'Bg1', 'h3', 'h4', 'Rb8', 'Be6', 'Ra8',
+        'Bb6', 'Rh8', 'Bf2', 'Ra8', 'Bf5+', 'Ke2', 'Bb6', 'Rh8', 'g5', 'Rg8', 'f6', 'Rf8', 'Ke7', 'Rb8', 'Bd4',
+        'Rb5', 'Bg6', 'Ra5', 'Bf5', 'Ra6', 'Bc8', 'Rc6', 'Bd7', 'Ra6', 'Bc5', 'Kd3', 'Bf5+', 'Ke2', 'e4', 'Rc6',
+        'Bd4', 'Ra6', 'Be6', 'Ra4', 'e3', 'Kd3', 'Bc5', 'Ra6', 'Bxc4+',
+      ] },
+      { title: '3. c4', moves: [
+        'd4', 'Nf6', 'Nf3', 'e6', 'c4', 'b6',
+      ] },
+      { title: '12. e5', moves: [
+        'd4', 'Nf6', 'Nf3', 'e6', 'Bg5', 'h6', 'Bxf6', 'Qxf6', 'e4', 'g6', 'Nc3', 'Qe7', 'Bc4', 'Bg7', 'O-O',
+        'd6', 'Qd3', 'O-O', 'Rae1', 'a6', 'a4', 'b6', 'e5', 'd5',
+      ] },
+      { title: '12. d5', moves: [
+        'd4', 'Nf6', 'Nf3', 'e6', 'Bg5', 'h6', 'Bxf6', 'Qxf6', 'e4', 'g6', 'Nc3', 'Qe7', 'Bc4', 'Bg7', 'O-O',
+        'd6', 'Qd3', 'O-O', 'Rae1', 'a6', 'a4', 'b6', 'd5', 'e5',
+      ] },
+      { title: '14. ♘d2', moves: [
+        'd4', 'Nf6', 'Nf3', 'e6', 'Bg5', 'h6', 'Bxf6', 'Qxf6', 'e4', 'g6', 'Nc3', 'Qe7', 'Bc4', 'Bg7', 'O-O',
+        'd6', 'Qd3', 'O-O', 'Rae1', 'a6', 'a4', 'b6', 'Ne2', 'c5', 'c3', 'Bd7', 'Nd2', 'Bxa4', 'f4',
+      ] },
+      { title: '20. ♘g3', moves: [
+        'd4', 'Nf6', 'Nf3', 'e6', 'Bg5', 'h6', 'Bxf6', 'Qxf6', 'e4', 'g6', 'Nc3', 'Qe7', 'Bc4', 'Bg7', 'O-O',
+        'd6', 'Qd3', 'O-O', 'Rae1', 'a6', 'a4', 'b6', 'Ne2', 'c5', 'c3', 'Bd7', 'b3', 'Qe8', 'Qc2', 'b5',
+        'axb5', 'axb5', 'Bd3', 'Qc8', 'dxc5', 'dxc5', 'e5', 'Nc6', 'Ng3', 'b4', 'c4', 'Be8',
+      ] },
+      { title: '34. ♖b1', moves: [
+        'd4', 'Nf6', 'Nf3', 'e6', 'Bg5', 'h6', 'Bxf6', 'Qxf6', 'e4', 'g6', 'Nc3', 'Qe7', 'Bc4', 'Bg7', 'O-O',
+        'd6', 'Qd3', 'O-O', 'Rae1', 'a6', 'a4', 'b6', 'Ne2', 'c5', 'c3', 'Bd7', 'b3', 'Qe8', 'Qc2', 'b5',
+        'axb5', 'axb5', 'Bd3', 'Qc8', 'dxc5', 'dxc5', 'e5', 'Nc6', 'Bxb5', 'Nxe5', 'Nxe5', 'Bxb5', 'Nf3', 'Qb7',
+        'Nd2', 'Bc6', 'f3', 'Rfb8', 'Ng3', 'Qa7', 'Rf2', 'Bd5', 'Kf1', 'Qa2', 'Qxa2', 'Rxa2', 'c4', 'Bd4',
+        'Rfe2', 'Bc6', 'Rd1', 'Rb2', 'Rc1', 'h5', 'Ke1', 'Ra8', 'Rb1', 'Rxb1+',
+      ] },
+    ],
+  },
+  'bernstein-nimzovich': {
+    title: 'Bernstein – Nimzovich',
+    pdfPage: 225,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'd4', 'Nf6', 'Nf3', 'e6', 'c4', 'b6', 'Nc3', 'Bb7', 'e3', 'Bb4', 'Qb3', 'Qe7', 'a3', 'Bxc3+', 'Qxc3',
+        'd6', 'b4', 'Nbd7', 'Bb2', 'a5', 'Be2', 'axb4', 'axb4', 'Rxa1+', 'Bxa1', 'O-O', 'O-O', 'Ne4', 'Qc2',
+        'f5', 'Nd2', 'Nxd2', 'Qxd2', 'Ra8', 'Bc3', 'Qe8', 'd5', 'e5', 'f4', 'Bc8',
+      ] },
+      { title: '10… ♘e4', moves: [
+        'd4', 'Nf6', 'Nf3', 'e6', 'c4', 'b6', 'Nc3', 'Bb7', 'e3', 'Bb4', 'Qb3', 'Qe7', 'a3', 'Bxc3+', 'Qxc3',
+        'd6', 'b4', 'Nbd7', 'Bb2', 'Ne4',
+      ] },
+      { title: '18… ♘f6', moves: [
+        'd4', 'Nf6', 'Nf3', 'e6', 'c4', 'b6', 'Nc3', 'Bb7', 'e3', 'Bb4', 'Qb3', 'Qe7', 'a3', 'Bxc3+', 'Qxc3',
+        'd6', 'b4', 'Nbd7', 'Bb2', 'a5', 'Be2', 'axb4', 'axb4', 'Rxa1+', 'Bxa1', 'O-O', 'O-O', 'Ne4', 'Qc2',
+        'f5', 'Nd2', 'Nxd2', 'Qxd2', 'Ra8', 'Bc3', 'Nf6',
+      ] },
+      { title: '19… exd5', moves: [
+        'd4', 'Nf6', 'Nf3', 'e6', 'c4', 'b6', 'Nc3', 'Bb7', 'e3', 'Bb4', 'Qb3', 'Qe7', 'a3', 'Bxc3+', 'Qxc3',
+        'd6', 'b4', 'Nbd7', 'Bb2', 'a5', 'Be2', 'axb4', 'axb4', 'Rxa1+', 'Bxa1', 'O-O', 'O-O', 'Ne4', 'Qc2',
+        'f5', 'Nd2', 'Nxd2', 'Qxd2', 'Ra8', 'Bc3', 'Qe8', 'd5', 'exd5', 'Bf3',
+      ] },
+    ],
+  },
+  'spielmann-nimzovich': {
+    title: 'Spielmann – Nimzovich',
+    pdfPage: 225,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'c5', 'Nf3', 'Nf6', 'Nc3', 'd5', 'exd5', 'Nxd5', 'Bc4', 'e6', 'O-O', 'Be7', 'd4', 'Nxc3', 'bxc3',
+        'O-O', 'Ne5', 'Qc7', 'Bd3', 'Nc6', 'Bf4', 'Bd6', 'Re1', 'cxd4', 'cxd4', 'Nb4', 'Bg3', 'Nxd3', 'Qxd3',
+        'b6', 'c4', 'Ba6', 'Rac1', 'Rac8', 'Qb3', 'f6', 'Qa4', 'fxe5', 'dxe5', 'Ba3', 'Qxa3', 'Bxc4', 'Re4',
+        'Qd7', 'h3', 'Bd5', 'Re2', 'Qb7', 'f4', 'Qf7', 'Rec2', 'Rxc2', 'Rxc2', 'Qg6', 'Qc3', 'Bxa2', 'Bh4',
+        'Bd5', 'Be7', 'Re8', 'Bd6', 'Qe4', 'Qc7', 'h6', 'Rf2', 'Qe1+', 'Rf1', 'Qe3+', 'Rf2', 'a5', 'Be7',
+        'Qe1+', 'Rf1', 'Qe3+', 'Rf2', 'Kh8', 'Bd8', 'Qe1+', 'Rf1', 'Qe3+', 'Rf2', 'Qe1+', 'Rf1', 'Qg3', 'Rf2',
+        'Rf8', 'Qxb6', 'Rxf4', 'Be7', 'a4', 'Kf1', 'Qxg2+',
+      ] },
+      { title: '19. c5', moves: [
+        'e4', 'c5', 'Nf3', 'Nf6', 'Nc3', 'd5', 'exd5', 'Nxd5', 'Bc4', 'e6', 'O-O', 'Be7', 'd4', 'Nxc3', 'bxc3',
+        'O-O', 'Ne5', 'Qc7', 'Bd3', 'Nc6', 'Bf4', 'Bd6', 'Re1', 'cxd4', 'cxd4', 'Nb4', 'Bg3', 'Nxd3', 'Qxd3',
+        'b6', 'c4', 'Ba6', 'Rac1', 'Rac8', 'Qb3', 'f6', 'c5', 'Bxe5', 'dxe5',
+      ] },
+      { title: '28. ♖c3', moves: [
+        'e4', 'c5', 'Nf3', 'Nf6', 'Nc3', 'd5', 'exd5', 'Nxd5', 'Bc4', 'e6', 'O-O', 'Be7', 'd4', 'Nxc3', 'bxc3',
+        'O-O', 'Ne5', 'Qc7', 'Bd3', 'Nc6', 'Bf4', 'Bd6', 'Re1', 'cxd4', 'cxd4', 'Nb4', 'Bg3', 'Nxd3', 'Qxd3',
+        'b6', 'c4', 'Ba6', 'Rac1', 'Rac8', 'Qb3', 'f6', 'Qa4', 'fxe5', 'dxe5', 'Ba3', 'Qxa3', 'Bxc4', 'Re4',
+        'Qd7', 'h3', 'Bd5', 'Re2', 'Qb7', 'f4', 'Qf7', 'Rec2', 'Rxc2', 'Rxc2', 'Qg6', 'Rc3', 'h5', 'h4', 'Rxf4',
+      ] },
+    ],
+  },
+  'schlechter-nimzovich': {
+    title: 'Schlechter – Nimzovich',
+    pdfPage: 225,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'c5', 'Nf3', 'Nf6', 'e5', 'Nd5', 'd4', 'cxd4', 'Qxd4', 'e6', 'Bc4', 'Nc6', 'Qe4', 'd6', 'exd6',
+        'Nf6', 'Qh4', 'Bxd6', 'Nc3', 'Ne5',
+      ] },
+      { title: '4. c4', moves: [
+        'e4', 'c5', 'Nf3', 'Nf6', 'e5', 'Nd5', 'c4',
+      ] },
+      { title: '8. ♗xd5', moves: [
+        'e4', 'c5', 'Nf3', 'Nf6', 'e5', 'Nd5', 'd4', 'cxd4', 'Qxd4', 'e6', 'Bc4', 'Nc6', 'Qe4', 'd6', 'Bxd5',
+        'exd5', 'Qxd5', 'dxe5',
+      ] },
+      { title: '1… ♘f6 (Alekhine)', moves: [
+        'e4', 'Nf6', 'e5', 'Nd5', 'c4', 'Nb6', 'd4',
+      ] },
+    ],
+  },
+  'nimzovich-spielmann-1912': {
+    title: 'Nimzovich – Spielmann',
+    pdfPage: 226,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Nf3', 'Nc6', 'dxc5', 'Bxc5', 'Bd3', 'Nge7', 'Bf4', 'Qb6', 'O-O',
+        'Qxb2', 'Nbd2', 'Qb6', 'Nb3', 'Ng6', 'Bg3', 'Be7', 'h4', 'Qb4', 'a4', 'a6', 'h5', 'Nh4', 'Nxh4', 'Bxh4',
+        'c3', 'Qe7', 'Bh2', 'f5', 'exf6', 'gxf6', 'Nd4', 'e5', 'Bf5',
+      ] },
+    ],
+  },
+  'nimzovich-leonhardt': {
+    title: 'Nimzovich – Leonhardt',
+    pdfPage: 226,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'O-O', 'Nc6', 'a3', 'Nge7', 'b4',
+        'Ng6', 'Re1', 'Be7', 'Bb2', 'a5',
+      ] },
+      { title: '4. ♕g4', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Qg4',
+      ] },
+      { title: '10… a6', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'O-O', 'Nc6', 'a3', 'Nge7', 'b4',
+        'Ng6', 'Re1', 'Be7', 'Bb2', 'a6',
+      ] },
+    ],
+  },
+  'nimzovich-brinckmann': {
+    title: 'Diagrama 197',
+    pdfPage: 226,
+    startFen: 'r1r3k1/3nqp1p/1p2p1p1/p2pP2n/3P1P1P/P1BB4/1P1Q1P2/2K3RR b - - 0 19',
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'b5', 'Bxb5', 'Rab8', 'Be2', 'Nb6', 'Kd1', 'Nc4', 'Bxc4', 'Rxc4', 'Rg5', 'Ng7', 'h5', 'Nf5', 'hxg6',
+        'fxg6',
+      ] },
+      { title: '21… ♘g7', moves: [
+        'b5', 'Bxb5', 'Rab8', 'Be2', 'Ng7', 'h5', 'Nb6',
+      ] },
+      { title: '22. ♗xh5', moves: [
+        'b5', 'Bxb5', 'Rab8', 'Be2', 'Nb6', 'Bxh5', 'Nc4', 'Qc2', 'Nxa3', 'Qd2',
+      ] },
+    ],
+  },
+  'jacobson-nimzovich': {
+    title: 'Diagrama 198. Jacobson – Nimzovich, Copenhague 1923',
+    pdfPage: 227,
+    startFen: '2b1r1k1/5p2/3p2pp/p1pP4/2P5/5PP1/PN3KP1/5R2 b - - 0 34',
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'Bf5', 'Rc1', 'h5', 'Rc3', 'a4', 'Nd1', 'g5', 'Ne3', 'Bd7', 'Ke2', 'f5', 'Kd2', 'f4', 'gxf4', 'gxf4',
+        'Nd1', 'Kf7', 'Nf2', 'Rg8',
+      ] },
+    ],
+  },
+  'nimzovich-spielmann-1904': {
+    title: 'Nimzovich – Spielmann',
+    pdfPage: 228,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e5', 'Nf3', 'Nc6', 'd4', 'exd4', 'Nxd4', 'Bc5', 'Be3', 'Qf6', 'Nb5', 'Bxe3', 'fxe3', 'Qh4+',
+        'g3', 'Qd8', 'N1c3', 'a6', 'Nd4', 'Ne5', 'Bg2', 'd6', 'O-O', 'Bg4', 'Nf3', 'h5', 'Nxe5', 'Bxd1', 'Nxf7',
+        'Qe7', 'Nxh8', 'Bg4', 'Rf7',
+      ] },
+      { title: '13… ♗xf3', moves: [
+        'e4', 'e5', 'Nf3', 'Nc6', 'd4', 'exd4', 'Nxd4', 'Bc5', 'Be3', 'Qf6', 'Nb5', 'Bxe3', 'fxe3', 'Qh4+',
+        'g3', 'Qd8', 'N1c3', 'a6', 'Nd4', 'Ne5', 'Bg2', 'd6', 'O-O', 'Bg4', 'Nf3', 'Bxf3',
+      ] },
+      { title: '14… dxe5', moves: [
+        'e4', 'e5', 'Nf3', 'Nc6', 'd4', 'exd4', 'Nxd4', 'Bc5', 'Be3', 'Qf6', 'Nb5', 'Bxe3', 'fxe3', 'Qh4+',
+        'g3', 'Qd8', 'N1c3', 'a6', 'Nd4', 'Ne5', 'Bg2', 'd6', 'O-O', 'Bg4', 'Nf3', 'h5', 'Nxe5', 'dxe5',
+      ] },
+    ],
+  },
+  'nimzovich-olson': {
+    title: 'Nimzovich – Olson',
+    pdfPage: 228,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'f4', 'c5', 'e4', 'Nc6', 'd3', 'g6', 'c4', 'Bg7', 'Nc3', 'b6', 'Nf3', 'Bb7', 'g4', 'e6', 'Bg2', 'Nge7',
+        'Nb5', 'd6', 'O-O', 'a6', 'Na3', 'O-O', 'Qe2', 'Qd7', 'Be3', 'Nb4', 'Nc2', 'Bxb2', 'Rab1', 'Bc3',
+        'Nxb4', 'Bxb4', 'Bc1', 'f6', 'Bb2', 'e5', 'g5', 'Nc6', 'gxf6', 'Qg4', 'fxe5', 'dxe5', 'Qe3', 'Qh5',
+        'Ng5', 'Bc8', 'f7+', 'Kg7', 'Qf4', 'Kh6', 'Ne6+', 'exf4', 'Bg7#',
+      ] },
+      { title: '16… cxb4', moves: [
+        'f4', 'c5', 'e4', 'Nc6', 'd3', 'g6', 'c4', 'Bg7', 'Nc3', 'b6', 'Nf3', 'Bb7', 'g4', 'e6', 'Bg2', 'Nge7',
+        'Nb5', 'd6', 'O-O', 'a6', 'Na3', 'O-O', 'Qe2', 'Qd7', 'Be3', 'Nb4', 'Nc2', 'Bxb2', 'Rab1', 'Bc3',
+        'Nxb4', 'cxb4', 'Bxb6',
+      ] },
+      { title: '19. f5', moves: [
+        'f4', 'c5', 'e4', 'Nc6', 'd3', 'g6', 'c4', 'Bg7', 'Nc3', 'b6', 'Nf3', 'Bb7', 'g4', 'e6', 'Bg2', 'Nge7',
+        'Nb5', 'd6', 'O-O', 'a6', 'Na3', 'O-O', 'Qe2', 'Qd7', 'Be3', 'Nb4', 'Nc2', 'Bxb2', 'Rab1', 'Bc3',
+        'Nxb4', 'Bxb4', 'Bc1', 'f6', 'Bb2', 'e5', 'f5', 'g5', 'h4',
+      ] },
+      { title: '19… fxg5', moves: [
+        'f4', 'c5', 'e4', 'Nc6', 'd3', 'g6', 'c4', 'Bg7', 'Nc3', 'b6', 'Nf3', 'Bb7', 'g4', 'e6', 'Bg2', 'Nge7',
+        'Nb5', 'd6', 'O-O', 'a6', 'Na3', 'O-O', 'Qe2', 'Qd7', 'Be3', 'Nb4', 'Nc2', 'Bxb2', 'Rab1', 'Bc3',
+        'Nxb4', 'Bxb4', 'Bc1', 'f6', 'Bb2', 'e5', 'g5', 'fxg5', 'Nxg5', 'Nc6', 'f5',
+      ] },
+    ],
+  },
 };

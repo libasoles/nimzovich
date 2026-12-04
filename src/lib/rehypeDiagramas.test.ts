@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { diagramasDelLibro } from './diagramas';
 import { marcarMenciones } from './rehypeDiagramas';
 
-const existe = (numero: string) => ['2', '3', '4', '15', '15a'].includes(numero);
+const existe = (numero: string) => ['2', '3', '4', '15', '15a', 'III', 'V'].includes(numero);
 
 function html(value: string): string {
   return marcarMenciones(value, existe)
@@ -21,6 +21,12 @@ describe('marcarMenciones', () => {
     expect(html('los diagramas 3 y 4')).toBe('los [3:diagramas 3] y [4:4]');
   });
 
+  it('reconoce los números romanos del apéndice', () => {
+    expect(html('9. ♘xd4 ♗d7 (diagrama III), el Dr.')).toBe('9. ♘xd4 ♗d7 ([III:diagrama III]), el Dr.');
+    expect(html('la posición del diagrama V.')).toBe('la posición del [V:diagrama V].');
+    expect(html('el diagrama v, el diagrama vi')).toBe('el diagrama v, el diagrama vi');
+  });
+
   it('deja el texto si el diagrama no existe', () => {
     expect(html('en el diagrama 99')).toBe('en el diagrama 99');
     expect(html('el diagrama siguiente')).toBe('el diagrama siguiente');
@@ -35,6 +41,9 @@ describe('diagramasDelLibro', () => {
     expect(diagramas.get('5')?.fen).toBeTruthy();
     expect(diagramas.get('14')?.fen).toBe('8/1p4pp/5p2/8/8/3P3R/1R5P/3q1R2 w - - 0 1');
     expect(diagramas.get('18')?.caption).toMatch(/^Diagrama 18\. Izquierda/);
+    expect(diagramas.get('V')?.caption).toMatch(/^Diagrama V\. Posición después/);
+    expect(diagramas.get('III')?.fen).toBe('r2qk2r/p1pbbppp/2pp1n2/8/3NP3/8/PPP2PPP/RNBQ1RK1 w kq - 0 10');
+    expect(diagramas.get('198')?.fen).toBe('2b1r1k1/5p2/3p2pp/p1pP4/2P5/5PP1/PN3KP1/5R2 b - - 0 34');
     expect(diagramas.get('26')?.fen).toBe('r6r/pppbk1p1/2p2pP1/5P2/4P3/8/PPP1N3/2KR3R w - - 0 1');
   });
 });
