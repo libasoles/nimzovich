@@ -30,3 +30,7 @@ Once diagramas contienen partidas o líneas con visor. A ellos se suman dos lín
 | 98 (96), diagrama 87 | `52. Ke2 Ke6 53. Qf1` | `52. Qe2 Kd6 53. Qf1`. Con la lectura impresa, la dama blanca ya estaría en «f1» cuando le toca volver a ocupar esa casilla. Se conserva `56... Qe5` del libro, que es legal. |
 
 El Markdown conserva las lecturas del impreso. El MDX y los visores incorporan las correcciones de la tabla. La [edición inglesa de Philip Hereford](https://www.chessage.com/books/my-system/endgame-strategy) confirma las correcciones de torre. Las planillas de [Nimzovich – Spielmann](https://www.365chess.com/game.php?gid=2637837) y [Cohn – Nimzovich](https://www.scribd.com/document/617105475/Aaron-Nimzowitsch-s-games-with-Black-1903-1934) confirman las de los diagramas 83 y 87.
+
+## Audio
+
+La compilación incluye 139 botones de lectura, uno por cada uno de los 138 párrafos elegibles y otro para la lista introductoria de cinco ítems. Los botones apuntan a 138 MP3 válidos de Jorge (México), 137 nuevos y uno compartido con capítulos ya publicados. El mismo audio sirve para las dos apariciones de «Las blancas se rindieron.».
