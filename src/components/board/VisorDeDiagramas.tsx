@@ -8,6 +8,10 @@ import styles from './VisorDeDiagramas.module.css';
 const MENCION = 'button.ref-diagrama[data-diagrama]';
 const MARGEN = 8;
 const SEPARACION = 6;
+// Lado del tablero en el globo: tan grande como permita el espacio junto a la mención, como mucho el
+// de los tableros del texto y nunca menos que esto.
+const LADO_MAXIMO = 500;
+const LADO_MINIMO = 256;
 
 /**
  * Muestra, anclado a la mención «diagrama N» que se tocó, el diagrama correspondiente (ver
@@ -60,19 +64,36 @@ export function VisorDeDiagramas({ diagramas }: { diagramas: Readonly<Record<str
       return;
     }
     if (!elemento.matches(':popover-open')) elemento.showPopover();
+    let lado = Number.parseFloat(elemento.style.getPropertyValue('--board-max')) || LADO_MINIMO;
     const ubicar = () => {
       const ancla = origen.getBoundingClientRect();
+      const estilo = getComputedStyle(elemento);
+      const bordes = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'] as const;
+      const costados = bordes.reduce((total, propiedad) => total + Number.parseFloat(estilo[propiedad]), 0);
+      // Lo que el globo ocupa además del tablero (barra, pie): se mide con el lado actual.
+      const resto = elemento.getBoundingClientRect().height - lado;
+      // La barra superior es sticky: el globo no la tapa.
+      const techo = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0) + MARGEN;
+      const tope = Math.min(LADO_MAXIMO, window.innerWidth - 2 * MARGEN - costados);
+      const ladoAbajo = Math.min(tope, window.innerHeight - ancla.bottom - SEPARACION - MARGEN - resto);
+      const ladoArriba = Math.min(tope, ancla.top - techo - SEPARACION - resto);
+      // Debajo si ahí entra el tablero más grande posible o si hay más lugar que arriba. Si no entra
+      // ni el mínimo en ningún lado, va debajo con todo el ancho (igual hay que scrollear para verlo),
+      // nunca encima de la mención.
+      const minimo = Math.min(LADO_MINIMO, tope);
+      const noEntra = ladoAbajo < minimo && ladoArriba < minimo;
+      const debajo = noEntra || ladoAbajo >= tope || ladoAbajo >= ladoArriba;
+      const nuevo = Math.round(noEntra ? tope : Math.max(minimo, debajo ? ladoAbajo : ladoArriba));
+      if (Math.abs(nuevo - lado) > 1 || !elemento.style.width) {
+        lado = nuevo;
+        elemento.style.setProperty('--board-max', `${lado}px`);
+        elemento.style.width = `${lado + costados}px`;
+      }
       const { width, height } = elemento.getBoundingClientRect();
       const izquierda = Math.min(
         Math.max(MARGEN, ancla.left + ancla.width / 2 - width / 2),
         Math.max(MARGEN, window.innerWidth - width - MARGEN),
       );
-      // La barra superior es sticky: el globo no la tapa.
-      const techo = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0) + MARGEN;
-      const abajo = window.innerHeight - ancla.bottom;
-      // Debajo si entra; arriba si entra ahí; si no entra en ninguno, debajo (se llega scrolleando) y
-      // nunca encima de la mención.
-      const debajo = abajo >= height + SEPARACION + MARGEN || ancla.top - techo < height + SEPARACION;
       const arriba = debajo ? ancla.bottom + SEPARACION : ancla.top - height - SEPARACION;
       elemento.style.left = `${izquierda + window.scrollX}px`;
       elemento.style.top = `${Math.max(techo, arriba) + window.scrollY}px`;

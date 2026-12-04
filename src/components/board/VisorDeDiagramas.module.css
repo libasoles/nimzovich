@@ -4,13 +4,14 @@
   position: absolute;
   inset: auto;
   margin: 0;
-  width: min(100vw - 1rem, 22rem);
   padding: 0.25rem 0.75rem 0.75rem;
   border: 3px solid var(--ink);
   background: var(--paper);
   color: var(--ink);
   box-shadow: 0 10px 24px -12px rgb(31 21 51 / 0.45);
-  --board-max: min(19rem, 55dvh);
+  /* VisorDeDiagramas fija el ancho y --board-max según el espacio junto a la mención. */
+  --board-max: 16rem;
+  --esquema-max: var(--board-max);
 }
 .globo figure { margin: 0; }
 

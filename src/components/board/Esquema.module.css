@@ -1,5 +1,5 @@
 .esquema {
-  width: min(100%, 16rem);
+  width: min(100%, var(--esquema-max, 16rem));
   margin-inline: auto;
   aspect-ratio: 1;
   position: relative;
