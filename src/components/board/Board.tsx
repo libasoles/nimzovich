@@ -1,0 +1,139 @@
+import { Chessground } from 'chessground';
+import type { Api } from 'chessground/api';
+import type { Config } from 'chessground/config';
+import type { DrawShape } from 'chessground/draw';
+import type { Key } from 'chessground/types';
+import { useEffect, useRef } from 'react';
+import './boardTheme.css';
+import { playableMoves } from './playableMoves';
+import { describePosition } from './describePosition';
+
+export type MarkerKind = 'ok' | 'no' | 'hint';
+
+export interface Marker {
+  square: Key;
+  kind: MarkerKind;
+}
+
+export interface BoardProps {
+  /** Position, as a full FEN or just the piece-placement field. */
+  fen: string;
+  orientation?: 'white' | 'black';
+  /** ✓ ✕ ? drawn over squares. */
+  markers?: readonly Marker[];
+  /** Squares tinted as highlights. */
+  highlights?: readonly Key[];
+  /** Overrides the label generated from the position. */
+  label?: string;
+  /** Last move played, tinted on the board. */
+  lastMove?: readonly [Key, Key] | undefined;
+  /** Makes the board playable for the side to move; `onMove` receives the squares played. */
+  onMove?: (from: Key, to: Key) => void;
+  /** Lets readers rearrange either color in an illustrative diagram. */
+  freeMovement?: boolean;
+}
+
+const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
+
+/** Coordenadas dentro de las casillas (rango en la columna izquierda, columna abajo), con el color de cada casilla. */
+function Coords({ orientation }: { orientation: 'white' | 'black' }) {
+  const white = orientation === 'white';
+  const ranks = white ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
+  const files = white ? FILES : [...FILES].reverse();
+  const leftFile = white ? 0 : 7;
+  const bottomRank = white ? 1 : 8;
+  // a1 es oscura: una casilla es oscura si archivo + fila (desde 0) es par.
+  const tone = (file: number, rank: number) => ((file + rank - 1) % 2 === 0 ? 'dk' : 'lt');
+  return (
+    <div className="board-coords" aria-hidden="true">
+      <div className="board-coords-ranks">
+        {ranks.map((r) => (
+          <span key={r} className={tone(leftFile, r)}>
+            {r}
+          </span>
+        ))}
+      </div>
+      <div className="board-coords-files">
+        {files.map((f) => (
+          <span key={f} className={tone(FILES.indexOf(f), bottomRank)}>
+            {f}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const GLYPHS: Record<MarkerKind, string> = { ok: '✓', no: '✕', hint: '?' };
+
+function markerShape({ square, kind }: Marker): DrawShape {
+  return {
+    orig: square,
+    customSvg: {
+      center: 'orig',
+      html: `<svg viewBox="0 0 100 100" class="marker-${kind}"><rect class="marker-fill" x="0" y="0" width="100" height="100"/><rect class="marker-ring" x="2.4" y="2.4" width="95.2" height="95.2"/><text class="marker-glyph" x="50" y="53">${GLYPHS[kind]}</text></svg>`,
+    },
+  };
+}
+
+/** The only integration point with chessground: static, legal moves, or free exploration. */
+const NONE: readonly never[] = [];
+
+/** Piece slide duration; also applies to read-only boards (e.g. game replay). */
+export const ANIMATION_MS = 350;
+
+export function Board({ fen, orientation = 'white', markers = NONE, highlights = NONE, label, lastMove, onMove, freeMovement = false }: BoardProps) {
+  const host = useRef<HTMLDivElement>(null);
+  const api = useRef<Api | null>(null);
+
+  const onMoveRef = useRef(onMove);
+  onMoveRef.current = onMove;
+
+  const config = (): Config => {
+    const playable = onMove && !freeMovement ? playableMoves(fen) : null;
+    const interactive = freeMovement || !!playable;
+    const custom = new Map<Key, string>(highlights.map((sq) => [sq, 'highlight']));
+    return {
+      fen,
+      orientation,
+      coordinates: false,
+      viewOnly: !interactive,
+      animation: { enabled: true, duration: ANIMATION_MS },
+      lastMove: lastMove ? [...lastMove] : [],
+      turnColor: playable?.color ?? 'white',
+      movable: {
+        free: freeMovement,
+        color: freeMovement ? 'both' : playable?.color ?? 'white',
+        dests: playable?.dests ?? new Map(),
+        showDests: true,
+        events: { after: (from, to) => onMoveRef.current?.(from, to) },
+      },
+      draggable: { enabled: interactive },
+      selectable: { enabled: interactive },
+      highlight: { lastMove: !!lastMove, check: false, custom },
+      drawable: { enabled: false, visible: true, autoShapes: markers.map(markerShape) },
+    };
+  };
+
+  useEffect(() => {
+    if (!host.current) return;
+    api.current = Chessground(host.current, config());
+    return () => {
+      api.current?.destroy();
+      api.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    api.current?.set(config());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fen, orientation, markers, highlights, lastMove, !!onMove, freeMovement]);
+
+  return (
+    <div className="grau-board" role="img" aria-label={label ?? describePosition(fen)}>
+      <div ref={host} aria-hidden="true" />
+      <Coords orientation={orientation} />
+    </div>
+  );
+}

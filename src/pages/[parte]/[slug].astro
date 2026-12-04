@@ -1,0 +1,86 @@
+---
+import { getCollection, render } from 'astro:content';
+import Parrafo from '../../components/Parrafo.astro';
+import Base from '../../layouts/Base.astro';
+import { indice } from '../../lib/indice';
+import { chapterHref, sitePath } from '../../lib/sitePath';
+
+export async function getStaticPaths() {
+  const chapters = new Map((await getCollection('capitulos')).map((chapter) => [chapter.id, chapter]));
+  const disponibles = indice.flatMap((entry) => {
+    const chapter = chapters.get(entry.id);
+    return chapter ? [{ entry, chapter }] : [];
+  });
+  return disponibles.map(({ entry, chapter }, index) => ({
+    params: { parte: entry.part, slug: entry.id },
+    props: { entry, chapter, prev: disponibles[index - 1]?.entry, next: disponibles[index + 1]?.entry },
+  }));
+}
+
+const { entry, chapter, prev, next } = Astro.props;
+const { Content } = await render(chapter);
+---
+<Base title={`${chapter.data.title} · Mi sistema`} fontScale>
+  <main id="contenido" class="wrap chapter">
+    <article>
+      <header class="chapter-header">
+        <a class="chapter-part" href={sitePath(`/#${entry.part}`)}>{entry.partTitle}</a>
+        <h1>{chapter.data.title}</h1>
+      </header>
+      <div class="prose" id="texto-capitulo"><Content components={{ p: Parrafo }} /></div>
+      <span id="error-lectura" class="error-lectura" role="status"></span>
+      {(prev || next) && (
+        <nav class="neighbors" aria-label="Capítulos">
+          {prev && <a rel="prev" href={chapterHref(prev.part, prev.id)}><span>Anterior</span>{prev.title}</a>}
+          {next && <a rel="next" href={chapterHref(next.part, next.id)}><span>Siguiente</span>{next.title}</a>}
+        </nav>
+      )}
+    </article>
+  </main>
+</Base>
+
+<script>
+  const texto = document.querySelector('#texto-capitulo');
+  const error = document.querySelector('#error-lectura');
+  const audio = new Audio();
+  let parrafo: HTMLButtonElement | undefined;
+  let intento = 0;
+
+  function mostrarEstado() {
+    parrafo?.setAttribute('aria-label', audio.paused ? 'Escuchar párrafo' : 'Pausar párrafo');
+    parrafo?.toggleAttribute('data-reproduciendo', !audio.paused);
+  }
+
+  for (const evento of ['play', 'pause', 'ended']) {
+    audio.addEventListener(evento, mostrarEstado);
+  }
+
+  function mostrarError() {
+    mostrarEstado();
+    if (error) error.textContent = 'No se pudo reproducir el audio del párrafo.';
+  }
+
+  audio.addEventListener('error', mostrarError);
+  texto?.addEventListener('click', (evento) => {
+    if (!(evento.target instanceof Element)) return;
+    const boton = evento.target.closest<HTMLButtonElement>('button[data-audio]');
+    const archivo = boton?.dataset.audio;
+    if (!boton || !archivo) return;
+
+    const actual = ++intento;
+    if (error) error.textContent = '';
+    if (parrafo === boton && !audio.paused) {
+      audio.pause();
+      return;
+    }
+    if (parrafo !== boton) {
+      audio.pause();
+      mostrarEstado();
+      parrafo = boton;
+      audio.src = archivo;
+    }
+    audio.play().catch(() => {
+      if (intento === actual) mostrarError();
+    });
+  });
+</script>

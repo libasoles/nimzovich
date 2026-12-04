@@ -1,0 +1,173 @@
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { ejemplos } from '../../data/ejemplos';
+import { Board } from '../board/Board';
+import diagram from '../board/Diagram.module.css';
+import { Icon } from '../ui/Icon';
+import { Jugada } from './Jugada';
+import { clampPly, replayGame, type GameMove } from './replayGame';
+import styles from './PartidaDelLibro.module.css';
+
+const AUTOPLAY_MS = 1400;
+
+function Planilla({ moves, ply, goTo }: {
+  moves: readonly GameMove[];
+  ply: number;
+  goTo: (ply: number) => void;
+}) {
+  const list = useRef<HTMLOListElement>(null);
+  const listId = useId();
+  const [canScroll, setCanScroll] = useState(false);
+  const updateScroll = () => {
+    const element = list.current;
+    setCanScroll(!!element && element.scrollTop + element.clientHeight < element.scrollHeight - 1);
+  };
+
+  useEffect(() => {
+    const element = list.current;
+    if (!element) return;
+    const observer = new ResizeObserver(updateScroll);
+    observer.observe(element);
+    updateScroll();
+    return () => observer.disconnect();
+  }, [moves]);
+
+  const rows: { moveNumber: number; plies: number[] }[] = [];
+  moves.forEach((move, index) => {
+    const row = rows[rows.length - 1];
+    if (move.color === 'white' || !row) rows.push({ moveNumber: move.moveNumber, plies: [index] });
+    else row.plies.push(index);
+  });
+
+  return (
+    <div className={styles.movesPanel}>
+      <ol ref={list} id={listId} className={styles.moves} aria-label="Jugadas" onScroll={updateScroll}>
+        {rows.map(({ moveNumber, plies }) => (
+          <li key={moveNumber} className={styles.moveRow}>
+            <span className={styles.moveNumber}>{moveNumber}.</span>
+            {moves[plies[0]!]!.color === 'black' && (
+              <span className={styles.ellipsis} aria-label="Sin jugada de las blancas">…</span>
+            )}
+            {plies.map((index) => (
+              <button
+                key={index}
+                type="button"
+                className={styles.move}
+                aria-current={ply === index + 1 ? 'step' : undefined}
+                onClick={() => goTo(index + 1)}
+              >
+                <Jugada move={moves[index]!} showNumber={false} />
+              </button>
+            ))}
+          </li>
+        ))}
+      </ol>
+      <button
+        type="button"
+        className={styles.scrollMore}
+        aria-label="Ver más jugadas"
+        aria-controls={listId}
+        disabled={!canScroll}
+        onClick={() => {
+          const element = list.current;
+          element?.scrollBy({
+            top: element.clientHeight * 0.75,
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+          });
+        }}
+      >
+        <Icon name="chevronDown" size={24} />
+      </button>
+    </div>
+  );
+}
+
+export function PartidaDelLibro({ id }: { id: string }) {
+  const ejemplo = ejemplos[id];
+  if (!ejemplo) throw new Error(`Ejemplo desconocido: ${id}`);
+
+  const initialPly = ejemplo.diagramPly ?? 0;
+  const [lineIndex, setLineIndex] = useState(0);
+  const [ply, setPly] = useState(initialPly);
+  const [playing, setPlaying] = useState(false);
+  const line = ejemplo.lines[lineIndex]!;
+  const { fens, moves } = useMemo(() => replayGame(line.moves, ejemplo.startFen), [line, ejemplo.startFen]);
+  const current = moves[ply - 1];
+  const total = moves.length;
+  const goTo = (target: number) => {
+    setPlaying(false);
+    setPly(clampPly(target, total));
+  };
+
+  useEffect(() => {
+    if (!playing || ply >= total) return;
+    const timer = setTimeout(() => {
+      setPly(ply + 1);
+      if (ply + 1 === total) setPlaying(false);
+    }, AUTOPLAY_MS);
+    return () => clearTimeout(timer);
+  }, [playing, ply, total]);
+
+  const togglePlay = () => {
+    if (playing) {
+      setPlaying(false);
+    } else if (total > 0) {
+      if (ply === total) setPly(0);
+      setPlaying(true);
+    }
+  };
+
+  return (
+    <figure className={styles.figure}>
+      <div
+        className={styles.root}
+        role="group"
+        aria-label="Tablero y jugadas"
+        tabIndex={0}
+        onKeyDown={(event) => {
+          const offset = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+          if (offset && !(event.target instanceof HTMLSelectElement)) {
+            event.preventDefault();
+            goTo(ply + offset);
+          }
+        }}
+      >
+        <div className={styles.boardColumn}>
+          <Board fen={fens[ply]!} {...(current ? { highlights: [current.from, current.to] } : {})} />
+          <div className={styles.controls} role="group" aria-label="Controles de la partida">
+            <button
+              type="button"
+              className={`${styles.button} ${styles.primary}`}
+              onClick={togglePlay}
+              aria-pressed={playing}
+              disabled={total === 0}
+            >
+              {playing ? 'Pausar' : ply === total && total > 0 ? 'Repetir' : 'Reproducir'}
+            </button>
+            <div className={styles.stepper}>
+              <button type="button" className={styles.button} onClick={() => goTo(0)} disabled={ply === 0} aria-label="Inicio">⏮</button>
+              <button type="button" className={styles.button} onClick={() => goTo(ply - 1)} disabled={ply === 0} aria-label="Jugada anterior">◀</button>
+              <button type="button" className={styles.button} onClick={() => goTo(ply + 1)} disabled={ply === total} aria-label="Jugada siguiente">▶</button>
+              <button type="button" className={styles.button} onClick={() => goTo(total)} disabled={ply === total} aria-label="Final">⏭</button>
+            </div>
+          </div>
+          {ejemplo.lines.length > 1 && (
+            <label className={styles.variant}>
+              Variante
+              <select value={lineIndex} onChange={(event) => {
+                setLineIndex(Number(event.currentTarget.value));
+                goTo(initialPly);
+              }}>
+                {ejemplo.lines.map(({ title }, index) => <option key={title} value={index}>{title}</option>)}
+              </select>
+            </label>
+          )}
+        </div>
+        <Planilla moves={moves} ply={ply} goTo={goTo} />
+        <span className={styles.status} aria-live="polite">
+          {current ? <Jugada move={current} /> : 'Posición inicial'}
+        </span>
+      </div>
+      <figcaption className={diagram.caption}>{ejemplo.title}</figcaption>
+    </figure>
+  );
+}

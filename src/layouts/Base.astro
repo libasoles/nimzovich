@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import { FontScale } from '../components/layout/FontScale';
+import { sitePath } from '../lib/sitePath';
+
+interface Props {
+  title: string;
+  /** Muestra los botones de tamaño de texto (no van en la portada). */
+  fontScale?: boolean;
+}
+const { title, fontScale = false } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
+    <meta name="theme-color" content="#1f1533" />
+    <!--
+      Tamaño de texto guardado: se aplica antes del primer pintado para que no haya parpadeo.
+      Espejo mínimo de parseScale (src/lib/fontScale.ts); si no hay storage o el valor no sirve, queda el 100%.
+    -->
+    <script is:inline>
+      try {
+        var v = Number(localStorage.getItem('nimzovich:font-scale'));
+        if (v >= 90 && v <= 150) document.documentElement.style.setProperty('--font-scale', String(v / 100));
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=EB+Garamond:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="wordmark" href={sitePath('/')}>mi sistema<small>Nimzovich</small></a>
+        <div class="topbar-tools">
+          {fontScale && <FontScale client:load />}
+          <a class="topbar-index" href={sitePath('/#indice')}>Índice</a>
+        </div>
+      </div>
+    </header>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,49 @@
+# Diseño
+
+*Mi sistema* comparte la estructura del lector de Grau (portada, índice, capítulos, tableros de Chessground), pero tiene identidad propia. Grau es el tratado clásico: Garamond, tinta negra y oro. Nimzovich es el hipermoderno: grotesca expandida, tinta violeta y el degradé de la tapa. No se trasladan el oro ni el verde de Grau.
+
+Los tokens viven en `src/styles/global.css`. Usá las variables y no repitas los hex en los componentes.
+
+## Paleta
+
+Sale de la tapa de la edición (página 1 de `mi_sistema.pdf`).
+
+| Familia | Tokens | Uso |
+| --- | --- | --- |
+| Neutros | `--paper` `#faf7f5`, `--panel` `#f3ebe6`, `--line` `#e2d6d0` | Fondo, paneles de partidas, filetes finos |
+| Violeta | `--ink` `#1f1533`, `--muted` `#5c5163`, `--violet` `#3b2c9e`, `--lilac` `#9486b4` | Texto, títulos, foco, nombre del autor |
+| Tapa | `--amber` `#e09a35`, `--vermilion` `#d0502f`, `--crimson` `#a3213a`, `--plum` `#5a1a5e` | Degradé y acentos. `--accent` es el carmesí |
+| Madera | `--sand` `#f4e7d2`, `--ochre` `#c4925c`, `--umber` `#7a4a2a` | Tableros |
+
+- **El degradé** (`--tapa`) es el único gesto fuerte y aparece solo en tres lugares: la portada (diagonal y con grano), la franja bajo la barra superior y el filete bajo el título de cada capítulo. No lo uses como decoración en otros sitios.
+- **El carmesí** se usa para la numeración de capítulos, para el nombre de la parte sobre el título y para las etiquetas «Anterior» y «Siguiente».
+- **El violeta** marca el foco del teclado y las líneas de los esquemas.
+- **El negro puro** no se usa: la tinta es `--ink`.
+
+## Tableros
+
+- **Casillas:** arena (`--sand`) y ocre (`--ochre`), como madera. **No usar tableros violetas ni lilas**: el usuario los rechazó.
+- **Última jugada:** se resalta en bermellón translúcido. La jugada actual de la lista se subraya también en bermellón, para que tablero y lista coincidan.
+- **Coordenadas:** van en marrón oscuro y tinta, para que se lean sobre las dos casillas.
+- **Borde:** de 3px en `--ink`.
+- **Esquemas del centro y la frontera** (`EsquemaCentro.astro`): usan las mismas casillas, con las líneas y el punto en violeta.
+- **Botón principal de las partidas** («Reproducir»): ámbar mezclado con papel.
+
+Todo lo visual de los tableros está en `src/components/board/boardTheme.css`.
+
+## Tipografía
+
+- **Archivo** (`--f-display`) para títulos, botones, controles y pies de diagrama. Se usa el eje de ancho (`font-stretch` 108–125%) en los títulos grandes.
+- **Newsreader** (`--f-body`) para el texto del libro.
+- **La portada** repite la tapa: «mi sistema» en minúscula blanca y «NIMZOVICH» en mayúsculas anchas, en violeta. Fuera del nombre del autor no hay rótulos en mayúsculas.
+
+## Capítulos
+
+- **Encabezado:** el nombre de la parte en carmesí, el título y el filete con el degradé.
+- **Después del encabezado** viene directamente el texto. **No se genera un índice de secciones al comienzo del capítulo**: el libro no lo tiene.
+- **Contenido:** solo texto del libro, sin meta-comentarios ni ayudas que no estén en la edición impresa.
+- **Al final:** navegación en dos columnas, con «Anterior» y «Siguiente».
+
+## Botones
+
+Los estilos globales de `button` y `select` van dentro de `:where()`, con especificidad cero, para que los módulos CSS de los componentes puedan sobreescribirlos sin pelear con el orden de carga.

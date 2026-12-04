@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import muestra from '../data/muestra-voces.json';
+import { sitePath } from '../lib/sitePath';
+
+const regiones = Map.groupBy(muestra.voces, (voz) => voz.region.slice(3));
+const nombres = new Intl.DisplayNames('es', { type: 'region' });
+const region = (codigo: string) => nombres.of(codigo) ?? codigo;
+const orden = [...regiones].sort(([a], [b]) => {
+  if (a === 'ES') return -1;
+  if (b === 'ES') return 1;
+  return region(a).localeCompare(region(b), 'es');
+});
+const conTilde: Record<string, string> = {
+  Alvaro: 'Álvaro', Tomas: 'Tomás', Andres: 'Andrés', Sofia: 'Sofía',
+  Maria: 'María', Salome: 'Salomé', Sebastian: 'Sebastián',
+};
+---
+<Base title="Prueba de voces · Mi sistema">
+  <main id="contenido" class="wrap chapter prueba-voces">
+    <header class="chapter-header">
+      <a class="chapter-part" href={sitePath('/#indice')}>Mi sistema</a>
+      <h1>Prueba de voces</h1>
+      <p class="muted">{muestra.voces.length} voces en español de Microsoft Edge leen el mismo párrafo.</p>
+    </header>
+    <blockquote>{muestra.texto}</blockquote>
+    <div class="regiones" id="muestras-audio">
+      {orden.map(([codigo, voces]) => (
+        <section>
+          <h2>{region(codigo)}</h2>
+          <ul>
+            {voces.map(({ id }) => {
+              const nombre = id.replace(/^es-[A-Z]{2}-|Neural$/g, '');
+              const etiqueta = conTilde[nombre] ?? nombre;
+              return (
+                <li>
+                  <span>{etiqueta}</span>
+                  <audio controls preload="none" aria-label={`${etiqueta}, ${region(codigo)}`} src={sitePath(`/audio/voces/${id}.mp3`)}></audio>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </main>
+</Base>
+
+<script>
+  let anterior: HTMLAudioElement | undefined;
+  document.querySelector('#muestras-audio')?.addEventListener('play', (evento) => {
+    if (!(evento.target instanceof HTMLAudioElement)) return;
+    if (anterior !== evento.target) anterior?.pause();
+    anterior = evento.target;
+  }, true);
+</script>
+
+<style>
+  .prueba-voces { max-width: 54rem; }
+  blockquote {
+    margin: 0 0 2rem;
+    padding: 0.8rem 1.1rem;
+    border-inline-start: 3px solid var(--crimson);
+    background: var(--panel);
+    font-size: 1.2em;
+  }
+  .regiones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem 1.5rem; }
+  section { border-top: 2px solid var(--line); }
+  h2 { margin: 0.65rem 0; font: 700 1.2rem var(--f-display); }
+  ul { margin: 0 0 0.4rem; padding: 0; list-style: none; }
+  li { margin: 0 0 0.55rem; }
+  li span { display: block; font: 500 0.9rem var(--f-display); }
+  audio { display: block; width: 100%; height: 2.6rem; margin-top: 0.15rem; }
+</style>

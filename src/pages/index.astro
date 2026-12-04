@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { indice, partes } from '../lib/indice';
+import { chapterHref, sitePath } from '../lib/sitePath';
+
+const orden = new Map(indice.map(({ id, order }) => [id, order]));
+const kickers: Record<string, string> = { 'los-elementos': 'Primera parte', 'el-juego-de-posicion': 'Segunda parte' };
+const disponibles = new Set((await getCollection('capitulos')).map((chapter) => chapter.id));
+---
+<Base title="Mi sistema · Aarón Nimzovich">
+  <main id="contenido" class="home">
+    <section class="cover" aria-labelledby="titulo">
+      <div class="wrap">
+        <h1 id="titulo">mi sistema</h1>
+        <p class="byline">Nimzovich</p>
+        <p class="cover-subtitle">Edición interactiva</p>
+      </div>
+    </section>
+
+    <section id="indice" class="wrap" aria-labelledby="titulo-indice">
+      <h2 id="titulo-indice" class="index-title">Índice</h2>
+      <p class="enlace-voces"><a href={sitePath('/voces/')}>Comparar voces de lectura</a></p>
+      <div class="parts">
+        {partes.map((parte) => (
+          <section id={parte.id} aria-labelledby={`titulo-${parte.id}`}>
+            <h3 id={`titulo-${parte.id}`}>
+              {kickers[parte.id] && <span class="part-kicker">{kickers[parte.id]}</span>}
+              {parte.title}
+            </h3>
+            <ol class:list={['chapter-list', { appendix: parte.id === 'apendice' }]}>
+              {parte.chapters.map((chapter) => (
+                <li>
+                  {parte.id !== 'apendice' && <span class="chapter-number">{orden.get(chapter.id) || ''}</span>}
+                  {disponibles.has(chapter.id) ? (
+                    <a href={chapterHref(parte.id, chapter.id)}>
+                      {chapter.title}
+                    </a>
+                  ) : <span>{chapter.title}</span>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>

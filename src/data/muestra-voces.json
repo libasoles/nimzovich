@@ -1,0 +1,185 @@
+{
+  "texto": "Para resumir, diremos que en las posiciones abiertas la rapidez en desarrollo es la regla de oro. Cada pieza debe ser desarrollada en un solo movimiento. Toda jugada de peón debe considerarse una pérdida de tiempo, a menos que contribuya a crear o reforzar el centro, o a atacar el centro enemigo. En consecuencia, y como observó acertadamente Lasker en su día, en la apertura sólo deben efectuarse una o dos jugadas de peón.",
+  "voces": [
+    {
+      "id": "es-AR-ElenaNeural",
+      "region": "es-AR"
+    },
+    {
+      "id": "es-AR-TomasNeural",
+      "region": "es-AR"
+    },
+    {
+      "id": "es-BO-MarceloNeural",
+      "region": "es-BO"
+    },
+    {
+      "id": "es-BO-SofiaNeural",
+      "region": "es-BO"
+    },
+    {
+      "id": "es-CL-CatalinaNeural",
+      "region": "es-CL"
+    },
+    {
+      "id": "es-CL-LorenzoNeural",
+      "region": "es-CL"
+    },
+    {
+      "id": "es-CO-GonzaloNeural",
+      "region": "es-CO"
+    },
+    {
+      "id": "es-CO-SalomeNeural",
+      "region": "es-CO"
+    },
+    {
+      "id": "es-CR-JuanNeural",
+      "region": "es-CR"
+    },
+    {
+      "id": "es-CR-MariaNeural",
+      "region": "es-CR"
+    },
+    {
+      "id": "es-CU-BelkysNeural",
+      "region": "es-CU"
+    },
+    {
+      "id": "es-CU-ManuelNeural",
+      "region": "es-CU"
+    },
+    {
+      "id": "es-DO-EmilioNeural",
+      "region": "es-DO"
+    },
+    {
+      "id": "es-DO-RamonaNeural",
+      "region": "es-DO"
+    },
+    {
+      "id": "es-EC-AndreaNeural",
+      "region": "es-EC"
+    },
+    {
+      "id": "es-EC-LuisNeural",
+      "region": "es-EC"
+    },
+    {
+      "id": "es-ES-AlvaroNeural",
+      "region": "es-ES"
+    },
+    {
+      "id": "es-ES-ElviraNeural",
+      "region": "es-ES"
+    },
+    {
+      "id": "es-ES-XimenaNeural",
+      "region": "es-ES"
+    },
+    {
+      "id": "es-GQ-JavierNeural",
+      "region": "es-GQ"
+    },
+    {
+      "id": "es-GQ-TeresaNeural",
+      "region": "es-GQ"
+    },
+    {
+      "id": "es-GT-AndresNeural",
+      "region": "es-GT"
+    },
+    {
+      "id": "es-GT-MartaNeural",
+      "region": "es-GT"
+    },
+    {
+      "id": "es-HN-CarlosNeural",
+      "region": "es-HN"
+    },
+    {
+      "id": "es-HN-KarlaNeural",
+      "region": "es-HN"
+    },
+    {
+      "id": "es-MX-DaliaNeural",
+      "region": "es-MX"
+    },
+    {
+      "id": "es-MX-JorgeNeural",
+      "region": "es-MX"
+    },
+    {
+      "id": "es-NI-FedericoNeural",
+      "region": "es-NI"
+    },
+    {
+      "id": "es-NI-YolandaNeural",
+      "region": "es-NI"
+    },
+    {
+      "id": "es-PA-MargaritaNeural",
+      "region": "es-PA"
+    },
+    {
+      "id": "es-PA-RobertoNeural",
+      "region": "es-PA"
+    },
+    {
+      "id": "es-PE-AlexNeural",
+      "region": "es-PE"
+    },
+    {
+      "id": "es-PE-CamilaNeural",
+      "region": "es-PE"
+    },
+    {
+      "id": "es-PR-KarinaNeural",
+      "region": "es-PR"
+    },
+    {
+      "id": "es-PR-VictorNeural",
+      "region": "es-PR"
+    },
+    {
+      "id": "es-PY-MarioNeural",
+      "region": "es-PY"
+    },
+    {
+      "id": "es-PY-TaniaNeural",
+      "region": "es-PY"
+    },
+    {
+      "id": "es-SV-LorenaNeural",
+      "region": "es-SV"
+    },
+    {
+      "id": "es-SV-RodrigoNeural",
+      "region": "es-SV"
+    },
+    {
+      "id": "es-US-AlonsoNeural",
+      "region": "es-US"
+    },
+    {
+      "id": "es-US-PalomaNeural",
+      "region": "es-US"
+    },
+    {
+      "id": "es-UY-MateoNeural",
+      "region": "es-UY"
+    },
+    {
+      "id": "es-UY-ValentinaNeural",
+      "region": "es-UY"
+    },
+    {
+      "id": "es-VE-PaolaNeural",
+      "region": "es-VE"
+    },
+    {
+      "id": "es-VE-SebastianNeural",
+      "region": "es-VE"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+/*
+ * Único módulo de estilo de los tableros. Todo lo visual de chessground
+ * (casillas, coordenadas, piezas, marcadores) se define acá y sólo acá.
+ * Paleta de la tapa de «Mi sistema»: casillas de arena y ocre, última jugada en bermellón.
+ */
+@import 'chessground/assets/chessground.base.css';
+@import 'chessground/assets/chessground.cburnett.css';
+
+.grau-board {
+  --sq-light: var(--sand, #f4e7d2);
+  --sq-dark: var(--ochre, #c4925c);
+  --sq-coord-light: #2e1d10;
+  --sq-coord-dark: var(--ink, #1f1533);
+  --sq-mark-ok: rgb(47 111 44 / 0.82);
+  --sq-mark-no: rgb(163 33 58 / 0.88);
+  --sq-highlight: rgb(208 80 47 / 0.45);
+  --sq-last: rgb(208 80 47 / 0.38);
+  width: 100%;
+  /* En px: el tablero no crece con el tamaño de texto elegido. */
+  max-width: var(--board-max, 500px);
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  container-type: inline-size;
+  /* Borde de 3px del color de primer plano de la sección. */
+  box-shadow: 0 0 0 3px var(--fg, var(--ink, #0f0f0e));
+  background: var(--fg, var(--ink, #0f0f0e));
+}
+
+.grau-board .cg-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Casillas: 8×8 exactas, oscura abajo a la izquierda. Sin imágenes. */
+.grau-board cg-board {
+  background: repeating-conic-gradient(var(--sq-light) 0 25%, var(--sq-dark) 0 50%) 0 0 / 25% 25%;
+}
+
+.grau-board cg-board square.highlight {
+  background: var(--sq-highlight);
+}
+
+.grau-board cg-board square.last-move {
+  background: var(--sq-last);
+}
+
+/* Selección: anillo dorado y de tinta (.sel del artifact). */
+.grau-board cg-board square.selected {
+  background: transparent;
+  box-shadow:
+    inset 0 0 0 3px var(--vermilion, #d0502f),
+    inset 0 0 0 5px var(--ink, #0f0f0e);
+}
+
+/* Destinos posibles de una pieza propia. */
+.grau-board cg-board square.move-dest {
+  background: radial-gradient(circle, var(--ink, #0f0f0e) 0 20%, transparent 22%);
+}
+.grau-board cg-board square.move-dest.oc {
+  background: transparent;
+  box-shadow: inset 0 0 0 3px var(--ink, #0f0f0e);
+}
+
+/* Coordenadas dentro de las casillas: rango arriba a la izquierda, columna abajo a la derecha. */
+.grau-board .board-coords {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  font-family: var(--f-widget);
+  font-size: 2.7cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+.grau-board .board-coords-ranks {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 12.5%;
+  display: grid;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+}
+.grau-board .board-coords-ranks span {
+  padding: 3px 0 0 3px;
+}
+.grau-board .board-coords-files {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12.5%;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: end;
+}
+.grau-board .board-coords-files span {
+  padding: 0 3px 2px 0;
+  text-align: right;
+}
+.grau-board .board-coords .lt {
+  color: var(--sq-coord-light);
+}
+.grau-board .board-coords .dk {
+  color: var(--sq-coord-dark);
+}
+
+/* Marcadores ✓ ✕ ? : cubren la casilla entera. */
+.grau-board .marker-fill {
+  stroke: none;
+}
+.grau-board .marker-ok .marker-fill {
+  fill: var(--sq-mark-ok);
+}
+.grau-board .marker-no .marker-fill {
+  fill: var(--sq-mark-no);
+}
+.grau-board .marker-hint .marker-fill {
+  fill: rgb(247 247 245 / 0.5);
+}
+.grau-board .marker-ring {
+  fill: none;
+  stroke: none;
+}
+.grau-board .marker-hint .marker-ring {
+  stroke: var(--crimson, #a3213a);
+  stroke-width: 4.8; /* anillo inset de 3px del artifact */
+}
+.grau-board .marker-glyph {
+  font: 700 56px/1 var(--f-body, Georgia, serif);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.grau-board .marker-ok .marker-glyph,
+.grau-board .marker-no .marker-glyph {
+  fill: #fff;
+}
+.grau-board .marker-hint .marker-glyph {
+  fill: var(--ink, #0f0f0e);
+}

@@ -1,0 +1,212 @@
+/*
+ * Mi sistema: la paleta sale de la tapa de la edición (degradé ámbar → bermellón → carmesí,
+ * piezas y nombre en violeta). Grau es tinta y oro; Nimzovich es el hipermoderno: grotesca
+ * expandida para los títulos, tinta violeta, y el degradé de la tapa como único gesto fuerte.
+ */
+:root {
+  color-scheme: light;
+  /* Neutros: papel y paneles con la calidez de la tapa. */
+  --paper: #faf7f5;
+  --panel: #f3ebe6;
+  --line: #e2d6d0;
+  /* Familia violeta: tinta, nombre del autor y piezas de la tapa. */
+  --ink: #1f1533;
+  --muted: #5c5163;
+  --violet: #3b2c9e;
+  --lilac: #9486b4;
+  /* Familia de la tapa, de la luz a la sombra. */
+  --amber: #e09a35;
+  --vermilion: #d0502f;
+  --crimson: #a3213a;
+  --plum: #5a1a5e;
+  /* Madera: arena y ocre, los tonos tostados del degradé. Son los del tablero. */
+  --sand: #f4e7d2;
+  --ochre: #c4925c;
+  --umber: #7a4a2a;
+  --accent: var(--crimson);
+  --tapa: linear-gradient(100deg, var(--amber) 0%, var(--vermilion) 38%, var(--crimson) 70%, var(--plum) 100%);
+  --board-green: var(--ochre);
+  --board-max: 500px;
+  --font-scale: 1;
+  --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-body: 'Newsreader', Georgia, serif;
+  --f-widget: 'EB Garamond', Georgia, serif;
+  font-family: var(--f-body);
+  color: var(--ink);
+  background: var(--paper);
+  scroll-padding-top: 5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: calc(1.125rem * var(--font-scale)); line-height: 1.55; }
+h1, h2, h3 { text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+::selection { background: #f4cf9a; color: var(--ink); }
+
+/* :where() deja la especificidad en cero para que los módulos CSS (p. ej. los iconos del tablero) ganen. */
+:where(button, select) { font: 500 0.9375rem/1.2 var(--f-display); color: var(--ink); }
+
+:where(button, select) {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  padding: 0.5rem 0.7rem;
+}
+:where(button:not(:disabled)) { cursor: pointer; }
+:where(button:not(:disabled):hover) { background: var(--ink); color: var(--paper); }
+:where(button:disabled) { color: var(--muted); border-color: var(--line); }
+
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+.skip-link { position: absolute; top: 0.5rem; left: 0.5rem; transform: translateY(-200%); background: var(--paper); padding: 0.5rem; z-index: 30; }
+.skip-link:focus { transform: none; }
+
+/* Barra: tinta violeta con la franja de la tapa como borde inferior. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 4px solid transparent;
+  border-image: var(--tapa) 1;
+}
+.topbar :focus-visible { outline-color: var(--amber); }
+.topbar-inner { display: flex; min-height: 3.5rem; align-items: center; justify-content: space-between; gap: 1rem; }
+.topbar a { text-decoration: none; }
+.topbar a:hover { color: #f4cf9a; }
+.wordmark { font: 700 1.25rem/1 var(--f-display); font-stretch: 112%; letter-spacing: -0.02em; }
+.wordmark small { font-size: 0.8em; font-weight: 600; letter-spacing: 0.06em; color: #b9aee0; margin-left: 0.45em; text-transform: uppercase; }
+.topbar-tools { display: flex; align-items: center; gap: 0.75rem; }
+.topbar-index { font: 500 1rem var(--f-display); }
+
+/* Portada: el degradé granulado de la tapa, título en minúscula como en la edición. */
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Diagonal como la luz de la tapa: el nombre en violeta queda siempre sobre ámbar o bermellón. */
+  background: linear-gradient(160deg, var(--amber) 0%, var(--vermilion) 42%, var(--crimson) 78%, var(--plum) 100%);
+  color: #fff;
+  padding-block: clamp(3.5rem, 11vw, 8.5rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .17 0 0 0 0 .62 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+.cover h1 {
+  font: 600 clamp(4.25rem, 15vw, 11rem)/0.86 var(--f-display);
+  font-stretch: 100%;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.cover .byline {
+  font: 800 clamp(1.9rem, 6.4vw, 4.6rem)/1 var(--f-display);
+  font-stretch: 125%;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin: 0.12em 0 0;
+}
+.cover .cover-subtitle { margin: clamp(2rem, 5vw, 3.5rem) 0 0; font-size: 1.125rem; color: #fff3e6; max-width: 34ch; }
+
+/* Índice */
+.home { padding-bottom: 5rem; }
+.index-title { font: 700 clamp(2rem, 4.5vw, 2.75rem)/1 var(--f-display); font-stretch: 112%; letter-spacing: -0.03em; margin: clamp(2.5rem, 6vw, 4rem) 0 2rem; }
+.parts { display: grid; gap: 3rem clamp(2rem, 6vw, 4.5rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.parts > section:last-child { grid-column: 1 / -1; }
+.enlace-voces { margin: -0.75rem 0 2rem; color: var(--violet); font: 500 0.95rem var(--f-display); }
+.parts h3 {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.6rem;
+  font: 700 1.5rem/1.1 var(--f-display);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  border-bottom: 3px solid var(--ink);
+}
+.part-kicker { display: block; font: 500 0.9375rem var(--f-body); font-style: italic; color: var(--muted); letter-spacing: 0; margin-bottom: 0.2rem; }
+.chapter-list { list-style: none; padding: 0; margin: 0; }
+.chapter-list li { display: grid; grid-template-columns: 2.25rem 1fr; align-items: baseline; border-bottom: 1px solid var(--line); padding: 0.75rem 0; line-height: 1.35; font-size: 1.1875rem; }
+.chapter-list.appendix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; }
+.chapter-list.appendix li { grid-template-columns: 1fr; }
+.chapter-number { font: 700 1rem var(--f-display); color: var(--crimson); font-variant-numeric: tabular-nums; }
+.chapter-list span:not(.chapter-number) { color: var(--muted); }
+.chapter-list a { text-decoration: none; font-weight: 500; }
+.chapter-list a:hover { text-decoration: underline; text-decoration-color: var(--crimson); }
+
+/* Capítulo */
+.chapter { max-width: 44rem; margin-block: clamp(2.25rem, 6vw, 4.5rem) 5rem; }
+.chapter-header { margin-bottom: 2.25rem; }
+.chapter-part { font: 500 1rem var(--f-display); color: var(--crimson); text-decoration: none; }
+.chapter h1 {
+  font: 700 clamp(2.4rem, 6.5vw, 4.25rem)/0.98 var(--f-display);
+  font-stretch: 112%;
+  letter-spacing: -0.04em;
+  margin: 0.35rem 0 0;
+}
+.chapter-header::after { content: ''; display: block; height: 6px; width: 7rem; margin-top: 1.4rem; background: var(--tapa); }
+
+.prose { font: calc(clamp(1.1875rem, 2.1vw, 1.3125rem) * var(--font-scale))/1.68 var(--f-body); }
+.prose h2, .prose h3 { font-family: var(--f-display); line-height: 1.15; letter-spacing: -0.02em; margin: 2em 0 0.6em; }
+.prose h2 { font-size: 1.45em; font-weight: 700; font-stretch: 108%; }
+.prose h3 { font-size: 1.15em; font-weight: 600; }
+.prose p { margin: 0 0 1em; }
+.escuchar-parrafo {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-inline-end: 0.38em;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--violet);
+  background: transparent;
+  vertical-align: 0.05em;
+}
+.escuchar-parrafo svg { grid-area: 1 / 1; fill: currentColor; }
+.escuchar-parrafo .escuchar-pausa, .escuchar-parrafo[data-reproduciendo] .escuchar-play { display: none; }
+.escuchar-parrafo[data-reproduciendo] .escuchar-pausa { display: block; }
+.escuchar-parrafo[data-reproduciendo] { background: var(--violet); color: white; }
+.error-lectura:not(:empty) {
+  position: fixed;
+  bottom: 1rem;
+  inset-inline: 1rem;
+  z-index: 10;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 0.875rem var(--f-display);
+}
+.prose strong { font-weight: 600; }
+.prose ol, .prose ul { padding-left: 1.4em; }
+.prose li::marker { color: var(--crimson); font-family: var(--f-display); font-weight: 600; }
+.prose blockquote { border-inline-start: 3px solid var(--crimson); margin-inline: 0; padding-inline-start: 1.1rem; font-style: italic; }
+
+.pieza-icono { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.2em; }
+.pieza-icono-negra .pieza-detalle { stroke: var(--pieza-detalle, var(--paper)); }
+
+.neighbors { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-top: 1.25rem; margin-top: 3.5rem; border-top: 3px solid var(--ink); font-family: var(--f-display); }
+.neighbors a { text-decoration: none; font-weight: 600; line-height: 1.25; }
+.neighbors a span { display: block; font-weight: 500; font-size: 0.875rem; color: var(--crimson); margin-bottom: 0.25rem; }
+.neighbors a:hover { text-decoration: underline; }
+.neighbors [rel='next'] { grid-column: 2; text-align: right; }
+
+@media (max-width: 45rem) {
+  .parts, .chapter-list.appendix { grid-template-columns: minmax(0, 1fr); }
+  .wordmark small { display: none; }
+}
+@media (max-width: 23rem) {
+  .wrap { width: calc(100% - 1.5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

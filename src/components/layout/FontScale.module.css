@@ -1,0 +1,31 @@
+.scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--f-display);
+  color: inherit;
+}
+/* Los controles tienen tamaño fijo en px: no escalan con el texto que ajustan. */
+.scale button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.scale button:hover:not(:disabled) {
+  background: rgb(185 174 224 / 0.18);
+  color: #f4cf9a;
+}
+.scale button:disabled {
+  color: inherit;
+  opacity: 0.4;
+  cursor: default;
+}

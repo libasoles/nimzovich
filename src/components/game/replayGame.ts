@@ -1,0 +1,88 @@
+import { Chess, castlingSide } from 'chessops/chess';
+import { makeFen, parseFen } from 'chessops/fen';
+import { parseSan } from 'chessops/san';
+import type { Key } from 'chessground/types';
+import type { Color } from 'chessops/types';
+import { makeSquare } from 'chessops/util';
+
+export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
+export interface GameMove {
+  san: string;
+  from: Key;
+  to: Key;
+  color: Color;
+  /** Move number as printed in a score sheet (1 for 1.e4 and 1…e5). */
+  moveNumber: number;
+}
+
+export interface ReplayedGame {
+  /** fens[n] is the position after n plies; fens[0] is the start. */
+  fens: string[];
+  /** moves[n] is the ply that leads from fens[n] to fens[n + 1]. */
+  moves: GameMove[];
+}
+
+export class IllegalMoveError extends Error {
+  constructor(
+    readonly san: string,
+    /** 1-based ply at which the move was found illegal. */
+    readonly ply: number,
+  ) {
+    super(`Jugada ilegal o ilegible en la media jugada ${ply}: ${san}`);
+    this.name = 'IllegalMoveError';
+  }
+}
+
+/** Plays SAN moves from a start position, recording every position. Throws IllegalMoveError. */
+export function replayGame(sans: readonly string[], startFen: string = START_FEN): ReplayedGame {
+  const setup = parseFen(startFen).unwrap();
+  const pos = Chess.fromSetup(setup).unwrap();
+  const fens = [makeFen(pos.toSetup())];
+  const moves: GameMove[] = [];
+
+  sans.forEach((san, index) => {
+    const move = parseSan(pos, san);
+    // chessops' parseSan returns undefined for illegal or malformed SAN; drops/promotions
+    // have no `from`, which never occurs in standard games.
+    if (!move || !('from' in move)) throw new IllegalMoveError(san, index + 1);
+    // chessops encodes castling as king-takes-rook; show the king's real destination.
+    const from: Key = makeSquare(move.from);
+    const side = castlingSide(pos, move);
+    moves.push({
+      san,
+      from,
+      to: side ? (`${side === 'h' ? 'g' : 'c'}${from[1]}` as Key) : makeSquare(move.to),
+      color: pos.turn,
+      moveNumber: pos.toSetup().fullmoves,
+    });
+    pos.play(move);
+    fens.push(makeFen(pos.toSetup()));
+  });
+
+  return { fens, moves };
+}
+
+export function clampPly(ply: number, total: number): number {
+  return Math.max(0, Math.min(total, ply));
+}
+
+export interface GameNote {
+  title: string;
+  text: string;
+}
+
+/** Notes keyed by the ply they comment on; each one stays until the next. */
+export type GameNotes = Readonly<Record<number, GameNote>>;
+
+export function noteKeyAt(notes: GameNotes, ply: number): number | undefined {
+  const keys = Object.keys(notes)
+    .map(Number)
+    .filter((key) => key <= ply);
+  return keys.length ? Math.max(...keys) : undefined;
+}
+
+export function noteAt(notes: GameNotes, ply: number): GameNote | undefined {
+  const key = noteKeyAt(notes, ply);
+  return key === undefined ? undefined : notes[key];
+}
