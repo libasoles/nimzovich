@@ -265,7 +265,7 @@
     position: relative;
   }
 
-  .comentario {
+  .comentario:not([hidden]) {
     --margen: calc((100vw - 44rem) / 2);
     position: absolute;
     top: 0;
@@ -275,32 +275,33 @@
     display: flex;
     flex-direction: column;
     border: 2px solid var(--ink);
-    background: var(--panel);
+    background: color-mix(in srgb, #f5d76e 45%, var(--paper));
     color: var(--ink);
-    font: calc(1.0625rem * var(--font-scale)) / 1.5 var(--f-body);
+    font: calc(1.25rem * var(--font-scale)) / 1.5 var(--f-body);
   }
 }
 
-.comentarioEncabezado {
+.comentarioFila {
   display: flex;
-  align-items: flex-start;
   gap: 10px;
-  padding: 10px 12px 4px;
+  min-height: 0;
+  padding: 12px 6px 12px 12px;
+}
+
+.comentarioIcono {
+  flex: none;
+  margin-top: 0.3em;
   color: var(--violet);
 }
 
-.comentarioJugadas {
-  min-width: 0;
-  color: var(--ink);
-  font-weight: 700;
-}
-
 .comentarioTexto {
-  min-height: 0;
-  padding: 4px 12px 10px;
+  flex: 1;
+  min-width: 0;
+  max-height: 100%;
+  padding-right: 8px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: var(--muted) var(--panel);
+  scrollbar-color: var(--muted) transparent;
 }
 
 .comentarioTexto > * {
@@ -310,10 +311,4 @@
 
 .comentarioTexto > :last-child {
   margin-bottom: 0;
-}
-
-.sinComentario {
-  margin: 0;
-  padding: 4px 12px 10px;
-  color: var(--muted);
 }

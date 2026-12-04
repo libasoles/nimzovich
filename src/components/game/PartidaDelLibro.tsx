@@ -27,11 +27,11 @@ function copiar(origen: Element): Element {
 }
 
 /**
- * En escritorio ancho, el comentario del libro a la jugada actual aparece en el margen derecho.
+ * En escritorio ancho, el comentario del libro a la jugada actual aparece en el margen derecho; sin comentario,
+ * no aparece nada. No repite la línea de jugadas: son las que ya se ven en el tablero y en la planilla.
  * El texto no se duplica en los datos: se copia de los párrafos del capítulo que marca rehypeNotasDePartida.
  */
 function Comentario({ clave }: { clave: string | undefined }) {
-  const jugadas = useRef<HTMLDivElement>(null);
   const cuerpo = useRef<HTMLDivElement>(null);
   const cuerpoId = useId();
   const [vacio, setVacio] = useState(true);
@@ -46,8 +46,6 @@ function Comentario({ clave }: { clave: string | undefined }) {
   useEffect(() => {
     const elemento = cuerpo.current;
     if (!elemento) return;
-    const linea = clave && document.querySelector(`[data-nota-jugadas="${clave}"] > strong`);
-    jugadas.current?.replaceChildren(...(linea ? [copiar(linea)] : []));
     const parrafos = clave ? Array.from(document.querySelectorAll(`[data-nota="${clave}"]`), copiar) : [];
     elemento.replaceChildren(...parrafos);
     elemento.scrollTop = 0;
@@ -59,14 +57,12 @@ function Comentario({ clave }: { clave: string | undefined }) {
   }, [clave]);
 
   return (
-    <aside className={styles.comentario} aria-label="Comentario del libro" aria-live="polite">
-      <header className={styles.comentarioEncabezado}>
-        <Icon name="comment" size={22} />
-        <div ref={jugadas} className={styles.comentarioJugadas} />
-      </header>
-      {vacio && <p className={styles.sinComentario}>Sin comentarios</p>}
-      <div ref={cuerpo} id={cuerpoId} className={styles.comentarioTexto} onScroll={medir} hidden={vacio} />
-      {desborda && !vacio && (
+    <aside className={styles.comentario} aria-label="Comentario del libro" aria-live="polite" hidden={vacio}>
+      <div className={styles.comentarioFila}>
+        <span className={styles.comentarioIcono}><Icon name="comment" size={22} /></span>
+        <div ref={cuerpo} id={cuerpoId} className={styles.comentarioTexto} onScroll={medir} />
+      </div>
+      {desborda && (
         <button
           type="button"
           className={styles.scrollMore}
