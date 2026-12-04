@@ -310,4 +310,98 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: '4… ♕g8 5. ♗xc7 cxb3', moves: ['a6', 'Qa8', 'b3', 'Rb8', 'Ba3', 'Rxb6', 'Bxd6', 'Qg8', 'Bxc7', 'cxb3', 'Bxb6', 'b2', 'Rxg7+', 'Qxg7', 'Rh1'] },
     ],
   },
+  'movilidad-de-la-pieza-pantalla': {
+    title: 'Diagrama 105',
+    pdfPage: 114,
+    startFen: '8/1k6/1p4p1/p2R3p/P7/4q3/1N4B1/r5BK w - - 0 1',
+    lines: [
+      { title: '1. ♖xa5+', moves: ['Rxa5+'] },
+      { title: '1. ♖xh5+', moves: ['Rxh5+'] },
+      { title: '1. ♖e5+', moves: ['Re5+'] },
+      { title: '1. ♖d3+', moves: ['Rd3+'] },
+      { title: '1. ♖d1+ ♔a7', moves: ['Rd1+', 'Ka7', 'Bxe3'] },
+    ],
+  },
+  'molino-cambio-de-casilla': {
+    title: 'Derecha',
+    pdfPage: 114,
+    startFen: '6k1/5p2/7Q/5B2/8/8/8/K7 w - - 0 1',
+    lines: [
+      { title: '2. ♗e4+', moves: ['Bh7+', 'Kh8', 'Be4+', 'Kg8'] },
+      { title: '2. ♗b1+', moves: ['Bh7+', 'Kh8', 'Bb1+', 'Kg8', 'Bh7+', 'Kh8'] },
+    ],
+  },
+  'molino-carniceria': {
+    title: 'Diagrama 107. Carnicería, sacrificio conciliador y mate',
+    pdfPage: 114,
+    startFen: '4r1k1/5p2/R5BQ/5p2/4p3/3n4/b1n4K/br6 w - - 0 1',
+    lines: [{
+      title: 'Línea del libro',
+      moves: ['Bh7+', 'Kh8', 'Bxf5+', 'Kg8', 'Bh7+', 'Kh8', 'Bxe4+', 'Kg8', 'Bh7+', 'Kh8', 'Bxd3+', 'Kg8', 'Bh7+', 'Kh8', 'Bxc2+', 'Kg8', 'Bh7+', 'Kh8', 'Bxb1+', 'Kg8', 'Rg6+', 'fxg6', 'Bxa2+'],
+    }],
+  },
+  'molino-desviar-el-alfil': {
+    title: 'Diagrama 108. Juegan blancas y ganan',
+    pdfPage: 115,
+    startFen: 'q5k1/5p2/7Q/r2b1B2/8/8/r2R3K/8 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Bh7+', 'Kh8', 'Bc2+', 'Kg8', 'Rg2+', 'Bxg2', 'Bh7+', 'Kh8', 'Bg6+', 'Kg8', 'Qh7+', 'Kf8', 'Qxf7#'] }],
+  },
+  'torre-lasker': {
+    title: 'Diagrama 109. Torre – Lasker, Moscú 1925',
+    pdfPage: 115,
+    startFen: 'r3rnk1/pb3ppp/3pp3/q5BQ/3P4/N2R4/PP3PPP/4R1K1 w - - 0 21',
+    lines: [
+      { title: 'Línea del libro', moves: ['b4', 'Qf5', 'Rg3', 'h6', 'Nc4', 'Qd5', 'Ne3', 'Qb5', 'Bf6', 'Qxh5', 'Rxg7+', 'Kh8', 'Rxf7+', 'Kg8', 'Rg7+', 'Kh8', 'Rxb7+', 'Kg8', 'Rg7+', 'Kh8', 'Rg5+', 'Kh7', 'Rxh5', 'Kg6', 'Rh3', 'Kxf6', 'Rxh6+'] },
+      { title: '21… ♕xb4', moves: ['b4', 'Qxb4', 'Rb1'] },
+    ],
+  },
+  'doble-descubierto': {
+    title: 'Diagrama 110. Doble descubierto',
+    pdfPage: 116,
+    startFen: '5rk1/5p2/6pQ/8/7B/5q2/8/6KR w - - 0 1',
+    lines: [
+      { title: '1. ♕h8+!', moves: ['Qh8+', 'Kxh8', 'Bf6+', 'Kg8', 'Rh8#'] },
+      { title: '2… ♕xh1', moves: ['Qh7+', 'Kxh7', 'Bf6+', 'Qxh1+'] },
+      { title: '2… ♕h5', moves: ['Qh7+', 'Kxh7', 'Bf6+', 'Qh5'] },
+    ],
+  },
+  'doble-descubierto-mate-en-tres': {
+    title: 'Las blancas dan mate en tres',
+    pdfPage: 116,
+    startFen: '4rrk1/5p1p/5Qp1/4N3/8/8/1B6/K7 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Qh8+', 'Kxh8', 'Nxf7+', 'Kg8', 'Nh6#'] }],
+  },
+  'bardeleben-nisnievich': {
+    title: 'Diagrama 111. von Bardeleben – Nisnievich. Juegan negras y ganan',
+    pdfPage: 116,
+    startFen: '7k/2R3p1/7p/2q4n/4B3/P6P/1P3rP1/1Q4K1 b - - 0 1',
+    lines: [
+      { title: '1… ♖f1+!', moves: ['Rf1+', 'Kxf1', 'Ng3+', 'Ke1', 'Qe3+', 'Kd1', 'Qe2+', 'Kc1', 'Qe1+', 'Kc2', 'Qxe4+', 'Kc1', 'Ne2+'] },
+      { title: '1… ♕xc7', moves: ['Qxc7'] },
+      {
+        title: '♖b8+?',
+        startFen: '7k/1R4p1/7p/2q4n/4B3/P6P/1P3rP1/1Q4K1 w - - 0 1',
+        moves: ['Rb8+', 'Rf8+'],
+      },
+    ],
+  },
+  'reti-tartakower': {
+    title: 'Réti – Tartakower',
+    pdfPage: 116,
+    lines: [
+      { title: 'Línea del libro', moves: ['e4', 'c6', 'd4', 'd5', 'Nc3', 'dxe4', 'Nxe4', 'Nf6', 'Qd3', 'e5', 'dxe5', 'Qa5+', 'Bd2', 'Qxe5', 'O-O-O', 'Nxe4', 'Qd8+', 'Kxd8', 'Bg5+', 'Kc7', 'Bd8#'] },
+      { title: '5… ♘xe4', moves: ['e4', 'c6', 'd4', 'd5', 'Nc3', 'dxe4', 'Nxe4', 'Nf6', 'Qd3', 'Nxe4', 'Qxe4', 'Nd7'] },
+      { title: '8… ♗e7', moves: ['e4', 'c6', 'd4', 'd5', 'Nc3', 'dxe4', 'Nxe4', 'Nf6', 'Qd3', 'e5', 'dxe5', 'Qa5+', 'Bd2', 'Qxe5', 'O-O-O', 'Be7'] },
+    ],
+  },
+  'nimzovich-ryckhoff': {
+    title: 'Nimzovich – Ryckhoff',
+    pdfPage: 117,
+    lines: [
+      { title: 'Línea del libro', moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'Nf6', 'O-O', 'd6', 'd4', 'Nxe4', 'd5', 'a6', 'Bd3', 'Nf6', 'dxc6', 'e4', 'Re1', 'd5', 'Be2', 'exf3', 'cxb7', 'Bxb7', 'Bb5#'] },
+      { title: '10… exd3', moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'Nf6', 'O-O', 'd6', 'd4', 'Nxe4', 'd5', 'a6', 'Bd3', 'Ne7', 'Bxe4', 'f5', 'Bd3', 'e4', 'Re1', 'exd3', 'Qxd3'] },
+      { title: '10… exf3', moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'Nf6', 'O-O', 'd6', 'd4', 'Nxe4', 'd5', 'a6', 'Bd3', 'Ne7', 'Bxe4', 'f5', 'Bd3', 'e4', 'Re1', 'exf3', 'Qxf3'] },
+      { title: '11… fxe2', moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'Nf6', 'O-O', 'd6', 'd4', 'Nxe4', 'd5', 'a6', 'Bd3', 'Nf6', 'dxc6', 'e4', 'Re1', 'd5', 'Be2', 'exf3', 'cxb7', 'fxe2', 'bxa8=Q'] },
+    ],
+  },
 };

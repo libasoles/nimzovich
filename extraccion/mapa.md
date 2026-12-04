@@ -37,3 +37,8 @@ Edición de La Casa del Ajedrez, traducción de Antonio Gude. Las páginas del P
 
 - [La séptima y octava filas](01-los-elementos/03-la-septima-y-octava-filas.md) · PDF 34–42, impresas 32–40. La página 42 es el esquema final; las partidas ilustrativas empiezan en PDF 43.
 - [Cotejo del capítulo 3](cotejo-capitulo-3.md).
+
+## Capítulo 8
+
+- [El jaque descubierto](01-los-elementos/08-el-jaque-descubierto.md) · PDF 113–117, impresas 111–115.
+- [Cotejo del capítulo 8](cotejo-capitulo-8.md).
