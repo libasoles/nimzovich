@@ -6,7 +6,8 @@
 .caption {
   margin: 0.75rem auto 0;
   max-width: 34rem;
-  font: calc(1.0625rem * var(--font-scale)) / 1.4 var(--f-widget);
+  /* Casi del tamaño de la prosa: Garamond tiene ojo chico y a 1.06rem el pie quedaba diminuto. */
+  font: calc(clamp(1.1875rem, 2vw, 1.25rem) * var(--font-scale)) / 1.4 var(--f-widget);
   color: var(--muted);
   text-align: center;
   text-wrap: balance;
