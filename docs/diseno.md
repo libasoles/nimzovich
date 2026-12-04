@@ -36,7 +36,7 @@ Todo lo visual de los tableros está en `src/components/board/boardTheme.css`.
 ## Tipografía
 
 - **Archivo** (`--f-display`) para títulos, botones, controles y pies de diagrama. Se usa el eje de ancho (`font-stretch` 108–125%) en los títulos grandes.
-- **Newsreader** (`--f-body`) para el texto del libro.
+- **Newsreader** (`--f-body`) para el texto del libro, con interlineado 1,68; en pantallas de hasta 45rem baja a 1,5 para que los renglones no queden separados.
 - **La portada** repite la tapa: «mi sistema» en minúscula blanca y «NIMZOVICH» en mayúsculas anchas, en violeta. Fuera del nombre del autor no hay rótulos en mayúsculas.
 
 ## Capítulos
