@@ -1344,4 +1344,566 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       },
     ],
   },
+
+  // Capítulo 9. La cadena de peones
+  'cadena-ruptura': {
+    title: '3… c5',
+    pdfPage: 122,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    diagramPly: 5,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'dxc5', 'Bxc5', 'Nc3', 'f6', 'exf6', 'Nxf6', 'Nf3', 'Nc6', 'Bd3', 'e5',
+      ] },
+      { title: '6. ♘f3', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'dxc5', 'Bxc5', 'Nc3', 'f6', 'Nf3',
+      ] },
+    ],
+  },
+  'cadena-cambio-de-bloqueador': {
+    title: 'La maniobra de cambio',
+    pdfPage: 123,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    diagramPly: 5,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Nc3', 'cxd4', 'Qxd4', 'Nc6', 'Bb5', 'Bd7', 'Bxc6', 'bxc6',
+      ] },
+      { title: '4. c3', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Be3', 'cxd4', 'Bxd4', 'Nxd4', 'Qxd4', 'Ne7', 'Nf3', 'Nc6',
+        'Qf4', 'f6', 'Bb5', 'a6', 'Bxc6+', 'bxc6', 'O-O', 'fxe5', 'Nxe5',
+      ] },
+      { title: '4. c3 ♘c6', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Be3', 'Qb6',
+      ] },
+    ],
+  },
+  'cadena-117': {
+    title: 'Diagrama 117. La cuestión esencial para las blancas es el control de las casillas "d4" y "e5". ¿Qué jugada es mejor: ♘d2 o ♕c2?',
+    pdfPage: 124,
+    startFen: 'r3k2r/pp1bb1pp/1q2pn2/3pB3/1P6/2PB4/P4PPP/RN1Q1RK1 w kq - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'Nd2', 'O-O', 'Nf3',
+      ] },
+      { title: '1. ♕c2', moves: [
+        'Qc2', 'O-O', 'Bxf6', 'Rxf6', 'Bxh7+', 'Kh8', 'Bg6', 'e5',
+      ] },
+      { title: '1. ♕c2 O-O', moves: [
+        'Qc2', 'O-O', 'Bxf6', 'Rxf6', 'Bxh7+', 'Kh8', 'Bd3', 'e5',
+      ] },
+    ],
+  },
+  'cadena-118': {
+    title: 'Diagrama 118. ¿Qué es más conveniente para mantener el bloqueo de los peones "e6" y "d5", 15. ♗d4 ♕c7 16. ♕e2, o 15. ♕e2 directamente?',
+    pdfPage: 124,
+    startFen: 'r4rk1/pp1b2pp/1q1bpn2/3pB3/1P6/2PB1N2/P4PPP/R2Q1RK1 w - - 0 15',
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'Qe2', 'Rac8', 'Bd4', 'Qc7', 'Ne5',
+      ] },
+      { title: '15… ♗xe5', moves: [
+        'Qe2', 'Bxe5', 'Nxe5', 'Rac8', 'c4',
+      ] },
+      { title: '15. ♗d4', moves: [
+        'Bd4', 'Qc7', 'Qe2', 'Ng4', 'h3', 'e5',
+      ] },
+    ],
+  },
+  'cadena-salve': {
+    title: 'Diagrama 119',
+    pdfPage: 125,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    diagramPly: 11,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'Bd7', 'dxc5', 'Bxc5', 'O-O', 'f6',
+        'b4', 'Be7', 'Bf4', 'fxe5', 'Nxe5', 'Nxe5', 'Bxe5', 'Nf6', 'Nd2', 'O-O', 'Nf3', 'Bd6', 'Qe2', 'Rac8', 'Bd4', 'Qc7',
+        'Ne5', 'Be8', 'Rae1', 'Bxe5', 'Bxe5', 'Qc6', 'Bd4', 'Bd7', 'Qc2', 'Rf7', 'Re3', 'b6', 'Rg3', 'Kh8', 'Bxh7', 'e5',
+        'Bg6', 'Re7', 'Re1', 'Qd6', 'Be3', 'd4', 'Bg5', 'Rxc3', 'Rxc3', 'dxc3', 'Qxc3', 'Kg8', 'a3', 'Kf8', 'Bh4', 'Be8',
+        'Bf5', 'Qd4', 'Qxd4', 'exd4', 'Rxe7', 'Kxe7', 'Bd3', 'Kd6', 'Bxf6', 'gxf6', 'h4',
+      ] },
+      { title: '6… cxd4', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4',
+      ] },
+      { title: '9. ♕e2', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'Bd7', 'dxc5', 'Bxc5', 'O-O', 'f6',
+        'Qe2', 'fxe5', 'Nxe5', 'Nxe5', 'Qxe5', 'Nf6',
+      ] },
+      { title: '12… ♗f6', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'Bd7', 'dxc5', 'Bxc5', 'O-O', 'f6',
+        'b4', 'Be7', 'Bf4', 'fxe5', 'Nxe5', 'Nxe5', 'Bxe5', 'Bf6', 'Qh5+', 'g6', 'Bxg6+', 'hxg6', 'Qxg6+', 'Ke7', 'Bxf6+', 'Nxf6',
+        'Qg7+',
+      ] },
+      { title: '14… ♗b5', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'Bd7', 'dxc5', 'Bxc5', 'O-O', 'f6',
+        'b4', 'Be7', 'Bf4', 'fxe5', 'Nxe5', 'Nxe5', 'Bxe5', 'Nf6', 'Nd2', 'O-O', 'Nf3', 'Bb5', 'Bd4', 'Qa6', 'Bxb5', 'Qxb5',
+        'Ng5',
+      ] },
+      { title: '13. ♕c2', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'Bd7', 'dxc5', 'Bxc5', 'O-O', 'f6',
+        'b4', 'Be7', 'Bf4', 'fxe5', 'Nxe5', 'Nxe5', 'Bxe5', 'Nf6', 'Qc2', 'O-O',
+      ] },
+      { title: '15… ♗xe5', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'Bd7', 'dxc5', 'Bxc5', 'O-O', 'f6',
+        'b4', 'Be7', 'Bf4', 'fxe5', 'Nxe5', 'Nxe5', 'Bxe5', 'Nf6', 'Nd2', 'O-O', 'Nf3', 'Bd6', 'Qe2', 'Bxe5', 'Nxe5', 'Rac8',
+        'c4',
+      ] },
+      { title: '24… ♘xh7', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'Bd7', 'dxc5', 'Bxc5', 'O-O', 'f6',
+        'b4', 'Be7', 'Bf4', 'fxe5', 'Nxe5', 'Nxe5', 'Bxe5', 'Nf6', 'Nd2', 'O-O', 'Nf3', 'Bd6', 'Qe2', 'Rac8', 'Bd4', 'Qc7',
+        'Ne5', 'Be8', 'Rae1', 'Bxe5', 'Bxe5', 'Qc6', 'Bd4', 'Bd7', 'Qc2', 'Rf7', 'Re3', 'b6', 'Rg3', 'Kh8', 'Bxh7', 'Nxh7',
+        'Qg6',
+      ] },
+    ],
+  },
+  'cadena-120': {
+    title: 'Diagrama 120. La base blanca ("d4") está sometida a presión. Asedio típico de la base desprotegida',
+    pdfPage: 127,
+    startFen: 'r3kb1r/pp1b1ppp/1qn1p3/3pPn2/3P4/1P3N2/PB2BPPP/RN1QK2R b KQkq - 0 10',
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'Bb4+', 'Kf1', 'Be7',
+      ] },
+      { title: '11. ♘c3', moves: [
+        'Bb4+', 'Nc3',
+      ] },
+      { title: '11. ♘bd2', moves: [
+        'Bb4+', 'Nbd2',
+      ] },
+      { title: '11… h5', moves: [
+        'Bb4+', 'Kf1', 'h5',
+      ] },
+      { title: '12. g4', moves: [
+        'Bb4+', 'Kf1', 'Be7', 'g4', 'Nh4',
+      ] },
+    ],
+  },
+  'cadena-base-d6': {
+    title: 'La base de la cadena negra es el peón "d6"',
+    pdfPage: 128,
+    startFen: '1k3r2/ppp3pp/3p1p1n/2PPpP2/1P2P3/7P/PN1K2P1/2R5 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'cxd6', 'cxd6', 'Rc6', 'Nf7', 'Nc4', 'Rd8', 'a4',
+      ] },
+      { title: '3… ♖c8', moves: [
+        'cxd6', 'cxd6', 'Rc6', 'Nf7', 'Nc4', 'Rc8', 'b5', 'Rxc6', 'dxc6',
+      ] },
+    ],
+  },
+  'cadena-120a': {
+    title: 'Diagrama 120a. Juegan negras. ¿Deben mantener la presión sobre "d4"? ¿O deben tratar de explotar la situación expuesta del rey blanco en "f1"?',
+    pdfPage: 128,
+    startFen: 'r3k2r/pp1b1ppp/1qn1p3/3pPn2/1b1P4/1P3N2/PB2BPPP/RN1Q1K1R b kq - 0 11',
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'O-O', 'g4', 'Nh6', 'Rg1', 'f6', 'exf6', 'Rxf6', 'g5', 'Rxf3', 'Bxf3', 'Nf5', 'Rg4', 'Be8', 'Qe2', 'Ncxd4', 'Rxd4',
+        'Nxd4', 'Qe5', 'Bb5+', 'Kg2', 'Nf5', 'Bxd5', 'exd5', 'Qxf5', 'Rf8', 'Qxd5+', 'Rf7', 'Qd4', 'Bc5',
+      ] },
+      { title: '12. ♗d3', moves: [
+        'O-O', 'Bd3', 'f6', 'Bxf5', 'exf5',
+      ] },
+      { title: '16. gxh6', moves: [
+        'O-O', 'g4', 'Nh6', 'Rg1', 'f6', 'exf6', 'Rxf6', 'g5', 'Rxf3', 'gxh6', 'Rf7',
+      ] },
+      { title: '17… ♖f8', moves: [
+        'O-O', 'g4', 'Nh6', 'Rg1', 'f6', 'exf6', 'Rxf6', 'g5', 'Rxf3', 'Bxf3', 'Nf5', 'Rg4', 'Rf8',
+      ] },
+      { title: '22. ♘c3', moves: [
+        'O-O', 'g4', 'Nh6', 'Rg1', 'f6', 'exf6', 'Rxf6', 'g5', 'Rxf3', 'Bxf3', 'Nf5', 'Rg4', 'Be8', 'Qe2', 'Ncxd4', 'Rxd4',
+        'Nxd4', 'Qe5', 'Bb5+', 'Kg2', 'Nf5', 'Nc3', 'Bxc3', 'Bxc3', 'd4',
+      ] },
+      { title: '11… ♗e7', moves: [
+        'Be7', 'g3',
+      ] },
+    ],
+  },
+  'cadena-121': {
+    title: 'Diagrama 121. Posición resultante del desplazamiento ♔f1. A pesar de su ventaja material, las blancas no están bien',
+    pdfPage: 129,
+    startFen: 'r5k1/pp1b2pp/1qn1p3/3p1nP1/1b1P2R1/1P3B2/PB3P1P/RN1Q1K2 b - - 0 17',
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'Be8', 'Qe2', 'Ncxd4', 'Rxd4', 'Nxd4', 'Qe5', 'Bb5+', 'Kg2', 'Nf5', 'Bxd5', 'exd5', 'Qxf5', 'Rf8', 'Qxd5+', 'Rf7', 'Qd4',
+        'Bc5',
+      ] },
+      { title: '17… ♖f8', moves: [
+        'Rf8',
+      ] },
+      { title: '22. ♘c3', moves: [
+        'Be8', 'Qe2', 'Ncxd4', 'Rxd4', 'Nxd4', 'Qe5', 'Bb5+', 'Kg2', 'Nf5', 'Nc3', 'Bxc3', 'Bxc3', 'd4',
+      ] },
+    ],
+  },
+  'cadena-122': {
+    title: 'Diagrama 122',
+    pdfPage: 130,
+    startFen: 'r4rk1/pppbn1pp/3p4/3Ppp2/2P1P3/2NB1P2/PP4PP/2R2RK1 b - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'f4',
+      ] },
+      { title: '1… fxe4', moves: [
+        'fxe4', 'fxe4',
+      ] },
+      { title: '1… fxe4 ♘xe4', moves: [
+        'fxe4', 'Nxe4',
+      ] },
+      { title: '1… fxe4 ♗xe4', moves: [
+        'fxe4', 'Bxe4',
+      ] },
+    ],
+  },
+  'cadena-transferencia-c3': {
+    title: '10… c4',
+    pdfPage: 131,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    diagramPly: 19,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'Nc6', 'd4', 'd5', 'e5', 'Bf5', 'f4', 'e6', 'Nf3', 'Nb4', 'Bb5+', 'c6', 'Ba4', 'b5', 'a3', 'Na6',
+        'Bb3', 'c5', 'c3', 'c4', 'Bc2', 'Bxc2', 'Qxc2', 'Ne7',
+      ] },
+    ],
+  },
+  'cadena-paulsen-variantes': {
+    title: 'Paulsen – Tarrasch',
+    pdfPage: 133,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    lines: [
+      { title: '15. ♘c3', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+        'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'Be7', 'g3', 'a5', 'a4', 'Rc8', 'Bb5', 'Nb4', 'Nc3', 'Bxb5+', 'Nxb5', 'Nc2',
+        'Rc1', 'Nce3+', 'fxe3', 'Nxe3+', 'Ke2', 'Nxd1', 'Rxc8+', 'Kd7', 'Rxh8', 'Nxb2', 'Rc1',
+      ] },
+      { title: '18. ♕d3', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+        'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'Be7', 'g3', 'a5', 'a4', 'Rc8', 'Bb5', 'Nb4', 'Bxd7+', 'Kxd7', 'Nc3', 'Nc6',
+        'Nb5', 'Na7', 'Qd3', 'Nxb5', 'axb5',
+      ] },
+      { title: '11… O-O', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+        'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'O-O', 'g4', 'Nh6', 'Rg1', 'f6', 'exf6', 'Rxf6', 'g5', 'Rxf3', 'Bxf3', 'Nf5',
+        'Rg4', 'Be8',
+      ] },
+    ],
+  },
+  'cadena-paulsen': {
+    title: 'Paulsen – Tarrasch',
+    pdfPage: 133,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    diagramPly: 51,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+        'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'Be7', 'g3', 'a5', 'a4', 'Rc8', 'Bb5', 'Nb4', 'Bxd7+', 'Kxd7', 'Nc3', 'Nc6',
+        'Nb5', 'Na7', 'Nxa7', 'Qxa7', 'Qd3', 'Qa6', 'Qxa6', 'bxa6', 'Kg2', 'Rc2', 'Bc1', 'Rb8', 'Rb1', 'Rc3', 'Bd2', 'Rcxb3',
+        'Rxb3', 'Rxb3', 'Bxa5', 'Rb2', 'Bd2', 'Bb4', 'Bf4', 'h6', 'g4', 'Ne7', 'Ra1', 'Nc6', 'Bc1', 'Rc2', 'Ba3', 'Rc4',
+        'Bb2', 'Bc3', 'Bxc3', 'Rxc3', 'Rb1', 'Kc7', 'g5', 'Rc4', 'gxh6', 'gxh6', 'a5', 'Ra4', 'Kg3', 'Rxa5', 'Kg4', 'Ra3',
+        'Rd1', 'Rb3', 'h4', 'Ne7', 'Ne1', 'Nf5', 'Nd3', 'a5', 'Nc5', 'Rc3', 'Rb1', 'Nxd4', 'Na6+', 'Kd8', 'Rb8+', 'Rc8',
+        'Rb7', 'Ke8', 'Nc7+', 'Kf8', 'Nb5', 'Nxb5', 'Rxb5', 'Ra8',
+      ] },
+      { title: '26… ♖a3', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+        'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'Be7', 'g3', 'a5', 'a4', 'Rc8', 'Bb5', 'Nb4', 'Bxd7+', 'Kxd7', 'Nc3', 'Nc6',
+        'Nb5', 'Na7', 'Nxa7', 'Qxa7', 'Qd3', 'Qa6', 'Qxa6', 'bxa6', 'Kg2', 'Rc2', 'Bc1', 'Rb8', 'Rb1', 'Rc3', 'Bd2', 'Rcxb3',
+        'Rxb3', 'Rxb3', 'Bxa5', 'Ra3', 'Rc1',
+      ] },
+      { title: '27. ♖c1', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+        'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'Be7', 'g3', 'a5', 'a4', 'Rc8', 'Bb5', 'Nb4', 'Bxd7+', 'Kxd7', 'Nc3', 'Nc6',
+        'Nb5', 'Na7', 'Nxa7', 'Qxa7', 'Qd3', 'Qa6', 'Qxa6', 'bxa6', 'Kg2', 'Rc2', 'Bc1', 'Rb8', 'Rb1', 'Rc3', 'Bd2', 'Rcxb3',
+        'Rxb3', 'Rxb3', 'Bxa5', 'Rb2', 'Rc1', 'Ne3+',
+      ] },
+      { title: '32… ♗xa3', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+        'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'Be7', 'g3', 'a5', 'a4', 'Rc8', 'Bb5', 'Nb4', 'Bxd7+', 'Kxd7', 'Nc3', 'Nc6',
+        'Nb5', 'Na7', 'Nxa7', 'Qxa7', 'Qd3', 'Qa6', 'Qxa6', 'bxa6', 'Kg2', 'Rc2', 'Bc1', 'Rb8', 'Rb1', 'Rc3', 'Bd2', 'Rcxb3',
+        'Rxb3', 'Rxb3', 'Bxa5', 'Rb2', 'Bd2', 'Bb4', 'Bf4', 'h6', 'g4', 'Ne7', 'Ra1', 'Nc6', 'Bc1', 'Rc2', 'Ba3', 'Bxa3',
+      ] },
+    ],
+  },
+  'cadena-nimzovich-tarrasch-variantes': {
+    title: 'Nimzovich – Tarrasch',
+    pdfPage: 134,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    lines: [
+      { title: '15… ♗xb5+', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+        'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'Be7', 'g3', 'a5', 'a4', 'Rc8', 'Bb5', 'Nb4', 'Nc3', 'Bxb5+', 'Nxb5', 'Nc2',
+      ] },
+    ],
+  },
+  'cadena-nimzovich-tarrasch': {
+    title: 'Nimzovich – Tarrasch',
+    pdfPage: 134,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    diagramPly: 56,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+        'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'Be7', 'g3', 'a5', 'a4', 'Rc8', 'Bb5', 'Nb4', 'Nc3', 'Na6', 'Kg2', 'Nc7',
+        'Be2', 'Bb4', 'Na2', 'Na6', 'Bd3', 'Ne7', 'Rc1', 'Nc6', 'Nxb4', 'Naxb4', 'Bb1', 'h6', 'g4', 'Ne7', 'Rxc8+', 'Bxc8',
+        'Ne1', 'Rf8', 'Nd3', 'f6', 'Nxb4', 'Qxb4', 'exf6', 'Rxf6', 'Bc1', 'Nc6', 'g5', 'hxg5', 'Bxg5', 'Rf8', 'Be3', 'Qe7',
+        'Qg4', 'Qf6', 'Rg1', 'Rh8', 'Kh1', 'Rh4', 'Qg3', 'Rxd4', 'Bxd4', 'Nxd4', 'Qxg7', 'Qf3+', 'Qg2', 'Qxg2+', 'Rxg2', 'Nxb3',
+        'h4',
+      ] },
+    ],
+  },
+  'cadena-becker-variantes': {
+    title: 'Becker – Nimzovich',
+    pdfPage: 135,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    lines: [
+      { title: '7. ♘d2', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'Nd2', 'Ne7', 'Qg4', 'Nf5',
+        'Bd3', 'Rg8', 'Qh3', 'h6',
+      ] },
+      { title: '11. ♕xg7', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Qxg7', 'Rg8',
+      ] },
+    ],
+  },
+  'cadena-becker': {
+    title: 'Becker – Nimzovich',
+    pdfPage: 135,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    diagramPly: 25,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'Nxc4', 'Nxc4', 'Bxc4', 'hxg4', 'Qg2', 'Nf5', 'Bd3', 'Bxa4', 'Bxf5', 'exf5', 'Qxd5', 'Bc6',
+        'Qd6+', 'Kc8', 'd5', 'Rh6', 'e6', 'Bxd5', 'Qxd5', 'Qxe6+', 'Qxe6+', 'Rxe6+', 'Kd2', 'Kb7', 'Rae1', 'Rh8', 'Rxe6', 'fxe6',
+        'Re1', 'Rxh2+', 'Kd3', 'g3', 'Rg1', 'Rh3', 'Kd4', 'Kc6', 'Rg2', 'a5', 'c4', 'Rh2', 'Rxg3', 'Rxc2', 'Rxg7', 'Re2',
+        'Bc1', 'Re4+', 'Kd3', 'b5', 'cxb5+', 'Kxb5', 'Be3', 'Kc6', 'Rf7', 'a4', 'Rf8', 'a3', 'Ra8', 'e5', 'Ra6+', 'Kb5',
+        'Rb6+', 'Ka5', 'Rf6', 'a2', 'Bd2+', 'Kb5', 'Bc3', 'Rd4+', 'Ke2', 'Rxf4', 'Rf8', 'Kc4', 'Ba1', 'Re4+', 'Kd2', 'f4',
+        'Rc8+', 'Kd5', 'Rd8+', 'Ke6', 'Re8+', 'Kf5', 'Rg8', 'f3',
+      ] },
+      { title: '12… ♘c6', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'Nc6', 'Bg5', 'f6',
+      ] },
+      { title: '12… ♘c6 a5', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'Nc6', 'a5', 'Nxa5', 'Bg5', 'f6', 'exf6', 'gxf6', 'Bh4', 'Nxh4',
+        'Qg7',
+      ] },
+      { title: '12… ♘c6 a5 ♘xa5', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'Nc6', 'a5', 'Nxa5', 'Bg5', 'f6', 'exf6', 'gxf6', 'Bh4', 'Qe7',
+      ] },
+      { title: '18… ♗c6', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'Bc6', 'f5', 'f6',
+      ] },
+      { title: '19. gxh5', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'gxh5', 'Nf5',
+      ] },
+      { title: '19. h3', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'h3', 'hxg4', 'hxg4', 'Rxh1+', 'Qxh1',
+      ] },
+      { title: '20… dxc4', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'Nxc4', 'Nxc4', 'Bxc4', 'dxc4', 'Bd6+',
+      ] },
+      { title: '24. c4', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'Nxc4', 'Nxc4', 'Bxc4', 'hxg4', 'Qg2', 'Nf5', 'Bd3', 'Bxa4', 'Bxf5', 'exf5', 'c4', 'Qc6',
+        'Qxd5', 'Qxd5', 'cxd5', 'Bb5',
+      ] },
+      { title: '24. c4 ♕c6', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'Nxc4', 'Nxc4', 'Bxc4', 'hxg4', 'Qg2', 'Nf5', 'Bd3', 'Bxa4', 'Bxf5', 'exf5', 'c4', 'Qc6',
+        'cxd5', 'Qc3+',
+      ] },
+      { title: '25… ♔b7', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'Nxc4', 'Nxc4', 'Bxc4', 'hxg4', 'Qg2', 'Nf5', 'Bd3', 'Bxa4', 'Bxf5', 'exf5', 'Qxd5', 'Bc6',
+        'Qd6+', 'Kb7', 'd5', 'Bb5',
+      ] },
+      { title: '27… ♖xe6+', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'Nxc4', 'Nxc4', 'Bxc4', 'hxg4', 'Qg2', 'Nf5', 'Bd3', 'Bxa4', 'Bxf5', 'exf5', 'Qxd5', 'Bc6',
+        'Qd6+', 'Kc8', 'd5', 'Rh6', 'e6', 'Rxe6+', 'dxe6', 'Bxh1', 'O-O-O', 'Bf3', 'exf7', 'Qxf7', 'Qd8+', 'Kb7', 'Rd7+', 'Ka6',
+      ] },
+      { title: '27… ♖xe6+ dxe6', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'Nxc4', 'Nxc4', 'Bxc4', 'hxg4', 'Qg2', 'Nf5', 'Bd3', 'Bxa4', 'Bxf5', 'exf5', 'Qxd5', 'Bc6',
+        'Qd6+', 'Kc8', 'd5', 'Rh6', 'e6', 'Rxe6+', 'dxe6', 'Bxh1', 'O-O-O', 'Be4', 'e7',
+      ] },
+      { title: '35. ♖xe6', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'Nxc4', 'Nxc4', 'Bxc4', 'hxg4', 'Qg2', 'Nf5', 'Bd3', 'Bxa4', 'Bxf5', 'exf5', 'Qxd5', 'Bc6',
+        'Qd6+', 'Kc8', 'd5', 'Rh6', 'e6', 'Bxd5', 'Qxd5', 'Qxe6+', 'Qxe6+', 'Rxe6+', 'Kd2', 'Kb7', 'Rae1', 'Rh8', 'Rxe6', 'fxe6',
+        'Re1', 'Rxh2+', 'Kd3', 'g3', 'Rxe6', 'g5', 'fxg5', 'g2',
+      ] },
+      { title: '35… g2', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'Nxc4', 'Nxc4', 'Bxc4', 'hxg4', 'Qg2', 'Nf5', 'Bd3', 'Bxa4', 'Bxf5', 'exf5', 'Qxd5', 'Bc6',
+        'Qd6+', 'Kc8', 'd5', 'Rh6', 'e6', 'Bxd5', 'Qxd5', 'Qxe6+', 'Qxe6+', 'Rxe6+', 'Kd2', 'Kb7', 'Rae1', 'Rh8', 'Rxe6', 'fxe6',
+        'Re1', 'Rxh2+', 'Kd3', 'g3', 'Rg1', 'g2',
+      ] },
+      { title: '53. ♔c2', moves: [
+        'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nc6', 'Nf3', 'Bb4', 'e5', 'Bxc3+', 'bxc3', 'Na5', 'a4', 'Ne7', 'Bd3', 'b6',
+        'Nd2', 'c5', 'Qg4', 'c4', 'Be2', 'Nf5', 'Nf3', 'h6', 'Qh3', 'Kd7', 'g4', 'Ne7', 'Nd2', 'Qe8', 'f4', 'Kc7',
+        'Ba3', 'Bd7', 'Qf3', 'h5', 'Nxc4', 'Nxc4', 'Bxc4', 'hxg4', 'Qg2', 'Nf5', 'Bd3', 'Bxa4', 'Bxf5', 'exf5', 'Qxd5', 'Bc6',
+        'Qd6+', 'Kc8', 'd5', 'Rh6', 'e6', 'Bxd5', 'Qxd5', 'Qxe6+', 'Qxe6+', 'Rxe6+', 'Kd2', 'Kb7', 'Rae1', 'Rh8', 'Rxe6', 'fxe6',
+        'Re1', 'Rxh2+', 'Kd3', 'g3', 'Rg1', 'Rh3', 'Kd4', 'Kc6', 'Rg2', 'a5', 'c4', 'Rh2', 'Rxg3', 'Rxc2', 'Rxg7', 'Re2',
+        'Bc1', 'Re4+', 'Kd3', 'b5', 'cxb5+', 'Kxb5', 'Be3', 'Kc6', 'Rf7', 'a4', 'Rf8', 'a3', 'Ra8', 'e5', 'Ra6+', 'Kb5',
+        'Rb6+', 'Ka5', 'Rf6', 'a2', 'Bd2+', 'Kb5', 'Bc3', 'Rd4+', 'Kc2', 'Rc4', 'Kb2', 'Rxc3', 'Rxf5',
+      ] },
+    ],
+  },
+  'cadena-opocensky': {
+    title: 'Opocensky – Nimzovich',
+    pdfPage: 137,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    diagramPly: 22,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'b6', 'e4', 'Bb7', 'Bd3', 'Nc6', 'Nf3', 'Be7', 'a3', 'd6',
+        'O-O', 'e5', 'd5', 'Nb8', 'b4', 'Nbd7', 'Bb2', 'O-O', 'Ne2', 'Nh5', 'Qd2', 'g6', 'g4', 'Ng7', 'Ng3', 'c6',
+        'Qh6', 'Rc8', 'Rac1', 'a6', 'Rfd1', 'Rc7', 'h4', 'cxd5', 'cxd5', 'Rxc1', 'Rxc1', 'Nf6', 'Nh2', 'Kh8', 'Qe3', 'Nd7',
+        'Nf3', 'Nf6', 'Nh2', 'Ng8', 'g5', 'f6', 'Nf3', 'fxg5', 'hxg5', 'Bc8', 'Rc6', 'Bd7', 'Bxa6', 'Bxc6', 'dxc6', 'Qc7',
+        'b5', 'h6', 'gxh6', 'Ne6', 'a4', 'Bd8', 'Ba3', 'Qf7', 'Nxe5', 'dxe5', 'Bxf8', 'Qxf8', 'a5', 'Nxh6', 'axb6', 'Ng4',
+        'c7', 'Nxe3', 'c8=Q', 'Qf3', 'fxe3', 'Qxg3+',
+      ] },
+      { title: '12. h3', moves: [
+        'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'b6', 'e4', 'Bb7', 'Bd3', 'Nc6', 'Nf3', 'Be7', 'a3', 'd6',
+        'O-O', 'e5', 'd5', 'Nb8', 'b4', 'Nbd7', 'h3', 'h6', 'Be3', 'g5', 'Nh2',
+      ] },
+      { title: '24. f4', moves: [
+        'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'b6', 'e4', 'Bb7', 'Bd3', 'Nc6', 'Nf3', 'Be7', 'a3', 'd6',
+        'O-O', 'e5', 'd5', 'Nb8', 'b4', 'Nbd7', 'Bb2', 'O-O', 'Ne2', 'Nh5', 'Qd2', 'g6', 'g4', 'Ng7', 'Ng3', 'c6',
+        'Qh6', 'Rc8', 'Rac1', 'a6', 'Rfd1', 'Rc7', 'h4', 'cxd5', 'cxd5', 'Rxc1', 'Rxc1', 'Nf6', 'Nh2', 'Kh8', 'f4', 'Ng8',
+      ] },
+      { title: '14. g4', moves: [
+        'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'b6', 'e4', 'Bb7', 'Bd3', 'Nc6', 'Nf3', 'Be7', 'a3', 'd6',
+        'O-O', 'e5', 'd5', 'Nb8', 'b4', 'Nbd7', 'Bb2', 'O-O', 'Ne2', 'Nh5', 'g4', 'Nhf6',
+      ] },
+      { title: '18… cxd5', moves: [
+        'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'b6', 'e4', 'Bb7', 'Bd3', 'Nc6', 'Nf3', 'Be7', 'a3', 'd6',
+        'O-O', 'e5', 'd5', 'Nb8', 'b4', 'Nbd7', 'Bb2', 'O-O', 'Ne2', 'Nh5', 'Qd2', 'g6', 'g4', 'Ng7', 'Ng3', 'c6',
+        'Qh6', 'Rc8', 'Rac1', 'cxd5', 'exd5', 'f5', 'gxf5', 'gxf5', 'Kh1',
+      ] },
+      { title: '21. exd5', moves: [
+        'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'b6', 'e4', 'Bb7', 'Bd3', 'Nc6', 'Nf3', 'Be7', 'a3', 'd6',
+        'O-O', 'e5', 'd5', 'Nb8', 'b4', 'Nbd7', 'Bb2', 'O-O', 'Ne2', 'Nh5', 'Qd2', 'g6', 'g4', 'Ng7', 'Ng3', 'c6',
+        'Qh6', 'Rc8', 'Rac1', 'a6', 'Rfd1', 'Rc7', 'h4', 'cxd5', 'exd5', 'Nf6',
+      ] },
+      { title: '23. ♘g5', moves: [
+        'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'b6', 'e4', 'Bb7', 'Bd3', 'Nc6', 'Nf3', 'Be7', 'a3', 'd6',
+        'O-O', 'e5', 'd5', 'Nb8', 'b4', 'Nbd7', 'Bb2', 'O-O', 'Ne2', 'Nh5', 'Qd2', 'g6', 'g4', 'Ng7', 'Ng3', 'c6',
+        'Qh6', 'Rc8', 'Rac1', 'a6', 'Rfd1', 'Rc7', 'h4', 'cxd5', 'cxd5', 'Rxc1', 'Rxc1', 'Nf6', 'Ng5', 'Qd7', 'f3', 'Rc8',
+      ] },
+      { title: '24. f4 ♘g8', moves: [
+        'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'b6', 'e4', 'Bb7', 'Bd3', 'Nc6', 'Nf3', 'Be7', 'a3', 'd6',
+        'O-O', 'e5', 'd5', 'Nb8', 'b4', 'Nbd7', 'Bb2', 'O-O', 'Ne2', 'Nh5', 'Qd2', 'g6', 'g4', 'Ng7', 'Ng3', 'c6',
+        'Qh6', 'Rc8', 'Rac1', 'a6', 'Rfd1', 'Rc7', 'h4', 'cxd5', 'cxd5', 'Rxc1', 'Rxc1', 'Nf6', 'Nh2', 'Kh8', 'f4', 'Ng8',
+      ] },
+      { title: '31. ♖xb6', moves: [
+        'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'b6', 'e4', 'Bb7', 'Bd3', 'Nc6', 'Nf3', 'Be7', 'a3', 'd6',
+        'O-O', 'e5', 'd5', 'Nb8', 'b4', 'Nbd7', 'Bb2', 'O-O', 'Ne2', 'Nh5', 'Qd2', 'g6', 'g4', 'Ng7', 'Ng3', 'c6',
+        'Qh6', 'Rc8', 'Rac1', 'a6', 'Rfd1', 'Rc7', 'h4', 'cxd5', 'cxd5', 'Rxc1', 'Rxc1', 'Nf6', 'Nh2', 'Kh8', 'Qe3', 'Nd7',
+        'Nf3', 'Nf6', 'Nh2', 'Ng8', 'g5', 'f6', 'Nf3', 'fxg5', 'hxg5', 'Bc8', 'Rc6', 'Bd7', 'Rxb6', 'Rxf3',
+      ] },
+      { title: '33… ♘e6', moves: [
+        'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'b6', 'e4', 'Bb7', 'Bd3', 'Nc6', 'Nf3', 'Be7', 'a3', 'd6',
+        'O-O', 'e5', 'd5', 'Nb8', 'b4', 'Nbd7', 'Bb2', 'O-O', 'Ne2', 'Nh5', 'Qd2', 'g6', 'g4', 'Ng7', 'Ng3', 'c6',
+        'Qh6', 'Rc8', 'Rac1', 'a6', 'Rfd1', 'Rc7', 'h4', 'cxd5', 'cxd5', 'Rxc1', 'Rxc1', 'Nf6', 'Nh2', 'Kh8', 'Qe3', 'Nd7',
+        'Nf3', 'Nf6', 'Nh2', 'Ng8', 'g5', 'f6', 'Nf3', 'fxg5', 'hxg5', 'Bc8', 'Rc6', 'Bd7', 'Bxa6', 'Bxc6', 'dxc6', 'Qc7',
+        'b5', 'Ne6', 'a4', 'Bd8', 'Ba3', 'Qf7', 'Bxd6', 'Qxf3', 'Bxe5+', 'Ng7', 'Qxf3', 'Rxf3', 'c7',
+      ] },
+      { title: '37. ♗xd6', moves: [
+        'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'b6', 'e4', 'Bb7', 'Bd3', 'Nc6', 'Nf3', 'Be7', 'a3', 'd6',
+        'O-O', 'e5', 'd5', 'Nb8', 'b4', 'Nbd7', 'Bb2', 'O-O', 'Ne2', 'Nh5', 'Qd2', 'g6', 'g4', 'Ng7', 'Ng3', 'c6',
+        'Qh6', 'Rc8', 'Rac1', 'a6', 'Rfd1', 'Rc7', 'h4', 'cxd5', 'cxd5', 'Rxc1', 'Rxc1', 'Nf6', 'Nh2', 'Kh8', 'Qe3', 'Nd7',
+        'Nf3', 'Nf6', 'Nh2', 'Ng8', 'g5', 'f6', 'Nf3', 'fxg5', 'hxg5', 'Bc8', 'Rc6', 'Bd7', 'Bxa6', 'Bxc6', 'dxc6', 'Qc7',
+        'b5', 'h6', 'gxh6', 'Ne6', 'a4', 'Bd8', 'Ba3', 'Qf7', 'Bxd6', 'Qxf3', 'Bxe5+', 'Kh7',
+      ] },
+    ],
+  },
+  'cadena-rubinstein': {
+    title: 'Rubinstein – Duras',
+    pdfPage: 139,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    diagramPly: 43,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'c4', 'e5', 'Nc3', 'Nf6', 'g3', 'Bb4', 'Bg2', 'O-O', 'Nf3', 'Re8', 'O-O', 'Nc6', 'Nd5', 'Bf8', 'd3', 'h6',
+        'b3', 'd6', 'Bb2', 'Nxd5', 'cxd5', 'Ne7', 'e4', 'c5', 'dxc6', 'Nxc6', 'd4', 'Bg4', 'd5', 'Ne7', 'Qd3', 'Qd7',
+        'Nd2', 'Bh3', 'a4', 'Bxg2', 'Kxg2', 'Reb8', 'Nc4', 'b5', 'axb5', 'Qxb5', 'Ra3', 'Ng6', 'Rfa1', 'a6', 'Bc1', 'Rb7',
+        'Be3', 'f6', 'f3', 'Ne7', 'Qf1', 'Nc8', 'Nd2', 'Qb4', 'Qc4', 'Qxc4', 'Nxc4', 'Rab8', 'Nd2', 'Rc7', 'Rxa6', 'Rc2',
+        'R6a2', 'Rxa2', 'Rxa2', 'Be7', 'Kf2', 'Kf7', 'Ke2', 'Ke8', 'Kd3', 'Kd7', 'Kc3', 'Bd8', 'Nc4', 'Bc7', 'g4', 'Bd8',
+        'Ra6', 'Bc7', 'h4', 'Bd8', 'h5', 'Bc7', 'b4', 'Rb7', 'Ra8', 'Kd8', 'Kb3', 'Rb8', 'Rxb8', 'Bxb8', 'b5', 'Ne7',
+        'b6', 'f5', 'gxf5', 'Ng8', 'Bf2', 'Nf6', 'Bh4',
+      ] },
+      { title: '22… ♘c8', moves: [
+        'c4', 'e5', 'Nc3', 'Nf6', 'g3', 'Bb4', 'Bg2', 'O-O', 'Nf3', 'Re8', 'O-O', 'Nc6', 'Nd5', 'Bf8', 'd3', 'h6',
+        'b3', 'd6', 'Bb2', 'Nxd5', 'cxd5', 'Ne7', 'e4', 'c5', 'dxc6', 'Nxc6', 'd4', 'Bg4', 'd5', 'Ne7', 'Qd3', 'Qd7',
+        'Nd2', 'Bh3', 'a4', 'Bxg2', 'Kxg2', 'Reb8', 'Nc4', 'b5', 'axb5', 'Qxb5', 'Ra3', 'Nc8',
+      ] },
+    ],
+  },
+  'cadena-maroczy-variantes': {
+    title: 'Maroczy – Süchting',
+    pdfPage: 140,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    lines: [
+      { title: '8… ♖e8', moves: [
+        'd4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6', 'Bg5', 'Nbd7', 'e3', 'Be7', 'Nf3', 'O-O', 'Qc2', 'c6', 'a3', 'Re8',
+      ] },
+      { title: '8… h6', moves: [
+        'd4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6', 'Bg5', 'Nbd7', 'e3', 'Be7', 'Nf3', 'O-O', 'Qc2', 'c6', 'a3', 'h6',
+      ] },
+      { title: '9… f6', moves: [
+        'd4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6', 'Bg5', 'Nbd7', 'e3', 'Be7', 'Nf3', 'O-O', 'Qc2', 'c6', 'a3', 'Nh5',
+        'h4', 'f6', 'Bd3',
+      ] },
+    ],
+  },
+  'cadena-maroczy': {
+    title: 'Maroczy – Süchting',
+    pdfPage: 140,
+    startFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    diagramPly: 56,
+    lines: [
+      { title: 'Línea del libro', moves: [
+        'd4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6', 'Bg5', 'Nbd7', 'e3', 'Be7', 'Nf3', 'O-O', 'Qc2', 'c6', 'a3', 'Nh5',
+        'h4', 'f5', 'Be2', 'Ndf6', 'Ne5', 'Bd7', 'Qd1', 'Be8', 'c5', 'Qc7', 'b4', 'a5', 'g3', 'axb4', 'axb4', 'Rxa1',
+        'Qxa1', 'Ne4', 'g4', 'Nxc3', 'Qxc3', 'Nf6', 'Bf4', 'Qc8', 'g5', 'Nd7', 'Nd3', 'Bf7', 'Kd2', 'Bd8', 'Ra1', 'Bc7',
+        'Ra7', 'Re8', 'Bxc7', 'Qxc7', 'f4', 'Rb8', 'b5', 'Qc8', 'b6', 'Be8', 'Nc1', 'Nf8', 'Nb3', 'e5', 'dxe5', 'Ne6',
+        'Bd3', 'g6', 'h5', 'Bf7', 'Na5', 'Nd8', 'e6', 'Qxe6', 'h6', 'd4', 'Qxd4', 'Qa2+', 'Ke1', 'Ne6', 'Qe5', 'Re8',
+        'Nxb7', 'Qb3', 'Be2', 'Qb1+', 'Kf2', 'Qh1', 'Nd6', 'Qh4+', 'Kg2', 'Nxf4+', 'Qxf4', 'Bd5+', 'Bf3', 'Bxf3+',
+      ] },
+      { title: '28… cxb5', moves: [
+        'd4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6', 'Bg5', 'Nbd7', 'e3', 'Be7', 'Nf3', 'O-O', 'Qc2', 'c6', 'a3', 'Nh5',
+        'h4', 'f5', 'Be2', 'Ndf6', 'Ne5', 'Bd7', 'Qd1', 'Be8', 'c5', 'Qc7', 'b4', 'a5', 'g3', 'axb4', 'axb4', 'Rxa1',
+        'Qxa1', 'Ne4', 'g4', 'Nxc3', 'Qxc3', 'Nf6', 'Bf4', 'Qc8', 'g5', 'Nd7', 'Nd3', 'Bf7', 'Kd2', 'Bd8', 'Ra1', 'Bc7',
+        'Ra7', 'Re8', 'Bxc7', 'Qxc7', 'f4', 'Rb8', 'b5', 'cxb5', 'Nb4',
+      ] },
+      { title: '29. ♘b4', moves: [
+        'd4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6', 'Bg5', 'Nbd7', 'e3', 'Be7', 'Nf3', 'O-O', 'Qc2', 'c6', 'a3', 'Nh5',
+        'h4', 'f5', 'Be2', 'Ndf6', 'Ne5', 'Bd7', 'Qd1', 'Be8', 'c5', 'Qc7', 'b4', 'a5', 'g3', 'axb4', 'axb4', 'Rxa1',
+        'Qxa1', 'Ne4', 'g4', 'Nxc3', 'Qxc3', 'Nf6', 'Bf4', 'Qc8', 'g5', 'Nd7', 'Nd3', 'Bf7', 'Kd2', 'Bd8', 'Ra1', 'Bc7',
+        'Ra7', 'Re8', 'Bxc7', 'Qxc7', 'f4', 'Rb8', 'b5', 'Qc8', 'Nb4',
+      ] },
+    ],
+  },
 };

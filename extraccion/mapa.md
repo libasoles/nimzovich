@@ -52,3 +52,8 @@ Edición de La Casa del Ajedrez, traducción de Antonio Gude. Las páginas del P
 
 - [El jaque descubierto](01-los-elementos/08-el-jaque-descubierto.md) · PDF 113–117, impresas 111–115.
 - [Cotejo del capítulo 8](cotejo-capitulo-8.md).
+
+## Capítulo 9
+
+- [La cadena de peones](01-los-elementos/09-la-cadena-de-peones.md) · PDF 118–140, impresas 116–138. El esquema está en PDF 132 y las partidas ilustrativas 21–26 ocupan PDF 133–140.
+- [Cotejo del capítulo 9](cotejo-capitulo-9.md).

@@ -1,0 +1,84 @@
+---
+const ramas = [
+  [
+    'Ataques sorpresivos',
+    'La base se bombardea de forma sistemática, sin haberse fijado',
+    'El bando defensor es inducido a capturar con peones de la cadena',
+    'Expulsión de posibles bloqueadores de reserva',
+    'Los peones propios, antes bloqueados, avanzan triunfalmente',
+  ],
+  [
+    'Ataques sistemáticos',
+    'La base es fijada y sometida a un ataque coordinado de piezas',
+    'Dificultades defensivas y de desarrollo que conducen a la creación de nuevas debilidades',
+    'Las nuevas debilidades son enérgicamente atacadas, reservando para el final la explotación de la debilidad inicial',
+  ],
+];
+---
+<div class="esquema">
+  <div>(A)</div>
+  <div class="caja principal">El ataque a la base</div>
+  <div class="ramas">
+    {ramas.map((rama) => (
+      <div class="rama">
+        {rama.map((texto) => <div class="caja">{texto}</div>)}
+      </div>
+    ))}
+  </div>
+  <div>(B)</div>
+  <div class="caja principal">Posible transferencia del ataque a la nueva base</div>
+</div>
+
+<style>
+  .esquema {
+    --separacion: 1rem;
+    margin-block: 1.5rem 2.5rem;
+    font: 600 0.875rem/1.35 var(--f-display);
+    color: var(--ink);
+    text-align: center;
+  }
+  .caja {
+    padding: 0.75rem 0.5rem;
+    border: 3px double var(--ink);
+    background: var(--panel);
+    hyphens: auto;
+  }
+  .principal {
+    max-width: 32rem;
+    margin: 0.5rem auto 0;
+    font-weight: 700;
+  }
+  .ramas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--separacion);
+    margin: var(--separacion) 0 1.5rem;
+  }
+  .ramas::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(25% - var(--separacion) / 4) auto;
+    border-top: 2px solid var(--violet);
+  }
+  .ramas::after,
+  .rama .caja::before {
+    content: '';
+    position: absolute;
+    left: calc(50% - 1px);
+    bottom: 100%;
+    height: var(--separacion);
+    border-left: 2px solid var(--violet);
+  }
+  .rama .caja {
+    position: relative;
+    margin-top: var(--separacion);
+  }
+  :global(.cadena-doble .grau-board)::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 50%;
+    border-left: 2px solid var(--ink);
+    pointer-events: none;
+  }
+</style>
