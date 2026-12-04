@@ -22,15 +22,32 @@
   aspect-ratio: 1 / 1;
   position: relative;
   container-type: inline-size;
-  /* Borde de 3px del color de primer plano de la sección. */
-  box-shadow: 0 0 0 3px var(--fg, var(--ink, #0f0f0e));
-  background: var(--fg, var(--ink, #0f0f0e));
 }
 
 .grau-board .cg-wrap {
   width: 100%;
   height: 100%;
   position: relative;
+}
+
+/*
+ * Chessground achica cg-container hasta un múltiplo de 8 píxeles físicos (casillas enteras), así
+ * que en un celular puede quedar hasta 7 px físicos más chico que .grau-board. El borde y lo que se
+ * superpone al tablero siguen a cg-container (--cg-size, que pone Board.tsx), no al marco: si no,
+ * el sobrante queda como una franja de borde más gruesa a la derecha y abajo.
+ */
+.grau-board cg-container {
+  /* Borde de 3px del color de primer plano de la sección. */
+  box-shadow: 0 0 0 3px var(--fg, var(--ink, #0f0f0e));
+}
+
+.grau-board .board-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cg-size, 100%);
+  height: var(--cg-size, 100%);
+  pointer-events: none;
 }
 
 .grau-board .board-divider {

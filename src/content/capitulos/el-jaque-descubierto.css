@@ -2,8 +2,9 @@
 #visor-de-diagramas:is([aria-label="Diagrama 104"], [aria-label="Diagrama 106"]) .grau-board::after {
   content: '';
   position: absolute;
-  inset-block: 0;
-  inset-inline-start: 50%;
+  top: 0;
+  height: var(--cg-size, 100%);
+  inset-inline-start: calc(var(--cg-size, 100%) / 2);
   border-inline-start: 2px solid var(--ink);
   pointer-events: none;
 }

@@ -5,8 +5,10 @@
 .dividido :global(.grau-board)::after {
   content: '';
   position: absolute;
-  inset-block: 0;
-  inset-inline-start: calc(var(--division) - 1px);
+  top: 0;
+  height: var(--cg-size, 100%);
+  /* --division es la fracción del ancho del tablero real (no del marco) donde va la raya. */
+  inset-inline-start: calc(var(--cg-size, 100%) * var(--division) - 1px);
   border-inline-start: 2px solid var(--ink);
   pointer-events: none;
 }

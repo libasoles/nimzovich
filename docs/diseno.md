@@ -27,7 +27,7 @@ Sale de la tapa de la edición (página 1 de `mi_sistema.pdf`).
 - **a1 es oscura:** el degradado cónico empieza por `--sq-dark`. Grau tiene las casillas invertidas; no copies su orden.
 - **Última jugada:** bermellón claro y **opaco** (`--last-move`). El bermellón translúcido se vuelve malva sobre el azul. El destino va liso; el origen lleva una trama de semitono como en los diagramas impresos de los años 60 (puntos bermellón en retícula a 45° sobre el color propio de la casilla, arena o pizarra), que de lejos se lee más suave y distingue las dos casillas aunque el peón avance una sola. Sobre la pizarra los puntos son durazno claro (`--last-move`), porque el bermellón medio se funde en malva. `Board` marca el origen con la clase `last-from`, y con `last-from-dark` si la casilla es oscura. La jugada actual de la lista se subraya con el mismo rosa (`--last-move`).
 - **Coordenadas:** van en tinta oscura, para que se lean sobre las dos casillas.
-- **Borde:** de 3px en `--ink`.
+- **Borde:** de 3px en `--ink`, sobre `cg-container` y no sobre `.grau-board`. Chessground achica el tablero a un múltiplo de 8 píxeles físicos, y en un celular queda hasta 3 px más chico que el marco. Por eso el borde, las coordenadas y las rayas superpuestas (`::before`/`::after` de `.grau-board`) se miden con `--cg-size`, el tamaño real que pone `Board.tsx`, y no con porcentajes del marco. Si no, a la derecha y abajo aparece una franja de borde más gruesa.
 - **Esquemas del centro y la frontera** (`EsquemaCentro.astro`): usan las mismas casillas, con las líneas y el punto en carmesí.
 - **Botón principal de las partidas** («Reproducir»): ámbar mezclado con papel.
 

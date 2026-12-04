@@ -21,12 +21,18 @@
   }
 
   :is(.diagrama-79, #visor-de-diagramas[aria-label="Diagrama 79"]) .grau-board::before {
-    inset: 0 62.5% 37.5% 0;
+    top: 0;
+    left: 0;
+    width: calc(var(--cg-size, 100%) * 0.375);
+    height: calc(var(--cg-size, 100%) * 0.625);
     border-right-width: 2px;
   }
 
   :is(.diagrama-79, #visor-de-diagramas[aria-label="Diagrama 79"]) .grau-board::after {
-    inset: 0 0 62.5% 75%;
+    top: 0;
+    left: calc(var(--cg-size, 100%) * 0.75);
+    width: calc(var(--cg-size, 100%) * 0.25);
+    height: calc(var(--cg-size, 100%) * 0.375);
     border-left-width: 2px;
   }
 </style>

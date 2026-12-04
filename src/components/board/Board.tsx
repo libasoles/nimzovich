@@ -127,7 +127,18 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, markers = 
   useEffect(() => {
     if (!host.current) return;
     api.current = Chessground(host.current, config());
+    // Chessground redondea el tablero hacia abajo a casillas de píxeles físicos enteros; el borde,
+    // las coordenadas y el divisor se ajustan a ese tamaño real (ver boardTheme.css).
+    const frame = host.current.parentElement;
+    const container = host.current.querySelector('cg-container');
+    const sync = () => {
+      if (frame && container) frame.style.setProperty('--cg-size', `${container.getBoundingClientRect().width}px`);
+    };
+    sync();
+    const observer = container ? new ResizeObserver(sync) : null;
+    if (container) observer?.observe(container);
     return () => {
+      observer?.disconnect();
       api.current?.destroy();
       api.current = null;
     };
@@ -145,8 +156,10 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, markers = 
   return (
     <div className="grau-board" role="img" aria-label={label ?? describePosition(fen)}>
       <div ref={host} aria-hidden="true" />
-      {dividerPosition !== undefined && <span className="board-divider" style={{ left: `${dividerPosition}%` }} aria-hidden="true" />}
-      <Coords orientation={orientation} />
+      <div className="board-overlay" aria-hidden="true">
+        {dividerPosition !== undefined && <span className="board-divider" style={{ left: `${dividerPosition}%` }} />}
+        <Coords orientation={orientation} />
+      </div>
     </div>
   );
 }
