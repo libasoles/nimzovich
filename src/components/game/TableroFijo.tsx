@@ -91,7 +91,13 @@ export function TableroFijo() {
             <p className={styles.titulo}>{ejemplo.title}</p>
             {ejemplo.lines.length > 1 && <p className={styles.linea}>{linea!.title}</p>}
             <p className={styles.jugada} aria-live="polite">
-              {actual ? <Jugada move={actual} /> : 'Posición inicial'}
+              {actual ? (
+                <>
+                  {/* El número, chico y en gris, separado de la jugada; solo la jugada se subraya. */}
+                  <span className={styles.numero}>{actual.moveNumber}{actual.color === 'black' ? '…' : '.'}</span>
+                  <span className={styles.san}><Jugada move={actual} showNumber={false} /></span>
+                </>
+              ) : 'Posición inicial'}
             </p>
           </div>
           {/* Las flechas, siempre al pie de la columna, a la altura del borde inferior del tablero. */}

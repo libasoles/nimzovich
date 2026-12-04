@@ -61,10 +61,21 @@
   font-family: var(--f-widget);
   font-size: calc(1.375rem * var(--font-scale));
   font-weight: 600;
-  text-decoration-line: underline;
-  /* El mismo rosa que marca la última jugada en el tablero y en la planilla. */
-  text-decoration-color: var(--last-move);
-  text-decoration-thickness: 0.2em;
+}
+
+.numero {
+  margin-inline-end: 0.4em;
+  font-size: 0.68em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* El mismo rosa que marca la última jugada en el tablero y en la planilla. Va como fondo y no como
+   subrayado, para que el trazo siga por debajo del icono de la pieza sin cortarse. */
+.san {
+  padding-bottom: 0.12em;
+  background: linear-gradient(var(--last-move), var(--last-move)) left bottom / 100% 0.2em no-repeat;
 }
 
 .pasos {
