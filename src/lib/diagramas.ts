@@ -12,7 +12,8 @@ export interface DiagramaDelIndice {
 }
 
 const CAPITULOS = join(process.cwd(), 'src/content/capitulos');
-const NUMERO = /^Diagrama (\d+[a-z]?)\./;
+// «Diagrama 15. Epígrafe» o, si el libro no tiene epígrafe, solo «Diagrama 30a».
+const NUMERO = /^Diagrama (\d+[a-z]?)(?:\.|$)/;
 
 function atributo(etiqueta: string, nombre: string): string | undefined {
   const valor = etiqueta.match(new RegExp(String.raw`\b${nombre}=(?:"([^"]*)"|\{'((?:[^'\\]|\\.)*)'\}|\{"((?:[^"\\]|\\.)*)"\})`));

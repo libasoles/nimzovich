@@ -1,0 +1,104 @@
+---
+// Esquema sobre la 7ª y la 8ª filas (impresa 40). Las cajas y su jerarquía siguen el libro.
+---
+<div class="esquema">
+  <div class="fila dos">
+    <p class="caja ancha principal">Elección del objetivo de ataque (prohibida la indecisión)</p>
+    <span class="rama" style="grid-column: 1 / 3" aria-hidden="true"></span>
+    <p class="caja">Conquista del objetivo por medio de un ataque progresivo</p>
+    <p class="caja">Prolongación del radio de acción mediante un sacrificio</p>
+    <span class="rama union" style="grid-column: 1 / 3" aria-hidden="true"></span>
+    <p class="caja ancha">La <em>resonancia acústica</em>. Conquista de un punto, con secuencia de jaques forzosos</p>
+  </div>
+
+  <ol class="casos">
+    <li>La séptima absoluta y un peón pasado</li>
+    <li>Jaque perpetuo con torres dobladas (la pieza vigilante debe mantenerse en su lugar)</li>
+    <li>El mecanismo de tablas <span class="figura">♖</span>+<span class="figura">♘</span></li>
+    <li>Torres dobladas en séptima, con proyección a octava</li>
+  </ol>
+
+  <div class="fila tres">
+    <p class="caja ancha principal"><span class="numero">5</span> Juego combinado en la 7ª y 8ª filas, con maniobra envolvente sobre un rincón</p>
+    <span class="rama desde-arriba" style="grid-column: 1 / 4" aria-hidden="true"></span>
+    <p class="caja" style="grid-column: 1 / 3">Una vez dispuesta la base de operaciones, se elige el procedimiento preciso</p>
+    <p class="caja">Blancas: <span class="figura">♖</span>g7, <span class="figura">♖</span>h7<br />Negras: <span class="figura">♔</span>f8</p>
+    <span class="rama" style="grid-column: 1 / 3" aria-hidden="true"></span>
+    <span class="recta" aria-hidden="true"></span>
+    <p class="caja">Maniobra envolvente inmediata</p>
+    <p class="caja">Mate, previa interrupción del contacto <span class="figura">♔</span>/<span class="figura">♖</span></p>
+    <p class="caja">Combinación ganadora de tiempos</p>
+  </div>
+</div>
+
+<style>
+  .esquema {
+    --trazo: 2px;
+    --alto: 1.5rem;
+    --hueco: clamp(0.5rem, 2vw, 1rem);
+    margin-block: 1.5rem 2.5rem;
+    font: 600 0.875rem/1.35 var(--f-display);
+    color: var(--ink);
+  }
+  .fila { display: grid; column-gap: var(--hueco); align-items: stretch; }
+  .dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .caja {
+    margin: 0;
+    padding: 0.75rem 0.6rem;
+    border: 3px double var(--ink);
+    background: var(--panel);
+    text-align: center;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  .ancha { grid-column: 1 / -1; }
+  .principal { font-weight: 700; }
+  .caja em { font-style: italic; }
+  .figura { font-size: 1.3em; line-height: 1; }
+  .numero { margin-inline-end: 0.35em; color: var(--crimson); }
+
+  /* Ramas: una barra horizontal que une los centros de las cajas hijas, con un tallo al centro de la caja madre. */
+  .rama {
+    position: relative;
+    height: var(--alto);
+    margin-top: calc(var(--alto) / 2);
+    /* Las cajas de una rama de dos columnas tienen su centro al 25 % y al 75 % del tramo. */
+    margin-inline: calc(25% - var(--hueco) / 4);
+    border: var(--trazo) solid var(--violet);
+    border-bottom: 0;
+  }
+  .rama::before {
+    content: '';
+    position: absolute;
+    left: calc(50% - var(--trazo) / 2);
+    bottom: 100%;
+    width: var(--trazo);
+    height: calc(var(--alto) / 2 + var(--trazo));
+    background: var(--violet);
+  }
+  .union {
+    margin-top: 0;
+    margin-bottom: calc(var(--alto) / 2);
+    border-top: 0;
+    border-bottom: var(--trazo) solid var(--violet);
+  }
+  .union::before { top: 100%; bottom: auto; }
+  /* De la caja 5 parten dos ramas: a la caja que ocupa las columnas 1-2 (centro al 33 %) y a la columna 3 (centro al 83 %). */
+  .desde-arriba { margin-inline: calc(100% / 3) calc(100% / 6); }
+  .desde-arriba::before { left: 33.33%; }
+  .recta {
+    justify-self: center;
+    width: var(--trazo);
+    height: calc(var(--alto) * 1.5);
+    background: var(--violet);
+  }
+
+  .casos {
+    margin: 1.75rem 0;
+    padding-inline-start: 1.5rem;
+    font-weight: 600;
+  }
+  .casos li { padding-inline-start: 0.25rem; }
+  .casos li + li { margin-top: 0.25rem; }
+</style>

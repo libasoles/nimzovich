@@ -212,4 +212,102 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: '4. ♖xh7', moves: ['Nf4', 'Rag8', 'Rh7', 'Be8', 'Rdh1', 'Rxh7', 'Rxh7', 'Kf8', 'Nh5'] },
     ],
   },
+
+  // Capítulo 3. La séptima y octava filas
+  'lucha-por-h7': {
+    title: 'Diagrama 28. Juegan negras. Lucha por la casilla "h7"',
+    pdfPage: 35,
+    startFen: 'r6k/2RR4/1r6/p7/1p6/nP4NP/6P1/7K b - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Rh6', 'Nf5', 'Rh5', 'g4', 'Rxh3+', 'Kg2', 'Rxb3', 'Rh7+', 'Kg8', 'Rcg7+', 'Kf8', 'Rh8#'] }],
+  },
+  'ataque-revolucionario': {
+    title: 'Diagrama 29. Ataque revolucionario sobre "h7"',
+    pdfPage: 35,
+    startFen: 'r1r2bk1/2R3p1/7p/8/pp2N3/4Q3/6PK/8 w - - 0 1',
+    lines: [
+      { title: '1. ♘g3', moves: ['Ng3', 'a3', 'Nf5', 'a2', 'Qe5', 'a1=Q'] },
+      { title: '1. ♘f6+ gxf6', moves: ['Nf6+', 'gxf6', 'Qe6+', 'Kh8', 'Qd7'] },
+      // El impreso da 2...gxf6, que no saca al rey del jaque de 2.Dxh6+. La captura es 2...gxh6.
+      { title: '1. ♘f6+ ♔h8', moves: ['Nf6+', 'Kh8', 'Qxh6+', 'gxh6', 'Rh7#'] },
+    ],
+  },
+  'conquista-de-h7': {
+    title: 'Diagrama 30. Conquista del objetivo ("h7")',
+    pdfPage: 36,
+    startFen: 'rr4k1/2R3pp/5p2/7Q/6P1/pq1P4/6PK/2R5 w - - 0 1',
+    lines: [
+      { title: '2… ♔h8', moves: ['Rxg7+', 'Kxg7', 'Rc7+', 'Kh8', 'Qxh7#'] },
+      { title: '2… ♔f8', moves: ['Rxg7+', 'Kxg7', 'Rc7+', 'Kf8', 'Qh6+', 'Ke8', 'Qe3+', 'Kf8', 'Qe7+', 'Kg8', 'Qg7#'] },
+    ],
+  },
+  'tomar-el-caballo-con-jaque': {
+    title: 'Diagrama 30a',
+    pdfPage: 36,
+    startFen: 'r4rk1/5p2/5p2/5P1Q/3P4/4P3/8/5K1n w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Qg4+', 'Kh7', 'Qh3+', 'Kg7', 'Qg2+', 'Kh6', 'Qxh1+'] }],
+  },
+  'conquista-de-e7': {
+    title: 'Diagrama 31. Conquista de la casilla "e7". Las blancas dan mate en cuatro',
+    pdfPage: 36,
+    startFen: 'r4kr1/1R5p/6b1/2p5/4p3/1P6/1P6/1K2Q3 w - - 0 1',
+    lines: [
+      { title: '1. ♕f1+', moves: ['Qf1+', 'Ke8', 'Qb5+', 'Kf8', 'Qxc5+', 'Ke8', 'Qe7#'] },
+      { title: '1. ♕f2+?', moves: ['Qf2+', 'Ke8', 'Qxc5', 'e3+'] },
+    ],
+  },
+  'primer-caso-especial': {
+    title: 'Diagrama 32. Ejemplo del primer caso especial',
+    pdfPage: 37,
+    startFen: '7k/R5p1/4r3/1P6/8/1Q5b/3r4/7K w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Qxh3+', 'Rh6', 'Qxh6+', 'gxh6', 'b6'] }],
+  },
+  'tarrasch-lasker': {
+    title: 'Diagrama 32a. Tarrasch – Lasker, Berlín 1918. Juegan negras',
+    pdfPage: 37,
+    startFen: '8/p2R2p1/5p1p/r6P/3Pk3/6P1/5K2/8 b - - 0 1',
+    lines: [
+      { title: '2. ♔f1?', moves: ['Ra2+', 'Kf1', 'a5', 'Rxg7', 'a4', 'Rg6', 'a3', 'Rxf6', 'Rb2'] },
+      { title: '2. ♔e1!', moves: ['Ra2+', 'Ke1', 'a5', 'Kd1', 'a4', 'Kc1', 'a3', 'Kb1'] },
+    ],
+  },
+  'romper-el-contacto': {
+    title: 'Diagrama 34',
+    pdfPage: 39,
+    startFen: 'rr4k1/2RR4/5p2/3ppP2/2b5/7N/6PK/8 w - - 0 1',
+    lines: [
+      // El impreso da 3.Tdg7+, pero después de 1.Tg7+ y 2.Th7 la torre de "d7" ya está en "h7": vuelve a "g7" la de "c7".
+      { title: '4… fxg5', moves: ['Rg7+', 'Kf8', 'Rh7', 'Kg8', 'Rcg7+', 'Kf8', 'Ng5', 'fxg5', 'f6'] },
+      { title: '4… d4', moves: ['Rg7+', 'Kf8', 'Rh7', 'Kg8', 'Rcg7+', 'Kf8', 'Ng5', 'd4', 'Ne6+', 'Bxe6', 'fxe6', 'Re8', 'e7+', 'Rxe7', 'Rxe7'] },
+    ],
+  },
+  'ganar-un-tiempo': {
+    title: 'Diagrama 35',
+    pdfPage: 40,
+    startFen: 'r6k/nppp1RR1/8/4p3/8/8/p6K/8 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Rh7+', 'Kg8', 'Rfg7+', 'Kf8', 'Rxd7', 'Kg8', 'Rdg7+', 'Kf8', 'Rxc7', 'Kg8', 'Rcg7+', 'Kf8', 'Rxb7', 'Kg8', 'Rbg7+', 'Kf8', 'Rxa7', 'Rxa7', 'Rxa7'] },
+      { title: '8. ♖xa7?', moves: ['Rh7+', 'Kg8', 'Rfg7+', 'Kf8', 'Rxd7', 'Kg8', 'Rdg7+', 'Kf8', 'Rxc7', 'Kg8', 'Rcg7+', 'Kf8', 'Rxb7', 'Kg8', 'Rxa7', 'a1=Q'] },
+    ],
+  },
+  'nimzovich-bernstein': {
+    title: 'Diagrama 36. Nimzovich – Bernstein, Vilnius 1912',
+    pdfPage: 40,
+    startFen: 'k6r/5p2/PR2p2P/4Pb2/1p6/4BK2/8/8 b - - 0 50',
+    lines: [
+      { title: 'Línea del libro', moves: ['Rf8', 'Rxb4', 'f6', 'Bc5', 'Rc8', 'exf6', 'Rxc5', 'f7', 'Rc8', 'Rb7', 'Bd3', 'Re7', 'Bb5', 'Kf4', 'Rh8', 'h7', 'Ba4', 'Ke5', 'Bb5', 'Kf6', 'e5', 'Kg7'] },
+      { title: '52… ♖f7', moves: ['Rf8', 'Rxb4', 'f6', 'Bc5', 'Rf7', 'Rb7', 'Rxb7', 'axb7+', 'Kxb7', 'exf6'] },
+      { title: '57. ♖e8', moves: ['Rf8', 'Rxb4', 'f6', 'Bc5', 'Rc8', 'exf6', 'Rxc5', 'f7', 'Rc8', 'Rb7', 'Bd3', 'Re7', 'Bb5', 'Re8', 'Bxe8', 'f8=Q', 'Bc6+'] },
+    ],
+  },
+  'nimzovich-eliasstamm': {
+    title: 'Diagrama 37. Nimzovich – Eliasstamm, Riga 1910',
+    pdfPage: 41,
+    startFen: '2q3r1/2r2knR/1Qpbp1pR/P2p1pP1/2pP1P2/2P1P3/1P3K2/2B5 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['a6', 'Qa8', 'b3', 'Rb8', 'Ba3', 'Rxb6', 'Bxd6', 'Rc8', 'Rxg7+', 'Kxg7', 'Be5+'] },
+      { title: '4… ♕xa6', moves: ['a6', 'Qa8', 'b3', 'Rb8', 'Ba3', 'Rxb6', 'Bxd6', 'Qxa6', 'Be5', 'Ke8', 'Rh8+', 'Kd7', 'R6h7', 'Qa2+', 'Kg3', 'c5', 'Rxg7+', 'Kc6', 'Rxc7', 'Kb5', 'Rxc5+', 'Ka6', 'Ra8+'] },
+      { title: '4… ♕g8 5. ♗xc7 ♖xa6', moves: ['a6', 'Qa8', 'b3', 'Rb8', 'Ba3', 'Rxb6', 'Bxd6', 'Qg8', 'Bxc7', 'Rxa6', 'bxc4'] },
+      { title: '4… ♕g8 5. ♗xc7 cxb3', moves: ['a6', 'Qa8', 'b3', 'Rb8', 'Ba3', 'Rxb6', 'Bxd6', 'Qg8', 'Bxc7', 'cxb3', 'Bxb6', 'b2', 'Rxg7+', 'Qxg7', 'Rh1'] },
+    ],
+  },
 };

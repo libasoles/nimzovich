@@ -32,3 +32,8 @@ Edición de La Casa del Ajedrez, traducción de Antonio Gude. Las páginas del P
 - [Introducción](01-los-elementos/00-introduccion.md) · PDF 12, impresa 10.
 - [El centro y el desarrollo](01-los-elementos/01-el-centro-y-el-desarrollo.md) · PDF 13–22, impresas 11–20.
 - [Cotejo del primer lote](cotejo-piloto.md).
+
+## Capítulo 3
+
+- [La séptima y octava filas](01-los-elementos/03-la-septima-y-octava-filas.md) · PDF 34–42, impresas 32–40. La página 42 es el esquema final; las partidas ilustrativas empiezan en PDF 43.
+- [Cotejo del capítulo 3](cotejo-capitulo-3.md).
