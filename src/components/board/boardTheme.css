@@ -52,10 +52,10 @@
  * más suave que el destino, y de cerca la casilla se distingue aunque el peón avance una sola.
  */
 .grau-board cg-board square.last-move.last-from {
-  --dot: color-mix(in srgb, var(--vermilion, #d0502f) 38%, var(--sand, #f4e7d2));
+  --dot: color-mix(in srgb, var(--vermilion, #d0502f) 50%, var(--sand, #f4e7d2));
   background:
-    radial-gradient(circle, var(--dot) 0 21%, transparent 25%) 0 0 / calc(100% / 6) calc(100% / 6),
-    radial-gradient(circle, var(--dot) 0 21%, transparent 25%) 50% 50% / calc(100% / 6) calc(100% / 6),
+    radial-gradient(circle, var(--dot) 0 27%, transparent 31%) 0 0 / calc(100% / 8) calc(100% / 8),
+    radial-gradient(circle, var(--dot) 0 27%, transparent 31%) 50% 50% / calc(100% / 8) calc(100% / 8),
     var(--sand, #f4e7d2);
 }
 
