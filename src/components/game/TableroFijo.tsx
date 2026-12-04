@@ -78,14 +78,18 @@ export function TableroFijo() {
           <Board fen={fens[ply]!} {...(actual ? { lastMove: [actual.from, actual.to] as const } : {})} />
         </div>
         <div className={styles.lateral}>
-          <button type="button" className={styles.desfijar} onClick={desfijar} aria-label="Desfijar el tablero" title="Desfijar">
-            <Icon name="pinOff" size={22} />
-          </button>
-          <p className={styles.titulo}>{ejemplo.title}</p>
-          {ejemplo.lines.length > 1 && <p className={styles.linea}>{linea!.title}</p>}
-          <p className={styles.jugada} aria-live="polite">
-            {actual ? <Jugada move={actual} /> : 'Posición inicial'}
-          </p>
+          <div className={styles.cabecera}>
+            {/* Flota en la esquina: solo le quita ancho al primer renglón del título. */}
+            <button type="button" className={styles.desfijar} onClick={desfijar} aria-label="Desfijar el tablero" title="Desfijar">
+              <Icon name="pinOff" size={22} />
+            </button>
+            <p className={styles.titulo}>{ejemplo.title}</p>
+            {ejemplo.lines.length > 1 && <p className={styles.linea}>{linea!.title}</p>}
+            <p className={styles.jugada} aria-live="polite">
+              {actual ? <Jugada move={actual} /> : 'Posición inicial'}
+            </p>
+          </div>
+          {/* Las flechas, siempre al pie de la columna, a la altura del borde inferior del tablero. */}
           <div className={styles.pasos} role="group" aria-label="Controles del tablero fijo">
             <button type="button" className={styles.paso} onClick={() => ir(ply - 1)} disabled={ply === 0} aria-label="Jugada anterior">◀</button>
             <button type="button" className={styles.paso} onClick={() => ir(ply + 1)} disabled={ply === total} aria-label="Jugada siguiente">▶</button>

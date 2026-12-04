@@ -16,7 +16,7 @@
 .contenido {
   display: flex;
   gap: 16px;
-  align-items: flex-start;
+  align-items: stretch;
 }
 
 .tablero {
@@ -26,13 +26,20 @@
 }
 
 .lateral {
-  position: relative;
   flex: 1;
   min-width: 0;
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  padding-inline-end: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* En bloque (no grid ni flex), para que el título rodee el botón que flota en la esquina. */
+.cabecera {
+  display: block;
+}
+.cabecera > p + p {
+  margin-top: 8px;
 }
 
 .titulo {
@@ -41,10 +48,6 @@
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .linea {
@@ -87,9 +90,8 @@
 }
 
 .desfijar {
-  position: absolute;
-  top: -4px;
-  right: -8px;
+  float: right;
+  margin: -8px -8px 0 4px;
   display: grid;
   place-items: center;
   width: 40px;
