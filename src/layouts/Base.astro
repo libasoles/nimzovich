@@ -7,8 +7,11 @@ interface Props {
   title: string;
   /** Muestra los botones de tamaño de texto (no van en la portada). */
   fontScale?: boolean;
+  /** Resumen para buscadores y vistas previas. */
+  description?: string;
 }
-const { title, fontScale = false } = Astro.props;
+const { title, fontScale = false, description = 'Mi sistema, de Nimzovich. Traducción de Antonio Gude.' } = Astro.props;
+const imagen = Astro.site ? new URL(sitePath('/og.png'), Astro.site).href : sitePath('/og.png');
 ---
 <!doctype html>
 <html lang="es">
@@ -18,12 +21,20 @@ const { title, fontScale = false } = Astro.props;
     <meta name="robots" content="noindex" />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
+    <meta name="description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mi sistema" />
+    <meta property="og:locale" content="es" />
     <meta property="og:title" content={title} />
-    <meta property="og:image" content={Astro.site ? new URL(sitePath('/og.png'), Astro.site).href : sitePath('/og.png')} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imagen} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nimzovich. Mi sistema." />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imagen} />
     <meta name="theme-color" content="#1f1533" />
     <link rel="manifest" href={sitePath('/manifest.webmanifest')} />
     <link rel="apple-touch-icon" href={sitePath('/icons/apple-touch-icon.png')} />
