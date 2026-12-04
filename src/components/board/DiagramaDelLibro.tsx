@@ -7,7 +7,7 @@ export function DiagramaDelLibro({ id }: { id: string }) {
   const line = ejemplo?.lines[0];
   if (!line || ejemplo.diagramPly === undefined) throw new Error(`Diagrama desconocido: ${id}`);
 
-  const fen = replayGame(line.moves, ejemplo.startFen).fens[ejemplo.diagramPly];
+  const fen = replayGame(line.moves, line.startFen ?? ejemplo.startFen).fens[ejemplo.diagramPly];
   if (!fen) throw new Error(`Posición desconocida: ${id}`);
 
   return <Diagram fen={fen} caption={ejemplo.title} pinnable={false} />;

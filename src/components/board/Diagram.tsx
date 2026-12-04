@@ -84,7 +84,7 @@ export function Diagram({
   const pinnedStyle: CSSProperties | undefined =
     pin && box ? { left: box.left, width: box.width } : undefined;
   const setup = parseFen(board.fen);
-  const canPlay = setup.isOk && setup.value.board.white.nonEmpty() && setup.value.board.black.nonEmpty();
+  const canPlay = setup.isOk && Chess.fromSetup(setup.value).isOk;
   const moved = fen !== board.fen;
   const handleMove: NonNullable<BoardProps["onMove"]> = (from, to) => {
     const next = advance(fen, from, to);

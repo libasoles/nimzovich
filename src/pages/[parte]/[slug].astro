@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Parrafo from '../../components/Parrafo.astro';
+import ItemDeLista from '../../components/ItemDeLista.astro';
 import Base from '../../layouts/Base.astro';
 import { indice } from '../../lib/indice';
 import { chapterHref, sitePath } from '../../lib/sitePath';
@@ -27,7 +28,7 @@ const { Content } = await render(chapter);
         <a class="chapter-part" href={sitePath(`/#${entry.part}`)}>{entry.partTitle}</a>
         <h1>{chapter.data.title}</h1>
       </header>
-      <div class="prose" id="texto-capitulo"><Content components={{ p: Parrafo }} /></div>
+      <div class="prose" id="texto-capitulo"><Content components={{ p: Parrafo, li: ItemDeLista }} /></div>
       <span id="error-lectura" class="error-lectura" role="status"></span>
       {(prev || next) && (
         <nav class="neighbors" aria-label="Capítulos">
@@ -42,17 +43,20 @@ const { Content } = await render(chapter);
 <script>
   const texto = document.querySelector('#texto-capitulo');
   const error = document.querySelector('#error-lectura');
+  const selector = 'button.escuchar-parrafo[data-audio]';
+  const interactivo = 'input, textarea, select, button, summary, a[href], [contenteditable]:not([contenteditable="false"]), [role="button"]';
+  const botones = Array.from(texto?.querySelectorAll<HTMLButtonElement>(selector) ?? []);
   const audio = new Audio();
   let parrafo: HTMLButtonElement | undefined;
   let intento = 0;
 
-  function mostrarEstado() {
-    parrafo?.setAttribute('aria-label', audio.paused ? 'Escuchar párrafo' : 'Pausar párrafo');
-    parrafo?.toggleAttribute('data-reproduciendo', !audio.paused);
+  function marcar(boton: HTMLButtonElement, sonando: boolean) {
+    boton.setAttribute('aria-label', sonando ? 'Pausar párrafo' : 'Escuchar párrafo');
+    boton.toggleAttribute('data-reproduciendo', sonando);
   }
 
-  for (const evento of ['play', 'pause', 'ended']) {
-    audio.addEventListener(evento, mostrarEstado);
+  function mostrarEstado() {
+    if (parrafo) marcar(parrafo, !audio.paused && !audio.ended);
   }
 
   function mostrarError() {
@@ -60,27 +64,71 @@ const { Content } = await render(chapter);
     if (error) error.textContent = 'No se pudo reproducir el audio del párrafo.';
   }
 
-  audio.addEventListener('error', mostrarError);
-  texto?.addEventListener('click', (evento) => {
-    if (!(evento.target instanceof Element)) return;
-    const boton = evento.target.closest<HTMLButtonElement>('button[data-audio]');
-    const archivo = boton?.dataset.audio;
-    if (!boton || !archivo) return;
+  function reproducir(boton: HTMLButtonElement) {
+    const archivo = boton.dataset.audio;
+    if (!archivo) return;
 
     const actual = ++intento;
     if (error) error.textContent = '';
-    if (parrafo === boton && !audio.paused) {
-      audio.pause();
-      return;
-    }
-    if (parrafo !== boton) {
-      audio.pause();
-      mostrarEstado();
+    if (parrafo !== boton || audio.error) {
+      if (parrafo) marcar(parrafo, false);
       parrafo = boton;
       audio.src = archivo;
     }
     audio.play().catch(() => {
       if (intento === actual) mostrarError();
     });
+  }
+
+  function alternar(boton: HTMLButtonElement) {
+    if (boton === parrafo && !audio.paused) {
+      ++intento;
+      audio.pause();
+    } else {
+      reproducir(boton);
+    }
+  }
+
+  audio.addEventListener('play', mostrarEstado);
+  audio.addEventListener('pause', mostrarEstado);
+  audio.addEventListener('error', mostrarError);
+  audio.addEventListener('ended', () => {
+    if (!parrafo || !audio.ended) return;
+    const terminado = parrafo;
+    const siguiente = botones.slice(botones.indexOf(terminado) + 1)
+      .find((boton) => !boton.closest('details:not([open])'));
+
+    if (!siguiente) {
+      marcar(terminado, false);
+      parrafo = undefined;
+      return;
+    }
+    if (document.activeElement === terminado) siguiente.focus({ preventScroll: true });
+    siguiente.scrollIntoView({
+      block: 'center',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+    reproducir(siguiente);
+  });
+
+  texto?.addEventListener('click', (evento) => {
+    if (!(evento.target instanceof Element)) return;
+    const boton = evento.target.closest<HTMLButtonElement>(selector);
+    if (boton) alternar(boton);
+  });
+
+  document.addEventListener('keydown', (evento) => {
+    if (evento.code !== 'Space' && evento.key !== ' ') return;
+    if (evento.defaultPrevented || evento.repeat || evento.ctrlKey || evento.metaKey || evento.altKey) return;
+    if (evento.target instanceof Element && evento.target.closest(interactivo)) return;
+
+    const boton = parrafo ?? botones.find((candidato) => {
+      if (candidato.closest('details:not([open])')) return false;
+      const caja = (candidato.parentElement ?? candidato).getBoundingClientRect();
+      return caja.height > 0 && caja.bottom > 0 && caja.top < window.innerHeight;
+    });
+    if (!boton) return;
+    evento.preventDefault();
+    alternar(boton);
   });
 </script>

@@ -56,7 +56,8 @@
   background: var(--panel);
 }
 .button:disabled {
-  opacity: 0.4;
+  /* 0.55 deja el ícono en ~3:1 sobre el papel: se ve inactivo pero legible. */
+  opacity: 0.55;
   cursor: default;
 }
 
@@ -125,7 +126,7 @@
 }
 
 .scrollMore:disabled {
-  opacity: 0.25;
+  opacity: 0.5;
   cursor: default;
 }
 

@@ -27,4 +27,4 @@ uv run --no-project --with edge-tts scripts/generar-audios.py capitulos --voz es
 pnpm build
 ```
 
-La voz del lector se configura en `src/lib/vozDeLectura.ts`. El generador reutiliza los MP3 existentes y crea un archivo nuevo cuando cambia el texto de un párrafo.
+La voz del lector se configura en `src/lib/vozDeLectura.ts`. Las reglas de locución y la verificación de los MP3 están en [Audio por párrafo](docs/audio-parrafos.md).

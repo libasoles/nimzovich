@@ -1,0 +1,77 @@
+<div class="esquema">
+  <section aria-label="Columna central">
+    <div class="nodo"><strong>Columna central</strong><br />Operaciones contra peones protegidos</div>
+    <div class="ramas">
+      <div>
+        <div class="nodo">Colocación del caballo en el puesto avanzado, o maniobra de debilitamiento del peón protegido</div>
+        <div class="ramas">
+          <div class="nodo">El peón se gana por presión gradual (ataque progresivo)</div>
+          <div class="nodo">El peón se elimina por medios violentos (ataque revolucionario)</div>
+        </div>
+        <div class="nodo confluencia">Penetración en séptima y octava filas, con las dos figuras características: el ataque en línea y la maniobra envolvente</div>
+      </div>
+      <div class="nodo">Abandono de la columna para ocupar otra, o forzar la creación de un peón pasado para provocar el avance contenido sobre la columna</div>
+    </div>
+  </section>
+
+  <section aria-label="Columna lateral">
+    <div class="nodo"><strong>Columna lateral</strong><br />Disputada por ambos bandos</div>
+    <div class="nodo confluencia">Una pieza pesada ocupa el puesto avanzado para dominar la columna</div>
+    <div class="ramas">
+      <div class="nodo">El peón pasado resultante queda protegido sobre la columna</div>
+      <div class="nodo">Penetración en la séptima fila</div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .esquema {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1.25rem;
+    margin-block: 1.5rem;
+    font-family: var(--f-display);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .nodo {
+    padding: 0.65rem;
+    border: 1px solid var(--ink);
+    background: var(--panel);
+    text-align: center;
+  }
+  .ramas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-block-start: 1rem;
+  }
+  .ramas::before,
+  .confluencia::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    height: 1rem;
+    border-left: 1px solid var(--ink);
+  }
+  .ramas::before {
+    left: 25%;
+    width: 50%;
+    border: 1px solid var(--ink);
+    border-top: 0;
+    border-bottom: 0;
+  }
+  .confluencia {
+    position: relative;
+    margin-block-start: 1rem;
+  }
+  @media (max-width: 46rem) {
+    .esquema { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 32rem) {
+    .ramas { grid-template-columns: 1fr; }
+    .ramas::before { left: 50%; width: 0; border-right: 0; }
+  }
+</style>

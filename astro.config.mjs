@@ -1,9 +1,11 @@
 import { defineConfig } from 'astro/config';
-import { unified } from '@astrojs/markdown-remark';
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import rehypeFigurinas from './src/lib/rehypeFigurinas.ts';
 import rehypeLectura from './src/lib/rehypeLectura.ts';
+import rehypeAnclas from './src/lib/rehypeAnclas.ts';
+import remarkChessParagraphs from './src/lib/remarkChessParagraphs.ts';
 
 export default defineConfig({
   output: 'static',
@@ -11,7 +13,12 @@ export default defineConfig({
     site: 'https://libasoles.github.io',
     base: '/nimzovich',
   }),
-  markdown: { processor: unified({ rehypePlugins: [rehypeLectura, rehypeFigurinas] }) },
+  markdown: {
+    processor: unified({
+      remarkPlugins: [remarkChessParagraphs],
+      rehypePlugins: [rehypeLectura, rehypeFigurinas, rehypeHeadingIds, rehypeAnclas],
+    }),
+  },
   integrations: [react(), mdx()],
   server: { host: '127.0.0.1' },
   devToolbar: { enabled: false },

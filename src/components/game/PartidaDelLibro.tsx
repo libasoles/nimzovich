@@ -90,7 +90,7 @@ export function PartidaDelLibro({ id }: { id: string }) {
   const [ply, setPly] = useState(initialPly);
   const [playing, setPlaying] = useState(false);
   const line = ejemplo.lines[lineIndex]!;
-  const { fens, moves } = useMemo(() => replayGame(line.moves, ejemplo.startFen), [line, ejemplo.startFen]);
+  const { fens, moves } = useMemo(() => replayGame(line.moves, line.startFen ?? ejemplo.startFen), [line, ejemplo.startFen]);
   const current = moves[ply - 1];
   const total = moves.length;
   const goTo = (target: number) => {

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { indice, partes } from '../lib/indice';
-import { chapterHref, sitePath } from '../lib/sitePath';
+import { chapterHref } from '../lib/sitePath';
 
 const orden = new Map(indice.map(({ id, order }) => [id, order]));
 const kickers: Record<string, string> = { 'los-elementos': 'Primera parte', 'el-juego-de-posicion': 'Segunda parte' };
@@ -14,13 +14,11 @@ const disponibles = new Set((await getCollection('capitulos')).map((chapter) => 
       <div class="wrap">
         <h1 id="titulo">mi sistema</h1>
         <p class="byline">Nimzovich</p>
-        <p class="cover-subtitle">Edición interactiva</p>
       </div>
     </section>
 
     <section id="indice" class="wrap" aria-labelledby="titulo-indice">
       <h2 id="titulo-indice" class="index-title">Índice</h2>
-      <p class="enlace-voces"><a href={sitePath('/voces/')}>Comparar voces de lectura</a></p>
       <div class="parts">
         {partes.map((parte) => (
           <section id={parte.id} aria-labelledby={`titulo-${parte.id}`}>

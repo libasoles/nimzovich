@@ -51,7 +51,7 @@ for (const [id, example] of Object.entries(ejemplos)) {
   if (example.lines.length === 0) problems.push(`Ejemplo sin jugadas: ${id}.`);
   for (const line of example.lines) {
     try {
-      const { fens } = replayGame(line.moves, example.startFen);
+      const { fens } = replayGame(line.moves, line.startFen ?? example.startFen);
       if (example.diagramPly !== undefined && !fens[example.diagramPly]) {
         problems.push(`${id}: la posición del diagrama está fuera de la línea ${line.title}.`);
       }

@@ -19,13 +19,20 @@
   --vermilion: #d0502f;
   --crimson: #a3213a;
   --plum: #5a1a5e;
-  /* Madera: arena y ocre, los tonos tostados del degradé. Son los del tablero. */
+  --move-bg: color-mix(in srgb, var(--amber) 32%, var(--paper));
+  --move-number-ink: #9d315f;
+  --move-number-bg: #f7dce6;
+  /* Arena y ocre: los tonos tostados del degradé. La arena es la casilla clara del tablero. */
   --sand: #f4e7d2;
   --ochre: #c4925c;
   --umber: #7a4a2a;
+  /* Pizarra: el frío del juego frente al calor del libro. Casilla oscura del tablero. */
+  --slate: #6f8fa6;
+  /* Última jugada: bermellón claro y opaco (translúcido se ensucia sobre el azul). */
+  --last-move: #f0b9a0;
   --accent: var(--crimson);
   --tapa: linear-gradient(100deg, var(--amber) 0%, var(--vermilion) 38%, var(--crimson) 70%, var(--plum) 100%);
-  --board-green: var(--ochre);
+  --board-green: var(--slate);
   --board-max: 500px;
   --font-scale: 1;
   --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
@@ -114,14 +121,12 @@ a:hover { text-decoration-color: currentColor; }
   color: var(--violet);
   margin: 0.12em 0 0;
 }
-.cover .cover-subtitle { margin: clamp(2rem, 5vw, 3.5rem) 0 0; font-size: 1.125rem; color: #fff3e6; max-width: 34ch; }
 
 /* Índice */
 .home { padding-bottom: 5rem; }
 .index-title { font: 700 clamp(2rem, 4.5vw, 2.75rem)/1 var(--f-display); font-stretch: 112%; letter-spacing: -0.03em; margin: clamp(2.5rem, 6vw, 4rem) 0 2rem; }
 .parts { display: grid; gap: 3rem clamp(2rem, 6vw, 4.5rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .parts > section:last-child { grid-column: 1 / -1; }
-.enlace-voces { margin: -0.75rem 0 2rem; color: var(--violet); font: 500 0.95rem var(--f-display); }
 .parts h3 {
   margin: 0 0 0.75rem;
   padding-bottom: 0.6rem;
@@ -156,16 +161,35 @@ a:hover { text-decoration-color: currentColor; }
 .prose h2, .prose h3 { font-family: var(--f-display); line-height: 1.15; letter-spacing: -0.02em; margin: 2em 0 0.6em; }
 .prose h2 { font-size: 1.45em; font-weight: 700; font-stretch: 108%; }
 .prose h3 { font-size: 1.15em; font-weight: 600; }
+.prose a[data-ancla-titulo] { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+  .prose :is(h2, h3, h4, h5, h6):has(> a[data-ancla-titulo]:not(.ancla-junto-al-titulo)) {
+    position: relative;
+  }
+  .prose a[data-ancla-titulo]:not(.ancla-junto-al-titulo)::before {
+    content: '#';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 100%;
+    padding-inline-end: 0.3em;
+    color: var(--muted);
+    font-weight: 400;
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+  .prose a[data-ancla-titulo]:is(:hover, :focus-visible)::before { opacity: 1; }
+}
+.prose .ancla-junto-al-titulo { margin-inline-start: 0.35em; color: var(--muted); }
+.prose .ancla-junto-al-titulo::before { content: '#'; }
 .prose p { margin: 0 0 1em; }
 .escuchar-parrafo {
   display: inline-grid;
-  place-items: center;
-  width: 2rem;
+  place-items: center start;
+  width: 1.5rem;
   height: 2rem;
-  margin-inline-end: 0.38em;
+  margin-inline-end: 0.15em;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  border: 0;
   color: var(--violet);
   background: transparent;
   vertical-align: 0.05em;
@@ -173,7 +197,7 @@ a:hover { text-decoration-color: currentColor; }
 .escuchar-parrafo svg { grid-area: 1 / 1; fill: currentColor; }
 .escuchar-parrafo .escuchar-pausa, .escuchar-parrafo[data-reproduciendo] .escuchar-play { display: none; }
 .escuchar-parrafo[data-reproduciendo] .escuchar-pausa { display: block; }
-.escuchar-parrafo[data-reproduciendo] { background: var(--violet); color: white; }
+.escuchar-parrafo:hover, .escuchar-parrafo[data-reproduciendo] { color: var(--accent); }
 .error-lectura:not(:empty) {
   position: fixed;
   bottom: 1rem;
@@ -190,6 +214,21 @@ a:hover { text-decoration-color: currentColor; }
 .prose ol, .prose ul { padding-left: 1.4em; }
 .prose li::marker { color: var(--crimson); font-family: var(--f-display); font-weight: 600; }
 .prose blockquote { border-inline-start: 3px solid var(--crimson); margin-inline: 0; padding-inline-start: 1.1rem; font-style: italic; }
+
+.prose .nj {
+  background: var(--move-number-bg);
+  color: var(--move-number-ink);
+  font-size: 0.78em;
+  font-variant-numeric: tabular-nums;
+}
+.prose .nj-puntos { margin-inline-end: 0.25em; }
+.prose .jg {
+  --pieza-detalle: var(--move-bg);
+  background: var(--move-bg);
+  color: var(--ink);
+  font-size: 1.12em;
+  white-space: nowrap;
+}
 
 .pieza-icono { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.2em; }
 .pieza-icono-negra .pieza-detalle { stroke: var(--pieza-detalle, var(--paper)); }

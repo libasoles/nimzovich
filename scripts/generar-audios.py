@@ -23,7 +23,7 @@ class Parrafos(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         atributos = dict(attrs)
-        if tag == "p" and "data-lectura-id" in atributos:
+        if tag in {"p", "li"} and "data-lectura-id" in atributos:
             self.textos[atributos["data-lectura-id"]] = atributos["data-lectura-texto"]
 
 

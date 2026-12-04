@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import { numeroDeLista, paraLocucion } from './locucion';
+
+describe('locución de los capítulos', () => {
+  it.each([
+    ['1. e4 e5 2. ♘f3', 'e cuatro e cinco caballo efe tres'],
+    ['Si 38. ....., Ta1+?, sigue b1=D+.', 'Si torre a uno, jaque?, sigue bé uno corona dama, jaque.'],
+    ['21… Dxb4++ seguido de 22. O–O–O.', 'dama por bé cuatro, jaque mate seguido de enroque largo.'],
+    ['Peones en h2-g2-f2, o bien gxh.', 'Peones en áche dos, ge dos, efe dos, o bien ge por áche.'],
+    ['♘f6-♖h7 contra ♚h8.', 'caballo efe seis, torre áche siete contra rey áche ocho.'],
+    ['Año 1913. Véase el diagrama 2.', 'Año 1913. Véase el diagrama 2.'],
+    ['1.º) Dominio del punto f7 en la 5ª línea.', 'Primero. Dominio del punto efe siete en la quinta línea.'],
+  ])('lee %s', (texto, esperado) => {
+    expect(paraLocucion(texto)).toBe(esperado);
+  });
+
+  it('pronuncia el número de los ítems de prosa', () => {
+    expect(numeroDeLista(2) + paraLocucion('Poseer un peón en e5.')).toBe('Dos. Poseer un peón en e cinco.');
+  });
+});

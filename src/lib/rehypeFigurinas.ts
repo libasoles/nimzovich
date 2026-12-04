@@ -10,9 +10,20 @@ interface HastNode {
 
 const BLANCAS = '♔♕♖♗♘';
 const NEGRAS = '♚♛♜♝♞';
+const LETRAS = 'RDTAC';
 const NOMBRES: readonly NombrePieza[] = ['rey', 'dama', 'torre', 'alfil', 'caballo'];
-const FIGURAS = new RegExp(`([${BLANCAS}${NEGRAS}])`, 'u');
+const FIGURAS = BLANCAS + NEGRAS;
 const OMITIR = new Set(['code', 'pre', 'script', 'style', 'svg']);
+
+// Como en Grau, las casillas sueltas también se resaltan. Los puntos suspensivos van con la jugada.
+const INICIO = String.raw`(?<![\p{L}\p{N}_])`;
+const PUNTOS = String.raw`(?:…|\.{3})`;
+const NUMERO = String.raw`${INICIO}(?<![.,])(?<numero>\d{1,3})(?:(?<punto>\.)(?<espacio>\s*)|(?<puntosNegras>(?:\.\s+|\s*)${PUNTOS},?\s*))`;
+const PIEZA = `[${LETRAS}${FIGURAS}]`;
+const CORONACION = `[DTAC${BLANCAS.slice(1)}${NEGRAS.slice(1)}]`;
+const JUGADA = String.raw`(?<jugada>(?:[O0][-–][O0](?:[-–][O0])?|${PIEZA}?(?:[a-h][1-8]?|[1-8])?x?[a-h][1-8](?:=${CORONACION})?)(?:\+{1,2}|#)?[!?]{0,2})(?![\p{L}\p{N}_])`;
+const NOTACION = new RegExp(String.raw`(?:${NUMERO}|(?<puntosSueltos>${PUNTOS}\s*)|${INICIO})${JUGADA}|[${FIGURAS}]`, 'gu');
+const FIGURA_EN_JUGADA = new RegExp(`(^${PIEZA}|(?<==)${CORONACION})`, 'u');
 
 function icono(pieza: Pieza): HastNode {
   return {
@@ -28,21 +39,55 @@ function icono(pieza: Pieza): HastNode {
   };
 }
 
+function iconoDeSigno(signo: string): HastNode {
+  const negra = NEGRAS.includes(signo);
+  const alfabeto = negra ? NEGRAS : BLANCAS.includes(signo) ? BLANCAS : LETRAS;
+  const nombre = NOMBRES[alfabeto.indexOf(signo)]!;
+  return icono({ nombre, negra });
+}
+
+const texto = (value: string): HastNode => ({ type: 'text', value });
+const span = (className: string[], children: HastNode[]): HastNode => ({
+  type: 'element', tagName: 'span', properties: { className }, children,
+});
+
+function marcarJugadas(value: string): HastNode[] {
+  const nodos: HastNode[] = [];
+  let desde = 0;
+  for (const coincidencia of value.matchAll(NOTACION)) {
+    const [original] = coincidencia;
+    const { numero, punto, espacio, puntosNegras, puntosSueltos, jugada } = coincidencia.groups!;
+    if (coincidencia.index > desde) nodos.push(texto(value.slice(desde, coincidencia.index)));
+    desde = coincidencia.index + original.length;
+
+    if (!jugada) {
+      nodos.push(iconoDeSigno(original));
+      continue;
+    }
+
+    if (numero) {
+      const clases = punto ? ['nj'] : ['nj', 'nj-puntos'];
+      nodos.push(span(clases, [texto(numero + (punto ?? ''))]));
+      if (espacio) nodos.push(texto(espacio));
+    }
+    const partes = jugada.split(FIGURA_EN_JUGADA).flatMap((parte, indice) => {
+      if (!parte) return [];
+      return [indice % 2 ? span(['jg-fig'], [iconoDeSigno(parte)]) : texto(parte)];
+    });
+    const prefijo = puntosNegras ?? puntosSueltos;
+    if (prefijo) partes.unshift(texto(prefijo));
+    nodos.push(span(['jg'], partes));
+  }
+  if (desde < value.length) nodos.push(texto(value.slice(desde)));
+  return nodos;
+}
+
 function reemplazarFiguras(node: HastNode): void {
   if (!node.children || (node.tagName && OMITIR.has(node.tagName))) return;
   node.children = node.children.flatMap((child) => {
-    if (child.type !== 'text' || !child.value || !FIGURAS.test(child.value)) {
-      reemplazarFiguras(child);
-      return [child];
-    }
-
-    return child.value.split(FIGURAS).flatMap((value, index) => {
-      if (!value) return [];
-      if (index % 2 === 0) return [{ type: 'text', value }];
-      const negra = NEGRAS.includes(value);
-      const nombre = NOMBRES[(negra ? NEGRAS : BLANCAS).indexOf(value)];
-      return [nombre ? icono({ nombre, negra }) : { type: 'text', value }];
-    });
+    if (child.type === 'text' && child.value) return marcarJugadas(child.value);
+    reemplazarFiguras(child);
+    return [child];
   });
 }
 

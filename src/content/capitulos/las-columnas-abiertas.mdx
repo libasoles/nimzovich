@@ -1,0 +1,281 @@
+---
+title: Las columnas abiertas
+part: los-elementos
+order: 2
+pdfPages: [23, 33]
+printedPages: [21, 31]
+status: completo
+examples:
+  - diagrama-15
+  - thomas-alekhine
+  - diagrama-16
+  - diagrama-17
+  - diagrama-19
+  - diagrama-21
+  - diagrama-24
+  - diagrama-25
+  - nimzovich-aficionado-columnas
+---
+
+import { Diagram } from '../../components/board/Diagram';
+import { DiagramaDelLibro } from '../../components/board/DiagramaDelLibro';
+import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+import EsquemaColumnas from '../../components/board/EsquemaColumnas.astro';
+
+{/* PDF 23 · impresa 21 */}
+
+## 1. Introducción. Consideraciones generales y definiciones
+
+La teoría de las columnas abiertas es uno de los descubrimientos que considero piedras angulares de mi sistema. He publicado, catorce años atrás, en la *Wiener Schachzeitung*, la ley de creación de puestos avanzados en columnas abiertas, pero por entonces no había adquirido aún la percepción de que esta maniobra debe subordinarse lógicamente al objetivo principal de toda operación en una columna, es decir, la penetración en la séptima u octava filas. En otras palabras, es necesario romper la resistencia enemiga, pero sin olvidarnos ni por un momento de la séptima fila, cuya ocupación debe considerarse el objetivo ideal en una operación de ese tipo. La creación de un puesto avanzado es, por tanto, una mera maniobra subsidiaria.
+
+<Diagram client:visible fen="8/1p4pp/5p2/8/8/3P3R/1R5P/3q1R2 w - - 0 1" caption={'Diagrama 14. Las blancas tienen abiertas las columnas "b", "f" y "h", ésta última desde la casilla "h3". La columna "d" está cerrada'} />
+
+En Escandinavia finalicé una conferencia sobre las columnas abiertas con estas palabras: "Espero, señores, que estas reglas sobre las columnas *abiertas*, les hayan servido para *abrirles* los ojos". Este pequeño chiste, que en realidad es bastante serio, nunca ha sido refutado. La "columna abierta" es la favorita de mis hijos espirituales, y siempre ha sido para mí un placer estudiarlo y comentarlo con los lectores, a pesar de las penas y esfuerzos que me ha ocasionado.
+
+Se dice que una columna está abierta para una torre cuando no existe en ella el peón propio, o si existe, está situado por detrás de la torre, como, por ejemplo, en el diagrama 14, la columna "h" para las blancas. Esta definición supone que, al decidir si una columna es "abierta" o "cerrada", no debe preocuparnos la cuestión de si la columna está totalmente libre o no de peones, sino si constituye o no una pista de acceso para atacar los puntos vulnerables o piezas vivas contrarias (por lo general, peones). No existe, en realidad, una diferencia fundamental entre atacar una pieza o atacar una casilla. Imaginemos, por ejemplo, una torre blanca en "h1", un rey negro en "g8" y un peón negro en "h7". La torre está atacando el peón de "h7", pero si este peón desapareciese del tablero, la torre seguiría atacando la casilla "h7", que es lo que las blancas desean conquistar. En cualquier caso, las blancas tratarán, con todo el material de que dispongan (lo que debe darse por supuesto, pues en el diagrama sólo indico los rasgos esenciales de la posición), de apoderarse de "h7", insistiendo en el ataque a este punto hasta quebrar la defensa enemiga. Una vez logrado el objetivo, podrán jugar ♖h7 o ♖xh7, según el caso. Con esto quiero decir que el procedimiento es el {/* PDF 24 · impresa 22 */} mismo, porque el objetivo de ataque es una casilla, se encuentre o no en ella un peón, pues a efectos de movilidad, el peón, caso de existir, está reducido a la nada, ya que cada objetivo de ataque debe inmovilizarse en la medida de lo posible.
+
+## 2. La creación de columnas abiertas por medios pacíficos y por medios agresivos. El asalto al bastión
+
+De la definición de columna abierta se desprende que una columna se abrirá cuando desaparezca de ella uno de nuestros propios peones. Esta desaparición se producirá pacíficamente, si nuestro rival decide cambiar una de nuestras piezas bien situadas (en tanto que centralizadas), y se recaptura su pieza con un peón (diagrama 15).
+
+<DiagramaDelLibro client:visible id="diagrama-15" />
+
+Procede aquí enfatizar en la posición central de la pieza que se captura, pues rara vez (y, desde luego, nunca en la apertura) podremos inducir a nuestro rival a cambiar una pieza que se encuentra en un margen del tablero. Así que lograremos nuestro propósito más rápidamente si la pieza ocupa una posición central, ya que las piezas así situadas ejercen influencia sobre todos los sectores del tablero, y son las que con mayor probabilidad se cambiarán.
+
+En el siguiente diagrama puede verse una posición de la partida **Thomas – Alekhine**, Baden-Baden 1925, correspondiéndoles jugar a las blancas. Los caballos negros están muy bien centralizados, y las blancas se ven obligadas a cambiarlos.
+
+<PartidaDelLibro client:visible id="thomas-alekhine" />
+
+**1. ♘xd4 cxd4**
+
+Abriendo la columna "c", a lo que puede seguir:
+
+**2. ♘xd5 ♕xd5 3. ♗f3 ♕d7 4. ♗xb7 ♕xb7**
+
+La apertura de la columna ejerce una considerable influencia sobre la lucha. Continuó de la siguiente manera:
+
+**5. c4!**
+
+De lo contrario, el peón de "c2" sería insostenible.
+
+**5... dxc3**
+
+Con juego sobre ambas columnas abiertas (véase partida n.º 11).
+
+Recomiendo encarecidamente al lector que sitúe sus piezas en puestos centrales, siempre y cuando se encuentren seguras, es decir, cuando no propicien la puesta en marcha del "rodillo" de peones. De ese modo, su oponente se verá obligado a cambiarlas y, en consecuencia, podrá usted lograr la ansiada columna abierta.
+
+Volvamos al diagrama 15. Supongamos que las negras juegan el alfil hacia atrás.
+
+**1... ♗b6**
+
+Una línea podría ser:
+
+**2. ♕d2 0-0 3. 0-0-0 h6?**
+
+{/* PDF 25 · impresa 23 */}
+
+<DiagramaDelLibro client:visible id="diagrama-16" />
+
+Aquí tenemos el ejemplo de una efectiva apertura de columna. Gracias al peón negro de "h6", las blancas pueden hacer desaparecer rápidamente del tablero su peón "g". Por consiguiente, es correcto decirse que la jugada 3... h6 fue mala, pero no una pérdida de tiempo, pues las negras ya habían completado su desarrollo, y ¡no es lo mismo dormirse durante el trabajo que después de haberlo realizado!
+
+El método de agresión a "h6" (el objetivo de ataque) consiste en los avances sucesivos h3, g4 y g5. Una vez que las negras respondan ...hxg5, se retoma de pieza y, a continuación, una torre se sitúa en "g1", dominando la columna recién abierta. Cierto que una de las piezas propias la obstruye, pero eso sólo es un factor momentáneo, sin consecuencias estratégicas. El verdadero obstáculo es un peón enemigo, que se obstina en no quitarse de en medio, y a veces hay que trabajar duro para vencer su resistencia.
+
+Veamos otro ejemplo valioso a efectos prácticos. Imaginemos que en el diagrama 16, los alfiles de "b6" y "e3" no existen, el peón "h" negro se encuentra en "h7" y el peón "g" negro en "g6". El objetivo, en tal caso, es "g6", y la columna "h" (siempre la contigua a la columna en que se halla nuestro objetivo) debe abrirse. El plan a seguir es h2-h4-h5-hxg6. Pero en esta posición, después de h4, debemos hacer algo respecto al caballo de "f6", una especie de zancadilla, quizá jugando 1. ♘d5, a fin de poder realizar con mayor efectividad el avance h4-h5, cómodamente y sin tener que recurrir a ningún sacrificio. El bando a la defensiva puede optar por un último recurso, avanzando uno de sus peones ("h" o "g") para contener por el momento la ofensiva, pero será difícil que la respuesta sea consistente, pues la casilla "g5" está en poder de las blancas.
+
+## 3. El objetivo ideal de las operaciones en una columna abierta. Algunos acontecimientos secundarios. Incursiones. Maniobras envolventes
+
+El ideal de toda operación sobre una columna consiste en la penetración definitiva en campo enemigo, es decir, en la séptima u octava filas.<sup><a id="llamada-nota-1" href="#nota-1">1</a></sup>
+
+Aquí puede formularse una regla muy importante. Supongamos que al operar sobre la columna "d", consigamos alcanzar la séptima fila mediante una maniobra de rodeo, ♖d1-d4-a4-a7. Esto no podría considerarse la consecuencia de una explotación *directa* de la columna "d". A continuación incluiré algunos ejemplos.
+
+<PartidaDelLibro client:visible id="diagrama-17" />
+
+<aside id="nota-1">
+
+<a href="#llamada-nota-1">1</a> Desde el punto de vista de las blancas. En la segunda o primera, naturalmente, desde el punto de vista de las negras. N.d.T.
+
+</aside>
+
+{/* PDF 26 · impresa 24 */}
+
+En el diagrama 17 el campo de operaciones es la columna "h", por donde las blancas consiguen penetrar de este modo:
+
+**1. ♕h1+ ♔g8**
+
+Ahora, teniendo presente el objetivo ideal, sigue:
+
+**2. ♕h7+ ♔f8 3. ♕h8+**,
+
+con incursión final que culmina con un ataque en línea y captura de la dama enemiga (♕xb8).
+
+Si en el diagrama 17, la dama negra estuviese situada en "d7" (en lugar de "b8"), el método sería:
+
+**1. ♕h1+ ♔g8 2. ♕h7+ ♔f8 3. ♕h8+ ♔e7 4. ♕xg7+ ♔e6 5. ♕xd7+ ♔xd7 6. g7**
+
+Con un resultado no menos desagradable.
+
+Podríamos describir esta maniobra triangular de dama (ocupando sucesivamente las casillas "h7", "h8" y "g7") como una maniobra envolvente. En otras palabras, la situación puede resumirse así: ante una deficiente protección de las líneas de invasión, las incursiones del atacante en la séptima u octava filas a menudo se verán recompensadas por maniobras envolventes o conquistas decisivas. Las operaciones que acabamos de ver son fácilmente inteligibles y ejecutables. Desgraciadamente, en la realidad solemos encontrarnos con obstáculos bastante más difíciles de superar, como veremos en el punto siguiente.
+
+## 4. Los posibles obstáculos en las operaciones sobre columnas. Los "muros de granito" y cómo demolerlos. Obstáculos (peones) protegidos y desprotegidos. Los dos métodos de agresión a peones enemigos que suponen un obstáculo
+
+Ya hemos visto la gran importancia de una penetración forzada en las filas séptima y octava. Teniendo esto presente, es lógico suponer que la propia naturaleza debe haber hecho algo por la protección de su área sensible, de igual modo que la madre naturaleza le ha dado al corazón del ser humano una excelente protección en la caja torácica, que amparan las costillas. La posición defensiva natural es la que vemos en la parte derecha del diagrama 18, donde el peón de "g6" impide que la torre blanca penetre en séptima. El peón parece asumir una defensa heroica de las dos últimas filas, como diciendo: "sólo pasarás por encima de mi cadáver".
+
+<Diagram client:visible fen="8/1p5k/2p3p1/3p4/PP1P4/8/6R1/2R5 w - - 0 1" caption={'Diagrama 18. Izquierda: El peón "c" negro es un obstáculo Constituye un protegido (por el obstáculo de "b7"). Derecha: El peón de "g6" desprotegido'} />
+
+Si el peón de "g6" estuviese protegido por otro peón, sería quimérico estrellarse contra ese muro de granito, acumulando, por ejemplo, fuerzas sobre la columna (triplicando piezas pesadas). Más práctico sería socavar la protección del peón, por ejemplo, con el avance h2-h4-h5 y hxg6, tras lo cual el potente muro se vería reducido a un humilde peón que pide socorro a gritos.
+
+En la parte izquierda del diagrama, el plan de minado es similar: b4-b5 y bxc6, con idéntico efecto.
+
+El peón, como hemos dicho, es un defensor nato y, por tanto, el elemento básico de la defensa. La defensa a base de piezas casi puede calificarse de contradicción en los términos. El peón, por sí solo, sostiene con firmeza su posición, y sin hacer aspavientos. Por tanto, un *peón protegido* significa un peón defendido por otro peón. Si un peón se ha separado de la confederación de peones, entonces es susceptible de ser atacado por muchas piezas.
+
+{/* PDF 27 · impresa 25 */}
+
+La idea evidente, en tal caso, es ganar el peón acumulando fuerzas atacantes sobre él, en primer lugar en aras de ganancias materiales, y en segundo lugar, para romper la resistencia sobre la columna. Esto se lleva a cabo técnicamente incorporando primero las piezas a posiciones en que ataquen. Entonces se producirá una lucha feroz en torno al peón, pues con la misma insistencia con que lo ataquemos lo defenderá nuestro adversario, de modo que sólo podremos llevar la delantera si conseguimos diezmar las filas defensivas, lo que puede hacerse de tres formas: a) desviándolas de sus posiciones, b) mediante cambios, y c) atacando una de las piezas defensoras. Esto significa que trasladamos nuestro ataque del objetivo a sus defensores, un procedimiento perfectamente normal, a menudo practicado en la vida cotidiana y que todos los chavales conocen por sus peleas escolares.
+
+<PartidaDelLibro client:visible id="diagrama-19" />
+
+El final del diagrama 19 sirve para ilustrar el método a seguir:
+
+**1. ♖h2 ♔h7 2. ♖eh1**
+
+Las blancas acumulan efectivos en el ataque al peón de "h6", un obstáculo desprotegido.
+
+**2... ♗f8 3. ♘f5 ♖b6**
+
+Ataque y defensa se mantienen en equilibrio dinámico, pero con la siguiente jugada:
+
+**4. d6**,
+
+las blancas cortan a la torre de "b6" de la defensa, y el peón de "h6" caerá inevitablemente, lo que, a su vez, permitirá la invasión decisiva de las torres blancas por las dos últimas filas. Si las negras tuviesen situadas en la sexta fila sus dos torres (por ejemplo, en "a6" y "b6"), resultaría posible el sacrificio de calidad, 4... ♖xd6, pero en la posición actual, una jugada como 4... ♗xd6 sería muy mala, porque seguiría 5. ♖xh6+ ♔g8 6. ♖h8+ ♔f7 7. ♖1h7+ ♔f6, y ahora una jugada de espera definitiva (perfectamente comprensible tras los golpes precedentes, con una torre dominando la séptima fila y la otra la octava), 8. ♖g7!, anuncia un mate imparable.
+
+Consideremos una posición esquemática. Blancas: torres en "f1" y "d2", caballo en "d4". Negras: rey en "f8", torre en "c8", alfil en "d8", peón en "f6". El juego puede seguir así:
+
+**1. ♘e6+ ♔~ 2. ♘xd8 ♖xd8 3. ♖xf6**
+
+Las filas defensoras se han desmembrado por culpa del cambio. La maniobra contra el peón-obstáculo encaja, hasta ahora, en lo que llamamos *ataque progresivo*. Todo el procedimiento de concentración de fuerzas sobre un punto, con el fin de superar en un momento dado a las piezas defensoras, responde a ese concepto. También el objetivo era sintomático. En realidad, se trataba en parte de conquistas materiales (ganar un peón siempre es bienvenido), y en parte también de que el ideal era conquistar la séptima fila. La mezcla de motivos era significativa.
+
+<Diagram client:visible fen="7k/3n2pp/8/5P2/2B5/8/7R/R7 w - - 0 1" caption={'Diagrama 20. Penetración en "h7". Ejemplo de ataque revolucionario'} />
+
+{/* PDF 28 · impresa 26 */}
+
+Un cuadro muy diferente es el que nos muestra el procedimiento empleado en el diagrama 20 (donde sólo se indican las piezas significativas). Doblar torres en la columna "h", con ♖ah1, sería estéril, en vista de ...♘f6 o ...h6, con lo que las blancas se estrellarían contra el bloque de granito. De no ser así, ¿cómo pueden las blancas explotar la columna "h"? La respuesta es renunciar a la idea de ganancias materiales, no renunciar a los sacrificios, con tal de eliminar el peón-obstáculo. En consecuencia,
+
+**1. ♖xh7+ ♔xh7 2. ♖h1++**
+
+Por sencillo que este final sea, me parece de la mayor importancia, por cuanto nos transmite claramente la diferencia entre los métodos *progresivo* y *revolucionario* de ataque.
+
+<PartidaDelLibro client:visible id="diagrama-21" />
+
+Indicaremos a continuación otro ejemplo. En el diagrama anterior se presenta un ataque evolutivo.
+
+**1. ♖ah1 ♘f8 2. ♗e7**
+
+Reduciendo los efectivos de la defensa, conseguiría el fin propuesto. El ataque revolucionario, por otra parte, prescinde de la ganancia material del peón y, por el contrario, se basa en sacrificar material:
+
+**1. ♖xh7 ♔xh7**
+
+No puede hablarse de ganancia de peón, ya que las blancas han entregado una torre.
+
+**2. ♖h1+ ♔g8 3. ♖h8++**
+
+La idea del ataque revolucionario radica, como se ha visto claramente, en abrir, por medios violentos, una vía de invasión hacia la octava fila, provisionalmente vetada por el peón negro de "h7". Una torre se sacrifica para que su colega pueda alcanzar el objetivo: la octava fila. Sí, ¡también en el tablero puede existir una auténtica camaradería!
+
+¿En qué orden cronológico deben emplearse estos dos métodos de ataque? La respuesta es: primero, utilice el ataque convergente. Ataque con varias piezas el peón obstaculizador. Al así hacerlo, dará la oportunidad a su rival de que sitúe las piezas defensoras en casillas incómodas, de forma que unas y otras se entorpezcan. A continuación, puede ver si existe alguna posibilidad de ruptura decisiva o maniobra forzosa. En otras palabras, si existe un ataque revolucionario.
+
+## 5. El avance "contenido" en una columna abierta, con idea de entregar la columna a cambio de otra. Explotación indirecta de una columna. La columna como trampolín de asalto
+
+En el diagrama 22 la explotación directa de la columna "f", con la eventual captura en "f7" si la torre negra se desplaza, sería imposible con el escaso material superviviente en el tablero. Sin embargo, la simple 1. ♖f5 gana claramente un peón, y luego puede seguir ♖b5-b7. Es importante que examinemos detenidamente esta maniobra para entender su significado lógico. Puesto que 1. ♖xf7+ no es posible, no puede hablarse de una explotación directa de la columna "f". Por otra parte, sería una flagrante injusticia afirmar que la columna "f" no guarda relación alguna con el peón "b". ¿Dónde reside la verdad? La respuesta es que la columna no se ha empleado aquí de manera directa, en el pleno sentido de la palabra, sino indirectamente, como una especie de trampolín.
+
+*Ver diagrama siguiente*
+
+Cuando alguien decide que su futuro se encuentra en la carrera diplomática porque se {/* PDF 29 · impresa 27 */} siente capaz de dejar a Lloyd George (político británico nacido en Gales, 1863-1945) a la altura del betún, es porque está seguro de sus dotes para la profesión. Pero si lo ha decidido porque espera, de esa forma, poder acceder a los círculos de la clase alta para casarse con la hija de un millonario (en dólares), entonces resulta que la profesión elegida no pasa de ser un simple, pero eficaz trampolín hacia la cuenta corriente de su futuro suegro.
+
+<Diagram client:visible fen="1b3r2/5pk1/8/1p6/1P6/1B6/P5K1/5R2 w - - 0 1" caption="Diagrama 22. El ejemplo más simple de avance restringido en una columna, seguido del traslado de la torre a otra columna: 1. ♖f5xb5-b7" />
+
+Como último ejemplo, consideremos este esquema. Blancas: ♖g1, ♗e3, ♙h2. Negras: ♔h7, ♙h6. En esta posición, la maniobra 1. ♗d4 y 2. ♖g7+ sería una explotación directa de la columna "g", mientras que 1. ♖g3, 2. ♖h3 y 3. ♖xh6 sería una explotación indirecta de la misma.
+
+Véase a continuación el diagrama 23, donde se incluye otro ejemplo de utilización de la columna como trampolín.
+
+<Diagram client:visible fen="2r5/p2b1ppp/2p5/3p4/1P1N4/P3P3/5PPP/2R5 w - - 0 1" caption={'Diagrama 23. La columna como trampolín de asalto. Un ejemplo posicional. Las blancas pueden jugar ♖c5-a5, atacando el peón negro de "a7"'} />
+
+Es posible que haya quien niegue todo valor práctico a la diferencia entre explotación directa e indirecta, pero quienes creen en el pensamiento teórico para esclarecer asuntos complejos, sin duda reconocerán el valor de mi método, puesto que para su protagonismo, la columna queda iluminada bajo los más potentes focos. Quizá esto pueda decirse de forma más sencilla, pero me gusta dar pie a que los críticos mediocres (que nunca saben distinguir lo esencial de lo inesencial) puedan atacarme basándose en cuestiones formales (pues es posible que iluminación a plena luz sea un tanto rebuscado).
+
+## 6. El puesto avanzado. El radio de acción. ¿Qué pieza debe ocupar el puesto avanzado en una columna central o lateral?
+
+Si echamos un vistazo al diagrama 24, veremos que las blancas dominan el centro y la columna "d", mientras que las negras tienen el peón de "d6" y la columna "e", y en otros aspectos la posición está igualada. Las blancas, a las que corresponde jugar, emprenden ahora una operación en la columna "d", aunque pueda parecer difícil, pues el peón "d" negro está protegido de la forma que llamamos muro de granito. Si las blancas, a pesar de las reglas formuladas en el punto 4, procediesen a atacar el peón "d" negro doblando torres, con ♖d2 y ♖ad1, no sólo el estimado lector, sino el propio peón "d" se reirían en sus narices. De modo que tal vez fuera mejor atenerse a las reglas y tratar de minar la posición con la ruptura en "e5". Pero esto tampoco es posible, ya que el control que las negras ejercen sobre la columna "e" es suficiente para neutralizar el eventual avance del peón a "e5". {/* PDF 30 · impresa 28 */} En consecuencia, olvidémonos de la columna "d" y contentémonos con su explotación indirecta, mediante la jugada restringida ♖d4, para seguir con un ulterior ♖a4. Pero esta maniobra también resulta ser floja, por cuanto el flanco de dama negro es demasiado compacto.
+
+<PartidaDelLibro client:visible id="diagrama-24" />
+
+Nótese que si el peón "a" negro estuviese aislado, no resultaría fuera de lugar llevar la torre de rey a la columna "a", a través de la columna "d". Dado que todas las tentativas parecen fallar, quizá busquemos otra base de operaciones, lo que también sería erróneo, pues en esta posición puede explotarse la columna "d". La jugada clave es **1. ♘d5**, y así el caballo ocupa lo que llamamos un *puesto avanzado*. *Definición: por puesto avanzado entendemos un puesto en una columna abierta, situado en campo enemigo y protegido (por descontado, por un peón), en el que puede instalarse una pieza, siendo la pieza idónea normalmente el caballo.* Este caballo, protegido y apoyado, ejercerá, en virtud de su radio de acción, una influencia perturbadora y, en consecuencia, obligará al oponente a debilitar su posición en la columna "d", con el fin de expulsarlo, mediante ...c6. Podemos decir, en consecuencia, que:
+
+a) Un puesto avanzado constituye una base para nuevos ataques.
+
+b) Un puesto avanzado provoca un debilitamiento en la posición contraria, concretamente en la columna en que está situado.
+
+Tras **1. ♘d5 c6** (también es bueno 1... ♖c8 y, en la posición que estudiamos sería la defensa que adoptaría un jugador fuerte, pero se requieren nervios de acero para permitir que un caballo así campe a sus anchas por tiempo indefinido, y de todos modos llegará el momento en que será preciso efectuar el debilitador avance ...c6) siguió **2. ♘c3**, y ahora el peón "d" negro, tras el doblaje de las torres blancas (♖d2 y ♖ed1) ya no podrá volver a reírse.
+
+Es importante que el estudiante sepa que la fuerza de un puesto avanzado radica en su conexión estratégica con el propio campo. El puesto avanzado no extrae su fuerza de sí mismo, sino de su retaguardia, es decir, de la columna abierta y del peón protector, y si de pronto uno de estos puntos de contacto desapareciese, perdería su fuerza e influencia. Situemos en el diagrama 24, por ejemplo, un peón blanco en "d3", con lo que la columna "d" no estaría abierta, y después de 1. ♘d5 c6 2. ♘c3, el peón "d" negro no sería débil, pues ¿desde cuándo es débil un cuerpo que no está sometido al ataque? O, volviendo de nuevo al diagrama 24, supongamos que el peón "e" blanco estuviese en "e3", en lugar de "e4". Ahora no existe contacto con el peón, como se pone en evidencia tras 1. ♘d5 c6 2. ♘c3 d5!, y las blancas no han conseguido nada, mientras que con el peón en "e4", el peón "d" negro queda paralizado (retrasado) durante un tiempo, en cualquier caso, considerable. Por consiguiente, el resto de la columna y el peón protector son complementos indispensables para la eficacia del puesto avanzado.
+
+En la posición ♔g1, ♖a1, ♖f1, ♘c6, ♙a2, ♙b2, ♙c2, ♙d3, ♙e4, ♙g2, ♙h2, (blancas) ♔g8, ♖a8, ♖f8, ♗e7, ♙a7 ♙b7, ♙c7, ♙e5, ♙f6, ♙g7, ♙h7 (negras) tenemos una situación esquemática que resulta de una variante de la Apertura Italiana (podemos imaginar la existencia de x piezas adicionales por cada bando). Las blancas disponen de la columna abierta "f", con un puesto avanzado en "f5", mientras que las negras disponen de la columna abierta "d" y un puesto avanzado en "d4". Ambas columnas llevan, por el momento, hasta un auténtico muro de granito (peones de "f6" y "d3", respectivamente). Para socavar ese firme bloque, las blancas pueden llevar su caballo a "f5", vía {/* PDF 31 · impresa 29 */} "e2" y "g3". La acción evidente para las negras sería expulsar el caballo con ...g6, pero al inducir este compromiso estratégico, la misión del puesto avanzado blanco quedaría cumplida, ya que entonces el peón "f" negro se convertiría en una debilidad. Es importante observar que la maniobra de traslado del caballo a "f5" es el punto de partida de un nuevo ataque, concretamente, a la casilla "g7".
+
+A menudo el puesto avanzado será intercambiado. Si el jugador que ataca ha jugado correctamente, la pieza o peón que retoma constituirá una plena compensación por la pieza que ha sido capturada. En tales casos la permutación de ventajas se encuentra en el orden del día. Por ejemplo: si después de jugar ♘f5, una pieza toma el caballo, dicha pieza será retomada por el peón "e", con lo que las blancas obtendrán la casilla "e4" para una torre o el otro caballo y, además, la posibilidad adicional de abrir la columna "g" mediante la ruptura g4-g5. Por otro lado, el peón que ahora se encuentra en "f5" inmovilizaría a su homónimo negro de "f6", que es el objetivo de ataque (véase diagrama 25, y también partida número 5, **Haken – Giese**, página 44).
+
+En una columna de flanco, el puesto avanzado debe ocuparse con una pieza pesada (llamo de flanco a las columnas "a", "b", "g" y "h", mientras que son centrales las columnas "c", "d", "e" y "f").
+
+<PartidaDelLibro client:visible id="diagrama-25" />
+
+La ocupación del puesto avanzado por parte de un caballo es insuficiente, porque su actividad, en este caso, se ve considerablemente reducida.
+
+Así, el radio de acción de un caballo en "g6" es muy inferior al que tiene en una columna central, pero todavía lo sería más si estuviese situado en una columna de banda. La torre, en cambio, se encontraría perfectamente situada en "g6". Lo indicado, pues, es **1. ♖g6**, ya que se trata de controlar la columna "g", que hasta ahora está en disputa, porque ninguno de los bandos está en condiciones de desfilar tranquilamente por ella, y la libertad para hacerlo es el único signo de que la columna está dominada. A las blancas les queda, por tanto, definir el lugar adecuado en que doblar las torres. Un lugar que se encuentra si se busca. Si 1. ♖g2?, 1... ♖xg2 2. ♘xg2 ♖g8, y las negras se apoderan de la columna abierta. O bien 1. ♖g4? ♖xg4 2. hxg4 ♖g8 3. ♘g6, y las blancas difícilmente podrán sacar algo en limpio del peón retrasado de ventaja.
+
+Sin embargo, con **1. ♖g6!** (ocupación del puesto avanzado), **1... ♖xg6** (de otro modo, sigue 2. ♖dg1, doblando torres) **2. hxg6**, con un peón pasado de gran valor, y la posibilidad de la maniobra ♖g1-g4-h4 (una vez que el caballo juegue a "f3"). De modo que después de la jugada 2. hxg6, la columna abierta ha quedado sellada, pero de sus cenizas ha resultado un potente peón pasado, junto con posibilidades de ataque sobre la columna "h". Un buen ejemplo acerca de la conversión de ventajas.
+
+Detengámonos un momento más en el diagrama 25, y veremos que, tras **1. ♖g6! ♖xg6 2. hxg6 ♖g8 3. ♖g1**, se produce el característico cambio de papeles. Antes de 1... ♖xg6, el peón "h" blanco defendía la torre de "g6". Este acto —en el que la gratitud y la cortesía son nobles sentimientos entre piezas— muestra, además, que existe una conexión estratégica real entre la columna "g" como tal y el peón (aquí, el peón "h"), que protege el puesto avanzado.
+
+Concluimos este capítulo con un final, elegido no para diversión del lector, sino a efectos puramente didácticos.
+
+{/* PDF 32 · impresa 30 */}
+
+<Diagram client:visible fen="r6r/pppbk1p1/2p2pP1/5P2/4P3/8/PPP1N3/2KR3R w - - 0 1" caption="Diagrama 26. Nimzovich – Aficionado" />
+
+**1. ♘f4**
+
+El desarrollo es un principio válido desde la apertura hasta el final y, sin embargo, los jugadores no experimentados suelen desdeñarlo, incluso en la apertura.
+
+**1... ♖ag8 2. ♖h7!**
+
+A efectos prácticos, pedimos al lector que considere esta jugada simplemente como la ocupación de un puesto avanzado, aunque, por supuesto, también puede considerarse como una penetración en séptima.
+
+**2... ♗e8 3. ♖dh1 ♖xh7 4. gxh7**
+
+Transformación de la "columna" en "peón pasado"; también hubiera sido bueno 4. ♖xh7 4... ♔f8 5. ♘h5, con sacrificio, en el momento oportuno, de un caballo en "f6".
+
+**4... ♖h8 5. ♘g6+ ♗xg6 6. fxg6**
+
+El peón pasado se ha convertido ahora en un peón pasado y protegido.
+
+**6... ♔e6 7. ♖h5!**
+
+Este avance contenido anula toda tentativa de las negras por liberarse, quizá con ...♔e5 o ...f6-f5, con acceso al peón "g" blanco.
+
+**7... b6 8. e4**
+
+Aún más paralizador sería 8. b4, pero las blancas siguen otros planes.
+
+**8... c5 9. a4 a5 10. b3 c6 11. ♔d2 ♔d6 12. ♔e3 ♔e6 13. ♔f4 ♔d6 14. ♔f5!**
+
+Ahora se pone claramente de manifiesto el plan de ruptura de las blancas. Gracias al *Zugzwang*, será posible el avance e4-e5 y, tras la desaparición del peón "f" negro, la torre podrá penetrar en "f7".
+
+**14... ♔e7 15. e5 fxe5 16. ♔xe5 ♔d7 17. ♖f5**
+
+Ahora queda claro que la jugada 7. ♖h5! incluía todos los elementos de la maniobra que hemos llamado *avance contenido* en una columna, puesto que la maniobra ♖h5-f5-f7, a pesar del tiempo invertido, debe considerarse necesaria en función del traslado de la torre de una a otra columna.
+
+Las negras se rindieron, ya que tras ♖f7 y ♖xg7, tendrían que enfrentarse a dos peones pasados y unidos.
+
+<PartidaDelLibro client:visible id="nimzovich-aficionado-columnas" />
+
+{/* PDF 33 · impresa 31 */}
+
+## Esquema sobre columnas abiertas
+
+<EsquemaColumnas />

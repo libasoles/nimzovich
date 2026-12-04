@@ -1,20 +1,20 @@
 /*
  * Único módulo de estilo de los tableros. Todo lo visual de chessground
  * (casillas, coordenadas, piezas, marcadores) se define acá y sólo acá.
- * Paleta de la tapa de «Mi sistema»: casillas de arena y ocre, última jugada en bermellón.
+ * Paleta de la tapa de «Mi sistema»: casillas de arena y pizarra, última jugada en bermellón claro.
  */
 @import 'chessground/assets/chessground.base.css';
 @import 'chessground/assets/chessground.cburnett.css';
 
 .grau-board {
   --sq-light: var(--sand, #f4e7d2);
-  --sq-dark: var(--ochre, #c4925c);
+  --sq-dark: var(--slate, #6f8fa6);
   --sq-coord-light: #2e1d10;
   --sq-coord-dark: var(--ink, #1f1533);
   --sq-mark-ok: rgb(47 111 44 / 0.82);
   --sq-mark-no: rgb(163 33 58 / 0.88);
-  --sq-highlight: rgb(208 80 47 / 0.45);
-  --sq-last: rgb(208 80 47 / 0.38);
+  --sq-highlight: var(--last-move, #f0b9a0);
+  --sq-last: var(--last-move, #f0b9a0);
   width: 100%;
   /* En px: el tablero no crece con el tamaño de texto elegido. */
   max-width: var(--board-max, 500px);
@@ -33,9 +33,9 @@
   position: relative;
 }
 
-/* Casillas: 8×8 exactas, oscura abajo a la izquierda. Sin imágenes. */
+/* Casillas: 8×8 exactas, a1 oscura (cuadrante inferior izquierdo de cada mosaico de 2×2). Sin imágenes. */
 .grau-board cg-board {
-  background: repeating-conic-gradient(var(--sq-light) 0 25%, var(--sq-dark) 0 50%) 0 0 / 25% 25%;
+  background: repeating-conic-gradient(var(--sq-dark) 0 25%, var(--sq-light) 0 50%) 0 0 / 25% 25%;
 }
 
 .grau-board cg-board square.highlight {

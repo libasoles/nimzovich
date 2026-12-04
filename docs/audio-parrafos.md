@@ -1,0 +1,27 @@
+# Audio por párrafo
+
+**Jorge (México)**, `es-MX-JorgeNeural`, es la voz elegida para los capítulos. Microsoft Edge sintetiza los audios al generarlos. El lector reproduce los MP3 de `public/audio/lectura/`.
+
+## Qué se lee
+
+- Se lee la prosa de cuatro palabras o más, incluidas las jugadas y variantes que aparecen en los párrafos. Los títulos, los diagramas y los textos de menos de cuatro palabras quedan fuera.
+- **Se omiten los números de jugada**, tanto de blancas como de negras. Por ejemplo, `1. e4 e5 2. ♘f3` se lee «e cuatro e cinco caballo efe tres». Un bloque que arranca con un número de jugada se trata como párrafo.
+- Las listas ordenadas de prosa tienen un audio por ítem elegible, con su número al inicio. Por ejemplo, «Dos. Juego en las columnas abiertas». Los demás números que forman parte de la prosa, como años y referencias a diagramas, se conservan.
+
+## Cómo se lee el ajedrez
+
+- Nombrá la pieza y la casilla. Las figuras y las iniciales españolas tienen la misma locución. Las columnas se dicen «a, bé, ce, de, e, efe, ge, áche», y las filas se escriben en letras para la síntesis.
+- Las capturas usan «por». `+` se lee «jaque» y `++` o `#`, «jaque mate». `Dxb4+` se lee «dama por bé cuatro, jaque».
+- Los enroques se leen «enroque corto» o «enroque largo». Las coronaciones incluyen «corona» y el nombre de la pieza elegida.
+- Los ordinales que abren un punteo, como `1.º` o `1.º)`, se leen «Primero.». Dentro de una oración, «la 5ª línea» se lee «la quinta línea».
+- La notación impresa se conserva en el capítulo. Revisá las variantes en el audio. Para un caso particular, registrá la sustitución en [locuciones.json](../src/data/locuciones.json) con los primeros 20 caracteres del SHA-256 del texto visible normalizado a espacios simples. Las sustituciones se aplican antes de la expansión automática. Por ejemplo, la diagonal `a2-g8` se lee «de a dos a ge ocho».
+
+## Generación y comprobación
+
+```sh
+pnpm build
+uv run --no-project --with edge-tts scripts/generar-audios.py capitulos --voz es-MX-JorgeNeural
+pnpm build
+```
+
+La primera compilación deja el texto de locución en `data-lectura-texto` y su huella en `data-lectura-id`. Un cambio en la locución genera una huella nueva y el generador reutiliza los audios que siguen vigentes. Después de regenerar, verificá que cada párrafo o ítem elegible tenga su MP3 y su botón.

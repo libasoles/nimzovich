@@ -13,7 +13,8 @@ Sale de la tapa de la edición (página 1 de `mi_sistema.pdf`).
 | Neutros | `--paper` `#faf7f5`, `--panel` `#f3ebe6`, `--line` `#e2d6d0` | Fondo, paneles de partidas, filetes finos |
 | Violeta | `--ink` `#1f1533`, `--muted` `#5c5163`, `--violet` `#3b2c9e`, `--lilac` `#9486b4` | Texto, títulos, foco, nombre del autor |
 | Tapa | `--amber` `#e09a35`, `--vermilion` `#d0502f`, `--crimson` `#a3213a`, `--plum` `#5a1a5e` | Degradé y acentos. `--accent` es el carmesí |
-| Madera | `--sand` `#f4e7d2`, `--ochre` `#c4925c`, `--umber` `#7a4a2a` | Tableros |
+| Tostados | `--sand` `#f4e7d2`, `--ochre` `#c4925c`, `--umber` `#7a4a2a` | Casilla clara del tablero (arena) |
+| Pizarra | `--slate` `#6f8fa6`, `--last-move` `#f0b9a0` | Casilla oscura del tablero y última jugada |
 
 - **El degradé** (`--tapa`) es el único gesto fuerte y aparece solo en tres lugares: la portada (diagonal y con grano), la franja bajo la barra superior y el filete bajo el título de cada capítulo. No lo uses como decoración en otros sitios.
 - **El carmesí** se usa para la numeración de capítulos, para el nombre de la parte sobre el título y para las etiquetas «Anterior» y «Siguiente».
@@ -22,11 +23,12 @@ Sale de la tapa de la edición (página 1 de `mi_sistema.pdf`).
 
 ## Tableros
 
-- **Casillas:** arena (`--sand`) y ocre (`--ochre`), como madera. **No usar tableros violetas ni lilas**: el usuario los rechazó.
-- **Última jugada:** se resalta en bermellón translúcido. La jugada actual de la lista se subraya también en bermellón, para que tablero y lista coincidan.
-- **Coordenadas:** van en marrón oscuro y tinta, para que se lean sobre las dos casillas.
+- **Casillas:** arena (`--sand`) y pizarra (`--slate`). El azul es lo frío del juego frente a lo cálido del libro, como las piezas azules sobre el fondo naranja de la tapa. El azul tiende al verde, no al violeta. **No usar tableros violetas ni lilas** (el usuario los rechazó), ni el ocre de la versión anterior.
+- **a1 es oscura:** el degradado cónico empieza por `--sq-dark`. Grau tiene las casillas invertidas; no copies su orden.
+- **Última jugada:** bermellón claro y **opaco** (`--last-move`). El bermellón translúcido se vuelve malva sobre el azul. La jugada actual de la lista se subraya en bermellón.
+- **Coordenadas:** van en tinta oscura, para que se lean sobre las dos casillas.
 - **Borde:** de 3px en `--ink`.
-- **Esquemas del centro y la frontera** (`EsquemaCentro.astro`): usan las mismas casillas, con las líneas y el punto en violeta.
+- **Esquemas del centro y la frontera** (`EsquemaCentro.astro`): usan las mismas casillas, con las líneas y el punto en carmesí.
 - **Botón principal de las partidas** («Reproducir»): ámbar mezclado con papel.
 
 Todo lo visual de los tableros está en `src/components/board/boardTheme.css`.
@@ -42,8 +44,16 @@ Todo lo visual de los tableros está en `src/components/board/boardTheme.css`.
 - **Encabezado:** el nombre de la parte en carmesí, el título y el filete con el degradé.
 - **Después del encabezado** viene directamente el texto. **No se genera un índice de secciones al comienzo del capítulo**: el libro no lo tiene.
 - **Contenido:** solo texto del libro, sin meta-comentarios ni ayudas que no estén en la edición impresa.
+- **Subtítulos (`h2`–`h6`):** escribilos como encabezados Markdown. `rehypeAnclas` reutiliza los IDs de Astro y convierte el texto en un enlace a su propio `#id`. Como en Grau, en escritorio aparece un `#` a la izquierda al pasar el puntero o al enfocar con Tab. Al activar el enlace, el navegador actualiza el fragmento de la URL y desplaza la página al subtítulo. Si el subtítulo ya contiene un enlace o un botón, el `#` queda visible como enlace aparte al final del texto.
+- **Jugadas en la prosa:** como en Grau, se resaltan también las jugadas sin número y las referencias a casillas. La jugada y sus puntos suspensivos van en tinta sobre durazno (`--move-bg`), un tono de ámbar suavizado con papel como en el botón «Reproducir». El número, más chico, va en rosa oscuro (`--move-number-ink`) sobre rosa claro (`--move-number-bg`).
 - **Al final:** navegación en dos columnas, con «Anterior» y «Siguiente».
 
 ## Botones
 
 Los estilos globales de `button` y `select` van dentro de `:where()`, con especificidad cero, para que los módulos CSS de los componentes puedan sobreescribirlos sin pelear con el orden de carga.
+
+## Contraste
+
+- **Texto:** mínimo 4,5:1 contra su fondo real, y medido en la página, no solo en el CSS. Un color que cumple en números puede no leerse en un trazo fino: no uses versalitas de EB Garamond ni pesos finos por debajo de 16 px. Los rótulos chicos de los controles (como «Juego libre» sobre el tablero) van en Archivo seminegrita y en `--ink`.
+- **Íconos y controles desactivados:** opacidad 0,5–0,55, que deja unos 3:1. Nunca por debajo de 0,5.
+- **Sobre el degradé o la barra oscura:** el texto va en blanco, papel o `#f4cf9a`. Nunca en violeta sobre carmesí.

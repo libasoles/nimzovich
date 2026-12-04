@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+import { numeroDeLista, paraLocucion } from './locucion';
+import locuciones from '../data/locuciones.json';
 
 interface Node {
   type: string;
@@ -8,55 +10,50 @@ interface Node {
   properties?: Record<string, unknown>;
 }
 
-const piezas = {
-  '♔': 'rey', '♕': 'dama', '♖': 'torre', '♗': 'alfil', '♘': 'caballo',
-  '♚': 'rey', '♛': 'dama', '♜': 'torre', '♝': 'alfil', '♞': 'caballo',
-};
-const columnas = { a: 'a', b: 'be', c: 'ce', d: 'de', e: 'e', f: 'efe', g: 'ge', h: 'hache' };
-
 function texto(node: Node): string {
   if (node.type === 'text') return node.value ?? '';
   if (node.tagName === 'br') return ' ';
-  return node.children?.map(texto).join('') ?? '';
+  if (node.tagName === 'ol' || node.tagName === 'ul') return '';
+  const partes = node.children?.map(texto) ?? [];
+  return partes.join(node.tagName === 'li' && node.children?.some(({ tagName }) => tagName === 'p') ? ' ' : '');
 }
 
-function paraLocucion(contenido: string): string {
-  return contenido
-    .replace(
-      /(?<![\p{L}\p{N}])(\d+)(\.{3}|…|\.)(?=\s*(?:[♔♕♖♗♘♚♛♜♝♞]|[a-h][a-h1-8x]|[O0]-[O0]))/gu,
-      (_, numero: string, puntos: string) => `jugada ${numero}${puntos === '.' ? '' : ' de negras'}, `,
-    )
-    .replace(/(?<!\w)(?:O-O-O|0-0-0)(?!\w)/g, 'enroque largo')
-    .replace(/(?<!\w)(?:O-O|0-0)(?!\w)/g, 'enroque corto')
-    .replace(
-      /(?<![\p{L}\p{N}])([♔♕♖♗♘♚♛♜♝♞])?([a-h][1-8]?|[1-8])?(x)?([a-h])([1-8])(?:=?([♔♕♖♗♘♚♛♜♝♞]))?([+#])?[!?]*(?![\p{L}\p{N}])/gu,
-      (_, pieza: keyof typeof piezas | undefined, origen: string | undefined, captura: string | undefined,
-        columna: keyof typeof columnas, fila: string, promocion: keyof typeof piezas | undefined,
-        jaque: string | undefined) => {
-        const desde = origen?.replace(/[a-h]/g, (letra) => columnas[letra as keyof typeof columnas] + ' ').trim();
-        return [
-          pieza && piezas[pieza],
-          desde && (pieza ? `de ${desde}` : desde),
-          captura && 'por',
-          columnas[columna], fila,
-          promocion && `corona y pide ${piezas[promocion]}`,
-          jaque === '+' && 'jaque',
-          jaque === '#' && 'mate',
-        ].filter(Boolean).join(' ');
-      },
-    )
-    .replace(/[♔♕♖♗♘♚♛♜♝♞]/g, (pieza) => piezas[pieza as keyof typeof piezas] + ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+function huella(contenido: string): string {
+  return createHash('sha256').update(contenido).digest('hex').slice(0, 20);
+}
+
+function asignar(node: Node, numero?: number): void {
+  const original = texto(node).replace(/\s+/g, ' ').trim();
+  if (original.split(' ').length < 4) return;
+  const ajustes = (locuciones as Record<string, Record<string, string>>)[huella(original)];
+  let contenido = original;
+  for (const [escrito, hablado] of Object.entries(ajustes ?? {})) {
+    contenido = contenido.replaceAll(escrito, hablado);
+  }
+
+  const hablado = paraLocucion(contenido);
+  if (!hablado) return;
+  const lectura = (numero === undefined ? '' : numeroDeLista(numero)) + hablado;
+  node.properties ??= {};
+  node.properties.dataLecturaId = huella(lectura);
+  node.properties.dataLecturaTexto = lectura;
 }
 
 function marcar(node: Node): void {
   if (node.tagName === 'p') {
-    const lectura = paraLocucion(texto(node));
-    if (!lectura) return;
-    node.properties ??= {};
-    node.properties.dataLecturaId = createHash('sha256').update(lectura).digest('hex').slice(0, 20);
-    node.properties.dataLecturaTexto = lectura;
+    asignar(node);
+    return;
+  }
+  if (node.tagName === 'ol') {
+    const paso = node.properties?.reversed ? -1 : 1;
+    let numero = Number(node.properties?.start ?? (paso === 1 ? 1 : node.children?.filter(({ tagName }) => tagName === 'li').length));
+    for (const item of node.children ?? []) {
+      if (item.tagName !== 'li') continue;
+      if (item.properties?.value !== undefined) numero = Number(item.properties.value);
+      asignar(item, numero);
+      item.children?.filter(({ tagName }) => tagName === 'ol' || tagName === 'ul').forEach(marcar);
+      numero += paso;
+    }
     return;
   }
   node.children?.forEach(marcar);
