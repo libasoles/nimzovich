@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Parrafo from '../../components/Parrafo.astro';
-import ItemDeLista from '../../components/ItemDeLista.astro';
+import ListaNumerada from '../../components/ListaNumerada.astro';
 import Base from '../../layouts/Base.astro';
 import { indice } from '../../lib/indice';
 import { chapterHref, sitePath } from '../../lib/sitePath';
@@ -28,7 +28,7 @@ const { Content } = await render(chapter);
         <a class="chapter-part" href={sitePath(`/#${entry.part}`)}>{entry.partTitle}</a>
         <h1>{chapter.data.title}</h1>
       </header>
-      <div class="prose" id="texto-capitulo"><Content components={{ p: Parrafo, li: ItemDeLista }} /></div>
+      <div class="prose" id="texto-capitulo"><Content components={{ p: Parrafo, ol: ListaNumerada }} /></div>
       <span id="error-lectura" class="error-lectura" role="status"></span>
       {(prev || next) && (
         <nav class="neighbors" aria-label="Capítulos">
@@ -51,7 +51,7 @@ const { Content } = await render(chapter);
   let intento = 0;
 
   function marcar(boton: HTMLButtonElement, sonando: boolean) {
-    boton.setAttribute('aria-label', sonando ? 'Pausar párrafo' : 'Escuchar párrafo');
+    boton.setAttribute('aria-label', (sonando ? 'Pausar ' : 'Escuchar ') + (boton.dataset.lee ?? 'párrafo'));
     boton.toggleAttribute('data-reproduciendo', sonando);
   }
 

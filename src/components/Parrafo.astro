@@ -5,21 +5,20 @@ import { sitePath } from '../lib/sitePath';
 import { vozDeLectura } from '../lib/vozDeLectura';
 
 interface Props {
-  as?: 'p' | 'li';
   'data-lectura-id'?: string;
   'data-lectura-texto'?: string;
 }
 
-const { as: Tag = 'p', ...atributos } = Astro.props;
+const atributos = Astro.props;
 const id = atributos['data-lectura-id'];
 const archivo = id && (`/audio/lectura/${vozDeLectura}/${id}.mp3` as const);
 const audio = archivo && existsSync(join(process.cwd(), 'public', archivo)) ? sitePath(archivo) : undefined;
 ---
-<Tag {...atributos}>
+<p {...atributos}>
   {audio && (
     <button type="button" class="escuchar-parrafo" data-audio={audio} aria-label="Escuchar párrafo">
       <svg class="escuchar-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>
       <svg class="escuchar-pausa" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg>
     </button>
   )}<slot />
-</Tag>
+</p>

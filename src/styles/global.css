@@ -212,6 +212,9 @@ a:hover { text-decoration-color: currentColor; }
 }
 .prose strong { font-weight: 600; }
 .prose ol, .prose ul { padding-left: 1.4em; }
+/* Una lista numerada se escucha entera: el botón queda a la izquierda de la primera línea. */
+.prose .lista-con-lectura { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; margin: 0 0 1em; }
+.prose .lista-con-lectura > ol { margin: 0; }
 .prose li::marker { color: var(--crimson); font-family: var(--f-display); font-weight: 600; }
 .prose blockquote { border-inline-start: 3px solid var(--crimson); margin-inline: 0; padding-inline-start: 1.1rem; font-style: italic; }
 

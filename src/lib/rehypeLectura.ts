@@ -22,38 +22,62 @@ function huella(contenido: string): string {
   return createHash('sha256').update(contenido).digest('hex').slice(0, 20);
 }
 
-function asignar(node: Node, numero?: number): void {
-  const original = texto(node).replace(/\s+/g, ' ').trim();
-  if (original.split(' ').length < 4) return;
+function normalizado(node: Node): string {
+  return texto(node).replace(/\s+/g, ' ').trim();
+}
+
+function hablar(original: string): string {
   const ajustes = (locuciones as Record<string, Record<string, string>>)[huella(original)];
   let contenido = original;
   for (const [escrito, hablado] of Object.entries(ajustes ?? {})) {
     contenido = contenido.replaceAll(escrito, hablado);
   }
+  return paraLocucion(contenido);
+}
 
-  const hablado = paraLocucion(contenido);
-  if (!hablado) return;
-  const lectura = (numero === undefined ? '' : numeroDeLista(numero)) + hablado;
+function asignar(node: Node, lectura: string): void {
   node.properties ??= {};
   node.properties.dataLecturaId = huella(lectura);
   node.properties.dataLecturaTexto = lectura;
 }
 
+function conPunto(frase: string): string {
+  return /[.!?…:;]$/.test(frase) ? frase : frase + '.';
+}
+
+// Una lista numerada se lee entera con un solo audio: cada ítem con su número,
+// tenga las palabras que tenga.
+function leerLista(lista: Node): string {
+  const ordenada = lista.tagName === 'ol';
+  const paso = lista.properties?.reversed ? -1 : 1;
+  const items = lista.children?.filter(({ tagName }) => tagName === 'li') ?? [];
+  let numero = Number(lista.properties?.start ?? (paso === 1 ? 1 : items.length));
+  const frases: string[] = [];
+  for (const item of items) {
+    if (item.properties?.value !== undefined) numero = Number(item.properties.value);
+    const hablado = hablar(normalizado(item));
+    if (hablado) frases.push((ordenada ? numeroDeLista(numero) : '') + conPunto(hablado));
+    for (const anidada of item.children ?? []) {
+      if (anidada.tagName !== 'ol' && anidada.tagName !== 'ul') continue;
+      const interior = leerLista(anidada);
+      if (interior) frases.push(interior);
+    }
+    numero += paso;
+  }
+  return frases.join(' ');
+}
+
 function marcar(node: Node): void {
   if (node.tagName === 'p') {
-    asignar(node);
+    const original = normalizado(node);
+    if (original.split(' ').length < 4) return;
+    const hablado = hablar(original);
+    if (hablado) asignar(node, hablado);
     return;
   }
   if (node.tagName === 'ol') {
-    const paso = node.properties?.reversed ? -1 : 1;
-    let numero = Number(node.properties?.start ?? (paso === 1 ? 1 : node.children?.filter(({ tagName }) => tagName === 'li').length));
-    for (const item of node.children ?? []) {
-      if (item.tagName !== 'li') continue;
-      if (item.properties?.value !== undefined) numero = Number(item.properties.value);
-      asignar(item, numero);
-      item.children?.filter(({ tagName }) => tagName === 'ol' || tagName === 'ul').forEach(marcar);
-      numero += paso;
-    }
+    const lectura = leerLista(node);
+    if (lectura) asignar(node, lectura);
     return;
   }
   node.children?.forEach(marcar);

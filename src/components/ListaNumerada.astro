@@ -1,0 +1,22 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { sitePath } from '../lib/sitePath';
+import { vozDeLectura } from '../lib/vozDeLectura';
+
+const atributos = Astro.props as Record<string, unknown>;
+const id = atributos['data-lectura-id'];
+const archivo = typeof id === 'string' && (`/audio/lectura/${vozDeLectura}/${id}.mp3` as const);
+const audio = archivo && existsSync(join(process.cwd(), 'public', archivo)) ? sitePath(archivo) : undefined;
+---
+{audio ? (
+  <div class="lista-con-lectura">
+    <button type="button" class="escuchar-parrafo" data-audio={audio} data-lee="lista" aria-label="Escuchar lista">
+      <svg class="escuchar-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>
+      <svg class="escuchar-pausa" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg>
+    </button>
+    <ol {...atributos}><slot /></ol>
+  </div>
+) : (
+  <ol {...atributos}><slot /></ol>
+)}

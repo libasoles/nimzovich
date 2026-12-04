@@ -6,7 +6,7 @@
 
 - Se lee la prosa de cuatro palabras o más, incluidas las jugadas y variantes que aparecen en los párrafos. Los títulos, los diagramas y los textos de menos de cuatro palabras quedan fuera.
 - **Se omiten los números de jugada**, tanto de blancas como de negras. Por ejemplo, `1. e4 e5 2. ♘f3` se lee «e cuatro e cinco caballo efe tres». Un bloque que arranca con un número de jugada se trata como párrafo.
-- Las listas ordenadas de prosa tienen un audio por ítem elegible, con su número al inicio. Por ejemplo, «Dos. Juego en las columnas abiertas». Los demás números que forman parte de la prosa, como años y referencias a diagramas, se conservan.
+- Cada lista numerada se lee entera con **un solo botón y un solo audio**, nunca uno por renglón. Todos los ítems entran, aunque tengan menos de cuatro palabras, cada uno con su número al inicio y cerrado con punto. Por ejemplo, «Uno. El centro. Dos. Juego en las columnas abiertas. …». Los demás números que forman parte de la prosa, como años y referencias a diagramas, se conservan.
 
 ## Cómo se lee el ajedrez
 
@@ -24,4 +24,4 @@ uv run --no-project --with edge-tts scripts/generar-audios.py capitulos --voz es
 pnpm build
 ```
 
-La primera compilación deja el texto de locución en `data-lectura-texto` y su huella en `data-lectura-id`. Un cambio en la locución genera una huella nueva y el generador reutiliza los audios que siguen vigentes. Después de regenerar, verificá que cada párrafo o ítem elegible tenga su MP3 y su botón.
+La primera compilación deja el texto de locución en `data-lectura-texto` y su huella en `data-lectura-id`. Un cambio en la locución genera una huella nueva y el generador reutiliza los audios que siguen vigentes. Después de regenerar, verificá que cada párrafo elegible y cada lista numerada tengan su MP3 y su botón.
