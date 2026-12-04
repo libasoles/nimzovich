@@ -10,6 +10,7 @@ import rehypeGlosario from './src/lib/rehypeGlosario.ts';
 import rehypeNotasDePartida from './src/lib/rehypeNotasDePartida.ts';
 import rehypeResaltado from './src/lib/rehypeResaltado.ts';
 import remarkChessParagraphs from './src/lib/remarkChessParagraphs.ts';
+import { pwa } from './src/pwa/integracion.ts';
 
 export default defineConfig({
   output: 'static',
@@ -23,7 +24,7 @@ export default defineConfig({
       rehypePlugins: [rehypeNotasDePartida, rehypeLectura, rehypeResaltado, rehypeFigurinas, rehypeDiagramas, rehypeGlosario, rehypeHeadingIds, rehypeAnclas],
     }),
   },
-  integrations: [react(), mdx()],
+  integrations: [react(), mdx(), pwa()],
   server: { host: '127.0.0.1' },
   devToolbar: { enabled: false },
 });

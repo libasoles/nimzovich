@@ -19,6 +19,16 @@ const { title, fontScale = false } = Astro.props;
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
     <meta name="theme-color" content="#1f1533" />
+    <link rel="manifest" href={sitePath('/manifest.webmanifest')} />
+    <link rel="apple-touch-icon" href={sitePath('/icons/apple-touch-icon.png')} />
+    <meta name="apple-mobile-web-app-title" content="Mi sistema" />
+    {import.meta.env.PROD && (
+      <script is:inline define:vars={{ sw: sitePath('/sw.js'), scope: sitePath('/') }}>
+        if ('serviceWorker' in navigator) {
+          addEventListener('load', () => navigator.serviceWorker.register(sw, { scope }).catch(() => {}));
+        }
+      </script>
+    )}
     <!--
       Tamaño de texto guardado: se aplica antes del primer pintado para que no haya parpadeo.
       Espejo mínimo de parseScale (src/lib/fontScale.ts); si no hay storage o el valor no sirve, queda el 100%.
