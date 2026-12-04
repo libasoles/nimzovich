@@ -138,6 +138,7 @@ a:hover { text-decoration-color: currentColor; }
   border-bottom: 3px solid var(--ink);
 }
 .part-kicker { display: block; font: 500 0.9375rem var(--f-body); font-style: italic; color: var(--muted); letter-spacing: 0; margin-bottom: 0.2rem; }
+.lexicos { margin-top: 3rem; }
 .chapter-list { list-style: none; padding: 0; margin: 0; }
 .chapter-list li { display: grid; grid-template-columns: 2.25rem 1fr; align-items: baseline; border-bottom: 1px solid var(--line); padding: 0.75rem 0; line-height: 1.35; font-size: 1.1875rem; }
 .chapter-list.appendix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; }
@@ -234,6 +235,24 @@ a:hover { text-decoration-color: currentColor; }
 .prose .ref-diagrama:hover,
 .prose .ref-diagrama[aria-expanded='true'] { background: none; color: var(--crimson); }
 .prose .ref-diagrama:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+/* Conceptos del glosario (discontinuo) y palabras del diccionario (punteado): abren su definición. */
+.prose .termino {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-decoration: underline dashed color-mix(in srgb, var(--violet) 60%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.prose .termino[data-termino='diccionario'] { text-decoration-style: dotted; text-decoration-thickness: 1.5px; }
+.prose .termino:hover,
+.prose .termino[aria-expanded='true'] { background: none; color: var(--violet); text-decoration-color: currentColor; }
+.prose .termino:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
 .prose blockquote { border-inline-start: 3px solid var(--crimson); margin-inline: 0; padding-inline-start: 1.1rem; font-style: italic; }
 
 .prose .nj {
@@ -288,3 +307,25 @@ a:hover { text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Glosario y diccionario */
+.lexico { padding-bottom: 5rem; }
+.lexico-intro { max-width: 42ch; margin: 0 0 2rem; font-size: calc(1.25rem * var(--font-scale)); line-height: 1.45; color: var(--muted); }
+.lexico h2 { margin: 2.75rem 0 0.25rem; font: 700 calc(1.35rem * var(--font-scale))/1.2 var(--f-display); font-stretch: 108%; color: var(--ink); }
+.lexico dl, .lexico dd { margin: 0; }
+.lexico-entrada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.4rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 5.5rem;
+}
+.lexico-entrada:target { background: var(--panel); }
+.lexico dt { font: 600 calc(1.2rem * var(--font-scale))/1.3 var(--f-display); }
+.lexico dd p { margin: 0; font: 400 calc(1.0625rem * var(--font-scale))/1.5 var(--f-body); }
+.lexico-fuente { margin: 0.4rem 0 0; padding: 0; list-style: none; color: var(--muted); font: 400 calc(0.9375rem * var(--font-scale))/1.35 var(--f-body); }
+.lexico-fuente li + li { margin-top: 0.15rem; }
+.lexico-fuente a { color: inherit; text-underline-offset: 0.2em; }
+.lexico-fuente a:hover { color: var(--crimson); }
+@media (max-width: 40rem) { .lexico-entrada { grid-template-columns: minmax(0, 1fr); } }

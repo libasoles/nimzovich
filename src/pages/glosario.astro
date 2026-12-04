@@ -1,0 +1,19 @@
+---
+import Lexico from '../components/layout/Lexico.astro';
+import { glosario } from '../data/glosario';
+import { indice } from '../lib/indice';
+
+// Agrupado por el capítulo donde Nimzovich explica cada concepto, en el orden del libro.
+const grupos = indice
+  .map(({ id, title }) => ({
+    id: `capitulo-${id}`,
+    titulo: title,
+    entradas: glosario.filter(({ capitulo }) => capitulo === id).map(({ id, termino, definicion, formas }) => ({ id, termino, definicion, formas })),
+  }))
+  .filter(({ entradas }) => entradas.length > 0);
+---
+<Lexico
+  titulo="Glosario"
+  intro="Conceptos de ajedrez y del sistema de Nimzovich, en el orden en que aparecen en el libro."
+  grupos={grupos}
+/>

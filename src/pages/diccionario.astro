@@ -1,0 +1,11 @@
+---
+import Lexico from '../components/layout/Lexico.astro';
+import { diccionario } from '../data/diccionario';
+
+const entradas = diccionario.map(({ id, palabra, definicion, formas }) => ({ id, termino: palabra, definicion, formas }));
+---
+<Lexico
+  titulo="Diccionario"
+  intro="Palabras cultas, poco usadas hoy o propias de la traducción que aparecen en el texto."
+  grupos={[{ entradas }]}
+/>

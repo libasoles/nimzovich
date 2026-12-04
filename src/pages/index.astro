@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { indice, partes } from '../lib/indice';
-import { chapterHref } from '../lib/sitePath';
+import { chapterHref, sitePath } from '../lib/sitePath';
 
 const orden = new Map(indice.map(({ id, order }) => [id, order]));
 const kickers: Record<string, string> = { 'los-elementos': 'Primera parte', 'el-juego-de-posicion': 'Segunda parte' };
@@ -40,6 +40,15 @@ const disponibles = new Set((await getCollection('capitulos')).map((chapter) => 
             </ol>
           </section>
         ))}
+      </div>
+      <div class="parts lexicos">
+        <section id="consulta" aria-labelledby="titulo-consulta">
+          <h3 id="titulo-consulta">Glosario y diccionario</h3>
+          <ul class="chapter-list appendix">
+            <li><a href={sitePath('/glosario/')}>Glosario</a></li>
+            <li><a href={sitePath('/diccionario/')}>Diccionario</a></li>
+          </ul>
+        </section>
       </div>
     </section>
   </main>

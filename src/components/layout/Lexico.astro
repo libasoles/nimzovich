@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { indice } from '../../lib/indice';
+import { expresionDeFormas } from '../../lib/partirConceptos';
+import { chapterHref, sitePath } from '../../lib/sitePath';
+
+interface Entrada {
+  id: string;
+  termino: string;
+  definicion: string;
+  formas: string;
+}
+
+interface Grupo {
+  id?: string;
+  titulo?: string;
+  entradas: readonly Entrada[];
+}
+
+interface Props {
+  titulo: 'Glosario' | 'Diccionario';
+  intro: string;
+  grupos: readonly Grupo[];
+}
+
+const { titulo, intro, grupos } = Astro.props;
+
+const textos = new Map((await getCollection('capitulos')).map((capitulo) => [capitulo.id, capitulo.body ?? '']));
+const capitulos = indice.filter(({ id }) => textos.has(id));
+
+// Dónde aparece cada entrada, en el orden del libro.
+const apariciones = (formas: string) => {
+  const expresion = expresionDeFormas(formas);
+  return capitulos
+    .map(({ id, part, title }) => ({ href: chapterHref(part, id), title, veces: textos.get(id)!.match(expresion)?.length ?? 0 }))
+    .filter(({ veces }) => veces > 0);
+};
+---
+<Base title={`${titulo} · Mi sistema`} fontScale>
+  <main id="contenido" class="wrap chapter lexico">
+    <header class="chapter-header">
+      <a class="chapter-part" href={sitePath('/#indice')}>Índice</a>
+      <h1>{titulo}</h1>
+    </header>
+    <p class="lexico-intro">{intro}</p>
+    {grupos.map(({ id, titulo: tituloGrupo, entradas }) => (
+      <section id={id} aria-label={tituloGrupo}>
+        {tituloGrupo && <h2>{tituloGrupo}</h2>}
+        <dl>
+          {entradas.map(({ id, termino, definicion, formas }) => {
+            const donde = apariciones(formas);
+            return (
+              <div class="lexico-entrada" id={id}>
+                <dt>{termino}</dt>
+                <dd>
+                  <p>{definicion}</p>
+                  {donde.length > 0 && (
+                    <ul class="lexico-fuente">
+                      {donde.map(({ href, title, veces }) => (
+                        <li><a href={href}>{title}</a>{veces > 1 && ` (${veces})`}</li>
+                      ))}
+                    </ul>
+                  )}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </section>
+    ))}
+  </main>
+</Base>

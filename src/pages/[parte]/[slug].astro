@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Parrafo from '../../components/Parrafo.astro';
 import ListaNumerada from '../../components/ListaNumerada.astro';
 import Base from '../../layouts/Base.astro';
+import DefinicionGlosario from '../../components/layout/DefinicionGlosario.astro';
 import { VisorDeDiagramas } from '../../components/board/VisorDeDiagramas';
 import { diagramasDelLibro } from '../../lib/diagramas';
 import { indice } from '../../lib/indice';
@@ -33,6 +34,7 @@ const diagramas = Object.fromEntries(diagramasDelLibro());
       </header>
       <div class="prose" id="texto-capitulo"><Content components={{ p: Parrafo, ol: ListaNumerada }} /></div>
       <VisorDeDiagramas client:idle diagramas={diagramas} />
+      <DefinicionGlosario />
       <span id="error-lectura" class="error-lectura" role="status"></span>
       {(prev || next) && (
         <nav class="neighbors" aria-label="Capítulos">
