@@ -8,7 +8,8 @@ function palabrasDe(texto: Element): Palabra[] {
   const recorrido = document.createTreeWalker(texto, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
     acceptNode(nodo) {
       if (!(nodo instanceof Element)) return NodeFilter.FILTER_ACCEPT;
-      if (nodo.matches('.nj, button, .guia-lectura')) return NodeFilter.FILTER_REJECT;
+      // Las jugadas enlazadas a una partida son botones, pero se leen.
+      if (nodo.matches('.nj, button:not(.jg-partida), .guia-lectura')) return NodeFilter.FILTER_REJECT;
       if (nodo.matches('svg.pieza-icono[aria-label]')) return NodeFilter.FILTER_ACCEPT;
       return NodeFilter.FILTER_SKIP;
     },
@@ -35,8 +36,13 @@ function palabrasDe(texto: Element): Palabra[] {
  * Un punto gris que se desliza por debajo del texto al ritmo del audio, como en Grau. Sirve para un párrafo
  * (el botón está dentro del <p>) y para una lista numerada (el botón está junto al <ol>).
  * Devuelve la función que lo quita. No guarda nada: el punto es un elemento efímero.
+ * `alOir` recibe el elemento de cada palabra que empieza a sonar (el icono de una pieza o el padre del texto).
  */
-export function iniciarGuia(boton: HTMLButtonElement, audio: HTMLAudioElement): () => void {
+export function iniciarGuia(
+  boton: HTMLButtonElement,
+  audio: HTMLAudioElement,
+  alOir?: (elemento: Element) => void,
+): () => void {
   const lista = boton.closest<HTMLElement>('.lista-con-lectura');
   const caja = lista ?? boton.closest<HTMLElement>('p');
   const texto = lista?.querySelector('ol') ?? caja;
@@ -84,6 +90,9 @@ export function iniciarGuia(boton: HTMLButtonElement, audio: HTMLAudioElement): 
         const primero = actual === -1;
         actual = i;
         mover(i, primero);
+        const palabra = palabras[i]!;
+        const elemento = 'icono' in palabra ? palabra.icono : palabra.nodo.parentElement;
+        if (elemento) alOir?.(elemento);
         if (primero) {
           void punto.offsetWidth; // fija la posición inicial antes de mostrarlo
           punto.classList.add('visible');

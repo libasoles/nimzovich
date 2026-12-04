@@ -44,10 +44,12 @@
   color: var(--ink);
   background: var(--paper);
   scroll-padding-top: 5rem;
+  /* El tablero fijo al pie (TableroFijo) reserva su altura: lo que se centra o se busca no queda debajo. */
+  scroll-padding-bottom: var(--tablero-fijo-alto, 0px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-size: calc(1.125rem * var(--font-scale)); line-height: 1.55; }
+body { margin: 0; font-size: calc(1.125rem * var(--font-scale)); line-height: 1.55; padding-bottom: var(--tablero-fijo-alto, 0px); }
 h1, h2, h3 { text-wrap: balance; }
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; }
 a:hover { text-decoration-color: currentColor; }
@@ -269,7 +271,7 @@ a:hover { text-decoration-color: currentColor; }
 }
 .error-lectura:not(:empty) {
   position: fixed;
-  bottom: 1rem;
+  bottom: calc(1rem + var(--tablero-fijo-alto, 0px));
   inset-inline: 1rem;
   z-index: 10;
   width: fit-content;
@@ -338,6 +340,26 @@ a:hover { text-decoration-color: currentColor; }
   font-size: 1.12em;
   white-space: nowrap;
 }
+/* Jugada que también se juega en una partida del apartado (rehypeJugadasDePartida): un botón que se ve igual,
+   lleva el tablero a esa jugada y lo fija al pie. La que muestra el tablero se subraya con el rosa de la última jugada. */
+.prose button.jg {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.12em;
+  line-height: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline transparent 0.16em;
+  text-underline-offset: 0.22em;
+}
+.prose button.jg:hover { background: none; color: var(--ink); text-decoration-color: color-mix(in srgb, var(--last-move) 60%, transparent); }
+.prose button.jg[aria-current='step'] { text-decoration-color: var(--last-move); }
+.prose button.jg:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
 .prose .jg::before {
   content: '';
   position: absolute;

@@ -1,0 +1,109 @@
+/* Tablero fijo al pie: como los globos, sin borde, con fondo de papel y una sombra suave (ver docs/diseno.md). */
+.panel {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 15;
+  width: min(100%, 44rem);
+  margin-inline: auto;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 -6px 24px rgb(31 21 51 / 0.16);
+  font-family: var(--f-display);
+}
+
+.contenido {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.tablero {
+  flex: none;
+  width: min(36vh, 56vw, 300px);
+  --board-max: 300px;
+}
+
+.lateral {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding-inline-end: 36px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: calc(0.9375rem * var(--font-scale));
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.linea {
+  margin: 0;
+  font-size: calc(0.875rem * var(--font-scale));
+  color: var(--muted);
+}
+
+.jugada {
+  margin: 0;
+  font-family: var(--f-widget);
+  font-size: calc(1.375rem * var(--font-scale));
+  font-weight: 600;
+  text-decoration-line: underline;
+  /* El mismo rosa que marca la última jugada en el tablero y en la planilla. */
+  text-decoration-color: var(--last-move);
+  text-decoration-thickness: 0.2em;
+}
+
+.pasos {
+  display: flex;
+  gap: 8px;
+}
+
+.paso {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-size: 1rem;
+}
+.paso:hover:not(:disabled) {
+  background: var(--panel);
+  color: var(--ink);
+}
+.paso:disabled {
+  opacity: 0.55;
+}
+
+.desfijar {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--violet);
+}
+.desfijar:hover:not(:disabled) {
+  background: var(--panel);
+  color: var(--violet);
+}
+
+@media print {
+  .panel { display: none; }
+}

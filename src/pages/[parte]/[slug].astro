@@ -5,6 +5,7 @@ import ListaNumerada from '../../components/ListaNumerada.astro';
 import Base from '../../layouts/Base.astro';
 import DefinicionGlosario from '../../components/layout/DefinicionGlosario.astro';
 import { VisorDeDiagramas } from '../../components/board/VisorDeDiagramas';
+import { TableroFijo } from '../../components/game/TableroFijo';
 import { diagramasDelLibro } from '../../lib/diagramas';
 import { indice } from '../../lib/indice';
 import { chapterHref, sitePath } from '../../lib/sitePath';
@@ -49,6 +50,7 @@ const diagramas = Object.fromEntries(diagramasDelLibro());
       <div class="prose" id="texto-capitulo"><Content components={{ p: Parrafo, ol: ListaNumerada }} /></div>
       <VisorDeDiagramas client:idle diagramas={diagramas} />
       <DefinicionGlosario />
+      <TableroFijo client:load />
       <span id="error-lectura" class="error-lectura" role="status"></span>
       {(prev || next) && (
         <nav class="neighbors" aria-label="Capítulos">
@@ -62,6 +64,7 @@ const diagramas = Object.fromEntries(diagramasDelLibro());
 
 <script>
   import { iniciarGuia } from '../../lib/guiaLectura';
+  import { alIrA, irA, pedidoDe } from '../../lib/partidaEnlazada';
 
   const texto = document.querySelector('#texto-capitulo');
   const error = document.querySelector('#error-lectura');
@@ -99,7 +102,7 @@ const diagramas = Object.fromEntries(diagramasDelLibro());
       parrafo = boton;
       quitarGuia?.();
       audio.src = archivo;
-      quitarGuia = iniciarGuia(boton, audio);
+      quitarGuia = iniciarGuia(boton, audio, oirJugada);
     }
     audio.play().catch(() => {
       if (intento === actual) mostrarError();
@@ -143,6 +146,48 @@ const diagramas = Object.fromEntries(diagramasDelLibro());
     if (!(evento.target instanceof Element)) return;
     const boton = evento.target.closest<HTMLButtonElement>(selector);
     if (boton) alternar(boton);
+    const jugada = evento.target.closest<HTMLButtonElement>('button.jg-partida');
+    if (jugada) tocarJugada(jugada);
+  });
+
+  // Jugadas de la prosa enlazadas a una partida (rehypeJugadasDePartida): llevan el tablero a esa jugada y lo
+  // fijan al pie. Al tocarlas, la jugada sube al tope de la pantalla; al oírlas, el tablero acompaña al audio.
+  const suave = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+  let jugadaActual: HTMLButtonElement | undefined;
+  let origen: HTMLButtonElement | undefined;
+
+  function tocarJugada(jugada: HTMLButtonElement) {
+    const pedido = pedidoDe(jugada, 'toque');
+    if (!pedido) return;
+    origen = jugada;
+    irA(pedido);
+    // Después de que el tablero fijo reserve su altura al pie, para que la página tenga lugar para subir.
+    requestAnimationFrame(() => jugada.scrollIntoView({ block: 'start', behavior: suave() }));
+  }
+
+  function oirJugada(elemento: Element) {
+    const jugada = elemento.closest<HTMLButtonElement>('button.jg-partida');
+    if (!jugada || jugada === jugadaActual) return;
+    const pedido = pedidoDe(jugada, 'audio');
+    if (!pedido) return;
+    origen = jugada;
+    irA(pedido);
+  }
+
+  // Subraya en la prosa la jugada que muestra el tablero: la tocada u oída, o si el tablero se movió por su
+  // cuenta, la jugada equivalente más cercana a la anterior.
+  alIrA(({ partida, linea, ply }) => {
+    const candidatas = Array.from(texto?.querySelectorAll<HTMLButtonElement>(
+      `button.jg-partida[data-partida="${CSS.escape(partida)}"][data-linea="${linea}"][data-ply="${ply}"]`,
+    ) ?? []);
+    const cerca = (boton: HTMLButtonElement) => Math.abs(boton.getBoundingClientRect().top - (jugadaActual ?? origen)!.getBoundingClientRect().top);
+    const nueva = origen && candidatas.includes(origen) ? origen
+      : jugadaActual || origen ? candidatas.sort((a, b) => cerca(a) - cerca(b))[0] : undefined;
+    origen = undefined;
+    if (!nueva && jugadaActual?.dataset.partida !== partida) return;
+    jugadaActual?.removeAttribute('aria-current');
+    jugadaActual = nueva;
+    jugadaActual?.setAttribute('aria-current', 'step');
   });
 
   document.addEventListener('keydown', (evento) => {

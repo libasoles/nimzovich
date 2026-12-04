@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ejemplos } from '../../data/ejemplos';
 import { Board } from '../board/Board';
 import diagram from '../board/Diagram.module.css';
+import { alIrA, irA, ultimaPosicion, type IrA } from '../../lib/partidaEnlazada';
 import { Icon } from '../ui/Icon';
 import { Jugada } from './Jugada';
 import { clampPly, replayGame, type GameMove } from './replayGame';
@@ -175,10 +176,24 @@ export function PartidaDelLibro({ id, notas }: {
     [notas, lineIndex],
   );
   const total = moves.length;
-  const goTo = (target: number) => {
+  const goTo = (target: number, linea = lineIndex) => {
     setPlaying(false);
-    setPly(clampPly(target, total));
+    // Avisa al tablero fijo, que la sigue si muestra esta partida.
+    irA({ partida: id, linea, ply: clampPly(target, total) });
   };
+
+  // Las jugadas de la prosa (y el tablero fijo) mueven también este tablero. Si alguna lo movió antes de que se
+  // hidratara (client:visible), arranca ahí.
+  useEffect(() => {
+    const seguir = (pedido: IrA | undefined) => {
+      if (pedido?.partida !== id) return;
+      setPlaying(false);
+      setLineIndex(pedido.linea);
+      setPly(pedido.ply);
+    };
+    seguir(ultimaPosicion(id));
+    return alIrA(seguir);
+  }, [id]);
 
   useEffect(() => {
     if (!playing || ply >= total) return;
@@ -236,8 +251,7 @@ export function PartidaDelLibro({ id, notas }: {
             <label className={styles.variant}>
               Variante
               <select value={lineIndex} onChange={(event) => {
-                setLineIndex(Number(event.currentTarget.value));
-                goTo(initialPly);
+                goTo(initialPly, Number(event.currentTarget.value));
               }}>
                 {ejemplo.lines.map(({ title }, index) => <option key={title} value={index}>{title}</option>)}
               </select>
