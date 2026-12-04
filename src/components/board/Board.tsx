@@ -129,16 +129,33 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, markers = 
     api.current = Chessground(host.current, config());
     // Chessground redondea el tablero hacia abajo a casillas de píxeles físicos enteros; el borde,
     // las coordenadas y el divisor se ajustan a ese tamaño real (ver boardTheme.css).
-    const frame = host.current.parentElement;
-    const container = host.current.querySelector('cg-container');
+    const root = host.current;
+    const frame = root.parentElement;
+    const observer = new ResizeObserver(() => sync());
     const sync = () => {
+      const container = root.querySelector('cg-container');
       if (frame && container) frame.style.setProperty('--cg-size', `${container.getBoundingClientRect().width}px`);
     };
-    sync();
-    const observer = container ? new ResizeObserver(sync) : null;
-    if (container) observer?.observe(container);
+    const observar = () => {
+      observer.disconnect();
+      const container = root.querySelector('cg-container');
+      if (container) observer.observe(container);
+      sync();
+    };
+    observar();
+    // Al volver a la pestaña (o desde el historial), Chrome a veces no repinta el tablero: se rehace.
+    // redrawAll reemplaza cg-container, así que se vuelve a observar el nuevo.
+    const repintar = () => {
+      if (document.visibilityState !== 'visible' || !api.current) return;
+      api.current.redrawAll();
+      observar();
+    };
+    document.addEventListener('visibilitychange', repintar);
+    window.addEventListener('pageshow', repintar);
     return () => {
-      observer?.disconnect();
+      document.removeEventListener('visibilitychange', repintar);
+      window.removeEventListener('pageshow', repintar);
+      observer.disconnect();
       api.current?.destroy();
       api.current = null;
     };
