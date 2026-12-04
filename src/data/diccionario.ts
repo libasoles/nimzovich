@@ -53,7 +53,6 @@ export const diccionario: Palabra[] = [
   { id: 'manido', palabra: 'Manido', definicion: 'Muy usado o repetido, falto de originalidad.', formas: 'manid[oa]s?' },
   { id: 'maquinar', palabra: 'Maquinar', definicion: 'Tramar o idear algo con astucia.', formas: 'maquin(?:ar|ad[oa]s?|a|an)' },
   { id: 'medias-tintas', palabra: 'Medias tintas', definicion: 'Soluciones a medias, de alcance insuficiente o poco decididas.', formas: 'medias tintas' },
-  { id: 'n-d-t', palabra: 'N.d.T.', definicion: 'Abreviatura de «nota del traductor».', formas: 'N\\.d\\.T\\.?' },
   { id: 'oscurantista', palabra: 'Oscurantista', definicion: 'Que dificulta la comprensión o se opone a difundir el conocimiento.', formas: 'oscurantistas?' },
   { id: 'paladin', palabra: 'Paladín', definicion: 'Defensor denodado de una persona o una causa.', formas: 'palad[ií]n(?:es)?' },
   { id: 'pan-para-hoy', palabra: 'Pan para hoy y hambre para mañana', definicion: 'Solución de provecho inmediato que causa o agrava un problema futuro.', formas: 'pan para hoy y hambre para mañana' },
