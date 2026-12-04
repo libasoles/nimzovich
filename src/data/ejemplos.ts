@@ -404,4 +404,127 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: '11… fxe2', moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'Nf6', 'O-O', 'd6', 'd4', 'Nxe4', 'd5', 'a6', 'Bd3', 'Nf6', 'dxc6', 'e4', 'Re1', 'd5', 'Be2', 'exf3', 'cxb7', 'fxe2', 'bxa8=Q'] },
     ],
   },
+
+  // Capítulo 6. Los elementos estratégicos en el final
+  'rubinstein-nimzovich-karlsbad': {
+    title: 'Diagrama 75. Rubinstein – Nimzovich, Karlsbad 1907. Lucha de los reyes por las casillas centrales',
+    pdfPage: 88,
+    startFen: '5k2/5ppp/8/p7/4N3/6P1/b4PP1/6K1 w - - 0 33',
+    lines: [
+      { title: 'Línea del libro', moves: ['Nc3', 'Bc4', 'f4', 'Ke7', 'Kf2', 'Kd6', 'Ke3', 'Kc5', 'g4', 'Kb4', 'Kd4', 'Bb3', 'g5', 'a4', 'Nb1', 'Be6', 'g3', 'Kb3', 'Nc3', 'a3', 'Kd3', 'g6', 'Kd4', 'Kc2'] },
+      { title: '33. ♔f1', moves: ['Kf1', 'Bc4+', 'Ke1', 'Bd5'] },
+    ],
+  },
+  'el-refugio': {
+    title: 'Diagrama 77. El refugio',
+    pdfPage: 89,
+    startFen: 'R7/6k1/P7/2K5/8/8/8/r7 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Kb6', 'Rb1+', 'Ka7', 'Rb2', 'Rb8', 'Ra2', 'Rb6', 'Ra1', 'Kb7', 'Rh1', 'a7'] },
+      { title: '1. a7?', moves: ['a7', 'Ra2', 'Kb6'] },
+    ],
+  },
+  'refugio-en-d6': {
+    title: '♔e5, ♖g1, ♙d5 (blancas) – ♔d8, ♖a2 (negras)',
+    pdfPage: 89,
+    startFen: '3k4/8/8/3PK3/8/8/r7/6R1 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Ke6', 'Re2+', 'Kd6'] },
+      { title: '1. d6', moves: ['d6'] },
+    ],
+  },
+  'construccion-del-puente': {
+    title: 'Diagrama 78. Construcción del puente',
+    pdfPage: 90,
+    startFen: '6K1/3k2P1/8/8/8/8/4R3/7r w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Re4', 'Rg1', 'Kf7', 'Rf1+', 'Kg6', 'Rg1+', 'Kf6', 'Rf1+', 'Kg5', 'Rg1+', 'Rg4'] },
+      { title: '1. ♔f7', moves: ['Kf7'] },
+      { title: '4… ♖g2', moves: ['Re4', 'Rg1', 'Kf7', 'Rf1+', 'Kg6', 'Rg1+', 'Kf6', 'Rg2', 'Re5'] },
+      { title: '1. ♖e5', moves: ['Re5', 'Kd6', 'Kf7', 'Rf1+', 'Ke8', 'Rg1', 'Re7', 'Ra1', 'Rd7+'] },
+      { title: '3. ♔g6', moves: ['Re5', 'Kd6', 'Kf7', 'Rf1+', 'Kg6', 'Kxe5', 'g8=Q', 'Rg1+'] },
+      { title: '4… ♖g2 (tras 1. ♖e5)', moves: ['Re5', 'Kd6', 'Kf7', 'Rf1+', 'Ke8', 'Rg1', 'Re7', 'Rg2', 'Kf8', 'Rg1', 'Rf7'] },
+    ],
+  },
+  'la-torre-en-sexta': {
+    title: 'Diagrama 79a.',
+    pdfPage: 91,
+    startFen: '8/r5kp/pR4p1/P4p2/5K2/6P1/5P1P/8 w - - 0 1',
+    lines: [
+      { title: '1. h4', moves: ['h4'] },
+    ],
+  },
+  'torre-activa-sacrificio': {
+    title: '♔g1, ♖c5, ♙a4, ♙g2, ♙h2 (blancas) – ♔g8, ♖b7, ♙a5, ♙h7, ♙g7 (negras)',
+    pdfPage: 91,
+    startFen: '6k1/1r4pp/8/p1R5/P7/8/6PP/6K1 b - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Rb2', 'Rxa5', 'Ra2'] },
+      { title: '1… ♖a7', moves: ['Ra7'] },
+    ],
+  },
+  'la-formula-de-tarrasch': {
+    title: 'Diagrama 80. Si juegan blancas, deben optar por la jugada de torre más agresiva. Si juegan negras, deben hallar la posición más prometedora para su torre',
+    pdfPage: 91,
+    startFen: '3r4/5pk1/8/8/P7/2R3P1/6K1/8 w - - 0 1',
+    lines: [
+      { title: '1. ♖a3', moves: ['Ra3'] },
+      { title: '1… ♖d2+', startFen: '3r4/5pk1/8/8/P7/2R3P1/6K1/8 b - - 0 1', moves: ['Rd2+', 'Kf3', 'Ra2'] },
+      { title: '1… ♖a8?', startFen: '3r4/5pk1/8/8/P7/2R3P1/6K1/8 b - - 0 1', moves: ['Ra8', 'Ra3'] },
+    ],
+  },
+  'el-alfil-defensor': {
+    title: 'Diagrama 81.',
+    pdfPage: 92,
+    startFen: '2KB4/1P6/2k5/8/8/8/7b/8 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Bh4', 'Kb5', 'Bf2', 'Ka6', 'Bc5', 'Bg3', 'Be7', 'Kb6', 'Bd8+', 'Kc6', 'Bh4', 'Bh2', 'Bf2', 'Bf4', 'Ba7', 'Bh2', 'Bb8', 'Bg1', 'Bf4', 'Ba7', 'Be3'] },
+      { title: '3. ♗h4', moves: ['Bh4', 'Kb5', 'Bf2', 'Ka6', 'Bh4'] },
+    ],
+  },
+  'nimzovich-jacobsen': {
+    title: 'Diagrama 82. Nimzovich – Jacobsen, Copenhague 1923. "Materialización" de la quinta fila',
+    pdfPage: 93,
+    startFen: '8/1r3p1p/3kb1p1/2R4P/3N2P1/1pK1PP2/1P6/8 w - - 0 42',
+    lines: [
+      { title: 'Línea del libro', moves: ['Rc6+', 'Kd7', 'hxg6', 'hxg6', 'Nxe6', 'fxe6', 'Rc5'] },
+      { title: '44… ♔xc6', moves: ['Rc6+', 'Kd7', 'hxg6', 'hxg6', 'Nxe6', 'Kxc6', 'Nd8+'] },
+    ],
+  },
+  'nimzovich-spielmann': {
+    title: 'Diagrama 83. Nimzovich – Spielmann, San Sebastián 1912',
+    pdfPage: 96,
+    startFen: 'r1b1k2r/1p2q2p/p1n2p2/3pp2P/P2N3b/2PB4/5PPB/R2Q1RK1 w kq - 0 20',
+    lines: [
+      { title: 'Línea del libro', moves: ['Bf5', 'Nxd4', 'Bxc8', 'Rxc8', 'cxd4', 'O-O', 'dxe5', 'fxe5', 'Qxd5+', 'Qf7', 'Qxf7+', 'Rxf7', 'Bxe5', 'Rf5', 'f4', 'Rxh5', 'Rab1', 'Be7', 'Kf2', 'b6', 'Kf3', 'Rh6', 'Rfd1', 'Rc4', 'Rd7', 'Kf7', 'a5', 'b5', 'Re1', 'Rcc6', 'Bd4', 'Rhe6', 'Rh1', 'h6', 'Rb7', 'Red6', 'Be5', 'Re6', 'Ke4', 'Rc4+', 'Kf5', 'Rc5', 'Rd1', 'b4', 'Rd8', 'Rxa5', 'Rf8+', 'Kxf8', 'Kxe6'] },
+    ],
+  },
+  'thomas-nimzovich': {
+    title: 'Diagrama 84. Thomas – Nimzovich, Marienbad 1925',
+    pdfPage: 96,
+    startFen: '2b2rk1/pr4pp/1p2pn2/4B3/2B1pR2/P7/1PP3PP/3R2K1 b - - 0 20',
+    lines: [
+      { title: 'Línea del libro', moves: ['Kf7', 'Re1', 'Ke7', 'Bc3', 'Nd5', 'Rxf8', 'Kxf8', 'Be5', 'b5', 'Bb3', 'Nf6', 'Kf1', 'Ke7', 'Bxf6+', 'gxf6', 'Rxe4', 'e5', 'Rh4', 'Bf5', 'Ke2', 'Bg6', 'Bd5', 'Rb8', 'c3', 'f5', 'Bb3', 'Kf6', 'Bc2', 'a5', 'Rh3', 'e4', 'Rh4', 'b4', 'axb4', 'axb4', 'Rf4', 'Ke5', 'Rf1', 'b3', 'Bd1', 'f4', 'Ke1', 'Bf7', 'g3', 'f3', 'Bxf3', 'exf3', 'Rxf3'] },
+      { title: '21. g4', moves: ['Kf7', 'g4'] },
+    ],
+  },
+  'post-alekhine': {
+    title: 'Diagrama 86. Post – Alekhine, Mannheim 1914',
+    pdfPage: 97,
+    startFen: '4r3/2p5/pb2k2p/1p3pp1/1N6/2P2KP1/PP1R3P/8 b - - 0 40',
+    lines: [
+      { title: 'Línea del libro', moves: ['g4+', 'Kg2', 'Kf7', 'Nxa6', 'Re1', 'h4', 'Kg6', 'Nb4', 'f4', 'gxf4', 'Rg1+', 'Kh2', 'g3+', 'Kh3', 'Bf2', 'Kg4', 'Rh1', 'f5+', 'Kf6', 'Nd5+', 'Ke5', 'Kf3', 'Kxf5', 'Nxc7', 'Rxh4', 'Nxb5', 'Rf4+', 'Kg2', 'h5', 'Rd8', 'h4', 'Rf8+', 'Kg5', 'Rg8+', 'Kh5', 'Rh8+', 'Kg6', 'Re8', 'Bc5', 'Re2', 'Kf5', 'b4', 'Bb6', 'Kh3', 'Rf2', 'Nd6+', 'Kf4', 'Re4+', 'Kf3', 'Kxh4', 'Bd8+', 'Kh5', 'Rh2+', 'Kg6', 'g2'] },
+      { title: '41. ♔f4?', moves: ['g4+', 'Kf4', 'Kf6'] },
+      { title: '57. ♖xf4?', moves: ['g4+', 'Kg2', 'Kf7', 'Nxa6', 'Re1', 'h4', 'Kg6', 'Nb4', 'f4', 'gxf4', 'Rg1+', 'Kh2', 'g3+', 'Kh3', 'Bf2', 'Kg4', 'Rh1', 'f5+', 'Kf6', 'Nd5+', 'Ke5', 'Kf3', 'Kxf5', 'Nxc7', 'Rxh4', 'Nxb5', 'Rf4+', 'Kg2', 'h5', 'Rd8', 'h4', 'Rf8+', 'Kg5', 'Rxf4', 'Kxf4'] },
+    ],
+  },
+  'cohn-nimzovich': {
+    title: 'Diagrama 87. E. Cohn – Nimzovich, Munich 1906',
+    pdfPage: 97,
+    startFen: '8/p4k1p/1pp5/2p3Q1/8/4PK2/PPq4P/8 w - - 0 39',
+    lines: [
+      { title: 'Línea del libro', moves: ['Qe5', 'Qd1+', 'Kf2', 'Qd5', 'Qf4+', 'Kg6', 'Ke1', 'Qf5', 'Qg3+', 'Kh5', 'Qg7', 'Qe4', 'Qf7+', 'Kg4', 'Qg7+', 'Qg6', 'Qd7+', 'Kf3', 'Qh3+', 'Ke4', 'Ke2', 'Ke5', 'Kd2', 'c4', 'Qf1', 'Qe4', 'Qe2', 'Kd6', 'Qf1', 'Ke7', 'Qe2', 'b5', 'Qf1', 'a5', 'Qg1', 'Qe5', 'Kc2', 'b4', 'Qf2', 'Qe4+', 'Kc1', 'a4', 'Qg3', 'b3', 'axb3', 'cxb3', 'Qc7+', 'Ke6', 'Qc8+', 'Kd5', 'Qd7+', 'Kc4', 'Qf7+', 'Kd3'] },
+      { title: '46. ♕d7+', moves: ['Qe5', 'Qd1+', 'Kf2', 'Qd5', 'Qf4+', 'Kg6', 'Ke1', 'Qf5', 'Qg3+', 'Kh5', 'Qg7', 'Qe4', 'Qf7+', 'Kg4', 'Qd7+', 'Kh4'] },
+    ],
+  },
 };

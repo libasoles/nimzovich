@@ -1,0 +1,48 @@
+<div id="nota-diagrama-85" popover="auto" role="dialog" aria-label="Nota 1">
+  <button type="button" popovertarget="nota-diagrama-85" popovertargetaction="hide" aria-label="Cerrar nota">×</button>
+  <slot />
+</div>
+
+<style>
+  #nota-diagrama-85 {
+    position: absolute;
+    position-anchor: --llamada-nota-diagrama-85;
+    position-area: block-end;
+    position-try-fallbacks: flip-block, block-end span-inline-start, block-end span-inline-end;
+    inset: auto;
+    margin: 0.4rem;
+    box-sizing: border-box;
+    width: min(27rem, calc(100vw - 2rem));
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 0.35rem 1.25rem color-mix(in srgb, var(--ink) 16%, transparent);
+  }
+  #nota-diagrama-85 > button {
+    float: right;
+    margin-inline-start: 0.5rem;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  #nota-diagrama-85 :global(p) { margin-block: 0.2rem; }
+  :global(#llamada-nota-diagrama-85) {
+    anchor-name: --llamada-nota-diagrama-85;
+    color: var(--crimson);
+    background: transparent;
+    border: 0;
+    padding: 0 0.15em;
+    cursor: pointer;
+    text-decoration: underline dashed;
+  }
+</style>
+
+<script>
+  const nota = document.querySelector('#nota-diagrama-85');
+  const llamada = document.querySelector('#llamada-nota-diagrama-85');
+  nota?.addEventListener('toggle', () => {
+    llamada?.setAttribute('aria-expanded', String(nota.matches(':popover-open')));
+  });
+</script>

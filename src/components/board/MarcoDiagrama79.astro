@@ -1,0 +1,32 @@
+<div class="diagrama-79"><slot /></div>
+
+<style is:global>
+  .diagrama-79 .grau-board,
+  #visor-de-diagramas[aria-label="Diagrama 79"] .grau-board {
+    pointer-events: none;
+  }
+
+  :is(.diagrama-79, #visor-de-diagramas[aria-label="Diagrama 79"]) figure > div:has(+ .grau-board) {
+    display: none;
+  }
+
+  :is(.diagrama-79, #visor-de-diagramas[aria-label="Diagrama 79"]) .grau-board::before,
+  :is(.diagrama-79, #visor-de-diagramas[aria-label="Diagrama 79"]) .grau-board::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    box-sizing: border-box;
+    border: solid var(--ink);
+    border-width: 0 0 2px;
+  }
+
+  :is(.diagrama-79, #visor-de-diagramas[aria-label="Diagrama 79"]) .grau-board::before {
+    inset: 0 62.5% 37.5% 0;
+    border-right-width: 2px;
+  }
+
+  :is(.diagrama-79, #visor-de-diagramas[aria-label="Diagrama 79"]) .grau-board::after {
+    inset: 0 0 62.5% 75%;
+    border-left-width: 2px;
+  }
+</style>

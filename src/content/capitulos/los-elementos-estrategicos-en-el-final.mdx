@@ -1,0 +1,452 @@
+---
+title: Los elementos estratégicos en el final
+part: los-elementos
+order: 6
+pdfPages: [87, 98]
+printedPages: [85, 96]
+status: completo
+examples:
+  - rubinstein-nimzovich-karlsbad
+  - el-refugio
+  - refugio-en-d6
+  - construccion-del-puente
+  - la-torre-en-sexta
+  - torre-activa-sacrificio
+  - la-formula-de-tarrasch
+  - el-alfil-defensor
+  - nimzovich-jacobsen
+  - nimzovich-spielmann
+  - thomas-nimzovich
+  - post-alekhine
+  - cohn-nimzovich
+---
+
+import { Diagram } from '../../components/board/Diagram';
+import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+import EsquemaFinal from '../../components/board/EsquemaFinal.astro';
+import MarcoDiagrama79 from '../../components/board/MarcoDiagrama79.astro';
+import NotaDiagrama85 from '../../components/NotaDiagrama85.astro';
+
+{/* PDF 87 · impresa 85 */}
+
+## Introducción y generalidades. La desproporción típica
+
+Es un fenómeno bien conocido que el mismo aficionado que ha conducido el medio juego con ciertas garantías, se sienta absolutamente indefenso en el final. Uno de los principales requisitos del buen ajedrez es la capacidad de jugar al mismo nivel tanto el medio juego como el final. Cierto que en la naturaleza de las cosas se encuentra el hecho de que el estudiante tenga sus primeras experiencias en la apertura y el medio juego, pero este mal, que sin duda lo es, debe ser rectificado lo antes posible. Conviene señalar al principiante, desde sus mismos comienzos, que el final no ofrece los puros restos del festín ofrecido en el medio juego. Por el contrario, el final es esa fase de la partida en la que las ventajas creadas en el medio juego deben ser sistemáticamente explotadas. Ahora bien, la explotación de tales ventajas, en especial las de tipo inmaterial, no son, en modo alguno, una cuestión secundaria. Muy por el contrario, esa tarea requerirá todas las cualidades del jugador, como hombre y como artista. A fin de saber y poder apreciar qué está sucediendo en el final, debemos familiarizarnos con los elementos que intervienen en él, ya que esta fase del juego contiene también sus propios elementos específicos. Uno de ellos, el peón pasado, ya lo hemos analizado con cierto detalle. Quedan por considerar los siguientes:
+
+1. La centralización, con el apartado sobre la actuación del rey (el *refugio* y la construcción del *puente*).
+2. La posición agresiva de la torre y la pieza activa en general.
+3. El reagrupamiento de piezas desconectadas.
+4. El *avance general*.
+5. La *materialización de columnas* (entendida en un sentido tal que la columna, al principio considerada una influencia abstracta, se ha reducido a una casilla precisa –protegida por un peón– u otra forma concreta).
+
+Así pues, aun si decidimos olvidarnos por completo de Rinck o Troitzky, el final es, en sí, muy interesante.
+
+## 1. La centralización
+
+### a) Del rey b) De piezas menores c) De la dama. El viaje al enroque. El refugio y el puente
+
+#### a) Centralización del rey
+
+La gran movilidad del rey es una de las principales características de toda la estrategia en el final. Mientras que en el medio juego el rey es un mero observador, en el final pasa a ser un protagonista. Esto se consigue a menudo centralizándolo, según esta regla: Cuando se entra en el final, el rey se pone en marcha, puede moverse hacia el centro del tablero, pues desde una posición central puede desplazarse a derecha o izquierda, atacar o participar en la lucha de cualquier flanco.
+
+Primer ejemplo: ♔g1 (blancas) – ♖e8 (negras). Sólo se indican los principales actores. El rey juega ♔f2, acercándose al centro y protegiendo su base (casillas "e1" y "e2"), impidiendo que la torre enemiga penetre.
+
+{/* PDF 88 · impresa 86 */}
+
+Segundo ejemplo: ♔g1, ♖d2, ♙b2, ♙f4, ♙g3, ♙h2 (blancas) – ♔g8, ♖b3, ♙b7, ♙g7, ♙h7 (negras). También en este caso las primeras jugadas son ♔f2-e2 y, dada la posición, las blancas tienen la opción de elegir ya el flanco de dama como campo de acción, por lo que pueden seguir con ♔d2-c2, protegiendo el peón "b" y liberando a la torre, que ahora puede emprender algo activo, por ejemplo, ♖d7.
+
+<PartidaDelLibro client:visible id="rubinstein-nimzovich-karlsbad" />
+
+Tercer ejemplo: En el diagrama 75, las blancas jugaron:
+
+**33. ♘c3**
+
+La inmediata centralización del rey fallaría, por ...♗d5. Por ejemplo: 33. ♔f1 ♗c4+ 34. ♔e1 ♗d5, que fuerza el cambio de piezas o la ganancia de un peón.
+
+**33... ♗c4 34. f4 ♔e7 35. ♔f2 ♔d6 36. ♔e3 ♔c5**
+
+Las blancas han dejado escapar la ocasión de apoderarse de la casilla "d4". Si los reyes estuviesen situados en "d4" y "d6", respectivamente, la victoria hubiera sido mucho más difícil. Ahora, sin embargo, el final se juega solo.
+
+**37. g4 ♔b4**
+
+La clave. La casilla central "c5" se considera una catapulta hacia el flanco de dama, y en eso radica la importancia de la centralización.
+
+**38. ♔d4**
+
+Demasiado tarde.
+
+**38... ♗b3 39. g5 a4 40. ♘b1 ♗e6 41. g3 ♔b3 42. ♘c3 a3 43. ♔d3 g6 44. ♔d4 ♔c2!**
+
+Las blancas se rindieron. En este ejemplo hemos podido ver el avance hacia el centro desde otro ángulo, y también hemos comprobado que la idea no es sólo dar mayor libertad a nuestro rey, sino también limitar al contrario el terreno disponible. Por esta razón, el rey a menudo lucha por un punto, como si su reino dependiera enteramente de una casilla. El estudiante debe tener esto bien presente: acercará su rey al centro por todos los medios, en parte por propia conveniencia de su rey, pero en parte también para reducir el campo de acción del rey enemigo, a quien no debe permitírsele su parcela de gloria.
+
+#### b) Centralización de piezas menores
+
+La centralización no debe considerarse una prerrogativa exclusivamente real. Las demás piezas también muestran una tendencia similar. Tomemos, por ejemplo, la posición ♔e1, ♘b3, ♙a5, ♙e2, ♙f2, ♙g3, ♙h2 (blancas) – ♔f8, ♗g6, ♙a6, ♙d6, ♙f7, ♙g7, ♙h7 (negras). Aquí las blancas tienen dos opciones: ♔d2-c3-d4 o ♘d4, seguido de e3. Como en el ejemplo anterior, la centralización del rey tiene un doble efecto: 1) Desde "d4", mantiene vigilados ambos flancos; 2) limita la libertad del rey enemigo, impidiéndole, por ejemplo, que llegue a "d5" (por "e6"). Si la torre contraria siguiese sobre el tablero, constituiría una muralla para su propio rey, que tomaría una posición central detrás del caballo. Tartakower, el ingenioso autor de *La partida de ajedrez hipermoderna*, llamaría a esta situación una isla de piezas. Un ejemplo muy simple lo tenemos en la posición ♔e2, ♘c2, ♙e3, ♙f2, ♙g2, ♙h3 (blancas) – ♔f8, ♖d8, ♙f7, ♙g7, ♙h7 (negras). Después de 1. ♘d4, seguido de ♔d3, tenemos la isla central de piezas formada por rey, caballo y peón de "e3".
+
+#### c) Centralización de la dama
+
+No hay prueba más impresionante de la importancia de la centralización que el hecho de que incluso la dama, que ciertamente ejerce influencia aunque esté situada en el borde del tablero, trata de obtener una posición central. La ideal es con la dama protegida por un peón y defendiendo, a su vez, otros peones. Bajo un protectorado así, el rey puede emprender largos viajes en territorio enemigo.
+
+{/* PDF 89 · impresa 87 */}
+
+<Diagram client:visible fen="4k3/1p4p1/8/8/P2Q3P/4PK2/8/5q2 w - - 0 1" caption="Diagrama 76" />
+
+En el diagrama 76, el rey blanco tratará de llegar a las casillas "b6" o "g6". Después de muchas peripecias, conseguirá, finalmente, alcanzar una de esas casillas y su bando ganará. Véase también el diagrama 87.
+
+La dama centralizada permite al rey blanco internarse en territorio enemigo. Su objetivo será "b6" o "g6", con ataque frontal al peón aislado.
+
+### El refugio y el puente
+
+En el punto anterior nuestro rey se convertía en uno de esos viajeros legendarios. Pero conviene no olvidar el hecho de que leyenda y realidad son dos cosas diferentes. En las crónicas fabulosas, el viajero atraviesa tormentas y tempestades inauditas y, por increíble que parezca, nunca sufre el menor resfriado, pero en la realidad las cosas son muy distintas.
+
+Para proteger el rey de los muchos peligros y circunstancias meteóricas adversas que le asedian, debe disponer un refugio adecuado y eficiente en el que pueda ponerse a cubierto.
+
+<PartidaDelLibro client:visible id="el-refugio" />
+
+Detengámonos en el diagrama 77. Aquí, sería un error 1. a7?, ya que tras 1... ♖a2 2. ♔b6 (para dejar libre a la torre), el rey blanco no tendría protección contra la tormenta, pues la torre negra lo acosaría con una serie de jaques. El camino correcto en la posición del diagrama es considerar la casilla "a7" como un conveniente refugio para el rey blanco.
+
+**1. ♔b6 ♖b1+ 2. ♔a7 ♖b2 3. ♖b8 ♖a2 4. ♖b6 ♖a1 5. ♔b7**
+
+El sol brilla de nuevo y el viejo rey puede, de nuevo, aventurarse.
+
+**5... ♖h1 6. a7**
+
+Ganando.
+
+Los acontecimientos toman un rumbo similar en la posición ♔e5, ♖g1, ♙d5 (blancas) – ♔d8, ♖a2 (negras). Tampoco en este caso sirve 1. d6. Lo correcto es:
+
+<PartidaDelLibro client:visible id="refugio-en-d6" />
+
+**1. ♔e6**
+
+Si las negras responden:
+
+**1... ♖e2+,**
+
+entonces continúa:
+
+**2. ♔d6,**
+
+y las negras han agotado sus jaques y se encuentran en peligro, pues las blancas amenazan con expulsar a su rey de la casilla de coronación.
+
+Una buena técnica para jugar finales requiere que sepamos construir nuestro propio refugio. Para ello, es muy útil construir primero el puente.
+
+En el diagrama 78, si las blancas juegan 1. ♔f7, seguirá una serie de jaques y, en última instancia, el rey blanco tendrá que regresar a "g8" sin haber cumplido su objetivo.
+
+{/* PDF 90 · impresa 88 */}
+
+<PartidaDelLibro client:visible id="construccion-del-puente" />
+
+La jugada clave es:
+
+**1. ♖e4!,**
+
+que a primera vista parece incomprensible.
+
+**1... ♖g1**
+
+Ahora el rey de nuevo puede salir a la luz del día.
+
+**2. ♔f7 ♖f1+ 3. ♔g6 ♖g1+ 4. ♔f6! ♖f1+ 5. ♔g5! ♖g1+ 6. ♖g4!**
+
+¡Ha finalizado la construcción del puente! La casilla "g5" se ha convertido en un perfecto refugio. Después de 4. ♔f6!, las negras podían haber adoptado un compás de espera, con 4... ♖g2 (en lugar de 4... ♖f1+), pero en tal caso sigue una deliciosa operación, que todo ingeniero de puentes debe conocer. Se trata, en realidad, de transportar el puente, con todas sus pertenencias, de un lugar a otro, con la jugada 5. ♖e5!!, y ultimar el puente con ♖g5, de forma que nuestro refugio sea ahora "g6". Este delicioso motivo es una de las maniobras que se encuentran en el orden del día, y constituye una prueba de la maravillosa belleza del ajedrez.
+
+Es interesante comprobar si sirve o no 1. ♖e5 de inmediato. Lo cierto es que también gana en este caso, aunque de forma menos convincente que la solución del autor.
+
+**1. ♖e5 ♔d6 2. ♔f7 ♖f1+ 3. ♔e8**
+
+No vale 3. ♔g6, debido a 3... ♔xe5 4. g8♕ ♖g1+.
+
+**3... ♖g1 4. ♖e7 ♖a1 5. ♖d7+**
+
+Las blancas ganan. También era correcto 4... ♖g2 5. ♔f8 ♖g1 6. ♖f7, y ganan. La construcción del puente, que aporte un refugio al viajero real, es un procedimiento típico de la estrategia en el final de torres, y está directamente relacionado con la maniobra que trataremos en el punto 3. En cuanto a otro ejemplo de construcción del puente, véase la partida n° 11, en la que 38. ♘f5 crea un refugio para el rey blanco de "f3".
+
+## 2. La posición agresiva de la torre (ventaja característica del final)
+
+### La pieza activa en general. Ejemplos y argumentos. La fórmula de Tarrasch
+
+Si al referirse a una posición del medio juego, alguien dijese: "La posición está bastante igualada, pero las blancas tienen ventaja decisiva, en virtud de la posición agresiva de la torre", el comentario del candidato a Job provocaría una dubitativa oscilación de cabeza, porque una ventaja así, en el medio juego, difícilmente puede resultar decisiva. Pero si el caso se diese en el final, eso ya es otra cosa, porque entonces tal ventaja adquiere una importancia capital.
+
+<MarcoDiagrama79>
+  <Diagram client:visible fen="r6r/4R2p/7R/pR6/P3p1r1/4P3/8/5k1K w - - 0 1" caption="Diagrama 79. En las tres figuras, la torre blanca tiene una posición agresiva, y la negra pasiva" />
+</MarcoDiagrama79>
+
+En la figura de la izquierda (diagrama 79), asumiendo que ambos jugadores tienen a los respectivos reyes en su flanco, la posición de la torre blanca puede servir como base de un avance en el ala de rey.
+
+{/* PDF 91 · impresa 89 */}
+
+<PartidaDelLibro client:visible id="la-torre-en-sexta" />
+
+En la posición del diagrama 79a, el caso es aún más notorio. Las blancas, mediante 1. h4, seguido de h5 y hxg6, pueden exponer el peón "g" negro al ataque. Mientras que la torre blanca es el alma en este tipo de operaciones, la torre negra no dispone de la suficiente elasticidad como para desplazarse al flanco de rey y ofrecer la debida resistencia ante la agresión contraria. De modo que lo formularemos así: La debilidad de la torre defensora radica en su deficiente elasticidad en relación con el flanco opuesto, y también en que, por esta razón, el rey enemigo logra mayor capacidad de maniobra (por lo general, teme a las torres, pero cuando el gato no está en casa, los ratones bailan...). Por otro lado, en esta posición, la marcha del rey blanco hacia "b6" (a pasos forzosamente lentos) tampoco puede subestimarse.
+
+En las luchas entre maestros es el pan nuestro de cada día enzarzarse en largas maniobras, con el único y exclusivo fin de activar la propia torre y –si es posible– volver pasiva a la torre contraria. Si el maestro consigue su propósito, no es raro que su torre se dé aires de *prima donna*. Por otra parte, tampoco es de extrañar que la torre que lleva la peor parte se rebele, como sucede en esta posición: ♔g1, ♖c5, ♙a4, ♙g2, ♙h2 (blancas) – ♔g8, ♖b7, ♙a5, ♙h7, ♙g7 (negras). Así, correspondiéndoles jugar a las negras, en lugar del movimiento esperado (1... ♖a7), la torre se saca de la manga un desplazamiento audaz:
+
+<PartidaDelLibro client:visible id="torre-activa-sacrificio" />
+
+**1... ♖b2 2. ♖xa5 ♖a2**
+
+Ahora la torre negra es móvil y activa, y puede esperarse que el resultado del final sea tablas, mientras que con 1... ♖a7, es probable que las negras hubiesen perdido. Podemos decir, por tanto, que a la hora de elegir entre proteger un peón con una torre, y condenarla así a una existencia pasiva y de meditación permanente, o sacrificar el peón a fin de emplear la torre en una tarea más activa, deberíamos optar por esta segunda posibilidad.
+
+¿Cuándo se considera agresiva la posición de una torre, con respecto a su propio peón o a un peón pasado contrario?
+
+A esta cuestión ya dio Tarrasch cumplida respuesta, cuya excelente fórmula es: el lugar adecuado para la torre es por detrás del peón pasado, ya sea propio o contrario (véase diagrama 80).
+
+<PartidaDelLibro client:visible id="la-formula-de-tarrasch" />
+
+Si el turno es de blancas, deben jugar así:
+
+**1. ♖a3,**
+
+situando la torre detrás del peón pasado. En esa posición, la influencia de la torre es enorme, comunicándole al peón su propio dinamismo. Por otra parte, si el turno fuese de las negras, no deben situar la torre por delante del peón, con 1... ♖a8?, por 2. ♖a3!, y las blancas ganan, sino que, por el contrario, deben situarla detrás del mismo, lo que se logra con 1... ♖d2+ 2. ♔f3 ♖a2. La torre gana así en agresividad 1) con respecto al peón blanco "g", que oportunamente podrá ser atacado, y 2) con respecto al rey blanco, si éste se dirige a "a6", cuando podría confinarlo en la banda, con ...♖b2, o si se sitúa en "b8" o "c8", entonces acosarlo con una serie de jaques por las columnas.
+
+{/* PDF 92 · impresa 90 */}
+
+Cuando se trata de evaluar la diferencia de actividad entre una pieza atacante o defensora, no basta con fijarse en las torres, sino que también hay que considerar las piezas menores. La debilidad de un caballo defensor radica en el hecho de que ejerce una función unilateral, pues no puede moverse y permanece atado al punto defensivo cuya misión le ha sido confiada. Esta característica favorece la aparición del *Zugzwang*. En la posición ♔e5, ♘c4, ♙a4, ♙b5, ♙g5 (blancas) – ♔e7, ♘c8, ♙a5, ♙b6, ♙g6 (negras), el segundo jugador, si es mano, sucumbe al *Zugzwang*. Si juegan blancas, por otra parte, sólo en apariencia sufren de un mal similar, pues el ágil caballo puede plantear todo tipo de amenazas. Las blancas juegan:
+
+**1. ♘e3**
+
+O 1. ♔d5, con la amenaza 2. ♘e5, y el arma del *Zugzwang* de nuevo se cierne sobre las negras. Si toda la posición se desplaza una fila hacia atrás, las blancas siguen teniéndola ganada.
+
+Cuando se trata de un alfil defensor, hay una característica que sobresale, y es que su capacidad para cambiar de frente no es comparable a la de su colega atacante. Esto se pone de manifiesto en el delicioso ataque ganador del diagrama 81.
+
+<PartidaDelLibro client:visible id="el-alfil-defensor" />
+
+El alfil negro es el defensor, y el alfil blanco amenaza con alcanzar "b8" por la ruta "h4-f2-a7". Parece que esta amenaza puede pararse.
+
+**1. ♗h4 ♔b5! 2. ♗f2 ♔a6!**
+
+Si ahora 3. ♗h4, con la amenaza ♗d8, seguido de ♗c7, el rey negro tiene tiempo suficiente para regresar a "c6".
+
+**3. ♗c5,**
+
+a fin de obligar a jugar al alfil negro y, al mismo tiempo, impidiendo 3... ♗d6.
+
+**3... ♗g3.**
+
+Ahora el alfil blanco retrocede, para poder llegar a "c7".
+
+**4. ♗e7 ♔b6! 5. ♗d8+ ♔c6 6. ♗h4!**
+
+Las negras ya no tienen tiempo para la maniobra salvadora ...♔b5-a6, antes empleada, pues las blancas han logrado ganar un tiempo.
+
+**6... ♗h2 7. ♗f2**
+
+Las blancas ganan con la maniobra de alfil ♗a7-b8.
+
+**7... ♗f4 8. ♗a7 ♗h2 9. ♗b8 ♗g1 10. ♗f4 ♗a7 11. ♗e3!**
+
+Un precioso final.
+
+## 3. El reagrupamiento de piezas desconectadas y el avance general
+
+Puesto que estas dos maniobras están estrechamente relacionadas, de forma que una se mezcla de forma inconsciente con la otra, las consideramos juntas. Poner en contacto unidades desconectadas entre sí puede resultar difícil, por lo que conviene conocer el tipo de relación que una pieza guarda con la otra. Sabemos varias cosas. Por ejemplo: que un caballo puede crear un refugio para el rey previa construcción de un puente. También sabemos que esta pieza no desprecia la hospitalidad de un soldado raso (caballo protegido por un peón), y en agradecimiento está dispuesta a batirse el cobre, si debe defender a su modesto compañero de otro de su rango, o del asalto de un peón enemigo. Véase, en este sentido, el caballo de "f5", en la partida n° 10 (diagrama 43). Sabemos igualmente que un rey es capaz de parchear los agujeros creados por el avance de sus propios peones. Y no debemos olvidar que una dama centralizada puede hacer caer en sus redes peones lejanos. El contacto entre las piezas blancas de la posición ♔f3, ♖f4, ♙g3, ♙a4 no sería malo.
+
+{/* PDF 93 · impresa 91 */}
+
+Una vez más, el avance debe ser colectivo. Que un peón pasado se lance a la carrera, alejándose de sus protectores y amigos, es una excepción absoluta a la regla que establece lo siguiente: El peón que avanza debe mantenerse en estrecho contacto con las demás piezas de su bando. La casilla evacuada por el avance de un peón debe ser ocupada, lo más rápidamente posible, por un "taponador" de agujeros. Así, la casilla "e4", vacante por el avance del peón a "e5", debe ser rápidamente ocupada por el caballo o el rey.
+
+A veces sucede que una torre enemiga altera el equilibrio de un juego combinado con molestos jaques, en cuyo caso debe reducirse a la impotencia, o ser expulsada a casa (véase, a modo de ejemplo, la partida entre Post y Alekhine, en la página 95).
+
+El juego conjunto constituye el 80% de toda la técnica de finales, y los detalles que hemos tratado, como la centralización, la construcción del puente, el refugio y el taponado de agujeros, están todos subordinados a un objetivo: el juego colectivo. Como una rueda dentada en un mecanismo de relojería, todas las piezas encajan para que el reloj se ponga en marcha, cosa que aseguran con un movimiento hacia adelante lento pero progresivo, hacia las cerradas filas del enemigo. El avance general está en el orden del día.
+
+El estudiante debe observar que la centralización es posible incluso en un flanco lejano. Las piezas sencillamente deben reagruparse en torno a un peón como centro, y no puede haber la menor duda acerca de que tal maniobra conduce a una centralización efectiva.
+
+## 4. La materialización del concepto abstracto *columna o fila*. Una importante diferencia entre las operaciones lineales, en el medio juego y el final
+
+Una diferencia curiosa y en modo alguno evidente debe observarse. En el medio juego, la explotación de una columna supone la inversión de una gran cantidad de energía. En otras palabras: es totalmente activo. Baste con recordar el complicado mecanismo empleado. Por ejemplo, el caballo del puesto avanzado. En el final, por otro lado, tales operaciones discurren con sencillez, y son de orden meditativo. Ni cerca ni a lo lejos hay trazas de un caballo en un puesto avanzado. El feliz poseedor de la columna se toma su tiempo. En el mejor de los casos, envía un puñado de hombres a limpiar alguna posición para su torre. De modo que podemos decir que las operaciones en una columna son activas en el medio juego y meditabundas, o incluso contemplativas, en el final. Lo mismo sirve cuando se trata de una fila. Ilustraremos lo dicho con algunos ejemplos.
+
+En el diagrama 82, las blancas dominan la quinta fila, y con la serie de sencillas jugadas que sigue, logran materializar el efecto un tanto abstracto que supone su dominio de la fila, es decir, condensarlo en un punto concreto. El juego siguió así:
+
+<PartidaDelLibro client:visible id="nimzovich-jacobsen" />
+
+**42. ♖c6+ ♔d7 43. hxg6! hxg6 44. ♘xe6! fxe6**
+
+A 44... ♔xc6, 45. ♘d8+.
+
+**45. ♖c5**
+
+Para seguir con ♖g5 y f4. La ocupación de la casilla "g5" resulta decisiva, tanto más cuanto que la pasiva torre negra está obligada a cubrir "g7".
+
+Otro ejemplo lo tenemos en mi partida con Allan Nilsson (véase diagrama 69). Aunque en ella no sucedió nada, tal vez el peón "h" blanco mostraba sus ansias de avanzar, pero al pasarse esto por alto, la torre consiguió penetrar en la octava fila.
+
+{/* PDF 94 · impresa 92 */}
+
+En la posición ♔g5, ♖c1, ♙a2, ♙b2, ♙d4, ♙f4 (blancas) – ♔g7, ♖d7, ♙a7, ♙b7, ♙f5, ♙g6 (negras), el blanco concede a sus peones bula para avanzar: b4, a4, b5, a5, b6 y, finalmente, la invasión ♖c7. Si esta amenaza se para con ...b6, entonces es posible ♖c6, de modo que, volviendo al diagrama 79a, la sexta fila se ha condensado en un solo punto concreto: "g6".
+
+La moraleja de todo esto puede formularse así para el estudiante: si en el final hay una columna que usted domina a la perfección, no se preocupe acerca del eventual punto de penetración, pues se producirá prácticamente por sí solo, casi sin que usted intervenga.
+
+## Esquema sobre los cuatro elementos que intervienen en el final
+
+<EsquemaFinal />
+
+{/* PDF 95 · impresa 93 */}
+
+{/* PDF 96 · impresa 94 */}
+
+## Partidas ilustrativas
+
+Incluiremos ahora algunos ejemplos ilustrativos acerca de los cuatro elementos que intervienen en el final.
+
+<PartidaDelLibro client:visible id="nimzovich-spielmann" />
+
+Primer ejemplo (diagrama 83).
+
+**20. ♗f5! ♘xd4 21. ♗xc8 ♖xc8 22. cxd4 0-0 23. dxe5 fxe5 24. ♕xd5+ ♕f7 25. ♕xf7+ ♖xf7 26. ♗xe5**
+
+Las blancas llevaron la lucha al final. Tienen una momentánea mayoría de peones y, lo que es más importante, un alfil permanente en el centro.
+
+**26... ♖f5 27. f4 ♖xh5 28. ♖ab1 ♗e7**
+
+Spielmann se defiende con su habitual ingenio.
+
+**29. ♔f2**
+
+Centralización progresiva.
+
+**29... b6 30. ♔f3 ♖h6 31. ♖fd1 ♖c4 32. ♖d7 ♔f7 33. a5 b5 34. ♖e1 ♖cc6 35. ♗d4 ♖he6 36. ♖h1 h6 37. ♖b7 ♖ed6 38. ♗e5 ♖e6 39. ♔e4**
+
+Tras las maniobras preparatorias de torre (obsérvese que la torre de "b7" está en estrecho contacto con el punto protegido "b6", y que la séptima fila podrá materializarse), las torres negras resultan ser lo bastante pasivas como para invitar a un nuevo avance del rey blanco. Alfil, rey y peón forman ahora una isla central. El alfil es el constructor del puente, y la casilla "e4" nuestro refugio.
+
+**39... ♖c4+ 40. ♔f5 ♖c5 41. ♖d1 b4**
+
+La partida no puede salvarse.
+
+**42. ♖d8 ♖xa5 43. ♖f8+! ♔xf8 44. ♔xe6**
+
+Las negras se rindieron.
+
+<PartidaDelLibro client:visible id="thomas-nimzovich" />
+
+Segundo ejemplo (diagrama 84).
+
+De nuevo trata de centralización. En su difícil situación, las negras intentaron lo siguiente:
+
+**20... ♔f7 21. ♖e1?**
+
+La jugada correcta era 21. g4.
+
+**21... ♔e7 22. ♗c3 ♘d5 23. ♖xf8 ♔xf8 24. ♗e5**
+
+El segundo jugador ha superado las peores dificultades.
+
+**24... b5 25. ♗b3 ♘f6 26. ♔f1 ♔e7**
+
+Ahora, Sir George no pudo resistir más la tentación de ganar el peón, y jugó:
+
+**27. ♗xf6+ gxf6 28. ♖xe4 e5 29. ♖h4**
+
+Expone a su torre, y las negras lograron una mejor posición y ganaron con una poderosa centralización:
+
+**29... ♗f5 30. ♔e2 ♗g6 31. ♗d5 ♖b8 32. c3 f5 33. ♗b3 ♔f6**
+
+Obsérvese el avance colectivo de las fuerzas centrales negras.
+
+**34. ♗c2 a5!**
+
+Jugado porque la mayoría blanca en el sector es, en realidad, una minoría, o mejor dicho, una mayoría abandonada por sus santos patronos (rey y torre).
+
+**35. ♖h3 e4 36. ♖h4 b4 37. axb4 axb4 38. ♖f4 ♔e5**
+
+¡Fontanería!
+
+{/* PDF 97 · impresa 95 */}
+
+**39. ♖f1 b3 40. ♗d1 f4 41. ♔e1 ♗f7 42. g3 f3.**
+
+Las blancas están perdidas y sacrifican.
+
+**43. ♗xf3 exf3 44. ♖xf3**
+
+Tras una dura lucha, las negras impusieron su superioridad material.<sup><button id="llamada-nota-diagrama-85" type="button" popovertarget="nota-diagrama-85" aria-label="Nota 1" aria-expanded="false" aria-controls="nota-diagrama-85">1</button></sup>
+
+<PartidaDelLibro client:visible id="post-alekhine" />
+
+Tercer ejemplo (diagrama 86).
+
+Un final rico en combinaciones. En esta partida, el brillante e imaginativo maestro franco-ruso parece como si quisiera barrer las reglas de mi sistema, con el huracán de su devastadora inspiración. Pero ésa es sólo la apariencia. En realidad, todo se inscribe en el espíritu de mi sistema y de la centralización.
+
+**40... g4+**
+
+El *candidato* (peón de "f5") queda retrasado, pero aquí interviene una combinación.
+
+**41. ♔g2**
+
+Si 41. ♔f4?, ♔f6, con amenazas de mate.
+
+**41... ♔f7 42. ♘xa6 ♖e1 43. h4 ♔g6 44. ♘b4 f4! 45. gxf4 ♖g1+ 46. ♔h2 g3+ 47. ♔h3 ♗f2**
+
+Ahora, peón, alfil y torre están unidos en un conjunto, pero este conjunto, por el momento, tiene escasa posibilidad de expansión.
+
+**48. ♔g4**
+
+La amenaza negra era 48... ♖h1+ 49. ♔g4 ♖xh4+!
+
+**48... ♖h1 49. f5+ ♔f6 50. ♘d5+ ♔e5 51. ♔f3 ♔xf5 52. ♘xc7 ♖xh4 53. ♘xb5.**
+
+Las negras han abandonado todo su flanco de dama. ¿Con qué justificación? Porque con la caída del peón "h" blanco, la capacidad de expansión de que antes carecían (véase nota a la jugada 47 negra), se manifiesta ahora plenamente: los dos peones pasados y unidos, con el rey en el trabajo de parcheado, acaban con toda resistencia.
+
+**53... ♖f4+ 54. ♔g2 h5! 55. ♖d8 h4! 56. ♖f8+**
+
+La torre quiere frenar el ataque combinado.
+
+**56... ♔g5 57. ♖g8+**
+
+Si 57. ♖xf4?, ♔xf4, seguido de ♔g4.
+
+**57... ♔h5 58. ♖h8+ ♔g6 59. ♖e8**
+
+A fin de proteger la base que, tras ...♗c5, se vería amenazada con ...♖f2.
+
+**59... ♗c5 60. ♖e2 ♔f5**
+
+¡El fontanero se acerca!
+
+**61. b4 ♗b6 62. ♔h3 ♖f2 63. ♘d6+ ♔f4 64. ♖e4+ ♔f3 65. ♔xh4 ♗d8+!! 66. ♔h5 ♖h2+ 67. ♔g6**
+
+Las piezas blancas están todas lejos, y la casa se encuentra desierta y desamparada.
+
+**67... g2**
+
+Las blancas se rindieron.
+
+<PartidaDelLibro client:visible id="cohn-nimzovich" />
+
+Cuarto ejemplo (diagrama 87).
+
+Nos permite seguir a un rey en sus correrías, lo que nos interesa en la medida en que lo hace bajo el ojo vigilante de su dama centralizada. La partida continuó así:
+
+**39. ♕e5 ♕d1+ 40. ♔f2 ♕d5**
+
+La lucha por el punto central del tablero.
+
+**41. ♕f4+ ♔g6**
+
+{/* PDF 98 · impresa 96 */}
+
+El comienzo del periplo.
+
+**42. ♔e1 ♕f5! 43. ♕g3+ ♔h5 44. ♕g7 ♕e4!**
+
+El rey negro está realizando los preparativos para dirigirse a "h2" o "e3".
+
+**45. ♕f7+ ♔g4 46. ♕g7+**
+
+O bien 46. ♕d7+ ♔h4!
+
+**46... ♕g6 47. ♕d7+ ♔f3 48. ♕h3+ ♔e4**
+
+¡La posición frontal idónea!
+
+**49. ♔e2 ♔e5!**
+
+Después de que el rey, tras grandes penas y privaciones, ha alcanzado "e4", ahora se retira, ante la amenaza 50... ♕c2+. Esta es la clave de la maniobra, que consiste en ganar tiempo para realizar el avance ...c4, que obliga a la dama blanca a proteger de forma permanente la casilla "d3". La forma en que el rey negro se dirige ahora a "e7", para liberarse de los jaques, es tan interesante como instructiva.
+
+**50. ♔d2 c4 51. ♕f1 ♕e4 52. ♕e2 ♔d6 53. ♕f1 ♔e7! 54. ♕e2 b5 55. ♕f1 a5 56. ♕g1 ♕e5 57. ♔c2 b4 58. ♕f2 ♕e4+ 59. ♔c1 a4 60. ♕g3 b3 61. axb3 cxb3 62. ♕c7+ ♔e6 63. ♕c8+ ♔d5 64. ♕d7+ ♔c4 65. ♕f7+ ♔d3**
+
+Las blancas se rindieron.
+
+<NotaDiagrama85>
+
+Se ha suprimido el diagrama 85, incluido en las primeras ediciones del libro original, tras haber detectado errores. Nota del editor alemán (1965). Se conserva esta numeración para no alterar las referencias internas del autor.
+
+</NotaDiagrama85>

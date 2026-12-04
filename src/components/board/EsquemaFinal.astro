@@ -1,0 +1,74 @@
+<div class="esquema">
+  <div class="grupo tres">
+    <div class="caja principal"><span>1</span> Centralización</div>
+    <div class="caja rama">De los reyes. Protección de la base. Ayuda a la torre. Lucha por ganar terreno</div>
+    <div class="caja rama">De alfiles y caballos. Creación de refugios para el rey</div>
+    <div class="caja rama">De la dama. Apoya al rey en sus ansias de aventura</div>
+    <div class="caja enlace primera">El refugio<br />El puente</div>
+    <div class="caja enlace ultima">El joven aventurero y alta velocidad hacia el castillo</div>
+  </div>
+
+  <div class="grupo tres">
+    <div class="caja principal"><span>2</span> Posiciones agresivas de torre, alfil y caballo</div>
+    <div class="caja rama">Debilidad de la torre pasiva<br />a) Elasticidad insuficiente hacia el otro flanco<br />b) Mayor libertad de maniobra del rey enemigo</div>
+    <div class="caja rama">Debilidad del caballo pasivo: su misión unidimensional lo hace sucumbir al <em>Zugzwang</em></div>
+    <div class="caja rama">Debilidad del alfil pasivo: lentitud en el traslado de frente</div>
+    <div class="caja enlace primera">Fórmula de Tarrasch</div>
+  </div>
+
+  <div class="grupo tres">
+    <div class="caja principal"><span>3</span> Reagrupamiento de piezas aisladas<br />El avance conjunto</div>
+    <div class="caja rama">Soldadura</div>
+    <div class="caja rama">Refugio y puente</div>
+    <div class="caja rama">"Centralización" de flanco</div>
+  </div>
+
+  <div class="grupo dos">
+    <div class="caja principal"><span>4</span> Materialización de fila o columna</div>
+    <div class="caja rama">Diferencia importante: actividad en el medio juego, tranquilidad en el final</div>
+    <div class="caja rama">Lentitud de acontecimientos</div>
+    <div class="caja resultante">Explotación automática de columnas o filas en el final</div>
+  </div>
+</div>
+
+<style>
+  .esquema {
+    margin-block: 1.5rem 2.5rem;
+    font: 600 0.875rem/1.35 var(--f-display);
+    color: var(--ink);
+  }
+  .grupo {
+    --hueco: clamp(0.4rem, 2vw, 1rem);
+    --rama: 1rem;
+    display: grid;
+    column-gap: var(--hueco);
+    margin-block: 1.5rem;
+  }
+  .tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .caja {
+    position: relative;
+    padding: 0.65rem 0.45rem;
+    border: 3px double var(--ink);
+    background: var(--panel);
+    text-align: center;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  .principal, .resultante { grid-column: 1 / -1; }
+  .principal { font-weight: 700; }
+  .principal span { color: var(--crimson); margin-inline-end: 0.35em; }
+  .rama, .enlace, .resultante { margin-top: var(--rama); }
+  .primera { grid-column: 1; }
+  .ultima { grid-column: -2; }
+  .rama::before, .enlace::before, .resultante::before, .resultante::after {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 3px);
+    left: 50%;
+    height: var(--rama);
+    border-left: 2px solid var(--violet);
+  }
+  .resultante::before { left: calc(25% - var(--hueco) / 4); }
+  .resultante::after { left: calc(75% + var(--hueco) / 4); }
+</style>
