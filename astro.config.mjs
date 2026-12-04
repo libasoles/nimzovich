@@ -3,6 +3,7 @@ import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import rehypeFigurinas from './src/lib/rehypeFigurinas.ts';
+import rehypeDiagramas from './src/lib/rehypeDiagramas.ts';
 import rehypeLectura from './src/lib/rehypeLectura.ts';
 import rehypeAnclas from './src/lib/rehypeAnclas.ts';
 import remarkChessParagraphs from './src/lib/remarkChessParagraphs.ts';
@@ -16,7 +17,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkChessParagraphs],
-      rehypePlugins: [rehypeLectura, rehypeFigurinas, rehypeHeadingIds, rehypeAnclas],
+      rehypePlugins: [rehypeLectura, rehypeFigurinas, rehypeDiagramas, rehypeHeadingIds, rehypeAnclas],
     }),
   },
   integrations: [react(), mdx()],

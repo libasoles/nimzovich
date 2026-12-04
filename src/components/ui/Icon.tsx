@@ -40,6 +40,7 @@ const PATHS = {
     </>
   ),
   comment: <path d="M4 5h16v11H9l-5 4z" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
 };
 
 export type IconName = keyof typeof PATHS;

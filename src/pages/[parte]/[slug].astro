@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import Parrafo from '../../components/Parrafo.astro';
 import ListaNumerada from '../../components/ListaNumerada.astro';
 import Base from '../../layouts/Base.astro';
+import { VisorDeDiagramas } from '../../components/board/VisorDeDiagramas';
+import { diagramasDelLibro } from '../../lib/diagramas';
 import { indice } from '../../lib/indice';
 import { chapterHref, sitePath } from '../../lib/sitePath';
 
@@ -20,6 +22,7 @@ export async function getStaticPaths() {
 
 const { entry, chapter, prev, next } = Astro.props;
 const { Content } = await render(chapter);
+const diagramas = Object.fromEntries(diagramasDelLibro());
 ---
 <Base title={`${chapter.data.title} · Mi sistema`} fontScale>
   <main id="contenido" class="wrap chapter">
@@ -29,6 +32,7 @@ const { Content } = await render(chapter);
         <h1>{chapter.data.title}</h1>
       </header>
       <div class="prose" id="texto-capitulo"><Content components={{ p: Parrafo, ol: ListaNumerada }} /></div>
+      <VisorDeDiagramas client:idle diagramas={diagramas} />
       <span id="error-lectura" class="error-lectura" role="status"></span>
       {(prev || next) && (
         <nav class="neighbors" aria-label="Capítulos">

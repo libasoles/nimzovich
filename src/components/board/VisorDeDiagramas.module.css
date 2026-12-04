@@ -1,0 +1,31 @@
+.dialogo {
+  width: min(100% - 2rem, 34rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  /* El tablero no pasa del alto disponible: deja lugar a la barra y al pie. */
+  --board-max: min(500px, 100dvh - 12rem);
+}
+.dialogo::backdrop { background: rgb(31 21 51 / 0.55); }
+
+.caja { padding: 0.5rem 1rem 1.25rem; }
+.caja figure { margin: 0; }
+
+.barra { display: flex; justify-content: flex-end; }
+
+.cerrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+.cerrar:hover { background: var(--panel); color: var(--ink); }
+.cerrar:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }

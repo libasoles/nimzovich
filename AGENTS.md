@@ -8,6 +8,8 @@ Antes de crear o modificar una página, un capítulo, un tablero o una partida, 
 
 Escribí los subtítulos como encabezados Markdown. El lector genera los enlaces al `#id` y muestra el `#` como en Grau. El comportamiento está detallado en [Diseño](docs/diseno.md#capítulos).
 
+Toda mención a un diagrama en la prosa («diagrama 2», «véase diagrama 15», «diagramas 3 y 4») va subrayada y, al tocarla, abre ese diagrama en un diálogo, aunque esté en otro capítulo. No la escribas a mano como enlace ni como componente: dejá el texto del libro tal cual y asegurate de que el diagrama esté registrado. Cuenta como registrado si su pie empieza con «Diagrama N.» en un `<Diagram fen=… caption=…/>` de un capítulo, en el `title` de un ejemplo de `ejemplos.ts` o en `esquemas.ts`. Si el diagrama no existe todavía, la mención queda como texto plano. El detalle está en [Diseño](docs/diseno.md#capítulos).
+
 ## Voz de lectura
 
 Después de la prueba de voces de Microsoft Edge, el usuario eligió **Jorge (México)**, con el identificador `es-MX-JorgeNeural`. Usá esa voz al generar o regenerar los audios de los párrafos, incluidos los de capítulos nuevos. La voz del lector se configura en [vozDeLectura.ts](src/lib/vozDeLectura.ts). Si delegás una tarea de audio a otro agente, incluí esta decisión en el encargo.
