@@ -18,7 +18,7 @@ function claveEn(notas: Readonly<Record<number, string>>, ply: number): string |
 /** Copia un bloque ya renderizado del capítulo, sin su botón de audio ni sus marcas. */
 function copiar(origen: Element): Element {
   const copia = origen.cloneNode(true) as Element;
-  copia.querySelectorAll('.escuchar-parrafo').forEach((boton) => boton.remove());
+  copia.querySelectorAll('.escuchar-parrafo, .guia-lectura').forEach((elemento) => elemento.remove());
   copia.querySelectorAll('[id]').forEach((elemento) => elemento.removeAttribute('id'));
   for (const { name } of Array.from(copia.attributes)) {
     if (name === 'id' || name.startsWith('data-nota') || name.startsWith('data-lectura')) copia.removeAttribute(name);

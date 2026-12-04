@@ -26,3 +26,7 @@ pnpm build
 ```
 
 La primera compilación deja el texto de locución en `data-lectura-texto` y su huella en `data-lectura-id`. Un cambio en la locución genera una huella nueva y el generador reutiliza los audios que siguen vigentes. Después de regenerar, verificá que cada párrafo elegible y cada lista numerada tengan su MP3 y su botón.
+
+## Punto guía
+
+Mientras suena un párrafo o una lista, un punto gris (`.guia-lectura`) se desliza bajo la palabra que se oye, como en Grau. [guiaLectura.ts](../src/lib/guiaLectura.ts) lo mueve y [sincroniaLectura.ts](../src/lib/sincroniaLectura.ts) estima cuándo se dice cada palabra: reparte la duración del audio por sílabas, suma pausas por la puntuación y cuenta las jugadas por su locución. Los números de jugada (`.nj`) no cuentan porque no se leen. Es una guía, no un cronómetro.

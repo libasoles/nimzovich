@@ -246,6 +246,27 @@ a:hover { text-decoration-color: currentColor; }
 .escuchar-parrafo .escuchar-pausa, .escuchar-parrafo[data-reproduciendo] .escuchar-play { display: none; }
 .escuchar-parrafo[data-reproduciendo] .escuchar-pausa { display: block; }
 .escuchar-parrafo:hover, .escuchar-parrafo[data-reproduciendo] { color: var(--accent); }
+/* Punto gris que acompaña la lectura, como en Grau (lo mueve src/lib/guiaLectura.ts). */
+.prose p:has(> .escuchar-parrafo), .prose .lista-con-lectura { position: relative; }
+.guia-lectura {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--muted) 55%, white), var(--muted));
+  box-shadow: 0 0 0.45em color-mix(in srgb, var(--muted) 60%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.3s cubic-bezier(0.45, 0.05, 0.35, 1),
+    opacity 0.3s;
+}
+.guia-lectura.visible { opacity: 0.8; }
+@media (prefers-reduced-motion: reduce) {
+  .guia-lectura { transition-property: opacity; }
+}
 .error-lectura:not(:empty) {
   position: fixed;
   bottom: 1rem;

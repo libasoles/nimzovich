@@ -61,6 +61,8 @@ const diagramas = Object.fromEntries(diagramasDelLibro());
 </Base>
 
 <script>
+  import { iniciarGuia } from '../../lib/guiaLectura';
+
   const texto = document.querySelector('#texto-capitulo');
   const error = document.querySelector('#error-lectura');
   const selector = 'button.escuchar-parrafo[data-audio]';
@@ -69,6 +71,8 @@ const diagramas = Object.fromEntries(diagramasDelLibro());
   const audio = new Audio();
   let parrafo: HTMLButtonElement | undefined;
   let intento = 0;
+  /** Quita el punto guía del párrafo que suena. */
+  let quitarGuia: (() => void) | undefined;
 
   function marcar(boton: HTMLButtonElement, sonando: boolean) {
     boton.setAttribute('aria-label', (sonando ? 'Pausar ' : 'Escuchar ') + (boton.dataset.lee ?? 'párrafo'));
@@ -93,7 +97,9 @@ const diagramas = Object.fromEntries(diagramasDelLibro());
     if (parrafo !== boton || audio.error) {
       if (parrafo) marcar(parrafo, false);
       parrafo = boton;
+      quitarGuia?.();
       audio.src = archivo;
+      quitarGuia = iniciarGuia(boton, audio);
     }
     audio.play().catch(() => {
       if (intento === actual) mostrarError();
@@ -120,6 +126,8 @@ const diagramas = Object.fromEntries(diagramasDelLibro());
 
     if (!siguiente) {
       marcar(terminado, false);
+      quitarGuia?.();
+      quitarGuia = undefined;
       parrafo = undefined;
       return;
     }
