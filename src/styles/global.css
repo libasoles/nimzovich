@@ -20,6 +20,8 @@
   --crimson: #a3213a;
   --plum: #5a1a5e;
   --move-bg: color-mix(in srgb, var(--amber) 32%, var(--paper));
+  /* Más cargado que --move-bg porque el trazo es translúcido: donde la tinta se pisa, oscurece. */
+  --move-stroke: color-mix(in srgb, var(--amber) 50%, var(--paper));
   --move-number-ink: #9d315f;
   --move-number-bg: #f7dce6;
   /* Arena y ocre: los tonos tostados del degradé. La arena es la casilla clara del tablero. */
@@ -241,13 +243,31 @@ a:hover { text-decoration-color: currentColor; }
   font-variant-numeric: tabular-nums;
 }
 .prose .nj-puntos { margin-inline-end: 0.25em; }
+/* La jugada va subrayada como con un resaltador: el trazo es un dibujo enmascarado, inclinado y
+   desparejo, y cada jugada usa uno de cinco trazos distintos (rehypeFigurinas les asigna jg-trazo-N). */
 .prose .jg {
   --pieza-detalle: var(--move-bg);
-  background: var(--move-bg);
+  position: relative;
+  z-index: 0;
   color: var(--ink);
   font-size: 1.12em;
   white-space: nowrap;
 }
+.prose .jg::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--trazo-borde, 0.04em -0.22em 0 -0.22em);
+  background: var(--move-stroke);
+  mask: var(--trazo) center / 100% 100% no-repeat;
+  rotate: var(--trazo-giro, 0deg);
+  pointer-events: none;
+}
+.prose .jg-trazo-1 { --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath fill-opacity='0.82' d='M4 7.5C3.4 5.2 5 4.3 8 4.2C40 3.6 75 2.8 112 2.1C115.5 2 117.6 3 117 5.4L114.6 18.6C114.1 20.3 112.5 20.6 110 20.6C76 21 41 21.5 7.2 22C4.6 22 3 20.7 3.4 18.6C2.8 14.6 4.7 11.4 4 7.5Z'/%3E%3Cpath fill-opacity='0.45' d='M4 7.5C3.4 5.2 5 4.3 8 4.2L12.5 4.1C11.6 10 12.6 16 11.8 21.9L7.2 22C4.6 22 3 20.7 3.4 18.6C2.8 14.6 4.7 11.4 4 7.5Z'/%3E%3Cpath fill-opacity='0.35' d='M108.5 2.2L112 2.1C115.5 2 117.6 3 117 5.4L114.6 18.6C114.1 20.3 112.5 20.6 110 20.6L107.6 20.7C108.8 14.6 107.4 8.4 108.5 2.2Z'/%3E%3C/svg%3E"); --trazo-borde: 0 -0.22em 0.02em -0.28em; --trazo-giro: -0.7deg; }
+.prose .jg-trazo-2 { --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath fill-opacity='0.72' d='M2.5 4.6C2.2 3.2 3.6 2.6 6 2.6C42 2.4 80 3 115 4.3C117.4 4.4 118 5.6 117.6 7.2L116.8 13.4C80 12.8 42 13.3 3.6 14C2.4 10.8 2.9 7.6 2.5 4.6Z'/%3E%3Cpath fill-opacity='0.72' d='M7 10.4C44 9.6 82 9.9 113.8 10.6L112.2 20.4C111.8 21.6 110.5 21.9 108.6 21.9C74 22.2 40 22 9 21.4C6.2 21.3 5.2 20.4 5.4 18.8C5.8 16 6.8 13.2 7 10.4Z'/%3E%3C/svg%3E"); --trazo-borde: -0.06em -0.3em -0.04em -0.18em; --trazo-giro: 0.5deg; }
+.prose .jg-trazo-3 { --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath fill-opacity='0.84' d='M3 4.4C2.7 2.9 4 2.2 6.2 2.3C40 3 76 4.2 104 5.2L104 22.6C72 22 38 20.8 6 20.1C3.8 20 2.6 19 2.8 17.2C3.4 13 3.4 8.6 3 4.4Z'/%3E%3Cpath fill-opacity='0.6' d='M104 5.2L117.2 5.8L115 8.4L118 10.6L114.6 12.8L117.6 15.4L114.8 18L116.6 21.4L113.8 23.4L104 22.6Z'/%3E%3Cpath fill-opacity='0.5' d='M4 3C3.6 9 4 15 3.6 20.2L9 20.3C8.6 14.6 9 8.8 8.8 2.6Z'/%3E%3C/svg%3E"); --trazo-borde: -0.04em -0.36em 0.05em -0.2em; --trazo-giro: 1deg; }
+.prose .jg-trazo-4 { --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath fill-opacity='0.8' d='M8 1.6L14 1.2C30 2.6 46 0.8 62 1.8C78 2.8 94 1 110 1.6C114.2 1.8 116 3 115.8 5.4C115.4 10 116.6 15.6 115.4 19.8C114.8 21.8 113 22.6 110.4 22.6C76 23.2 42 22.6 6 23L1.6 22.8Z'/%3E%3Cpath fill-opacity='0.45' d='M8 1.6L14 1.2L8.6 22.9L6 23L1.6 22.8Z'/%3E%3C/svg%3E"); --trazo-borde: -0.1em -0.14em -0.06em -0.32em; --trazo-giro: -1.3deg; }
+.prose .jg-trazo-5 { --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath fill-opacity='0.8' d='M2.2 8.8C4 7.4 8 7 14 6.8C46 6.2 80 6.6 110 7.4C114.6 7.6 117.6 9.6 117.6 13.4C117.6 18.8 114.8 22.2 109.4 22.4C76 23.2 42 23.4 9 23.2C5.2 23.2 3 21.6 3 18.8C3 15.4 1.4 11.6 2.2 8.8Z'/%3E%3Cpath fill-opacity='0.3' d='M14 6.8C46 6.2 80 6.6 110 7.4L110 10.4C80 9.8 46 9.6 14 10.2Z'/%3E%3C/svg%3E"); --trazo-borde: 0.06em -0.26em -0.07em -0.16em; --trazo-giro: 0.3deg; }
 
 .pieza-icono { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.2em; }
 .pieza-icono-negra .pieza-detalle { stroke: var(--pieza-detalle, var(--paper)); }

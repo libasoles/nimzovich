@@ -51,7 +51,10 @@ const span = (className: string[], children: HastNode[]): HastNode => ({
   type: 'element', tagName: 'span', properties: { className }, children,
 });
 
-function marcarJugadas(value: string): HastNode[] {
+// Cada jugada lleva uno de varios trazos de resaltador, en orden, para que no se repita el mismo dibujo.
+const TRAZOS = 5;
+
+function marcarJugadas(value: string, trazo: () => string): HastNode[] {
   const nodos: HastNode[] = [];
   let desde = 0;
   for (const coincidencia of value.matchAll(NOTACION)) {
@@ -76,21 +79,24 @@ function marcarJugadas(value: string): HastNode[] {
     });
     const prefijo = puntosNegras ?? puntosSueltos;
     if (prefijo) partes.unshift(texto(prefijo));
-    nodos.push(span(['jg'], partes));
+    nodos.push(span(['jg', trazo()], partes));
   }
   if (desde < value.length) nodos.push(texto(value.slice(desde)));
   return nodos;
 }
 
-function reemplazarFiguras(node: HastNode): void {
+function reemplazarFiguras(node: HastNode, trazo: () => string): void {
   if (!node.children || (node.tagName && OMITIR.has(node.tagName))) return;
   node.children = node.children.flatMap((child) => {
-    if (child.type === 'text' && child.value) return marcarJugadas(child.value);
-    reemplazarFiguras(child);
+    if (child.type === 'text' && child.value) return marcarJugadas(child.value, trazo);
+    reemplazarFiguras(child, trazo);
     return [child];
   });
 }
 
 export default function rehypeFigurinas() {
-  return reemplazarFiguras;
+  return (arbol: HastNode) => {
+    let jugadas = 0;
+    reemplazarFiguras(arbol, () => `jg-trazo-${(jugadas++ % TRAZOS) + 1}`);
+  };
 }
