@@ -155,7 +155,15 @@ a:hover { text-decoration-color: currentColor; }
 .indice-capitulo { display: none; }
 @media (min-width: 80rem) {
   .chapter { position: relative; }
-  .indice-capitulo { display: block; position: absolute; inset-block: 0; right: calc(100% + 3.5rem); width: 13rem; }
+  /* Pegado al borde izquierdo de la ventana, lejos del texto; crece con el margen libre. */
+  .indice-capitulo {
+    --margen: calc((100vw - 44rem) / 2);
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    left: calc(2rem - var(--margen));
+    width: clamp(13rem, var(--margen) - 6rem, 19rem);
+  }
 }
 .indice-capitulo nav {
   position: sticky;
@@ -169,9 +177,9 @@ a:hover { text-decoration-color: currentColor; }
 .indice-capitulo a {
   display: block;
   margin-inline-start: -1px;
-  padding: 0.3rem 0 0.3rem 0.9rem;
+  padding: 0.4rem 0 0.4rem 1rem;
   border-inline-start: 2px solid transparent;
-  font: 400 0.8125rem/1.35 var(--f-display);
+  font: 400 1rem/1.35 var(--f-display);
   color: var(--muted);
   text-decoration: none;
   transition: color 0.15s, border-color 0.15s;
@@ -179,11 +187,11 @@ a:hover { text-decoration-color: currentColor; }
 .indice-capitulo a span {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
 }
-.indice-capitulo .nivel-3 a { padding-inline-start: 1.7rem; font-size: 0.75rem; }
+.indice-capitulo .nivel-3 a { padding-inline-start: 1.9rem; font-size: 0.9375rem; }
 .indice-capitulo a:hover { color: var(--ink); }
 .indice-capitulo a[aria-current] { color: var(--ink); font-weight: 600; border-inline-start-color: var(--crimson); }
 .indice-capitulo a:focus-visible { outline-offset: -2px; }
