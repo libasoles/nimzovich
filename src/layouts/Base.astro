@@ -18,6 +18,12 @@ const { title, fontScale = false } = Astro.props;
     <meta name="robots" content="noindex" />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:image" content={Astro.site ? new URL(sitePath('/og.png'), Astro.site).href : sitePath('/og.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1f1533" />
     <link rel="manifest" href={sitePath('/manifest.webmanifest')} />
     <link rel="apple-touch-icon" href={sitePath('/icons/apple-touch-icon.png')} />
