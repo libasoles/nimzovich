@@ -22,11 +22,25 @@ export async function getStaticPaths() {
 }
 
 const { entry, chapter, prev, next } = Astro.props;
-const { Content } = await render(chapter);
+const { Content, headings } = await render(chapter);
+// Índice lateral de escritorio: solo si el capítulo tiene varias secciones.
+const secciones = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const conIndice = headings.filter((h) => h.depth === 2).length >= 2;
 const diagramas = Object.fromEntries(diagramasDelLibro());
 ---
 <Base title={`${chapter.data.title} · Mi sistema`} fontScale>
   <main id="contenido" class="wrap chapter">
+    {conIndice && (
+      <aside class="indice-capitulo" aria-label="Secciones del capítulo">
+        <nav>
+          <ol>
+            {secciones.map((h) => (
+              <li class={`nivel-${h.depth}`}><a href={`#${encodeURIComponent(h.slug)}`} data-seccion={h.slug} title={h.text}><span>{h.text}</span></a></li>
+            ))}
+          </ol>
+        </nav>
+      </aside>
+    )}
     <article>
       <header class="chapter-header">
         <a class="chapter-part" href={sitePath(`/#${entry.part}`)}>{entry.partTitle}</a>
@@ -137,4 +151,51 @@ const diagramas = Object.fromEntries(diagramasDelLibro());
     evento.preventDefault();
     alternar(boton);
   });
+</script>
+
+<script>
+  // Marca en el índice lateral la sección que se está leyendo.
+  const indice = document.querySelector<HTMLElement>('.indice-capitulo nav');
+  const enlaces = Array.from(indice?.querySelectorAll<HTMLAnchorElement>('a[data-seccion]') ?? []);
+  const titulos = enlaces.map((enlace) => document.getElementById(enlace.dataset.seccion ?? ''));
+  let actual: HTMLAnchorElement | undefined;
+  let pendiente = false;
+
+  function marcarSeccion() {
+    pendiente = false;
+    if (!indice || getComputedStyle(indice).display === 'none') return;
+    const linea = window.innerHeight * 0.3;
+    let elegido = -1;
+    titulos.forEach((titulo, i) => {
+      if (titulo && titulo.getBoundingClientRect().top <= linea) elegido = i;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      const ultimo = titulos.findLastIndex((titulo) => titulo && titulo.getBoundingClientRect().top < window.innerHeight);
+      if (ultimo > elegido) elegido = ultimo;
+    }
+    const enlace = enlaces[elegido];
+    if (enlace === actual) return;
+    actual?.removeAttribute('aria-current');
+    actual = enlace;
+    if (!enlace) return;
+    enlace.setAttribute('aria-current', 'location');
+    const caja = indice.getBoundingClientRect();
+    const fila = enlace.getBoundingClientRect();
+    if (fila.top < caja.top || fila.bottom > caja.bottom) {
+      indice.scrollTop += fila.top - caja.top - caja.height / 2 + fila.height / 2;
+    }
+  }
+
+  function programar() {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(marcarSeccion);
+  }
+
+  if (enlaces.length) {
+    addEventListener('scroll', programar, { passive: true });
+    addEventListener('resize', programar);
+    addEventListener('hashchange', programar);
+    marcarSeccion();
+  }
 </script>
