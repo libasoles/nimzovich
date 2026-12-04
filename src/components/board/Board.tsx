@@ -93,6 +93,8 @@ export function Board({ fen, orientation = 'white', markers = NONE, highlights =
     const playable = onMove && !freeMovement ? playableMoves(fen) : null;
     const interactive = freeMovement || !!playable;
     const custom = new Map<Key, string>(highlights.map((sq) => [sq, 'highlight']));
+    // Chessground marca origen y destino con la misma clase; el origen lleva además la trama.
+    if (lastMove) custom.set(lastMove[0], [custom.get(lastMove[0]), 'last-from'].filter(Boolean).join(' '));
     return {
       fen,
       orientation,

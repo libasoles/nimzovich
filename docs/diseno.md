@@ -25,7 +25,7 @@ Sale de la tapa de la edición (página 1 de `mi_sistema.pdf`).
 
 - **Casillas:** arena (`--sand`) y pizarra (`--slate`). El azul es lo frío del juego frente a lo cálido del libro, como las piezas azules sobre el fondo naranja de la tapa. El azul tiende al verde, no al violeta. **No usar tableros violetas ni lilas** (el usuario los rechazó), ni el ocre de la versión anterior.
 - **a1 es oscura:** el degradado cónico empieza por `--sq-dark`. Grau tiene las casillas invertidas; no copies su orden.
-- **Última jugada:** bermellón claro y **opaco** (`--last-move`). El bermellón translúcido se vuelve malva sobre el azul. La jugada actual de la lista se subraya en bermellón.
+- **Última jugada:** bermellón claro y **opaco** (`--last-move`). El bermellón translúcido se vuelve malva sobre el azul. El destino va liso; el origen lleva una trama de semitono como en los diagramas impresos de los años 60 (puntos bermellón sobre arena en retícula a 45°), que de lejos se lee más suave y distingue las dos casillas aunque el peón avance una sola. `Board` marca el origen con la clase `last-from`. La jugada actual de la lista se subraya en bermellón.
 - **Coordenadas:** van en tinta oscura, para que se lean sobre las dos casillas.
 - **Borde:** de 3px en `--ink`.
 - **Esquemas del centro y la frontera** (`EsquemaCentro.astro`): usan las mismas casillas, con las líneas y el punto en carmesí.

@@ -132,7 +132,7 @@ export function PartidaDelLibro({ id }: { id: string }) {
         }}
       >
         <div className={styles.boardColumn}>
-          <Board fen={fens[ply]!} {...(current ? { highlights: [current.from, current.to] } : {})} />
+          <Board fen={fens[ply]!} {...(current ? { lastMove: [current.from, current.to] as const } : {})} />
           <div className={styles.controls} role="group" aria-label="Controles de la partida">
             <button
               type="button"

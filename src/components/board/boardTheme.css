@@ -46,6 +46,19 @@
   background: var(--sq-last);
 }
 
+/*
+ * Origen de la última jugada: trama de semitono como en los diagramas impresos de los años 60.
+ * Puntos bermellón opacos sobre arena, en retícula a 45°: de lejos se lee como un bermellón
+ * más suave que el destino, y de cerca la casilla se distingue aunque el peón avance una sola.
+ */
+.grau-board cg-board square.last-move.last-from {
+  --dot: color-mix(in srgb, var(--vermilion, #d0502f) 55%, var(--sand, #f4e7d2));
+  background:
+    radial-gradient(circle, var(--dot) 0 30%, transparent 34%) 0 0 / calc(100% / 6) calc(100% / 6),
+    radial-gradient(circle, var(--dot) 0 30%, transparent 34%) 50% 50% / calc(100% / 6) calc(100% / 6),
+    var(--sand, #f4e7d2);
+}
+
 /* Selección: anillo dorado y de tinta (.sel del artifact). */
 .grau-board cg-board square.selected {
   background: transparent;
