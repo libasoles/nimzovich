@@ -6,6 +6,8 @@ Los capítulos llevan solo texto, diagramas y partidas del libro de Nimzovich (t
 
 Antes de crear o modificar una página, un capítulo, un tablero o una partida, leé [Diseño](docs/diseno.md). Ahí están la paleta sacada de la tapa, la tipografía, los tableros y el formato de los capítulos. En resumen: el proyecto se basa en Grau pero tiene identidad propia, con tinta violeta, el degradé de la tapa como único gesto fuerte y tableros de arena y pizarra azul, con a1 oscura (nunca violetas). No traslades el oro ni el verde de Grau.
 
+Una itálica de más de cuatro palabras es una frase destacada y lleva resaltador celeste. Lo pone `rehypeResaltado`, así que el texto queda como está. Los títulos de obras y capítulos en itálica van en su lista `OBRAS`. Ver [Diseño](docs/diseno.md#capítulos).
+
 Escribí los subtítulos como encabezados Markdown. El lector genera los enlaces al `#id` y muestra el `#` como en Grau. El comportamiento está detallado en [Diseño](docs/diseno.md#capítulos).
 
 Toda mención a un diagrama en la prosa («diagrama 2», «véase diagrama 15», «diagramas 3 y 4») lleva un subrayado discontinuo y, al tocarla, abre ese diagrama en un globo anclado a la mención, aunque el diagrama esté en otro capítulo. No la escribas a mano como enlace ni como componente: dejá el texto del libro tal cual y asegurate de que el diagrama esté registrado. Cuenta como registrado si su pie empieza con «Diagrama N.» en un `<Diagram fen=… caption=…/>` de un capítulo, en el `title` de un ejemplo de `ejemplos.ts` o en `esquemas.ts`. Si el diagrama no existe todavía, la mención queda como texto plano. El detalle está en [Diseño](docs/diseno.md#capítulos).
