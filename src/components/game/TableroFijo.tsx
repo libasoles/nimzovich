@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ejemplos } from '../../data/ejemplos';
+import { ejemplos, type Ejemplo } from '../../data/ejemplos';
+import { jugadasDeProsa, TITULO_DE_PROSA } from '../../lib/partidaDeProsa';
 import { alIrA, irA, ultimaFijada, type IrA } from '../../lib/partidaEnlazada';
 import { Board } from '../board/Board';
 import { Icon } from '../ui/Icon';
@@ -57,7 +58,10 @@ export function TableroFijo() {
     return () => document.removeEventListener('keydown', cerrarConEsc);
   });
 
-  const ejemplo = pedido ? ejemplos[pedido.partida] : undefined;
+  const ejemplo = useMemo(
+    () => (pedido ? ejemplos[pedido.partida] ?? ejemploDeProsa(pedido.partida) : undefined),
+    [pedido?.partida],
+  );
   const linea = ejemplo?.lines[pedido!.linea];
   const partida = useMemo(
     () => (ejemplo && linea ? replayGame(linea.moves, linea.startFen ?? ejemplo.startFen) : undefined),
@@ -109,4 +113,10 @@ export function TableroFijo() {
       </div>
     </section>
   );
+}
+
+/** Una partida del texto (ver partidaDeProsa.ts) como ejemplo de una sola línea. */
+function ejemploDeProsa(id: string): Ejemplo | undefined {
+  const moves = jugadasDeProsa(id);
+  return moves ? { title: TITULO_DE_PROSA, pdfPage: 0, lines: [{ title: TITULO_DE_PROSA, moves }] } : undefined;
 }

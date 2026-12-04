@@ -57,4 +57,45 @@ describe('rehypeJugadasDePartida', () => {
     expect(enlazadas(distinta).map(({ dataPly }) => dataPly)).toEqual([1, 2]);
     expect(enlazadas(otroApartado)).toEqual([]);
   });
+
+  it('una secuencia desde «1.» sin partida en el apartado forma su propia partida del texto', () => {
+    const prosa = p(t('una nueva variante: '), strong('1. e4 c5 2. ♘f3 ♘f6'), t(', que se planteó'));
+    procesar(h3('Panorama'), prosa);
+
+    expect(enlazadas(prosa).map(({ dataPartida, dataLinea, dataPly }) => [dataPartida, dataLinea, dataPly])).toEqual([
+      ['jugadas:e4 c5 Nf3 Nf6', 0, 1],
+      ['jugadas:e4 c5 Nf3 Nf6', 0, 2],
+      ['jugadas:e4 c5 Nf3 Nf6', 0, 3],
+      ['jugadas:e4 c5 Nf3 Nf6', 0, 4],
+    ]);
+  });
+
+  it('una secuencia desde «1.» que se aparta de la partida del apartado pasa entera a ser partida del texto', () => {
+    const coincide = p(t('1. e4 e5 2. ♘f3 ♘c6'));
+    const seAparta = p(t('1. e4 e5 2. ♘f3 ♘c6 3. d4 exd4'));
+    procesar(h3('A'), partida('nimzovich-aficionado'), coincide, seAparta);
+
+    expect(enlazadas(coincide).map(({ dataPartida }) => dataPartida)).toEqual(Array(4).fill('nimzovich-aficionado'));
+    expect(enlazadas(seAparta).map(({ dataPartida, dataPly }) => [dataPartida, dataPly])).toEqual(
+      [1, 2, 3, 4, 5, 6].map((ply) => ['jugadas:e4 e5 Nf3 Nc6 d4 exd4', ply]),
+    );
+    expect(enlazadas(seAparta)[0]!.className).toEqual(['jg', 'jg-trazo-5', 'jg-partida']);
+  });
+
+  it('no arma partidas del texto con jugadas sin número separadas por la prosa', () => {
+    const prosa = p(t('Las blancas, mediante 1. h4, seguido de h5 y hxg6, pueden exponer el peón'));
+    procesar(prosa);
+
+    expect(enlazadas(prosa)).toEqual([]);
+  });
+
+  it('la partida del texto corta donde la secuencia deja de seguir y enlaza las repeticiones', () => {
+    const prosa = p(t('Después de 1. e4 e5 2. ♘f3 ♘c6 3. d4 (diagrama) Tarrasch dice: «Esta jugada (3. d4) es mala». Y 5. ♘c3 no.'));
+    procesar(prosa);
+
+    expect(enlazadas(prosa).map(({ dataPartida, dataPly }) => [dataPartida, dataPly])).toEqual([
+      ['jugadas:e4 e5 Nf3 Nc6 d4', 1], ['jugadas:e4 e5 Nf3 Nc6 d4', 2], ['jugadas:e4 e5 Nf3 Nc6 d4', 3],
+      ['jugadas:e4 e5 Nf3 Nc6 d4', 4], ['jugadas:e4 e5 Nf3 Nc6 d4', 5], ['jugadas:e4 e5 Nf3 Nc6 d4', 5],
+    ]);
+  });
 });
