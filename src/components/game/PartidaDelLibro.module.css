@@ -275,26 +275,19 @@
     max-height: 100%;
     display: flex;
     flex-direction: column;
-    border: 2px solid var(--ink);
-    background: var(--sand);
+    border-left: 2px solid var(--line);
     color: var(--ink);
     font: calc(1.25rem * var(--font-scale)) / 1.5 var(--f-body);
   }
 }
 
-.comentarioFila {
-  display: flex;
-  gap: 10px;
-  min-height: 0;
-  padding: 12px 6px 12px 12px;
-}
-
 .comentarioIcono {
-  /* Del alto de una línea de texto: el ícono queda centrado en la primera. */
-  flex: none;
+  /* Del alto de una línea de texto: el ícono queda centrado en el primer renglón. */
+  float: right;
   display: flex;
   align-items: center;
   height: 1.5em;
+  margin-left: 8px;
   color: var(--violet);
 }
 
@@ -303,20 +296,21 @@
 }
 
 .comentarioTexto {
-  flex: 1;
-  min-width: 0;
-  max-height: 100%;
-  padding-right: 8px;
+  min-height: 0;
+  padding: 0 8px 0 18px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: var(--muted) transparent;
 }
 
-.comentarioTexto > * {
+.comentarioTexto p,
+.comentarioTexto ol,
+.comentarioTexto ul,
+.comentarioTexto blockquote {
   font-size: inherit;
   margin: 0 0 0.75em;
 }
 
-.comentarioTexto > :last-child {
+.comentarioTexto > div > :last-child {
   margin-bottom: 0;
 }

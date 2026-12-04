@@ -33,6 +33,7 @@ function copiar(origen: Element): Element {
  */
 function Comentario({ clave }: { clave: string | undefined }) {
   const cuerpo = useRef<HTMLDivElement>(null);
+  const texto = useRef<HTMLDivElement>(null);
   const cuerpoId = useId();
   const [vacio, setVacio] = useState(true);
   const [desborda, setDesborda] = useState(false);
@@ -45,9 +46,9 @@ function Comentario({ clave }: { clave: string | undefined }) {
 
   useEffect(() => {
     const elemento = cuerpo.current;
-    if (!elemento) return;
+    if (!elemento || !texto.current) return;
     const parrafos = clave ? Array.from(document.querySelectorAll(`[data-nota="${clave}"]`), copiar) : [];
-    elemento.replaceChildren(...parrafos);
+    texto.current.replaceChildren(...parrafos);
     elemento.scrollTop = 0;
     setVacio(parrafos.length === 0);
     const observer = new ResizeObserver(medir);
@@ -58,9 +59,10 @@ function Comentario({ clave }: { clave: string | undefined }) {
 
   return (
     <aside className={styles.comentario} aria-label="Comentario del libro" aria-live="polite" hidden={vacio}>
-      <div className={styles.comentarioFila}>
+      <div ref={cuerpo} id={cuerpoId} className={styles.comentarioTexto} onScroll={medir}>
+        {/* Flota a la derecha: solo le quita ancho al primer renglón. */}
         <span className={styles.comentarioIcono}><Icon name="comment" size={26} /></span>
-        <div ref={cuerpo} id={cuerpoId} className={styles.comentarioTexto} onScroll={medir} />
+        <div ref={texto} />
       </div>
       {desborda && (
         <button
