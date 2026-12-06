@@ -24,13 +24,27 @@
   align-content: start;
 }
 
+/*
+ * En escritorio la figura tiene las columnas del tablero y de las jugadas; .root las hereda (subgrid) y el pie
+ * va en la del tablero, para centrarse bajo él y no bajo el conjunto.
+ */
 @media (min-width: 821px) {
-  .root {
-    max-width: none;
+  .figure {
+    display: grid;
     grid-template-columns: minmax(0, var(--board-max)) minmax(0, 11.5rem);
-    grid-template-areas: "board moves";
     column-gap: 40px;
     justify-content: center;
+  }
+
+  .root {
+    grid-column: 1 / -1;
+    max-width: none;
+    grid-template-columns: subgrid;
+    grid-template-areas: "board moves";
+  }
+
+  .pie {
+    grid-column: 1;
   }
 }
 

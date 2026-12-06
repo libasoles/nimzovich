@@ -266,7 +266,7 @@ export function PartidaDelLibro({ id, notas, lineaInicial = 0 }: {
         </span>
       </div>
       {notasDeLinea && <Comentario clave={claveEn(notasDeLinea, ply)} />}
-      <figcaption className={diagram.caption}>{ejemplo.title}</figcaption>
+      <figcaption className={`${diagram.caption} ${styles.pie}`}>{ejemplo.title}</figcaption>
     </figure>
   );
 }
