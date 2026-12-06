@@ -4,7 +4,7 @@
 
 ## Qué se lee
 
-- Se lee la prosa de cuatro palabras o más, incluidas las jugadas y variantes que aparecen en los párrafos. Los títulos, los diagramas y los textos de menos de cuatro palabras quedan fuera.
+- Se lee la prosa de cuatro palabras o más, incluidas las jugadas y variantes que aparecen en los párrafos. Los títulos, los diagramas y los textos de menos de cuatro palabras quedan fuera, salvo los renglones de solo jugadas, que se leen aunque sean cortos («4. ♘f3» se lee «caballo efe tres»).
 - **Se omiten los números de jugada**, tanto de blancas como de negras. Por ejemplo, `1. e4 e5 2. ♘f3` se lee «e cuatro e cinco caballo efe tres». Un bloque que arranca con un número de jugada se trata como párrafo.
 - Cada lista numerada se lee entera con **un solo botón y un solo audio**, nunca uno por renglón. Todos los ítems entran, aunque tengan menos de cuatro palabras, cada uno con su número al inicio y cerrado con punto. Por ejemplo, «Uno. El centro. Dos. Juego en las columnas abiertas. …». Los demás números que forman parte de la prosa, como años y referencias a diagramas, se conservan.
 

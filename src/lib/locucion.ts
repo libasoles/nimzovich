@@ -35,6 +35,12 @@ export const inicioJugada = new RegExp(
   'u',
 );
 
+/** Si el texto no tiene más que jugadas, con sus números y signos: «4. ♘f3», «4… ♘c6 5. d3». */
+export function soloJugadas(texto: string): boolean {
+  const resto = texto.replace(numeroJugada, ' ').replace(notacion, ' ');
+  return resto !== texto && /^[\s.,;:!?…()]*$/.test(resto);
+}
+
 function decirCasilla(casilla: string): string {
   return Array.from(casilla, (signo) => columnas[signo.charCodeAt(0) - 97] ?? filas[Number(signo) - 1]).join(' ');
 }

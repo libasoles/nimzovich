@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { numeroDeLista, paraLocucion } from './locucion';
+import { numeroDeLista, paraLocucion, soloJugadas } from './locucion';
 import locuciones from '../data/locuciones.json';
 
 interface Node {
@@ -70,7 +70,8 @@ function leerLista(lista: Node): string {
 function marcar(node: Node): void {
   if (node.tagName === 'p') {
     const original = normalizado(node);
-    if (original.split(' ').length < 4) return;
+    // Un renglón de jugadas se lee aunque sea corto («4. ♘f3»).
+    if (original.split(' ').length < 4 && !soloJugadas(original)) return;
     const hablado = hablar(original);
     if (hablado) asignar(node, hablado);
     return;

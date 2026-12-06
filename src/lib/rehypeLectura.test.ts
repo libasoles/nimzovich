@@ -20,4 +20,13 @@ describe('rehypeLectura', () => {
     expect(lista.properties.dataLecturaId).toMatch(/^[0-9a-f]{20}$/);
     for (const hijo of lista.children) expect('properties' in hijo && hijo.properties).not.toHaveProperty('dataLecturaId');
   });
+
+  it('lee un renglón de solo jugadas aunque tenga menos de cuatro palabras', () => {
+    const jugada = { type: 'element', tagName: 'p', properties: {} as Record<string, unknown>, children: [texto('4. ♘f3')] };
+    const corto = { type: 'element', tagName: 'p', properties: {} as Record<string, unknown>, children: [texto('Ver diagrama 4')] };
+    rehypeLectura()({ type: 'root', children: [jugada, corto] });
+
+    expect(jugada.properties.dataLecturaTexto).toBe('caballo efe tres');
+    expect(corto.properties).not.toHaveProperty('dataLecturaId');
+  });
 });

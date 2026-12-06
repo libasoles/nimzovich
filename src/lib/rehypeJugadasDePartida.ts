@@ -104,11 +104,13 @@ export default function rehypeJugadasDePartida() {
         const id = idDePartida(hijos[i]!);
         if (id) partidas.push(partidaDe(id, i));
       }
+      const bloques: Nodo[] = [];
       for (let i = inicio; i < fin; i++) {
         if (idDePartida(hijos[i]!)) continue;
         if (partidas.length) enlazar(hijos[i]!, i, partidas);
-        enlazarProsa(hijos[i]!);
+        bloques.push(hijos[i]!);
       }
+      enlazarProsa(bloques);
       inicio = fin + 1;
     };
     hijos.forEach((nodo, i) => {
@@ -174,53 +176,92 @@ function enlazadaEntera(jugadas: readonly { nodo: Nodo }[]): boolean {
     && props[i]!.dataPly === i + 1);
 }
 
+type Jugada = ReturnType<typeof jugadasDe>[number];
+
+/** Si `siguiente` continúa a `previa` en número y color, como parte de la misma secuencia. */
+function continua(previa: Jugada, siguiente: Jugada): boolean {
+  const numero = previa.color === 'black' ? previa.numero + 1 : previa.numero;
+  const color = previa.color === 'white' ? 'black' : 'white';
+  if (siguiente.numero !== numero || siguiente.color !== color) return false;
+  // Una jugada blanca sin su número impreso («tanto el avance d3 como d4») ya no es parte de la secuencia.
+  if (color === 'white' && !siguiente.numerada) return false;
+  // Ni una negra sin número separada de la blanca («1. h4, seguido de h5»).
+  return color === 'black' ? siguiente.numerada || siguiente.pegada : true;
+}
+
+/** Las jugadas que siguen a `previa` desde el comienzo de `jugadas`, mientras cada una continúe a la anterior. */
+function tramoDesde(previa: Jugada | undefined, jugadas: readonly Jugada[]): Jugada[] {
+  const tramo: Jugada[] = [];
+  for (const jugada of jugadas) {
+    const anterior = tramo.at(-1) ?? previa;
+    if (anterior && !continua(anterior, jugada)) break;
+    tramo.push(jugada);
+  }
+  return tramo;
+}
+
+/** Si el bloque no tiene más que jugadas, sus números y signos («**4. ♘f3**»). */
+function soloJugadas(bloque: Nodo): boolean {
+  const suelto = (nodo: Nodo): string => {
+    if (nodo.type === 'text') return nodo.value ?? '';
+    if (tiene(nodo, 'jg') || tiene(nodo, 'nj')) return '';
+    return (nodo.children ?? []).map(suelto).join('');
+  };
+  return /^[\s.,;:!?…()]*$/.test(suelto(bloque));
+}
+
 /**
  * Las secuencias de la prosa que empiezan en «1.» y no se juegan enteras en una partida del apartado forman su propia
  * partida del texto (ver partidaDeProsa.ts), aunque sus primeras jugadas coincidan con la partida: así el tablero
- * muestra lo que describe la prosa. La secuencia sigue mientras cada jugada continúe a la anterior en número y color;
- * si más adelante el bloque repite una de sus jugadas sueltas («(9. d5)»), esa también lleva al tablero.
+ * muestra lo que describe la prosa. La secuencia sigue mientras cada jugada continúe a la anterior en número y color,
+ * y también en los renglones de solo jugadas que la continúan más abajo («**4. ♘f3**» tras «**1. e4 e5 … 3. fxe5!
+ * ♘xe4**»), aunque haya prosa en medio. Si más adelante el apartado repite una de sus jugadas sueltas («(9. d5)»),
+ * esa también lleva al tablero.
  */
-function enlazarProsa(bloque: Nodo) {
-  const jugadas = jugadasDe(bloque);
-  const secuencias: { id: string; jugadas: typeof jugadas }[] = [];
-  let i = 0;
-  while (i < jugadas.length) {
-    const primera = jugadas[i]!;
-    if (primera.numero !== 1 || primera.color !== 'white') {
-      i++;
-      continue;
+function enlazarProsa(bloques: readonly Nodo[]) {
+  const secuencias: Jugada[][] = [];
+  const todas: Jugada[] = [];
+  // La última secuencia del texto, mientras un renglón de solo jugadas pueda continuarla.
+  let abierta: Jugada[] | undefined;
+  for (const bloque of bloques) {
+    const jugadas = jugadasDe(bloque);
+    if (!jugadas.length) continue;
+    todas.push(...jugadas);
+    let i = 0;
+    if (abierta && soloJugadas(bloque)) {
+      const tramo = tramoDesde(abierta.at(-1), jugadas);
+      const largo = tramo.length ? legales([...abierta, ...tramo].map((jugada) => jugada.san)) - abierta.length : 0;
+      if (largo > 0) abierta.push(...tramo.slice(0, largo));
+      if (largo <= 0 || largo < tramo.length) abierta = undefined;
+      i = Math.max(largo, 0);
     }
-    const tramo = [primera];
-    while (i + tramo.length < jugadas.length) {
-      const previa = tramo[tramo.length - 1]!;
-      const siguiente = jugadas[i + tramo.length]!;
-      const numero = previa.color === 'black' ? previa.numero + 1 : previa.numero;
-      const color = previa.color === 'white' ? 'black' : 'white';
-      if (siguiente.numero !== numero || siguiente.color !== color) break;
-      // Una jugada blanca sin su número impreso («tanto el avance d3 como d4») ya no es parte de la secuencia.
-      if (color === 'white' && !siguiente.numerada) break;
-      // Ni una negra sin número separada de la blanca («1. h4, seguido de h5»).
-      if (color === 'black' && !siguiente.numerada && !siguiente.pegada) break;
-      tramo.push(siguiente);
+    while (i < jugadas.length) {
+      const primera = jugadas[i]!;
+      if (primera.numero !== 1 || primera.color !== 'white') {
+        i++;
+        continue;
+      }
+      const tramo = [primera, ...tramoDesde(primera, jugadas.slice(i + 1))];
+      const largo = enlazadaEntera(tramo) ? tramo.length : legales(tramo.map((jugada) => jugada.san));
+      if (largo >= 2 && !enlazadaEntera(tramo.slice(0, largo))) {
+        abierta = tramo.slice(0, largo);
+        secuencias.push(abierta);
+      }
+      i += Math.max(largo, 1);
     }
-    const largo = enlazadaEntera(tramo) ? tramo.length : legales(tramo.map((jugada) => jugada.san));
-    if (largo >= 2 && !enlazadaEntera(tramo.slice(0, largo))) {
-      const validas = tramo.slice(0, largo);
-      const id = idDeProsa(validas.map((jugada) => jugada.san));
-      secuencias.push({ id, jugadas: validas });
-      validas.forEach((jugada, ply) => volverBoton(jugada.nodo, id, 0, ply + 1));
-    }
-    i += Math.max(largo, 1);
   }
-  // Las repeticiones sueltas de una jugada de la secuencia, más adelante en el mismo bloque.
-  const enSecuencia = new Set(secuencias.flatMap((secuencia) => secuencia.jugadas));
-  for (const jugada of jugadas) {
-    if (enSecuencia.has(jugada)) continue;
-    if (jugada.nodo.tagName === 'button') continue;
+  for (const jugadas of secuencias) {
+    const id = idDeProsa(jugadas.map((jugada) => jugada.san));
+    jugadas.forEach((jugada, ply) => volverBoton(jugada.nodo, id, 0, ply + 1));
+  }
+  // Las repeticiones sueltas de una jugada de una secuencia, más adelante en el apartado.
+  const enSecuencia = new Set(secuencias.flat());
+  for (const jugada of todas) {
+    if (enSecuencia.has(jugada) || jugada.nodo.tagName === 'button') continue;
     for (const secuencia of secuencias) {
-      const ply = secuencia.jugadas.findIndex((j) => j.numero === jugada.numero && j.color === jugada.color && j.san === jugada.san);
+      const ply = secuencia.findIndex((j) => j.numero === jugada.numero && j.color === jugada.color && j.san === jugada.san);
       if (ply >= 0) {
-        volverBoton(jugada.nodo, secuencia.id, 0, ply + 1);
+        volverBoton(jugada.nodo, idDeProsa(secuencia.map((j) => j.san)), 0, ply + 1);
         break;
       }
     }

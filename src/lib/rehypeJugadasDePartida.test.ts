@@ -98,4 +98,34 @@ describe('rehypeJugadasDePartida', () => {
       ['jugadas:e4 e5 Nf3 Nc6 d4', 4], ['jugadas:e4 e5 Nf3 Nc6 d4', 5], ['jugadas:e4 e5 Nf3 Nc6 d4', 5],
     ]);
   });
+
+  it('los renglones de solo jugadas que siguen a una partida del texto la continúan, aunque haya prosa en medio', () => {
+    const inicio = p(strong('1. e4 e5 2. f4 ♘f6 3. fxe5! ♘xe4'));
+    const cuarta = p(strong('4. ♘f3'));
+    const impedir = p(t('Para impedir 4... ♕h4+.'));
+    const quinta = p(strong('4... ♘c6 5. d3'));
+    const captura = p(t('Esto es un complemento natural de la captura 3. fxe5!'));
+    const septima = p(strong('5... ♘c5 6. d4 ♘e4 7. d5'));
+    procesar(h3('El cambio'), partida('el-cambio'), inicio, cuarta, impedir, quinta, captura, septima);
+
+    const id = 'jugadas:e4 e5 f4 Nf6 fxe5 Nxe4 Nf3 Nc6 d3 Nc5 d4 Ne4 d5';
+    const plies = (nodo: Nodo) => enlazadas(nodo).map(({ dataPartida, dataPly }) => [dataPartida, dataPly]);
+    expect(plies(inicio)).toEqual([1, 2, 3, 4, 5, 6].map((ply) => [id, ply]));
+    expect(plies(cuarta)).toEqual([[id, 7]]);
+    expect(plies(impedir)).toEqual([]);
+    expect(plies(quinta)).toEqual([[id, 8], [id, 9]]);
+    expect(plies(captura)).toEqual([[id, 5]]);
+    expect(plies(septima)).toEqual([10, 11, 12, 13].map((ply) => [id, ply]));
+  });
+
+  it('un renglón de jugadas que no sigue a la partida del texto no se le suma', () => {
+    const inicio = p(strong('1. e4 e5 2. f4 ♘f6'));
+    const salto = p(strong('5. d3'));
+    const prosa = p(t('Y luego 3. fxe5 ♘xe4 sin más.'));
+    procesar(inicio, salto, prosa);
+
+    expect(enlazadas(inicio).map(({ dataPartida }) => dataPartida)).toEqual(Array(4).fill('jugadas:e4 e5 f4 Nf6'));
+    expect(enlazadas(salto)).toEqual([]);
+    expect(enlazadas(prosa)).toEqual([]);
+  });
 });
