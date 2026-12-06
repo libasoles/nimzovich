@@ -156,8 +156,10 @@ function Planilla({ moves, ply, goTo }: {
   );
 }
 
-export function PartidaDelLibro({ id, notas }: {
+export function PartidaDelLibro({ id, notas, lineaInicial = 0 }: {
   id: string;
+  /** Índice de la variante inicial en `lines`, desde cero. */
+  lineaInicial?: number;
   /** JSON que agrega rehypeNotasDePartida: por línea, la media jugada donde empieza cada comentario. */
   notas?: string;
 }) {
@@ -165,8 +167,8 @@ export function PartidaDelLibro({ id, notas }: {
   if (!ejemplo) throw new Error(`Ejemplo desconocido: ${id}`);
 
   const initialPly = ejemplo.diagramPly ?? 0;
-  const [lineIndex, setLineIndex] = useState(0);
-  const [ply, setPly] = useState(initialPly);
+  const [lineIndex, setLineIndex] = useState(() => ejemplo.lines[lineaInicial] ? lineaInicial : 0);
+  const [ply, setPly] = useState(() => clampPly(initialPly, ejemplo.lines[lineIndex]!.moves.length));
   const [playing, setPlaying] = useState(false);
   const line = ejemplo.lines[lineIndex]!;
   const { fens, moves } = useMemo(() => replayGame(line.moves, line.startFen ?? ejemplo.startFen), [line, ejemplo.startFen]);
@@ -179,7 +181,7 @@ export function PartidaDelLibro({ id, notas }: {
   const goTo = (target: number, linea = lineIndex) => {
     setPlaying(false);
     // Avisa al tablero fijo, que la sigue si muestra esta partida.
-    irA({ partida: id, linea, ply: clampPly(target, total) });
+    irA({ partida: id, linea, ply: clampPly(target, ejemplo.lines[linea]!.moves.length) });
   };
 
   // Las jugadas de la prosa (y el tablero fijo) mueven también este tablero. Si alguna lo movió antes de que se
