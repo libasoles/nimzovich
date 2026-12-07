@@ -137,6 +137,18 @@ describe('rehypeJugadasDePartida', () => {
     expect(variante.map(({ dataPly }) => dataPly)).toEqual([8, 9, 10, 11, 12]);
   });
 
+  it('las alternativas y continuaciones de un párrafo de variantes parten de la línea que les corresponde', () => {
+    const linea = p(strong('1. e4 e5 2. ♘f3 ♘c6 3. d4 d5? 4. ♗b5!'));
+    const prosa = p(t('Ante 5. ♘xe5, 4... ♗g4 podría responderse con 5. h3, por ejemplo: 5... ♗xf3 (mejor que 5... ♗h5?, a lo que seguiría 6. g4) 6. ♕xf3! ♘f6 7. exd5.'));
+    procesar(h3('Aliviar'), linea, prosa, partida('aliviar-la-tension'));
+
+    const ids = enlazadas(prosa).map(({ dataPartida, dataPly }) => [dataPartida, dataPly]);
+    const base = 'e4 e5 Nf3 Nc6 d4 d5 Bb5 Bg4 h3';
+    expect(ids).toContainEqual([`jugadas:${base} Bh5 g4`, 11]);
+    expect(ids).toContainEqual([`jugadas:${base} Bxf3 Qxf3 Nf6 exd5`, 13]);
+    expect(ids.filter(([id]) => String(id).endsWith('Nf6 exd5')).map(([, ply]) => ply)).toEqual([11, 12, 13]);
+  });
+
   it('un renglón de jugadas que no sigue a la partida del texto no se le suma', () => {
     const inicio = p(strong('1. e4 e5 2. f4 ♘f6'));
     const salto = p(strong('5. d3'));

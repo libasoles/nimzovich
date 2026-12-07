@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { IllegalMoveError, clampPly, noteAt, replayGame } from './replayGame';
+import { IllegalMoveError, clampPly, jugarDesde, noteAt, replayGame } from './replayGame';
 
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
@@ -63,5 +63,22 @@ describe('noteAt', () => {
   it('has no note before the first one', () => {
     expect(noteAt(notes, 0)).toBeUndefined();
     expect(noteAt(notes, 2)).toBeUndefined();
+  });
+});
+
+describe('jugarDesde', () => {
+  it('juega una jugada legal y devuelve la posición y la jugada en SAN', () => {
+    const hecha = jugarDesde(START_FEN, 'e2', 'e4');
+    expect(hecha?.move).toMatchObject({ san: 'e4', from: 'e2', to: 'e4', color: 'white', moveNumber: 1 });
+    expect(hecha?.fen.split(' ')[1]).toBe('b');
+  });
+
+  it('rechaza una jugada ilegal', () => {
+    expect(jugarDesde(START_FEN, 'e2', 'e5')).toBeUndefined();
+  });
+
+  it('entiende el enroque como lo mueve el tablero (rey a g1)', () => {
+    const hecha = jugarDesde('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1', 'e1', 'g1');
+    expect(hecha?.move).toMatchObject({ san: 'O-O', to: 'g1' });
   });
 });

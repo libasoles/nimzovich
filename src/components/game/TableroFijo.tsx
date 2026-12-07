@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Key } from 'chessground/types';
 import { ejemplos, type Ejemplo } from '../../data/ejemplos';
 import { jugadasDeProsa, TITULO_DE_PROSA } from '../../lib/partidaDeProsa';
 import { alIrA, irA, ultimaFijada, type IrA } from '../../lib/partidaEnlazada';
 import { Board } from '../board/Board';
 import { Icon } from '../ui/Icon';
 import { Jugada } from './Jugada';
-import { clampPly, replayGame } from './replayGame';
+import { clampPly, jugarDesde, replayGame, type GameMove } from './replayGame';
 import styles from './TableroFijo.module.css';
 
 /**
@@ -18,6 +19,10 @@ export function TableroFijo() {
   /** Partidas que el lector desfijó mientras las seguía el audio: el audio ya no las vuelve a fijar. */
   const descartadas = useRef(new Set<string>());
   const panel = useRef<HTMLElement>(null);
+  /** Lo que el lector probó sobre el tablero: desde la posición del libro, sus jugadas y las posiciones que dejaron. */
+  const [libre, setLibre] = useState<Libre>();
+  // Tocar otra jugada de la prosa (o avanzar el audio) vuelve al libro.
+  useEffect(() => setLibre(undefined), [pedido]);
 
   useEffect(() => alIrA((nuevo) => {
     if (nuevo.fijar === 'toque') descartadas.current.delete(nuevo.partida);
@@ -80,11 +85,32 @@ export function TableroFijo() {
   }
   const ir = (destino: number) => irA({ partida: pedido.partida, linea: pedido.linea, ply: clampPly(destino, total) });
 
+  const posicion = libre ? libre.fens[libre.indice]! : fens[ply]!;
+  const ultima: GameMove | undefined = libre ? libre.jugadas[libre.indice - 1] : actual;
+  function probar(from: Key, to: Key) {
+    const hecha = jugarDesde(posicion, from, to);
+    if (!hecha) return;
+    const previa = libre ?? { fens: [fens[ply]!], jugadas: [], indice: 0 };
+    setLibre({
+      fens: [...previa.fens.slice(0, previa.indice + 1), hecha.fen],
+      jugadas: [...previa.jugadas.slice(0, previa.indice), hecha.move],
+      indice: previa.indice + 1,
+    });
+  }
+  const anterior = () => {
+    if (!libre) return ir(ply - 1);
+    setLibre(libre.indice > 0 ? { ...libre, indice: libre.indice - 1 } : undefined);
+  };
+  const siguiente = () => {
+    if (!libre) return ir(ply + 1);
+    if (libre.indice < libre.jugadas.length) setLibre({ ...libre, indice: libre.indice + 1 });
+  };
+
   return (
-    <section ref={panel} className={styles.panel} aria-label={`Tablero fijo: ${ejemplo.title}`}>
+    <section ref={panel} className={styles.panel} aria-label={`Tablero fijo: ${libre ? 'Juego libre' : ejemplo.title}`}>
       <div className={styles.contenido}>
         <div className={styles.tablero}>
-          <Board fen={fens[ply]!} {...(actual ? { lastMove: [actual.from, actual.to] as const } : {})} />
+          <Board fen={posicion} onMove={probar} {...(ultima ? { lastMove: [ultima.from, ultima.to] as const } : {})} />
         </div>
         <div className={styles.lateral}>
           <div className={styles.cabecera}>
@@ -92,27 +118,34 @@ export function TableroFijo() {
             <button type="button" className={styles.desfijar} onClick={desfijar} aria-label="Desfijar el tablero" title="Desfijar">
               <Icon name="pinOff" size={22} />
             </button>
-            <p className={styles.titulo}>{ejemplo.title}</p>
-            {ejemplo.lines.length > 1 && <p className={styles.linea}>{linea!.title}</p>}
+            <p className={styles.titulo}>{libre ? 'Juego libre' : ejemplo.title}</p>
+            {!libre && ejemplo.lines.length > 1 && <p className={styles.linea}>{linea!.title}</p>}
             <p className={styles.jugada} aria-live="polite">
-              {actual ? (
+              {ultima ? (
                 <>
                   {/* El número, chico y en gris, separado de la jugada; solo la jugada se subraya. */}
-                  <span className={styles.numero}>{actual.moveNumber}{actual.color === 'black' ? '…' : '.'}</span>
-                  <span className={styles.san}><Jugada move={actual} showNumber={false} /></span>
+                  <span className={styles.numero}>{ultima.moveNumber}{ultima.color === 'black' ? '…' : '.'}</span>
+                  <span className={styles.san}><Jugada move={ultima} showNumber={false} /></span>
                 </>
               ) : 'Posición inicial'}
             </p>
           </div>
           {/* Las flechas, siempre al pie de la columna, a la altura del borde inferior del tablero. */}
           <div className={styles.pasos} role="group" aria-label="Controles del tablero fijo">
-            <button type="button" className={styles.paso} onClick={() => ir(ply - 1)} disabled={ply === 0} aria-label="Jugada anterior">◀</button>
-            <button type="button" className={styles.paso} onClick={() => ir(ply + 1)} disabled={ply === total} aria-label="Jugada siguiente">▶</button>
+            <button type="button" className={styles.paso} onClick={anterior} disabled={!libre && ply === 0} aria-label="Jugada anterior">◀</button>
+            <button type="button" className={styles.paso} onClick={siguiente} disabled={libre ? libre.indice === libre.jugadas.length : ply === total} aria-label="Jugada siguiente">▶</button>
           </div>
         </div>
       </div>
     </section>
   );
+}
+
+interface Libre {
+  /** fens[0] es la posición del libro desde la que se empezó a probar; fens[n], la que deja la jugada n. */
+  fens: string[];
+  jugadas: GameMove[];
+  indice: number;
 }
 
 /** Una partida del texto (ver partidaDeProsa.ts) como ejemplo de una sola línea. */

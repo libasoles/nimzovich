@@ -130,6 +130,7 @@ export default function rehypeJugadasDePartida() {
 function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
   let anterior: Enlace | undefined;
   const jugadas = jugadasDe(bloque);
+  const variantes: string[][] = [];
   for (let i = 0; i < jugadas.length; i++) {
     const jugada = jugadas[i]!;
     if (jugada.nodo.tagName === 'button') continue;
@@ -141,7 +142,7 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
       });
     }
     if (!candidatos.length) {
-      if (!enlazarVariante(jugadas, i, anterior)) anterior = undefined;
+      if (!enlazarVariante(jugadas, i, anterior, variantes)) anterior = undefined;
       continue;
     }
     // Se sigue en la línea de la jugada anterior; si no, la partida más cercana y su primera línea.
@@ -154,10 +155,12 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
 
 /**
  * Una jugada numerada que la partida no juega («4... ♗d7 pierde un peón tras 5. exd5 ♘xd4») es una variante: parte de la
- * posición de la partida justo antes de esa jugada y sigue mientras cada jugada continúe a la anterior y sea legal.
- * Se vuelve partida del texto (el id lleva las jugadas, con las de la partida delante). Devuelve si enlazó alguna.
+ * posición de la partida (o de una variante anterior del mismo bloque) justo antes de esa jugada y sigue mientras cada
+ * jugada continúe a la anterior y sea legal. Se vuelve partida del texto (el id lleva las jugadas, con las anteriores
+ * delante). `variantes` guarda las líneas ya armadas, para que una alternativa («5... ♗h5?») o la continuación de otra
+ * («6. ♕xf3») parta de la que corresponde. Devuelve si enlazó alguna.
  */
-function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: Enlace | undefined): boolean {
+function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: Enlace | undefined, variantes: string[][]): boolean {
   const primera = jugadas[desde]!;
   if (!primera.numerada) return false;
   // Si continúa una secuencia que la partida no juega (la de «1. e4 e5 2. f4»), es de esa secuencia, no una variante.
@@ -165,15 +168,21 @@ function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: En
   if (previa && previa.nodo.tagName !== 'button' && continua(previa, primera)) return false;
   const previas = (primera.numero - 1) * 2 + (primera.color === 'black' ? 1 : 0);
   // Solo parte de una partida a la que el mismo bloque ya se refirió con una jugada suya.
-  if (!anterior?.partida.desdeInicio || previas === 0 || anterior.partida.lineas[anterior.linea]!.length < previas) return false;
-  const base = anterior;
-  const prefijo = base.partida.lineas[base.linea]!.slice(0, previas).map((move) => sanDelLibro(move.san));
+  if (!anterior?.partida.desdeInicio || previas === 0) return false;
+  const delJuego = anterior.partida.lineas[anterior.linea]!.map((move) => sanDelLibro(move.san));
   const tramo = [primera, ...tramoDesde(primera, jugadas.slice(desde + 1))].filter((j) => j.nodo.tagName !== 'button');
-  const largo = legales([...prefijo, ...tramo.map((jugada) => jugada.san)]) - prefijo.length;
-  if (largo <= 0) return false;
-  const id = idDeProsa([...prefijo, ...tramo.slice(0, largo).map((jugada) => jugada.san)]);
-  tramo.slice(0, largo).forEach((jugada, n) => volverBoton(jugada.nodo, id, 0, previas + n + 1));
-  return true;
+  for (const base of [...variantes].reverse().concat([delJuego])) {
+    if (base.length < previas) continue;
+    const prefijo = base.slice(0, previas);
+    const largo = legales([...prefijo, ...tramo.map((jugada) => jugada.san)]) - prefijo.length;
+    if (largo <= 0) continue;
+    const linea = [...prefijo, ...tramo.slice(0, largo).map((jugada) => jugada.san)];
+    const id = idDeProsa(linea);
+    tramo.slice(0, largo).forEach((jugada, n) => volverBoton(jugada.nodo, id, 0, previas + n + 1));
+    variantes.push(linea);
+    return true;
+  }
+  return false;
 }
 
 function volverBoton(nodo: Nodo, partida: string, linea: number, ply: number) {

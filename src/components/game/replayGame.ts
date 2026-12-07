@@ -1,9 +1,9 @@
-import { Chess, castlingSide } from 'chessops/chess';
+import { Chess, castlingSide, normalizeMove } from 'chessops/chess';
 import { makeFen, parseFen } from 'chessops/fen';
-import { parseSan } from 'chessops/san';
+import { makeSan, parseSan } from 'chessops/san';
 import type { Key } from 'chessground/types';
 import type { Color } from 'chessops/types';
-import { makeSquare } from 'chessops/util';
+import { makeSquare, parseSquare } from 'chessops/util';
 
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
@@ -61,6 +61,28 @@ export function replayGame(sans: readonly string[], startFen: string = START_FEN
   });
 
   return { fens, moves };
+}
+
+/** Juega la jugada que hizo el lector con el mouse o el dedo; nada si no es legal en esa posición. */
+export function jugarDesde(fen: string, from: Key, to: Key): { fen: string; move: GameMove } | undefined {
+  const setup = parseFen(fen).unwrap();
+  const pos = Chess.fromSetup(setup).unwrap();
+  const origen = parseSquare(from);
+  const destino = parseSquare(to);
+  if (origen === undefined || destino === undefined) return undefined;
+  const pieza = pos.board.get(origen);
+  const promueve = pieza?.role === 'pawn' && (to[1] === '8' || to[1] === '1');
+  const move = normalizeMove(pos, { from: origen, to: destino, ...(promueve ? { promotion: 'queen' as const } : {}) });
+  if (!pos.isLegal(move)) return undefined;
+  const color = pos.turn;
+  const moveNumber = pos.toSetup().fullmoves;
+  const san = makeSan(pos, move);
+  const side = castlingSide(pos, move);
+  pos.play(move);
+  return {
+    fen: makeFen(pos.toSetup()),
+    move: { san, from, to: side ? (`${side === 'h' ? 'g' : 'c'}${from[1]}` as Key) : to, color, moveNumber },
+  };
 }
 
 export function clampPly(ply: number, total: number): number {
