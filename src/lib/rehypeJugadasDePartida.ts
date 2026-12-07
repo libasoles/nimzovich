@@ -221,12 +221,15 @@ function soloJugadas(bloque: Nodo): boolean {
 function enlazarProsa(bloques: readonly Nodo[]) {
   const secuencias: Jugada[][] = [];
   const todas: Jugada[] = [];
+  // En qué bloque está cada jugada, para no enlazar la mención de una jugada en el comentario que sigue a su línea.
+  const bloqueDe = new Map<Jugada, number>();
   // La última secuencia del texto, mientras un renglón de solo jugadas pueda continuarla.
   let abierta: Jugada[] | undefined;
-  for (const bloque of bloques) {
+  for (const [indice, bloque] of bloques.entries()) {
     const jugadas = jugadasDe(bloque);
     if (!jugadas.length) continue;
     todas.push(...jugadas);
+    for (const jugada of jugadas) bloqueDe.set(jugada, indice);
     let i = 0;
     if (abierta && soloJugadas(bloque)) {
       const tramo = tramoDesde(abierta.at(-1), jugadas);
@@ -261,6 +264,10 @@ function enlazarProsa(bloques: readonly Nodo[]) {
     for (const secuencia of secuencias) {
       const ply = secuencia.findIndex((j) => j.numero === jugada.numero && j.color === jugada.color && j.san === jugada.san);
       if (ply >= 0) {
+        // «3. d4» en el comentario que sigue a la línea donde se juega: el tablero ya está ahí.
+        const origen = bloqueDe.get(secuencia[ply]!)!;
+        const actual = bloqueDe.get(jugada)!;
+        if (actual - origen === 1 && !soloJugadas(bloques[actual]!)) break;
         volverBoton(jugada.nodo, idDeProsa(secuencia.map((j) => j.san)), 0, ply + 1);
         break;
       }

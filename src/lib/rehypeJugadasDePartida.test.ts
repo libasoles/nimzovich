@@ -118,6 +118,15 @@ describe('rehypeJugadasDePartida', () => {
     expect(plies(septima)).toEqual([10, 11, 12, 13].map((ply) => [id, ply]));
   });
 
+  it('la mención de una jugada en el comentario que sigue a su línea no se enlaza', () => {
+    const linea = p(strong('1. e4 e5 2. ♘f3 ♘c6 3. d4 d5?'));
+    const comentario = p(t('Esta jugada es cuestionable, pues el negro no debe imitar a 3. d4.'));
+    procesar(linea, comentario);
+
+    expect(enlazadas(linea)).toHaveLength(6);
+    expect(enlazadas(comentario)).toEqual([]);
+  });
+
   it('un renglón de jugadas que no sigue a la partida del texto no se le suma', () => {
     const inicio = p(strong('1. e4 e5 2. f4 ♘f6'));
     const salto = p(strong('5. d3'));
