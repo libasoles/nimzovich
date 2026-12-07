@@ -29,6 +29,8 @@ interface Partida {
   /** Posición del bloque en el árbol, para preferir la partida más cercana. */
   posicion: number;
   lineas: GameMove[][];
+  /** Si arranca de la posición inicial: solo esas líneas sirven de base a una variante de la prosa. */
+  desdeInicio: boolean;
 }
 
 function idDePartida(nodo: Nodo): string | undefined {
@@ -39,7 +41,12 @@ function idDePartida(nodo: Nodo): string | undefined {
 
 function partidaDe(id: string, posicion: number): Partida {
   const ejemplo = ejemplos[id]!;
-  return { id, posicion, lineas: ejemplo.lines.map((linea) => replayGame(linea.moves, linea.startFen ?? ejemplo.startFen).moves) };
+  return {
+    id,
+    posicion,
+    lineas: ejemplo.lines.map((linea) => replayGame(linea.moves, linea.startFen ?? ejemplo.startFen).moves),
+    desdeInicio: !ejemplo.startFen && ejemplo.lines.every((linea) => !linea.startFen),
+  };
 }
 
 interface Enlace {
@@ -122,7 +129,10 @@ export default function rehypeJugadasDePartida() {
 
 function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
   let anterior: Enlace | undefined;
-  for (const jugada of jugadasDe(bloque)) {
+  const jugadas = jugadasDe(bloque);
+  for (let i = 0; i < jugadas.length; i++) {
+    const jugada = jugadas[i]!;
+    if (jugada.nodo.tagName === 'button') continue;
     const candidatos: Enlace[] = [];
     for (const partida of partidas) {
       partida.lineas.forEach((moves, linea) => {
@@ -131,7 +141,7 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
       });
     }
     if (!candidatos.length) {
-      anterior = undefined;
+      if (!enlazarVariante(jugadas, i, anterior)) anterior = undefined;
       continue;
     }
     // Se sigue en la línea de la jugada anterior; si no, la partida más cercana y su primera línea.
@@ -140,6 +150,30 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
     anterior = elegido;
     volverBoton(jugada.nodo, elegido.partida.id, elegido.linea, elegido.ply);
   }
+}
+
+/**
+ * Una jugada numerada que la partida no juega («4... ♗d7 pierde un peón tras 5. exd5 ♘xd4») es una variante: parte de la
+ * posición de la partida justo antes de esa jugada y sigue mientras cada jugada continúe a la anterior y sea legal.
+ * Se vuelve partida del texto (el id lleva las jugadas, con las de la partida delante). Devuelve si enlazó alguna.
+ */
+function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: Enlace | undefined): boolean {
+  const primera = jugadas[desde]!;
+  if (!primera.numerada) return false;
+  // Si continúa una secuencia que la partida no juega (la de «1. e4 e5 2. f4»), es de esa secuencia, no una variante.
+  const previa = jugadas[desde - 1];
+  if (previa && previa.nodo.tagName !== 'button' && continua(previa, primera)) return false;
+  const previas = (primera.numero - 1) * 2 + (primera.color === 'black' ? 1 : 0);
+  // Solo parte de una partida a la que el mismo bloque ya se refirió con una jugada suya.
+  if (!anterior?.partida.desdeInicio || previas === 0 || anterior.partida.lineas[anterior.linea]!.length < previas) return false;
+  const base = anterior;
+  const prefijo = base.partida.lineas[base.linea]!.slice(0, previas).map((move) => sanDelLibro(move.san));
+  const tramo = [primera, ...tramoDesde(primera, jugadas.slice(desde + 1))].filter((j) => j.nodo.tagName !== 'button');
+  const largo = legales([...prefijo, ...tramo.map((jugada) => jugada.san)]) - prefijo.length;
+  if (largo <= 0) return false;
+  const id = idDeProsa([...prefijo, ...tramo.slice(0, largo).map((jugada) => jugada.san)]);
+  tramo.slice(0, largo).forEach((jugada, n) => volverBoton(jugada.nodo, id, 0, previas + n + 1));
+  return true;
 }
 
 function volverBoton(nodo: Nodo, partida: string, linea: number, ply: number) {

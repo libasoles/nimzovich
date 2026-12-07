@@ -127,6 +127,16 @@ describe('rehypeJugadasDePartida', () => {
     expect(enlazadas(comentario)).toEqual([]);
   });
 
+  it('una variante que la partida no juega parte de su posición y se enlaza entera', () => {
+    const linea = p(strong('1. e4 e5 2. ♘f3 ♘c6 3. d4 d5? 4. ♗b5!'));
+    const prosa = p(t('Ante 5. ♘xe5, 4... ♗d7 pierde un peón tras 5. exd5 ♘xd4 6. ♗xd7+ ♕xd7.'));
+    procesar(h3('Aliviar'), linea, prosa, partida('aliviar-la-tension'));
+
+    const id = 'jugadas:e4 e5 Nf3 Nc6 d4 d5 Bb5 Bd7 exd5 Nxd4 Bxd7 Qxd7';
+    const variante = enlazadas(prosa).filter(({ dataPartida }) => dataPartida === id);
+    expect(variante.map(({ dataPly }) => dataPly)).toEqual([8, 9, 10, 11, 12]);
+  });
+
   it('un renglón de jugadas que no sigue a la partida del texto no se le suma', () => {
     const inicio = p(strong('1. e4 e5 2. f4 ♘f6'));
     const salto = p(strong('5. d3'));
