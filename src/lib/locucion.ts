@@ -73,8 +73,15 @@ export function numeroDeLista(numero: number): string {
   return palabra.charAt(0).toUpperCase() + palabra.slice(1) + '. ';
 }
 
+/** Palabras que la voz lee mal (como si fueran inglesas): se escriben con la tilde que fija su pronunciación en español. */
+const pronunciaciones: Record<string, string> = { jugable: 'jugáble', jugables: 'jugábles' };
+
 export function paraLocucion(contenido: string): string {
   return contenido
+    .replace(/\b(?:jugables?)\b/gi, (palabra) => {
+      const dicha = pronunciaciones[palabra.toLowerCase()]!;
+      return palabra[0] === palabra[0]!.toUpperCase() ? dicha.charAt(0).toUpperCase() + dicha.slice(1) : dicha;
+    })
     .replace(/\bN\.[º°]\s*/g, 'número ')
     .replace(/(\d)\s*%/g, '$1 por ciento')
     .replace(/\b([1-9])\.?([ªº°])\)?,?(?:\s+|$)/g, (marca, numero: string, genero: string, offset: number, texto: string) => {

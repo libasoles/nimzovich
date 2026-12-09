@@ -19,4 +19,9 @@ describe('locución de los capítulos', () => {
   it('pronuncia el número de los ítems de prosa', () => {
     expect(numeroDeLista(2) + paraLocucion('Poseer un peón en e5.')).toBe('Dos. Poseer un peón en e cinco.');
   });
+
+  it('escribe «jugable» con la tilde que la voz necesita para no leerla en inglés', () => {
+    expect(paraLocucion('Jugable, aunque 3... ♗c5 es más agresivo.')).toBe('Jugáble, aunque alfil ce cinco es más agresivo.');
+    expect(paraLocucion('También sería jugable llevar el alfil.')).toBe('También sería jugáble llevar el alfil.');
+  });
 });
