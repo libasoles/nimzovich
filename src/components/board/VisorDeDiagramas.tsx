@@ -124,7 +124,7 @@ export function VisorDeDiagramas({ diagramas }: { diagramas: Readonly<Record<str
       </div>
       {diagrama?.esquema && <Esquema mode={diagrama.esquema} />}
       {diagrama?.fen && (
-        <Diagram key={numero} fen={diagrama.fen} caption={diagrama.caption} dividerAfterFile={diagrama.dividerAfterFile} pinnable={false} />
+        <Diagram key={numero} fen={diagrama.fen} caption={diagrama.caption} dividerAfterFile={diagrama.dividerAfterFile} squareNumbers={diagrama.squareNumbers} pinnable={false} />
       )}
     </div>
   );

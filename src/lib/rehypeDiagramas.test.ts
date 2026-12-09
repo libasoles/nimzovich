@@ -19,6 +19,7 @@ describe('marcarMenciones', () => {
 
   it('enlaza cada número de una mención plural', () => {
     expect(html('los diagramas 3 y 4')).toBe('los [3:diagramas 3] y [4:4]');
+    expect(html('los diagramas 2-4')).toBe('los [2:diagramas 2]-[4:4]');
   });
 
   it('reconoce los números romanos del apéndice', () => {
@@ -41,6 +42,11 @@ describe('diagramasDelLibro', () => {
     expect(apendice.get('III')?.fen).not.toBe(introduccion.get('III')?.fen);
     expect(diagramasDelLibro('el-peon-doblado-y-la-restriccion').get('III')).toBeUndefined();
     expect(diagramasDelLibro('el-peon-doblado-y-la-restriccion').get('131')).toEqual(introduccion.get('131'));
+  });
+
+  it('conserva las casillas numeradas de un esquema al registrarlo', () => {
+    const diagramas = diagramasDelLibro('el-peon-d-aislado');
+    expect(diagramas.get('162a')?.squareNumbers).toBe('c5:1 d5:2 e5:1');
   });
 
   it('reúne los esquemas, los ejemplos y los diagramas de los capítulos', () => {

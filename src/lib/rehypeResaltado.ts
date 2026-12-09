@@ -25,6 +25,10 @@ const OBRAS = [
   'Sydsvenska Dagbladet Snällposten',
   'Neue Wiener Schachzeitung',
   'Rigaer Rundschau',
+  'Mi sistema',
+  'Theorie und Praxis der Endspiele',
+  'The Chess Player',
+  'Chess Studies',
 ];
 
 function texto(nodo: Nodo): string {

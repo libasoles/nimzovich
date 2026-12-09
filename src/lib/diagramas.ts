@@ -11,6 +11,7 @@ export interface DiagramaDelIndice {
   fen?: string;
   esquema?: ModoEsquema;
   dividerAfterFile?: BoardProps['dividerAfterFile'];
+  squareNumbers?: BoardProps['squareNumbers'];
 }
 
 const CAPITULOS = join(process.cwd(), 'src/content/capitulos');
@@ -65,12 +66,14 @@ function leerDiagramas(): IndiceDiagramas {
       const fen = atributo(etiqueta, 'fen');
       const caption = atributo(etiqueta, 'caption');
       const dividerAfterFile = atributo(etiqueta, 'dividerAfterFile');
+      const squareNumbers = atributo(etiqueta, 'squareNumbers');
       if (fen && caption) {
         const numero = caption.match(NUMERO)?.[1];
         const destino = numero && /^[IVXL]+$/.test(numero) ? romanosDelCapitulo : indice;
         agregar(destino, {
           caption,
           fen,
+          ...(squareNumbers && { squareNumbers }),
           ...(/^[a-g]$/.test(dividerAfterFile ?? '') && {
             dividerAfterFile: dividerAfterFile as BoardProps['dividerAfterFile'],
           }),

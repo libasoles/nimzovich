@@ -23,6 +23,8 @@ export interface BoardProps {
   dividerAfterFile?: (typeof FILES)[number] | undefined;
   /** ✓ ✕ ? drawn over squares. */
   markers?: readonly Marker[];
+  /** Numeración impresa en casillas, por ejemplo "c5:1 d5:2". */
+  squareNumbers?: string;
   /** Squares tinted as highlights. */
   highlights?: readonly Key[];
   /** Overrides the label generated from the position. */
@@ -84,7 +86,7 @@ const NONE: readonly never[] = [];
 /** Piece slide duration; also applies to read-only boards (e.g. game replay). */
 export const ANIMATION_MS = 350;
 
-export function Board({ fen, orientation = 'white', dividerAfterFile, markers = NONE, highlights = NONE, label, lastMove, onMove, freeMovement = false }: BoardProps) {
+export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumbers = '', markers = NONE, highlights = NONE, label, lastMove, onMove, freeMovement = false }: BoardProps) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
 
@@ -170,11 +172,23 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, markers = 
   const fileBoundary = dividerAfterFile === undefined ? undefined : FILES.indexOf(dividerAfterFile) + 1;
   const dividerPosition = fileBoundary === undefined ? undefined : (orientation === 'white' ? fileBoundary : 8 - fileBoundary) * 12.5;
 
+  const numbers = Array.from(squareNumbers.matchAll(/(?:^|\s)([a-h])([1-8]):(\d+)(?=\s|$)/g));
+  const positionLabel = describePosition(fen);
+  const numbersLabel = numbers.map(([, file, rank, number]) => `${file}${rank} (${number})`).join(', ');
+
   return (
-    <div className="grau-board" role="img" aria-label={label ?? describePosition(fen)}>
+    <div className="grau-board" role="img" aria-label={label ?? (numbersLabel ? `${positionLabel} Numeración de casillas: ${numbersLabel}.` : positionLabel)}>
       <div ref={host} aria-hidden="true" />
       <div className="board-overlay" aria-hidden="true">
         {dividerPosition !== undefined && <span className="board-divider" style={{ left: `${dividerPosition}%` }} />}
+        {numbers.map(([, file, rank, number]) => {
+          const column = file!.charCodeAt(0) - 'a'.charCodeAt(0);
+          const row = Number(rank) - 1;
+          const white = orientation === 'white';
+          const left = ((white ? column : 7 - column) + 0.5) * 12.5;
+          const top = ((white ? 7 - row : row) + 0.5) * 12.5;
+          return <span key={`${file}${rank}`} className="board-square-number" style={{ left: `${left}%`, top: `${top}%` }}>{number}</span>;
+        })}
         <Coords orientation={orientation} />
       </div>
     </div>

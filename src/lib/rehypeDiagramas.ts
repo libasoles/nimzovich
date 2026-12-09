@@ -10,9 +10,9 @@ interface Nodo {
 }
 
 const OMITIR = new Set(['a', 'button', 'code', 'pre', 'script', 'style', 'svg', 'figcaption', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
-// «diagrama 15», «diagramas 3 y 4», «diagramas 14, 15 y 16» y «diagrama IV».
+// «diagrama 15», «diagramas 3 y 4», «diagramas 14, 15 y 16», «diagramas 165-167» y «diagrama IV».
 // Con la bandera `i` también calzan «diagrama v» o «diagrama i», pero no están en el índice.
-const MENCION = /(?<![\p{L}\p{N}])(?<palabra>diagramas?\s+)(?<primero>\d+[a-z]?|[IVXL]+)(?<resto>(?:\s*(?:,|y|e)\s*(?:\d+[a-z]?|[IVXL]+))*)(?![\p{L}\p{N}])/giu;
+const MENCION = /(?<![\p{L}\p{N}])(?<palabra>diagramas?\s+)(?<primero>\d+[a-z]?|[IVXL]+)(?<resto>(?:\s*(?:,|y|e|[-–])\s*(?:\d+[a-z]?|[IVXL]+))*)(?![\p{L}\p{N}])/giu;
 const OTRO = /\d+[a-z]?|[IVXL]+/g;
 
 const texto = (value: string): Nodo => ({ type: 'text', value });

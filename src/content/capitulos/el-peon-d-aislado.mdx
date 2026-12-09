@@ -1,0 +1,634 @@
+---
+title: El peón «d» aislado y sus descendientes
+part: el-juego-de-posicion
+order: 3
+pdfPages: [183, 197]
+printedPages: [181, 195]
+status: completo
+examples:
+  - aislado-taubenhaus-ataque
+  - aislado-rubinstein-lasker
+  - aislado-lasker-tarrasch
+  - aislado-giersing-kinch
+  - aislado-rubinstein-nimzovich
+  - aislado-nimzovich-tartakower
+  - aislado-bernstein-teichmann
+  - aislado-diagrama-171a
+  - aislado-diagrama-172
+  - aislado-horwitz
+  - aislado-richter-tarrasch
+  - aislado-harmonist-tarrasch
+  - aislado-michel-tartakower
+  - aislado-nimzovich-taubenhaus
+  - aislado-rubinstein-znosko-borovsky
+---
+
+import { Diagram } from '../../components/board/Diagram';
+import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+
+1. El peón "d" aislado
+2. El par de peones aislados "c6, d5"
+3. El par de peones colgantes "c5, d5"
+4. La pareja de alfiles
+
+## 1 El peón "d" aislado
+
+(Ver diagramas 162 y 162a).
+
+El tema del peón "d" aislado es, en mi opinión, uno de los problemas fundamentales en toda la teoría del juego posicional. Nos preocupamos de evaluar un peón débil en el plano estático, pero, aunque débil, está impregnado de fuerza dinámica. ¿Qué domina en su naturaleza: la debilidad estática o la fuerza dinámica? El problema plantea un dilema que desborda los límites mismos del ajedrez.
+
+<Diagram client:visible fen="r2q1rk1/pb2bppp/1p2pn2/8/1nBP4/2N1BN2/PP2QPPP/R2R2K1 w - - 0 1" caption={"Diagrama 162. El peón \"d\" aislado. Obsérvese que las blancas disponen del puesto avanzado \"e5\", y las negras de \"d5\""} />
+
+*Ver diagrama siguiente*
+
+Considero indispensable que el estudiante afronte por su cuenta este problema, lo que significa que ha de experimentarlo en el ajedrez de competición. Así, debería ensayar, con blancas, la posición llamada normal del Gambito de Dama:
+
+<Diagram client:visible fen="8/pp3ppp/4p3/8/3P4/8/PP3PPP/8 w - - 0 1" squareNumbers="c5:1 d5:2 e5:1" caption={"Diagrama 162a. Esquema de la formación de peones con el peón \"d\" aislado. Las blancas tienen dos puestos avanzados teóricos, mientras que las negras sólo uno"} />
+
+**1. d4 d5 2. ♘f3 ♘f6 3. c4 e6 4. e3 c5 5. ♘c3 ♘c6**
+
+En este momento, cabe practicar dos variantes. En una partida se puede jugar 6. ♗d3 cxd4 7. exd4 dxc4 8. ♗xc4 (las blancas tienen aislado su peón "d"), y en otra, 6. cxd5 exd5 7. dxc5 ♗xc5, y ahora son las blancas las que luchan contra el peón "d" aislado. No le hará daño al lector comprobar lo peligroso que puede llegar a ser un peón "d" aislado enemigo, y lo difícil que es salvar al propio del acoso contrario. De este modo, querido lector, podrá recorrer un camino espinoso que no debemos ahorrarle, ya que sólo así contemplará la realidad cara a cara.
+
+### 1a La fuerza dinámica del peón "d" aislado
+
+En esta expresión (véase diagrama 162a) debemos ver el ansia expansiva (es decir, el avance d4-d5) que subyace en el peón "d" aislado. Además de esto, no hay que olvidar que el peón crea dos potenciales puestos avanzados, en "e5" y "c5". Por el contrario, para las negras, el puesto avanzado "d5" no es del todo equivalente, al menos en el medio juego. Aparte de cualquier conclusión aritmética (dos puestos contra uno), las blancas pueden señalar el hecho de que un caballo en "e5" (diagrama 162) debe ejercer un mayor efecto sobre la posición que el correspondiente a un caballo enemigo en "d5". Está claro, por otra parte, que un caballo en "e5", apoyado por dos fuertes diagonales para los alfiles ("b1-h7" y "h4-d8"), debe ejercer presión sobre el flanco de rey negro, y no hay nada más fuerte que un ataque al rey. Esta investigación superficial sugiere, por tanto, una indudable ventaja de las blancas.
+
+No obstante, nuestro peón, como es sabido, tiene una acusada tendencia a ser débil en el final. ¿Cómo debemos entender esto? ¿Es esta debilidad que aqueja al peón "d" aislado su único aspecto negativo, o hay otros más?
+
+### 1b El peón "d" aislado como debilidad en el final
+
+Para evaluar debidamente el problema bosquejado, es preciso examinar las casillas "e5" y "d5" en el marco del final, y no en el del medio juego. En el final los ataques al rey están fuera de cuestión, de modo que el punto "e5" pierde gran parte de su carisma para las blancas, mientras que "d5" gana en importancia para las negras. Si en el momento en que se llega al final, las blancas no han conseguido penetrar en "c7" o algún otro triunfo, su posición no será particularmente envidiable. Las blancas sufrirán no sólo por la necesidad de protección que tiene su peón "d" aislado, sino también por el hecho de que las casillas blancas "d5", "c4" y "e4" pueden fácilmente volverse débiles. Supongamos que, en el diagrama 162a, las blancas tuviesen su rey en "c4" y un alfil en "d2", mientras que el rey negro se encuentra en "c6" y un caballo en "d7". Con un jaque de caballo, las negras desvían el rey blanco de "c4", juegan su rey a "d5" y amenazan seguir avanzando con su rey por "c4" o "e4". En todos los casos de la situación que comentamos, la casilla "d5" debe considerarse como el punto clave de la posición negra. Con esta casilla como base, bloquearán, centralizarán y maniobrarán: "d5" será la puerta de entrada al campo enemigo, y también un punto de inflexión para todos los posibles movimientos de tropas como, por ejemplo, en el supuesto de que enriquezcamos la posición del diagrama 162a con torres y caballos. El segundo jugador podría efectuar la maniobra ...♖d8-d5-a5, o bien ...♘f6-d5-b4, o, por último, ...♘d5-e7-f5xd4. Un caballo negro situado en "d5" ejerce un impresionante efecto sobre ambos flancos. Un alfil en "d5" no es raro que fuerce una decisión, incluso en finales con alfiles de distinto color (si las torres de ambos bandos siguen sobre el tablero). Las blancas, obviamente, pueden tratar de obtener un contrapeso, o incluso ventaja, en compensación por estos triunfos de las negras. Por ejemplo: una de sus torres puede haber penetrado por "c7", pero tales casos sólo deben considerarse excepciones a la regla.
+
+Recapitulemos: la debilidad de las blancas en el final radica en el hecho de que el peón de "d4" parece amenazado, mientras que "d5" es un trampolín extraordinariamente fuerte para las negras. Por otro lado, las casillas blancas "c4", "d5" y "e4", tienden a hacerse débiles, mientras que la importancia que la casilla "e5" tenía en el medio juego se ha ido reduciendo. Las blancas tenían una formación de peones que no era, en realidad, *compacta* (entendiendo por compacta aquella formación en la que no existen peones aislados), así como otras desventajas de las que ya hemos hablado, como debilidades que se "contagian" a todo un complejo de casillas de un mismo color, y que necesariamente se producen en una formación de peones que no es compacta. Recomendamos al estudiante que agudice su apreciación de las formaciones, compactas o no. También debe tener presente que no es sólo el peón "d" aislado el que tiende a volverse débil, sino también todo el complejo de casillas que lo rodean. Éste es su principal defecto estructural.
+
+### 1c El peón "d" aislado como instrumento de ataque en el medio juego
+
+La solidez de la posición y una distribución armónica de piezas deben dar lugar, al primer descuido del rival (por ejemplo, si ha desplazado piezas de su ala de rey), a un fuerte ataque. Muchos jugadores con un peón "d" aislado actúan, sin embargo, con violencia excesiva, y me parece que no hay necesidad de lanzarse a ataques tan desesperados. En primer lugar, se requiere dar consistencia a la propia posición, y el momento del ataque llegará por sí solo, por ejemplo, si el negro ha retirado su caballo de "f6" (lo que puede estar obligado a hacer, ya que el caballo busca, naturalmente, la casilla "d5"). En la fase de desarrollo (ver diagrama 162) recomendamos, por tanto, una posición sólida, a base de ♗e3 (no ♗g5), ♕e2, torres en "c1" y "d1" (no "d1" y "e1"), ♗d3 o ♗b1 (o ♗b3), y las blancas deben mantenerse alerta ante opciones, o ataques, por sorpresa que puedan surgir en los primeros compases del medio juego, quizá con ♘e5xf7 (con un alfil en "a2"), o una agresiva maniobra de torre (♖e1-e3-h3). Una posición sólida, que garantice la seguridad del peón "d4", es el único camino correcto, y debe recordarse siempre que el alfil de "e3" está unido al peón "d4" como un ama de cría al bebé que alimenta.
+
+Sólo cuando el negro ha retirado sus piezas del ala de rey pueden las blancas sopesar la posibilidad de un ataque, y no es raro que éste pueda desarrollarse en plan combinativo.
+
+*Ver diagrama siguiente*
+
+Las blancas han desarrollado sus piezas respetando el espíritu de estas posiciones, y la siguiente jugada negra les da la posibilidad que, en circunstancias similares, permite lanzar un ataque directo al rey enemigo. El resultado, en el presente caso, es dudoso, pero puesto que todo el método de conducción del ataque es usual en posiciones con peón "d" aislado, incluimos aquí algunas variantes.
+
+<PartidaDelLibro client:visible id="aislado-taubenhaus-ataque" />
+
+**19... ♘e8 20. ♕h5 g6**
+
+Falla 20... f5  por 21. ♗g5.
+
+**21. ♕h6 ♘g7**
+
+Si 21... f6, 22. ♘g4.
+
+**22. ♗g5!**
+
+Las piezas blancas salen de sus reservas.
+
+**22... f6 23. ♗xg6 hxg6 24. ♘xg6**
+
+Ahora surgen dos variantes, según la retirada que la dama elija.
+
+**24... ♕d7**
+
+O bien 24... ♕d6 25. ♕h8+ ♔f7 26. ♕h7 fxg5 27. ♘e5+, y la continuación podría ser así: 27... ♔e8 28. ♕xg7 ♕e7 29. ♕g6+ ♔d8 30. ♖c6, con enormes complicaciones.
+
+**25. ♗h4!**
+
+O 25. ♗xf6 ♘xf6 26. ♕h8+ ♔f7 27. ♘e5+ ♔e8 28. ♘xd7 ♖xh8 29. ♘xf6+, con tres peones por la pieza sacrificada.
+
+Así pues, recordemos, una vez más, que de lo que se trata es de construir una posición sólida, aportando protección al peón "d" aislado (♗e3), y sólo atacar cuando se presente una oportunidad fundada.
+
+### 1d ¿Qué casos son favorables a las blancas y cuáles a las negras?
+
+En general, puede decirse que, en los dos casos siguientes, el peón "d" aislado suele resultar favorable a las blancas:
+
+(a) Cuando pueden efectuar el avance d4-d5, pues tras la captura (...exd5 o pieza xd5), el primer jugador suele quedarse con la mejor parte, debido, fundamentalmente, a una posición más centralizada de sus piezas (como en la partida Rubinstein - Tartakower, Baden Baden 1925).
+
+(b) Cuando se han asegurado el dominio de la columna "c" (véase partida Nimzovich - Taubenhaus, página 194).
+
+Para el segundo jugador suelen ser favorables:
+
+(a) Todas las posiciones próximas al final, a igualdad de otros factores.
+
+(b) Aquellas posiciones en que las negras han jugado ...♘d5xc3 y las blancas deben retomar bxc3. La idea de las negras es clavar el peón de "c3" desde el comienzo y asediarlo (véanse partida n° 11, Thomas - Alekhine, página 53 y también la partida n° 31, Nimzovich - Taubenhaus, página 194).
+
+### 1e La posible creación de una debilidad refleja en los peones del flanco de dama
+
+Hablamos desde el punto de vista del poseedor del peón "d" aislado. El indicio de una debilidad del peón "d" aislado aparece en la posibilidad -que con frecuencia se le ofrece al oponente- de trasladar su ataque al peón "d" al ala de dama. Un caso así de lo que llamamos *debilidad refleja* puede verse en la partida n° 25, Rubinstein - Duras, página 137. Un cuadro similar se encuentra en la partida entre Rubinstein y Lasker, Moscú 1925.
+
+<PartidaDelLibro client:visible id="aislado-rubinstein-lasker" />
+
+**1. d4 d5 2. c4 c6 3. e3 ♘f6 4. ♘c3 e6 5. ♘f3 ♘bd7 6. ♗d3 dxc4 7. ♗xc4 b5 8. ♗e2 a6 9. O-O ♗b7 10. b3 ♗e7 11. ♗b2 O-O 12. ♘e5 c5 13. ♗f3 ♕c7 14. ♘xd7 ♘xd7 15. ♘e4 ♖ad8 16. ♖c1 ♕b8 17. ♕e2 cxd4 18. exd4 ♖c8 19. g3 ♕a8 20. ♔g2 ♖fd8 21. ♖xc8 ♖xc8 22. ♖c1 ♖xc1 23. ♗xc1 h6**
+
+Las negras lograron ventaja estratégica a expensas del peón "d" aislado. La continuación fue:
+
+**24. ♗b2 ♘b6 25. h3**
+
+Dado que quieren evitar el cambio de damas, no serviría 25. ♕c2 por 25... ♕c8.
+
+**25... ♕c8 26. ♕d3 ♘d5!**
+
+Con idea de 27... ♘b4.
+
+**27. a3 ♘b6!!**
+
+Ahora "b3" es un punto débil.
+
+**28. ♔h2 ♗d5 29. ♔g2 ♕c6 30. ♘d2 a5! 31. ♕c3**
+
+Debido a sus dificultades, las blancas deciden cambiar damas, con lo que sucumben a las debilidades reflejas ahora creadas.
+
+**31... ♗xf3+ 32. ♘xf3**
+
+Si 32. ♕xf3, 32... ♕c2.
+
+**32... ♕xc3 33. ♗xc3 a4!**
+
+Ahora es evidente la debilidad del flanco de dama blanco.
+
+**34. bxa4 bxa4**
+
+Las blancas perdieron, ya que la tentativa de salvación 35. ♗b4 falló por 35... ♗xb4 36. axb4 a3 37. ♘d2 ♘d5, y la aproximación del rey blanco (e2-e3-c4) queda imposibilitada (a ♔e2 se responde siempre ...♘c3+). Lo notable de este gran final, además de la transferencia del ataque, es la maestría y variado uso de la casilla "d5" por parte de las negras.
+
+Acerca del modo de plantear un asedio duradero al peón "d" aislado, me gustaría realizar la siguiente observación adicional: hoy día no es imprescindible inmovilizar por completo un peón "d" aislado. Por el contrario, incluso podemos darle la ilusión de libertad, antes que encerrarlo en una jaula. Cómo se consigue esto puede verse en la partida siguiente entre Lasker (a quien clasificamos en la categoría de jugador moderno) y Tarrasch, San Petersburgo 1914.
+
+<PartidaDelLibro client:visible id="aislado-lasker-tarrasch" />
+
+**1. d4 d5 2. ♘f3 c5 3. c4 e6 4. cxd5 exd5 5. g3 ♘c6 6. ♗g2 ♘f6 7. O-O ♗e7 8. dxc5 ♗xc5**
+
+**9. ♘bd2**
+
+y ahora el peón "d" aislado puede elegir entre convertirse en débil en "d5" o en "d4". Tarrasch eligió esta última opción, y siguió:
+
+**9... d4 10. ♘b3 ♗b6 11. ♕d3 ♗e6 12. ♖d1 ♗xb3 13. ♕xb3 ♕e7 14. ♗d2 O-O 15. a4 ♘e4 16. ♗e1 ♖ad8 17. a5!! ♗c5 18. a6 bxa6**
+
+Si 18... b6, entonces 19. ♕a4, amenazando 20. b4.
+
+**19. ♖ac1**
+
+Ahora, todas las piezas que defienden el peón "d4" están en el aire. Siguió:
+
+**19... ♖c8 20. ♘h4 ♗b6 21. ♘f5 ♕e5 22. ♗xe4 ♕xe4 23. ♘d6**
+
+Ganando calidad. Considerando sus ventajas e inconvenientes, podemos concluir que el peón "d" aislado puede ser un arma efectiva en el medio juego, pero en el final resulta una debilidad.
+
+## 2 El par de peones aislados "c6, d5"
+
+En la siguiente posición, las negras pueden cambiar caballos en "c3". Si, a continuación, consiguen mantener a raya los peones blancos "c" y "d" y, en última instancia, bloquearlos por completo, su, por otro lado dudosa estrategia (...♘xc3), quedaría justificada, pues tener sus peones atados y próximos a la frontera es un serio problema para las blancas. La primera dificultad, la protección de ambos peones, se verá agravada por la segunda, a saber, un espacio restringido. Los peones bloqueados en "c3" y "d4", y sólo a éstos¹, son a los que llamo *par de peones aislados.* Un buen ejemplo puede verse en la partida n° 11, Thomas - Alekhine, página 53.
+
+<Diagram client:visible fen="8/pp3ppp/4p3/3n4/3P4/2N5/PP3PPP/8 b - - 0 1" caption={"Diagrama 164. Con el cambio 1... ♘xc3 2. bxc3, se forma un par de peones aislados (\"c3\", \"d4\")"} />
+
+¹ Hay que entender que también a los simétricos ("c6" y "d5") cuando se trata de la posición negra. N.d.T.
+
+Un cuadro muy diferente se produce cuando el jugador amenazado consigue avanzar su peón "c", en cuyo caso tendremos sendos peones blancos en "c4" y "d4". Ahora estos peones ya no se llamarán "par de peones aislados", sino *peones colgantes.*
+
+No será difícil decidir entre estos dos pares de peones, pues los dos aislados tienen por lo general una escasa movilidad, lo que hace que los peones colgantes sean preferibles con clara diferencia, aunque sólo sea porque pueden plantear amenazas. Aun en el caso de que estas amenazas sólo fuesen aparentes, una iniciativa dudosa siempre es preferible a una pasividad fuera de toda duda, como hemos visto en el caso de un par de peones aislados bloqueados, como en la partida n° 11. Tenemos, por tanto, que formular el siguiente postulado: *El poseedor de un par de peones aislados* (como en el diagrama 164, tras ...♘xc3, bxc3) *debe hacer cuanto esté en su mano por posibilitar el avance c3-c4. En ningún caso tiene que permitir un bloqueo. De modo que debe considerar la formación c3+d4 como transitoria, para alcanzar la formación móvil c4+d4, con la eterna amenaza c5 o d5.*
+
+Ahora incluimos un ejemplo en el que las negras (afectadas por dos peones aislados) luchan por hacer posible el ansiado avance.
+
+### Nimzovich – J. Giersing y S. Kinch
+
+Copenhague 1924
+
+<PartidaDelLibro client:visible id="aislado-giersing-kinch" />
+
+**1. c4 e5 2. ♘f3 ♘c6 3. d4 exd4 4. ♘xd4 ♘f6 5. ♘xc6 bxc6 6. g3 d5 7. ♗g2 ♗b4+ 8. ♗d2 ♗xd2+ 9. ♘xd2 O-O 10. O-O ♖b8 11. ♕c2**
+
+Las blancas evitan 11. b3, ya que desean tener esta casilla disponible para maniobras de piezas, como ♘b3 o ♕a4.
+
+**11... ♖e8 12. e3 ♗e6 13. cxd5**
+
+Se debe considerar 13. ♘b3 dxc4 14. ♘d4.
+
+**13... cxd5**
+
+Las negras tienen los peones en cuestión. La formación c7+d5 aún es más merecedora de la designación "peones aislados" que en el caso de c6+d5. El negro, con buen criterio, trata de hacer posible el avance ...c5.
+
+**14. ♘b3 ♕d6 15. ♖fc1 ♖ec8 16. ♕c5 ♕xc5 17. ♖xc5 ♘d7 18. ♖a5**
+
+A fin de establecer, con 19. ♖c1, un duradero bloqueo.
+
+**18... c5!! 19. ♖xa7 c4 20. ♘d4 ♖xb2 21. ♘xe6 fxe6 22. ♖xd7 c3**
+
+Las negras han logrado la movilidad de su peón "c" a costa de una pieza menor, pero lo cierto es que las blancas no pueden ganar.
+
+**23. ♗h3 c2 24. ♗xe6+ ♔f8 25. ♖f7+ ♔e8 26. ♗xc8 ♖b1+ 27. ♔g2 ♖xa1**
+
+Si 27... c1=♕, 28. ♖xb1 ♕xb1 29. ♖f4.
+
+**28. ♖c7 c1=♕ 29. ♖xc1 ♖xc1**
+
+y la partida fue declarada tablas en la jugada 42.
+
+## 3 Los peones colgantes "c5, d5"
+
+### Su pedigrí y lo que podemos aprender. El avance en una posición bloqueada
+
+La evolución o la historia de los peones colgantes puede encontrarse en los diagramas 165-167. Un vistazo a estas tres posiciones nos recuerda la génesis de los peones colgantes, pues el "árbol genealógico" muestra claramente las tres generaciones por orden cronológico: primero, el fundador de la familia, el peón "d" aislado, luego un par de peones aislados y, por último, los peones colgantes.
+
+Este último concepto, cuya corrección es demostrable, nos prestará un buen servicio, ya que nos permitirá comparar los temas característicos de los peones colgantes y su relación con los del peón "d" aislado, más fáciles éstos de discernir.
+
+<Diagram client:visible fen="r1bqk2r/pp3ppp/2n2n2/3p4/1b1N1B2/2N1P3/PP3PPP/R2QKB1R w - - 0 1" caption={"Diagrama 165. Primera figura: el peón \"d\" aislado"} />
+
+<Diagram client:visible fen="r1bq1rk1/p4ppp/2p2n2/3p4/8/2NBP1P1/PP3PP1/R2Q1RK1 w - - 0 1" caption={"Diagrama 166. Segunda figura: el par de peones aislados"} />
+
+<Diagram client:visible fen="r2q1rk1/p4ppp/4bn2/2pp4/8/2NBP1P1/PP3PP1/2RQ1RK1 w - - 0 15" caption={"Diagrama 167. Tercera figura: los peones colgantes"} />
+
+Un breve estudio de la historia familiar nos ayudará a entender mejor a un miembro particularmente difícil de la familia. De su abuelo, los peones colgantes han heredado un rasgo esencial, a saber, una curiosa mezcla de debilidad estática y de fuerza dinámica. Pero mientras que en el caso del peón aislado se distinguen claramente tanto la fuerza como la debilidad, en el caso de los peones colgantes ambos ingredientes están enmascarados. Respecto a estas problemáticas criaturas, hay dos cosas que conviene establecer:
+
+1. que los peones colgantes están "desprotegidos", es decir, por definición, no defendidos por otros peones, y que el bombardeo al que están sometidos por encontrarse en columnas abiertas, puede resultar agobiante;
+2. que la opción de que alcancen una posición segura en la que un peón proteja al otro (d5+c4, d4+c5) se presenta a menudo.
+
+El problema, sin embargo, es éste: si la posibilidad de alcanzar esa relativa seguridad es a costa de renunciar a toda iniciativa en el centro, permitiendo su bloqueo, ¿no es más recomendable olvidarse de tal seguridad y permitir que sigan siendo colgantes?
+
+La respuesta no es fácil, pues depende por completo de las circunstancias particulares que intervienen en la posición, a saber, la forma y detalles que reviste el bloqueo resultante. Hablar de "seguridad", cuando se trata de un complejo de peones bloqueados, es simplificar el significado del término, pues, en tanto que peones bloqueados, muy fácilmente tienden a convertirse en debilidades. En algunos casos, no obstante, sería perfectamente recomendable permitir que los peones colgantes avancen, a costa de ser bloqueados. Estos casos son los siguientes:
+
+1. cuando los peones que forman el bloqueo son, en sí mismos, atacables, como el peón blanco de "b2" en el diagrama 167;
+2. cuando el bloqueo le resultará muy costoso al contrario, bien porque el mecanismo de bloqueo sea demasiado aparatoso, bien porque los bloqueadores a su disposición no sean adecuados para la tarea (por falta de elasticidad, o por insuficiente capacidad de amenaza desde sus respectivas posiciones).
+
+Como antítesis a esto, llamo la atención del lector sobre los diagramas 168 y 169. En estas dos posiciones, la seguridad "bloqueada" resulta decepcionante. Los peones avanzados se vuelven débiles. De nuevo, la razón radica en la calidad de las fuerzas de bloqueo, pues en las dos posiciones, tanto el caballo de "d3" como el rey en "d3" (después de ♔e2-d3), resultan, respectivamente, excelentes bloqueadores, lo que basta para anular las tentativas del rival por salvar la situación.
+
+<Diagram client:visible fen="2rr2k1/3nqpbp/p5p1/2p5/3pP3/BP1N1P2/P5PP/2RQR1K1 w - - 0 1" caption={"Diagrama 168. Duras – E. Cohn, Karlsbad 1911. La \"seguridad\" conseguida por los peones colgantes es muy relativa. Aunque el peón de \"d4\" sea pasado, el de \"c5\" es débil"} />
+
+<Diagram client:visible fen="3r1rk1/p4ppp/8/8/3p4/1P5P/P4PP1/2RR1K2 w - - 0 1" caption={"Diagrama 169. El peón de \"d4\" es el superviviente de dos peones colgantes. Muchas jugadas atrás se produjo el avance ...d4, cxd4, ...cxd4. El peón \"d\" aislado será bloqueado ahora con ♔e2-d3, y las blancas tendrán ventaja"} />
+
+La verdad parece, por tanto, residir en la siguiente evaluación del caso: lo mismo que nuestra evaluación del peón aislado de "d4" dependía, en mayor o menor grado, de la iniciativa que de él pudiese derivarse (el puesto avanzado que crea, por descontado, debe tener importancia), también consideramos que tenemos derecho a esperar algún tipo de iniciativa derivada de los peones colgantes que hayan conseguido una seguridad "bloqueada". La pasividad absoluta no ofrece perspectivas.
+
+A continuación nos detendremos en algunos ejemplos. La partida Rubinstein – Nimzovich, Karlsbad 1907 (diagrama 167), siguió:
+
+<PartidaDelLibro client:visible id="aislado-rubinstein-nimzovich" />
+
+**15. ♕a4 ♕b6**
+
+Las negras resisten, prietas las filas.
+
+**16. ♕a3 c4!**
+
+Optando por la "seguridad" de bloqueo, pero aquí el dispositivo de bloqueo es atacable —peón de "b2"—. Por consiguiente, el avance negro estaba justificado.
+
+**17. ♗e2 a5 18. ♖fd1 ♕b4 19. ♖d4 ♖fd8 20. ♖cd1 ♖d7 21. ♗f3 ♖ad8 22. ♘b1**
+
+Aquí sería mejor adoptar un compás de espera, con 22. ♖4d2, etc.
+
+**22... ♖b8 23. ♖1d2 ♕xa3! 24. ♘xa3 ♔f8 25. e4**
+
+Conduce, en última instancia, a la pérdida de un peón, pero las blancas, en cualquier caso, estaban mal. El equilibrio que existía en la jugada 21 se ha visto perturbado. Ahora el peón de "b2" se ha vuelto débil, ¡mientras que el de "d5" parece superprotegido!
+
+**25... dxe4 26. ♖xd7 ♘xd7 27. ♗xe4 ♘c5 28. ♖d4**
+
+O bien 28. ♗c6! ♖b4 29. ♗d5 ♘a4, con ventaja de las negras.
+
+**28... ♘xe4 29. ♖xe4 ♖xb2 30. ♘xc4 ♖b4 31. ♘d6 ♖xe4 32. ♘xe4 ♗xa2**
+
+y las negras ganaron.
+
+En la práctica magistral, el avance d4-d5 (a partir de la posición de peones colgantes c4+d4) ocurre con mayor frecuencia. Dicho avance conduce a cerrar el círculo, aunque un círculo un tanto original, que nos lleva de un peón central aislado a peones colgantes, y de éstos, de nuevo a un peón central aislado. El ejemplo que sigue está tomado de la partida
+
+**Nimzovich – Tartakower**, Copenhague 1923.
+
+<PartidaDelLibro client:visible id="aislado-nimzovich-tartakower" />
+
+**1. ♘f3 d5 2. b3 c5 3. e3 ♘c6 4. ♗b2 ♗g4 5. ♗e2 5... ♕c7 6. d4 cxd4 7. exd4 e6 8. O-O ♗d6**
+
+Ahora tenemos un Gambito de Dama Rehusado con colores invertidos.
+
+**9. h3 ♗xf3 10. ♗xf3 ♘f6 11. c4! dxc4 12. bxc4 O-O 13. ♘c3**
+
+La secuencia ♘d2-b3, ♕e2, ♖ac1 y ♖fe1, respondería aquí al espíritu de una política restrictiva, pero yo quería realizar mi "transacción" con el avance d5.
+
+**13... ♖fd8 14. ♘b5 ♕e7 15. ♕e2 ♗b8 16. d5 exd5 17. ♕xe7 ♘xe7 18. ♗xf6 gxf6 19. cxd5 ♗e5! 20. ♖ab1**
+
+y el peón "d" no sólo consiguió mantenerse a flote, sino que durante todo el transcurso de la partida sirvió de contrapeso a la mayoría negra del flanco de dama, algo que no debía subestimarse. Tartakower lo hizo, y perdió.
+
+<PartidaDelLibro client:visible id="aislado-bernstein-teichmann" />
+
+Esta posición no tuvo una evolución tan cómoda para el poseedor de los peones colgantes. Siguió:
+
+**17. ♕a3 ♘e4 18. ♖d3 ♖fd8 19. ♖fd1 ♕e6 20. ♘d2 ♕b6 21. ♘f1 ♘f6 22. ♘g3 ♖ac8 23. h3 h6 24. ♘e2 ♖d7 25. ♘c3 ♕e6 26. ♕a5 d4!**
+
+Cansadas de las constantes amenazas, las negras buscan modificar la posición de los peones colgantes por una seguridad de bloqueo, de la que tanto hemos hablado, pero esa decisión está a punto de costarles cara.
+
+**27. exd4 cxd4 28. ♘b5**
+
+¿Cómo podrá salvarse el nuevo peón "d" aislado?
+
+**28... ♕f5!**
+
+Sigue un diestro intercambio de golpes.
+
+**29. ♕a4! ♖c1! 30. ♖xc1 ♕xd3 31. ♖c8+ ♔h7 32. ♕c2 ♕xc2 33. ♖xc2 d3! 34. ♖d2**
+
+El peón aislado parece estar en peligro.
+
+**34... ♘e4! 35. ♖d1 ♖b7**
+
+¡La liquidación final!
+
+**36. ♘c3 ♘xc3 37. bxc3 ♖b2 38. ♖xd3 ♖xa2**
+
+y ambos contrincantes acordaron tablas.
+
+El estudiante debe observar la forma en que el peón "d" fue indirectamente defendido. Esta estratagema permite al bando defensor una posibilidad adicional de modificar la posición de sus peones colgantes y adaptarla a circunstancias más favorables.
+
+La condición *colgante* debe considerarse, como ya dijimos, transitoria, en espera de que se presente el momento oportuno para liquidarla. En general, el bando defensor tiende a precipitarse, efectuando tal liquidación una o dos jugadas antes de lo procedente. La razón es de tipo psicológico, pues una resistencia prolongada, la sensación de estar en vilo, no es del agrado del temperamento humano. Pero si pretendemos modificar la condición de nuestros peones colgantes, hay que pensárselo bien antes de tomar una decisión drástica. Incluso si decidimos acogernos a la seguridad bloqueada, conviene hacerlo vislumbrando algún tipo de iniciativa. ¡Nunca debemos consentir un bloqueo que nos encierre en una posición pasiva! Es mejor seguir estando en vilo.
+
+## 4 La pareja de alfiles
+
+Los dos alfiles son un arma temible en manos de un diestro ajedrecista. No obstante, debo confesar que por un momento jugué con el pensamiento blasfemo de omitir el tema en mi libro. *Mi sistema,* me dije, sólo reconoce dos cosas que merecen una minuciosa investigación: los elementos y los temas estratégicos. Por ejemplo: el peón central aislado, que me parecía que trascendía de algún modo el problema de la restricción como tema estratégico. ¿Bajo qué apartado o concepto tendríamos que tratar a los orgullosos alfiles?
+
+Esta cuestión no debe parecer retórica ni ociosa, pues la considero de innegable interés teórico. Sería ir demasiado lejos desarrollar aquí los fundamentos en que se basan mis opiniones al respecto, de modo que me contentaré con informar del resultado. He llegado a la conclusión de que la ventaja del par de alfiles no puede catalogarse ni de elemento ni de estratagema. Para mí, los dos alfiles son, y no pueden ser otra cosa, una especie de arma. El examen de diversos tipos de armas y la determinación de su aplicación a determinados casos (como hizo Berger¹, que convirtió ese procedimiento en el *leitmotiv* de su famoso libro sobre finales), queda totalmente fuera del plan de esta obra. El lector, sin embargo, tiene derecho a esperar que le informe, en la medida de lo posible, de los peligros que una pareja de alfiles enemigos puede plantear.
+
+¹ Johann Nepomuk Berger (1845-1933). Fuerte jugador, pero sobre todo destacado historiador, teórico y problemista. El libro a que se refiere el autor, *Theorie und Praxis der Endspiele* (publicado en 1890, no traducido al castellano) constituyó un hito en su tiempo. N.d.T.
+
+La superioridad del alfil sobre el caballo queda nítidamente mostrada en el primero de los dos diagramas siguientes.
+
+<Diagram client:visible fen="6B1/8/8/1k5P/p5K1/8/8/4n3 w - - 0 1" caption={"Diagrama 171. Abrumadora superioridad del alfil sobre el caballo. Aunque éste se encontrase en \"c3\", \"d4\" o \"f8\", las negras no podrían salvarse"} />
+
+<PartidaDelLibro client:visible id="aislado-diagrama-171a" />
+
+Cada jugador tiene uno o más peones pasados, apoyados por su rey (diagrama 171). El alfil gana, porque es sobresaliente en su capacidad para apoyar el avance de peones pasados o para contener el de los contrarios.
+
+Por otra parte, en el diagrama 171a podemos ver la principal debilidad del alfil, a saber, que si tiene que defender terreno, normalmente es inoperante, pues ¡sería absurdo pretender que un alfil de casillas negras defienda casillas blancas! El progreso de las negras en esta posición, para vergüenza del alfil, podría producirse así:
+
+**1... ♘a5+ 2. ♔c3 ♔a4 3. ♗f2 ♘c6 4. ♗e3 ♘a7 5. ♗f2 ♘b5+ 6. ♔d3 ♔b3**
+
+Y, eventualmente, seguirá un jaque de caballo en "b2" o "b4", y el rey negro conquistará la casilla "c4".
+
+Ruego al lector que examine las posiciones de los diagramas 171 y 171a, como los dos polos opuestos entre los cuales se encuentran todos los demás casos de la lucha de alfil y caballo. La principal virtud del alfil es que puede realizar largos desplazamientos. Su principal defecto radica en su impotencia para controlar las casillas de color opuesto.
+
+En la posición ♗g2, ♙c5 (blancas) - ♘b8, ♙c6 (negras), con otras piezas y peones distribuidos por el tablero, la ventaja del alfil es tan poco demostrable como su aparente inferioridad en la posición ♘b4, ♙c5 (blancas) - ♘e6, ♙c6 (negras). En ambos casos, se trata de la preponderancia estratégica (es decir, la ventaja que da la posición activa o pasiva de las piezas, analizada en su momento), lo que constituye el factor clave, no la posible superioridad inherente al tipo de arma en cuestión.
+
+Repetimos que la principal debilidad del alfil radica en su incapacidad para atacar o defender casillas de color opuesto, y que su fuerza principal radica en su facilidad para realizar largos desplazamientos. Ahora podemos comprender ya por qué dos alfiles que operan conjuntamente son tan fuertes. La razón está clara: su fuerza se ve multiplicada, y la debilidad de cada uno se neutraliza porque el otro lo complementa. Apenas es posible, sobre el papel, bosquejar las variadas situaciones en que dos alfiles pueden hacerse desagradables. Trataremos, no obstante, de exponer las más importantes.
+
+### (a) Los alfiles Horwitz¹
+
+Cuando los dos alfiles están situados en diagonales adyacentes (por ejemplo: ♗b2, ♗d3), orientados hacia la posición del rey contrario, se llaman, a veces, *alfiles Horwitz.* Su efecto a menudo es devastador. Uno de los alfiles fuerza una jugada de peón, lo que despeja el camino para el otro.
+
+<PartidaDelLibro client:visible id="aislado-diagrama-172" />
+
+¹ Bernhard Horwitz (1807-1885). Fuerte jugador, miembro de La Pléyade de Berlín, aunque se trasladó a Inglaterra en 1845. Editor de la revista *The Chess Player* (1851-53), junto con Kling, con quien también publicó su obra más famosa, *Chess Studies*. N.d.T.
+
+En el diagrama 172, por ejemplo, 1. ♕e4 fuerza la jugada 1... g6, lo que "ventila" la posición negra, permitiendo que el segundo alfil entre en acción con efectos decisivos: 2. ♗d4+. Los acontecimientos tomaron un rumbo similar en la partida que sigue:
+
+<PartidaDelLibro client:visible id="aislado-horwitz" />
+
+**1. e4 e5 2. d4 exd4 3. c3 dxc3 4. ♗c4 cxb2 5. ♗xb2 ♗b4+ 6. ♘c3 ♘f6 7. ♘e2 ♘xe4 8. O-O ♘xc3 9. ♘xc3 ♗xc3 10. ♗xc3 O-O**
+
+Las negras se sienten seguras con el enroque, sin temor a 11. ♕g4 (11... g6) ni a 11. ♕d4 (11... ♕g5), pero omiten el juego combinado característico de los *alfiles Horwitz.*
+
+**11. ♕g4 g6**
+
+Y sólo ahora 12. ♕d4, cuando el mate no se puede evitar. La cooperación del alfil de "c4" radica, obviamente, en la clavada del peón "f".
+
+<Diagram client:visible fen="6k1/ppp5/8/8/8/4B3/PP6/5BK1 w - - 0 1" caption={"Diagrama 173. Esquema. Dos alfiles atacan una masa de peones a fin de conquistar casillas"} />
+
+Los alfiles del diagrama 173 podrían considerarse una variante de los alfiles Horwitz y, desde luego, de tipo más noble. Aquí no se trata en absoluto de ataque al rey. Sin embargo, el ataque al peón de "a7" (sólo he incluido en el diagrama las piezas más significativas), aunque no es importante, sí resulta desagradable, pues obligará a las negras a situar sus peones en "a7", "b6" y "c5", cuando la ruta para el otro alfil habrá quedado despejada. Las blancas prosiguen con a4 y b3, y entonces las casillas "a6", "b5" y, sobre todo, "c4", estarán disponibles para el alfil de casillas blancas. Ahora la mayoría negra del flanco de dama está paralizada.
+
+### (b) Los alfiles apoyan el avance de una masa de peones. Restricción de los caballos enemigos
+
+Una masa de peones —que no tiene necesariamente por qué ser una mayoría-, conducida por una pareja de alfiles, puede ser un tremendo rodillo, y durante el proceso los caballos enemigos quizá queden encerrados o confinados.
+
+<PartidaDelLibro client:visible id="aislado-richter-tarrasch" />
+
+La partida Richter – Tarrasch puede servirnos de ejemplo. A partir del diagrama 174, el juego continuó así:
+
+**19... c5 20. ♘g3 h5 21. f3**
+
+Las blancas no muestran una gran habilidad defensiva. Si los caballos no quieren sucumbir, tienen que luchar duramente por un puesto. Lo indicado era 21. a4, seguido de ♘c4.
+
+**21... ♗d7 22. ♖e2? b5! 23. ♖ae1 ♗f8! 24. ♘ge4 ♖g8**
+
+A fin de poder jugar ...f5.
+
+**25. ♘b3 ♖c8 26. ♘ed2 ♗d6 27. ♘e4 ♗f8 28. ♘ed2 f5 29. ♖e5 ♗d6 30. ♖5e2**
+
+Si 30. ♖d5?, ♖g6.
+
+**30... ♖a8**
+
+El peón "a" se dispone a avanzar.
+
+**31. ♘a5 ♖ab8 32. ♘ab3 h4 33. ♔h1 ♖g6 34. ♔g1 ♗e6**
+
+La defensa de la columna "e", muy bien ejercida por los alfiles en "d7" y "e6", puede considerarse ideal. Con 34... ♗e6, la naturaleza pasa a ser "material", es decir, a la parte del proceso en que la restricción "ideal" de un peón pasado desemboca en su inmovilización mecánica (el bloqueo). Basta acerca del significado estratégico-teórico de la maniobra elegida. La significación práctica de la jugada radica, sin embargo, y como el Dr. Tarrasch muy acertadamente observa, en el hecho de que se abren nuevas posibilidades: (a) ...♔f7-d7; (b) ...a6, ...♖c8; (c) ...♗b8-a7, seguido, finalmente, de ...c4. Puedo añadir que ...c4 debe considerarse, sin duda alguna, el plan estratégico indicado en esta posición. El porqué, nos será revelado en la jugada 38.
+
+**35. ♖f2 ♖a8?**
+
+Las negras no son fieles al plan principal, ...c4, y de nuevo tratan de hacer posible ...a5. Lo consiguen, pero sólo porque su oponente no ve un oscuro recurso. Por supuesto, ...a4 es un excelente logro, pues hace retroceder por completo a las fuerzas contrarias, pero no se debería ir tan lejos como subordinar el plan indicado por la posición a la idea de un amplio efecto decorativo. Pero por entonces ¡la escuela seudoclásica sentía una increíble debilidad por tales efectos decorativos!
+
+**36. ♖fe2?**
+
+Un grave error. ¿Cómo puede permitirse el avance ...a5 sin lucha? En respuesta a 36. ♘a5, el Dr. Tarrasch indica 36... ♗c7 37. ♘b7 ♗f4, ganando tiempo para ...♖c8 y ...c4, con la amenaza 38... ♗e3. Omite, sin embargo, el oculto recurso 38. ♘xc5! ♗e3 39. c4, y las negras no pueden ganar, pues el flanco de dama blanco es fuerte, y las casillas negras ("c5" para el caballo) no lo son menos. Una posible variante podría ser 39... bxc4 40. dxc4 ♖c8 41. b4 ♖c7 42. ♔f1 ♗xf2 43. ♔xf2, y las blancas están bien.
+
+**36... a5 37. ♘b1 a4 38. ♘3d2**
+
+*Ver diagrama siguiente*
+
+Ahora sigue la ruptura, lo que no tiene nada de sorprendente, pues, como sabemos, las negras disponen de una gran mayoría *cualitativa,* que se pondría de manifiesto aún más si las blancas tuviesen un peón en "e4" y las negras otro en "e5". Aquí, la posibilidad de ruptura se ve propiciada por la lastimosa posición de los caballos blancos y por la extensión del frente de contacto (los cuatro peones).
+
+<Diagram client:visible fen="r7/5k2/3bb1r1/1pp2pp1/p2p3p/P2P1P2/1PPNR1PP/1N2R1K1 b - - 0 38" caption={"Diagrama 174a. La restricción se ha completado"} />
+
+**38... c4 39. ♘f1 ♖c8 40. ♔h1 c3 41. bxc3 dxc3 42. ♘e3 b4**
+
+La posición negra se juega sola. Las blancas se rindieron en la jugada 47.
+
+### (c) Restricción del caballo en su lucha contra una mayoría de peones
+
+Se diría que la restricción de los caballos, junto con la lucha simultánea contra una mayoría de peones, es un problema muy distinto, cuya solución requiere una sobresaliente habilidad técnica. Pero lo cierto es que no es así. Cualquiera razonablemente versado en el arte de la restricción y bloqueo de complejos de peones, pronto descubrirá a plena satisfacción que en el tipo de posiciones a que nos referimos, la restricción de los caballos se consigue con mayor facilidad que en el caso estudiado en el punto anterior. Podemos afirmar, sin temor a equivocarnos, que el procedimiento de ejecutar la restricción de una mayoría de peones acarrea consigo, de forma automática, la restricción de los caballos. Con esto quiero decir que los peones bloqueados pueden fácilmente convertirse en obstáculos para sus propios caballos. Veamos un ejemplo.
+
+#### Partida n° 39
+
+**Harmonist – Tarrasch**
+
+Breslau 1889
+
+<PartidaDelLibro client:visible id="aislado-harmonist-tarrasch" />
+
+**1. e4 e5 2. ♘f3 ♘c6 3. ♗b5 ♘f6 4. O-O ♘xe4 5. d4 ♘d6 6. ♗xc6 dxc6 7. dxe5 ♘f5 8. ♕xd8+ 8... ♔xd8 9. ♗g5+ ♔e8 10. ♘c3 h6 11. ♗f4 ♗e6**
+
+La mayoría blanca sólo tiene una ligera movilidad.
+
+**12. ♖ad1 ♖d8 13. ♘e4 c5 14. ♖xd8+ ♔xd8 15. ♖d1+ ♔c8 16. h3 b6 17. ♔f1 ♗e7 18. a3 ♖d8 19. ♖xd8+ ♔xd8**
+
+El cambio de torres ha incrementado el radio de acción del rey negro.
+
+**20. c3 ♗d5 21. ♘fd2 ♔d7 22. ♔e2 g5 23. ♗h2 ♘h4 24. g3 ♘g6 25. f4 ♔e6 26. ♔e3 c4 27. ♘f3 gxf4+ 28. gxf4 c5**
+
+<Diagram client:visible fen="8/p3bp2/1p2k1np/2pbP3/2p1NP2/P1P1KN1P/1P5B/8 w - - 0 29" caption={"Diagrama 175."} />
+
+Las piezas blancas están muy restringidas, un hecho que es la consecuencia del eficiente bloqueo de los peones de "e5" y "f4". A estas alturas, eso ya no puede sorprendernos, pues ¿en cuántas ocasiones no hemos experimentado la forma en que, como por milagro, un eficaz bloqueo ha influido favorablemente sobre la posición? La partida siguió así:
+
+**29. ♘g3 ♘h4 30. ♘xh4 ♗xh4 31. ♘e4 ♗e7 32. ♗g1 ♗c6**
+
+Con idea de llevar el rey a "d5", seguido de ...♗d7-f5, haciendo retroceder al caballo rival.
+
+**33. ♗f2 ♗d7 34. ♗g3**
+
+34. ♘d6, forzando un final de alfiles de distinto color, ofrecía una posibilidad de tablas.
+
+**34... ♔d5 35. ♘f2 h5 36. ♔f3 ♗f5**
+
+(¡Bloqueo!)
+
+**37. ♔e3 b5 38. ♔f3 a5 39. ♔e3**
+
+Las blancas están "ahogadas".
+
+**39... b4 40. ♔f3 ♔c6 41. axb4**
+
+Las blancas están perdidas.
+
+**41... cxb4 42. cxb4 axb4 43. ♘e4 ♔d5 44. ♘d6 ♗xd6 45. exd6 c3 46. bxc3 b3**
+
+Las blancas se rindieron.
+
+### (d) La pareja de alfiles en el final
+
+Consideramos ideal la transformación de una ventaja fundada sólo en el tipo de arma empleada, en otra que es claramente estratégica. Por ejemplo: la posición agresiva de nuestras piezas en oposición a la pasiva de las piezas contrarias. El juego combinado con dos alfiles puede conducir a una transformación de ese tipo, como en el ejemplo que sigue.
+
+<PartidaDelLibro client:visible id="aislado-michel-tartakower" />
+
+En la posición del diagrama (Michel – Tartakower, Mariembad 1925), las blancas parecen estar bien consolidadas, y la debilidad de las casillas negras "c3" y "d4" no parece significativa. La partida continuó así:
+
+**40. ♔g1 ♔g7 41. ♔f1 ♗c6 42. ♘g1 g5 43. ♘f3 h5**
+
+Los dos peones avanzan, pues se consideran una mayoría cualitativa, debido a la fuerte protección de que disfrutan por parte de los dos alfiles.
+
+**44. ♗e2 ♖e4! 45. ♗d3 ♔f4 46. ♔e2 g4 47. hxg4 hxg4 48. ♘h2 g3! 49. ♘f3**
+
+Con buen criterio, las negras no persiguen mayores ventajas tratando de confinar al caballo, pues con las que ahora tienen les basta. El peón blanco de "g2" es el objetivo de ataque, y las fuerzas blancas fijarán en él su punto de mira. Esta ventaja estratégica pronto decidirá la lucha.
+
+**49... d4 50. ♖f1 b4 51. ♘d2 ♖h4 52. ♘f3 ♖h8**
+
+Desde aquí, la torre amenaza simultáneamente el punto "h" y la columna "e".
+
+**53. ♔d2**
+
+"Cuando no hay buenas jugadas, siempre hay un error dispuesto a sustituirlas" (Goethe).
+
+**53... ♖h2! 54. ♘xh2 gxh2 55. ♖h1 ♗e5 56. ♗f1 ♗e4**
+
+¡Una situación deliciosa!
+
+**57. ♔d1 ♔f6 58. ♔d2 ♔g5 59. ♔d1 ♔g4**
+
+Las blancas se rindieron.
+
+Ya hemos dicho bastante a mayor gloria de los alfiles, y ahora procede añadir unas palabras en situaciones en las que no funcionan igual de bien. Se trata de posiciones cerradas o semicerradas (por ejemplo, la partida n° 42), donde resultan increíblemente flojos contra un caballo centralizado e inexpugnable. Incluso en la posición del diagrama 177, tengo la impresión de que el negro está en condiciones de resistir a los temibles *alfiles Horwitz.*
+
+<Diagram client:visible fen="4rrk1/pppb1qpp/2np1p2/8/2P1PP2/1P6/PB1Q2PP/1B2RRK1 w - - 0 1" caption={"Diagrama 177. La posición negra debe resultar defendible"} />
+
+## Partidas ilustrativas
+
+### Partida n° 40
+
+**Nimzovich – Taubenhaus**
+
+San Petersburgo 1913
+
+<PartidaDelLibro client:visible id="aislado-nimzovich-taubenhaus" />
+
+Esta partida es un ejemplo ilustrativo de posición con peón "d" aislado.
+
+**1. d4 d5 2. ♘f3 ♘f6 3. c4 e6 4. e3 c5 5. ♗d3 ♘c6 6. O-O dxc4 7. ♗xc4 cxd4 8. exd4 ♗e7**
+
+**9. ♘c3 O-O 10. ♗e3**
+
+No sería bueno 10. d5, debido a 10... ♘a5 11. b3 ♗b4, y si 10. ♗g5, 10... b6.
+
+**10... b6**
+
+10... a6, seguido de ...b5, debilitaría innecesariamente la casilla "c5".
+
+**11. ♕e2 ♗b7 12. ♖fd1 ♘b4 13. ♘e5 ♖c8 14. ♖ac1 ♘bd5 15. ♘b5**
+
+Una notable concepción estratégica. Las blancas se dicen: "En el centro estoy fuerte, así que una diversión estratégica está justificada. Por otra parte, no tengo ningún deseo de quedarme con peones colgantes (después de 15. ♗a6 ó 15. ♗d3)". La jugada correcta, no obstante, era 15. ♗a6. Podría continuar así: 15... ♘xc3 16. bxc3 ♕c7 17. ♗xb7 ♕xb7 18. c4, eventualmente seguido de a4-a5.
+
+**15... a6 16. ♘a7! ♖a8**
+
+Si 16... ♖c7, 17. ♗xa6.
+
+**17. ♘ac6 ♕d6 18. ♘xe7+ ♕xe7 19. ♗d3! ♘xe3**
+
+No había tiempo para esto. Otras posibles continuaciones eran: (a) 19... a5 y ...♖fc8, o bien (b) 19... ♖fd8, seguido de ...♘d7-f8.
+
+**20. fxe3 b5**
+
+Este avance debilita la casilla "c5". Después de 20... a5, seguido de 21... ♖fc8, las negras están bien.
+
+**21. ♖c5**
+
+Al ocupar el puesto avanzado, el blanco se asegura un buen juego sobre la columna "c".
+
+**21... ♖fc8 22. ♖dc1 g6 23. a3**
+
+Lo que ahora sigue puede servir como ejemplo modélico de juego sobre una columna abierta. La lentitud con que las blancas, paso a paso, van ganando terreno, también es significativa desde el punto de vista del juego de posición.
+
+**23... ♘e8 24. b4 ♘d6**
+
+A 24... ♕g5 seguiría 25. ♘xf7!
+
+**25. ♕f2 f5**
+
+A fin de aliviar la presión sobre "f7" y hacer posible ...♕g5.
+
+**26. ♕f4 ♘e8**
+
+Las negras no pueden emprender nada.
+
+**27. ♗e2 ♘d6 28. ♗f3**
+
+Liquida la oposición en la columna "c".
+
+**28... ♖xc5 29. dxc5 ♘e8**
+
+Si 29... ♘e4, entonces 30. c6! g5 31. cxb7 ♖f8 32. ♖c8, y las blancas ganan.
+
+**30. ♖d1 ♘f6 31. c6**
+
+El peón "c", fruto de las operaciones sobre la columna abierta, decide ahora el juego.
+
+**31... ♗c8 32. c7 ♖a7 33. ♖d8+ ♔g7 34. ♖xc8 ♖xc7 35. ♘xg6**
+
+Las negras se rindieron.
+
+### Partida n° 41
+
+**Rubinstein – Znosko-Borovsky**
+
+San Petersburgo 1909
+
+<PartidaDelLibro client:visible id="aislado-rubinstein-znosko-borovsky" />
+
+Esta partida, cuyo tema son los peones colgantes, es característica, aunque de un modo muy peculiar, pues nos muestra los peligros a que está expuesto el par de peones desde su mismo nacimiento. La mortalidad infantil es muy alta entre los de su especie, y excede considerablemente a la mortalidad entre los peones colgantes desarrollados, quienes en el peor de los casos siempre pueden guarecerse bajo una "seguridad bloqueada".
+
+**1. d4 d5 2. c4 e6 3. ♘c3 ♘f6 4. ♗g5 ♗e7 5. e3 ♘bd7 6. ♘f3 O-O 7. ♕c2 b6**
+
+Aquí es posible hacer 7... c5. Por ejemplo: 8. cxd5 ♘xd5 9. ♘xe7 ♕xe7 10. ♘xd5 exd5 11. dxc5 ♘xc5, y el peón "d" aislado no parece tan malo.
+
+**8. cxd5 exd5 9. ♗d3 ♗b7 10. O-O-O ♘e4 11. h4 f5 12. ♔b1 c5**
+
+La corrección de esta jugada depende del sacrificio de peón recomendado en la nota siguiente. En su lugar, era correcto y bueno 12... ♖c8, como señaló Lasker. Por ejemplo: 13. ♕b3 ♘xc3+, seguido de ...c5. No tan bueno, pero en modo alguno malo, era 12... h6 13. ♗f4 ♗d6 14. ♗xd6 cxd6.
+
+**13. dxc5 bxc5**
+
+Aquí era posible hacer 13... ♖c8. Si 14. cxb6 ♘xb6, las negras tendrían opciones de ataque. La respuesta a 14. ♘d4 podría ser 14... ♘dxc5. El desenlace de la partida hubiera sido dudoso en cualquier caso, mientras que ahora no hay la menor duda. Vale la pena observar que a 13... ♘dxc5, 14. ♘xd5 ♗xd5 15. ♗c4! gana.
+
+**14. ♘xe4! fxe4 15. ♗xe4 dxe4 16. ♕b3+ ♔h8 17. ♕xb7 exf3 18. ♖xd7 ♕e8 19. ♖xe7 ♕g6+ 20. ♔a1 ♖ab8**
+
+El huracán de juego arrasó los peones colgantes, llevándose, de paso, una pieza. El ataque a la desesperada de las negras se refuta fácilmente.
+
+**21. ♕e4**
+
+Lasker alabó esta jugada, pero también parece buena 21. ♕d5. Después de 21... fxg2 22. ♕xg2 ♕c2, sigue 23. ♗f6! Lo cierto es que todos los caminos conducen a Roma.
+
+**21... ♕xe4 22. ♖xe4 fxg2 23. ♖g1 ♖xf2 24. ♖f4 ♖c2**
+
+Si 24... ♖bxb2, 25. ♖f8+ gana en el acto.
+
+**25. b3 h6 26. ♗e7 ♖e8 27. ♔b1 ♖e2 28. ♗xc5 ♖d8 29. ♗d4 ♖c8 30. ♖g4**
+
+Las negras se rindieron.
+
+Otra partida ilustrativa sobre la pareja de alfiles se encuentra como apéndice al quinto capítulo.

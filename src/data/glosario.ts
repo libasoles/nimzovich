@@ -502,6 +502,27 @@ export const glosario: Concepto[] = [
     capitulo: 'la-revolucion-ajedrecistica',
   },
   {
+    id: 'peon-d-aislado',
+    termino: 'Peón «d» aislado',
+    definicion: 'Peón de la columna d que carece de peones propios en las columnas c y e. En el medio juego puede impulsar una ruptura y sostener puestos avanzados. En el final, el rival puede bloquearlo y presionar sobre él y las casillas próximas.',
+    formas: 'peón ["«“]?d["»”]? aislado|peón central aislado',
+    capitulo: 'el-peon-d-aislado',
+  },
+  {
+    id: 'par-de-peones-aislados',
+    termino: 'Par de peones aislados',
+    definicion: 'En este capítulo, así llama Nimzovich a los peones de c3 y d4, o de c6 y d5, cuando quedan bloqueados. Si el peón de la columna c avanza hasta quedar a la altura del otro, pueden convertirse en peones colgantes.',
+    formas: 'par de peones aislados|pares de peones aislados',
+    capitulo: 'el-peon-d-aislado',
+  },
+  {
+    id: 'alfiles-horwitz',
+    termino: 'Alfiles Horwitz',
+    definicion: 'Pareja de alfiles situada en diagonales vecinas y orientada hacia el enroque contrario. Uno fuerza el avance de un peón y abre la diagonal para el otro.',
+    formas: 'alfiles Horwitz',
+    capitulo: 'el-peon-d-aislado',
+  },
+  {
     id: 'peones-colgantes',
     termino: 'Peones colgantes',
     definicion: 'Dos peones unidos en columnas vecinas del centro, sin peones propios a los costados ni peones enemigos delante. Tienen movilidad, pero si se los inmoviliza se convierten en blanco de ataque.',

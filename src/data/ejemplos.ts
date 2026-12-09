@@ -2798,4 +2798,247 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       },
     ],
   },
+  'aislado-taubenhaus-ataque': {
+    title: 'Diagrama 163. Nimzovich – Taubenhaus, San Petersburgo 1913. Las negras jugaron ...♘e8 (con destino a "d6"). Éste es el pistoletazo de salida para el ataque blanco. ¿Cómo debe iniciarse y cuál es su previsible desarrollo?',
+    pdfPage: 185,
+    startFen: 'r4rk1/1b2qppp/pp2pn2/3nN3/3P4/3BB3/PP2QPPP/2RR2K1 b - - 0 19',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Ne8', 'Qh5', 'g6', 'Qh6', 'Ng7', 'Bg5', 'f6', 'Bxg6', 'hxg6', 'Nxg6', 'Qd7', 'Bh4',
+        ],
+      },
+      {
+        title: '24… Dd6',
+        moves: [
+          'Ne8', 'Qh5', 'g6', 'Qh6', 'Ng7', 'Bg5', 'f6', 'Bxg6', 'hxg6', 'Nxg6', 'Qd6', 'Qh8+', 'Kf7', 'Qh7', 'fxg5', 'Ne5+',
+          'Ke8', 'Qxg7', 'Qe7', 'Qg6+', 'Kd8', 'Rc6',
+        ],
+      },
+      {
+        title: '25. Axf6',
+        moves: [
+          'Ne8', 'Qh5', 'g6', 'Qh6', 'Ng7', 'Bg5', 'f6', 'Bxg6', 'hxg6', 'Nxg6', 'Qd7', 'Bxf6', 'Nxf6', 'Qh8+', 'Kf7', 'Ne5+',
+          'Ke8', 'Nxd7', 'Rxh8', 'Nxf6+',
+        ],
+      },
+    ],
+  },
+  'aislado-rubinstein-lasker': {
+    title: 'Rubinstein – Lasker, Moscú 1925',
+    pdfPage: 186,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'd5', 'c4', 'c6', 'e3', 'Nf6', 'Nc3', 'e6', 'Nf3', 'Nbd7', 'Bd3', 'dxc4', 'Bxc4', 'b5', 'Be2', 'a6',
+          'O-O', 'Bb7', 'b3', 'Be7', 'Bb2', 'O-O', 'Ne5', 'c5', 'Bf3', 'Qc7', 'Nxd7', 'Nxd7', 'Ne4', 'Rad8', 'Rc1', 'Qb8',
+          'Qe2', 'cxd4', 'exd4', 'Rc8', 'g3', 'Qa8', 'Kg2', 'Rfd8', 'Rxc8', 'Rxc8', 'Rc1', 'Rxc1', 'Bxc1', 'h6', 'Bb2', 'Nb6',
+          'h3', 'Qc8', 'Qd3', 'Nd5', 'a3', 'Nb6', 'Kh2', 'Bd5', 'Kg2', 'Qc6', 'Nd2', 'a5', 'Qc3', 'Bxf3+', 'Nxf3', 'Qxc3',
+          'Bxc3', 'a4', 'bxa4', 'bxa4',
+        ],
+      },
+      {
+        title: '35. Ab4',
+        moves: [
+          'd4', 'd5', 'c4', 'c6', 'e3', 'Nf6', 'Nc3', 'e6', 'Nf3', 'Nbd7', 'Bd3', 'dxc4', 'Bxc4', 'b5', 'Be2', 'a6',
+          'O-O', 'Bb7', 'b3', 'Be7', 'Bb2', 'O-O', 'Ne5', 'c5', 'Bf3', 'Qc7', 'Nxd7', 'Nxd7', 'Ne4', 'Rad8', 'Rc1', 'Qb8',
+          'Qe2', 'cxd4', 'exd4', 'Rc8', 'g3', 'Qa8', 'Kg2', 'Rfd8', 'Rxc8', 'Rxc8', 'Rc1', 'Rxc1', 'Bxc1', 'h6', 'Bb2', 'Nb6',
+          'h3', 'Qc8', 'Qd3', 'Nd5', 'a3', 'Nb6', 'Kh2', 'Bd5', 'Kg2', 'Qc6', 'Nd2', 'a5', 'Qc3', 'Bxf3+', 'Nxf3', 'Qxc3',
+          'Bxc3', 'a4', 'bxa4', 'bxa4', 'Bb4', 'Bxb4', 'axb4', 'a3', 'Nd2', 'Nd5',
+        ],
+      },
+    ],
+  },
+  'aislado-lasker-tarrasch': {
+    title: 'Lasker – Tarrasch, San Petersburgo 1914',
+    pdfPage: 186,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'd5', 'Nf3', 'c5', 'c4', 'e6', 'cxd5', 'exd5', 'g3', 'Nc6', 'Bg2', 'Nf6', 'O-O', 'Be7', 'dxc5', 'Bxc5',
+          'Nbd2', 'd4', 'Nb3', 'Bb6', 'Qd3', 'Be6', 'Rd1', 'Bxb3', 'Qxb3', 'Qe7', 'Bd2', 'O-O', 'a4', 'Ne4', 'Be1', 'Rad8',
+          'a5', 'Bc5', 'a6', 'bxa6', 'Rac1', 'Rc8', 'Nh4', 'Bb6', 'Nf5', 'Qe5', 'Bxe4', 'Qxe4', 'Nd6',
+        ],
+      },
+    ],
+  },
+  'aislado-giersing-kinch': {
+    title: 'Nimzovich – J. Giersing y S. Kinch, Copenhague 1924',
+    pdfPage: 187,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'c4', 'e5', 'Nf3', 'Nc6', 'd4', 'exd4', 'Nxd4', 'Nf6', 'Nxc6', 'bxc6', 'g3', 'd5', 'Bg2', 'Bb4+', 'Bd2', 'Bxd2+',
+          'Nxd2', 'O-O', 'O-O', 'Rb8', 'Qc2', 'Re8', 'e3', 'Be6', 'cxd5', 'cxd5', 'Nb3', 'Qd6', 'Rfc1', 'Rec8', 'Qc5', 'Qxc5',
+          'Rxc5', 'Nd7', 'Ra5', 'c5', 'Rxa7', 'c4', 'Nd4', 'Rxb2', 'Nxe6', 'fxe6', 'Rxd7', 'c3', 'Bh3', 'c2', 'Bxe6+', 'Kf8',
+          'Rf7+', 'Ke8', 'Bxc8', 'Rb1+', 'Kg2', 'Rxa1', 'Rc7', 'c1=Q', 'Rxc1', 'Rxc1',
+        ],
+      },
+    ],
+  },
+  'aislado-rubinstein-nimzovich': {
+    title: 'Rubinstein – Nimzovich, Karlsbad 1907',
+    pdfPage: 190,
+    startFen: 'r2q1rk1/p4ppp/4bn2/2pp4/8/2NBP1P1/PP3PP1/2RQ1RK1 w - - 0 15',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Qa4', 'Qb6', 'Qa3', 'c4', 'Be2', 'a5', 'Rfd1', 'Qb4', 'Rd4', 'Rfd8', 'Rcd1', 'Rd7', 'Bf3', 'Rad8', 'Nb1', 'Rb8',
+          'R1d2', 'Qxa3', 'Nxa3', 'Kf8', 'e4', 'dxe4', 'Rxd7', 'Nxd7', 'Bxe4', 'Nc5', 'Rd4', 'Nxe4', 'Rxe4', 'Rxb2', 'Nxc4', 'Rb4',
+          'Nd6', 'Rxe4', 'Nxe4', 'Bxa2',
+        ],
+      },
+    ],
+  },
+  'aislado-nimzovich-tartakower': {
+    title: 'Nimzovich – Tartakower, Copenhague 1923',
+    pdfPage: 190,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Nf3', 'd5', 'b3', 'c5', 'e3', 'Nc6', 'Bb2', 'Bg4', 'Be2', 'Qc7', 'd4', 'cxd4', 'exd4', 'e6', 'O-O', 'Bd6',
+          'h3', 'Bxf3', 'Bxf3', 'Nf6', 'c4', 'dxc4', 'bxc4', 'O-O', 'Nc3', 'Rfd8', 'Nb5', 'Qe7', 'Qe2', 'Bb8', 'd5', 'exd5',
+          'Qxe7', 'Nxe7', 'Bxf6', 'gxf6', 'cxd5', 'Be5', 'Rab1',
+        ],
+      },
+    ],
+  },
+  'aislado-bernstein-teichmann': {
+    title: 'Diagrama 170. Bernstein – Teichmann, Karlsbad 1923. Las negras nos deleitarán con algunas elegantes piruetas',
+    pdfPage: 190,
+    startFen: 'r4rk1/p3qppp/Q4n2/2pp4/8/2R1PN2/PP3PPP/5RK1 w - - 0 17',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Qa3', 'Ne4', 'Rd3', 'Rfd8', 'Rfd1', 'Qe6', 'Nd2', 'Qb6', 'Nf1', 'Nf6', 'Ng3', 'Rac8', 'h3', 'h6', 'Ne2', 'Rd7',
+          'Nc3', 'Qe6', 'Qa5', 'd4', 'exd4', 'cxd4', 'Nb5', 'Qf5', 'Qa4', 'Rc1', 'Rxc1', 'Qxd3', 'Rc8+', 'Kh7', 'Qc2', 'Qxc2',
+          'Rxc2', 'd3', 'Rd2', 'Ne4', 'Rd1', 'Rb7', 'Nc3', 'Nxc3', 'bxc3', 'Rb2', 'Rxd3', 'Rxa2',
+        ],
+      },
+    ],
+  },
+  'aislado-diagrama-171a': {
+    title: 'Diagrama 171a. Las blancas sucumben, a causa de la debilidad de las casillas de su color',
+    pdfPage: 192,
+    startFen: '8/8/2n5/1k1p1p2/3P1P2/1K2B3/8/8 b - - 0 1',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Na5+', 'Kc3', 'Ka4', 'Bf2', 'Nc6', 'Be3', 'Na7', 'Bf2', 'Nb5+', 'Kd3', 'Kb3',
+        ],
+      },
+    ],
+  },
+  'aislado-diagrama-172': {
+    title: 'Diagrama 172. 1. ♕e4 fuerza el avance del peón "g", y entonces entra en acción el alfil de "f2"',
+    pdfPage: 192,
+    startFen: '5r1k/6pp/8/8/5p2/3B4/4QB1K/q7 w - - 0 1',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Qe4', 'g6', 'Bd4+',
+        ],
+      },
+    ],
+  },
+  'aislado-horwitz': {
+    title: 'Línea del libro',
+    pdfPage: 193,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e5', 'd4', 'exd4', 'c3', 'dxc3', 'Bc4', 'cxb2', 'Bxb2', 'Bb4+', 'Nc3', 'Nf6', 'Ne2', 'Nxe4', 'O-O', 'Nxc3',
+          'Nxc3', 'Bxc3', 'Bxc3', 'O-O', 'Qg4', 'g6', 'Qd4',
+        ],
+      },
+    ],
+  },
+  'aislado-richter-tarrasch': {
+    title: 'Diagrama 174. Tarrasch (con negras) encajona los caballos blancos',
+    pdfPage: 193,
+    startFen: '3r3r/ppp1bk1p/5p2/6p1/3p2b1/P2P4/1PPNNPPP/R3R1K1 b - - 0 19',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'c5', 'Ng3', 'h5', 'f3', 'Bd7', 'Re2', 'b5', 'Rae1', 'Bf8', 'Nge4', 'Rg8', 'Nb3', 'Rc8', 'Ned2', 'Bd6', 'Ne4',
+          'Bf8', 'Ned2', 'f5', 'Re5', 'Bd6', 'R5e2', 'Ra8', 'Na5', 'Rab8', 'Nab3', 'h4', 'Kh1', 'Rg6', 'Kg1', 'Be6', 'Rf2',
+          'Ra8', 'Rfe2', 'a5', 'Nb1', 'a4', 'N3d2', 'c4', 'Nf1', 'Rc8', 'Kh1', 'c3', 'bxc3', 'dxc3', 'Ne3', 'b4',
+        ],
+      },
+    ],
+  },
+  'aislado-harmonist-tarrasch': {
+    title: 'Harmonist – Tarrasch, Breslau 1889',
+    pdfPage: 194,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'Nf6', 'O-O', 'Nxe4', 'd4', 'Nd6', 'Bxc6', 'dxc6', 'dxe5', 'Nf5', 'Qxd8+', 'Kxd8',
+          'Bg5+', 'Ke8', 'Nc3', 'h6', 'Bf4', 'Be6', 'Rad1', 'Rd8', 'Ne4', 'c5', 'Rxd8+', 'Kxd8', 'Rd1+', 'Kc8', 'h3', 'b6',
+          'Kf1', 'Be7', 'a3', 'Rd8', 'Rxd8+', 'Kxd8', 'c3', 'Bd5', 'Nfd2', 'Kd7', 'Ke2', 'g5', 'Bh2', 'Nh4', 'g3', 'Ng6',
+          'f4', 'Ke6', 'Ke3', 'c4', 'Nf3', 'gxf4+', 'gxf4', 'c5', 'Ng3', 'Nh4', 'Nxh4', 'Bxh4', 'Ne4', 'Be7', 'Bg1', 'Bc6',
+          'Bf2', 'Bd7', 'Bg3', 'Kd5', 'Nf2', 'h5', 'Kf3', 'Bf5', 'Ke3', 'b5', 'Kf3', 'a5', 'Ke3', 'b4', 'Kf3', 'Kc6',
+          'axb4', 'cxb4', 'cxb4', 'axb4', 'Ne4', 'Kd5', 'Nd6', 'Bxd6', 'exd6', 'c3', 'bxc3', 'b3',
+        ],
+      },
+    ],
+  },
+  'aislado-michel-tartakower': {
+    title: 'Diagrama 176. Tartakower (con negras) incrementa, de forma decisiva, las posibilidades de sus alfiles',
+    pdfPage: 195,
+    startFen: '4r2k/3b3p/5bp1/1p1p4/8/1P1B3P/2P1N1P1/3R3K w - - 0 40',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Kg1', 'Kg7', 'Kf1', 'Bc6', 'Ng1', 'g5', 'Nf3', 'h5', 'Be2', 'Re4', 'Bd3', 'Rf4', 'Ke2', 'g4', 'hxg4', 'hxg4',
+          'Nh2', 'g3', 'Nf3', 'd4', 'Rf1', 'b4', 'Nd2', 'Rh4', 'Nf3', 'Rh8', 'Kd2', 'Rh2', 'Nxh2', 'gxh2', 'Rh1', 'Be5',
+          'Bf1', 'Be4', 'Kd1', 'Kf6', 'Kd2', 'Kg5', 'Kd1', 'Kg4',
+        ],
+      },
+    ],
+  },
+  'aislado-nimzovich-taubenhaus': {
+    title: 'Nimzovich – Taubenhaus, San Petersburgo 1913',
+    pdfPage: 196,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'd5', 'Nf3', 'Nf6', 'c4', 'e6', 'e3', 'c5', 'Bd3', 'Nc6', 'O-O', 'dxc4', 'Bxc4', 'cxd4', 'exd4', 'Be7',
+          'Nc3', 'O-O', 'Be3', 'b6', 'Qe2', 'Bb7', 'Rfd1', 'Nb4', 'Ne5', 'Rc8', 'Rac1', 'Nbd5', 'Nb5', 'a6', 'Na7', 'Ra8',
+          'Nac6', 'Qd6', 'Nxe7+', 'Qxe7', 'Bd3', 'Nxe3', 'fxe3', 'b5', 'Rc5', 'Rfc8', 'Rdc1', 'g6', 'a3', 'Ne8', 'b4', 'Nd6',
+          'Qf2', 'f5', 'Qf4', 'Ne8', 'Be2', 'Nd6', 'Bf3', 'Rxc5', 'dxc5', 'Ne8', 'Rd1', 'Nf6', 'c6', 'Bc8', 'c7', 'Ra7',
+          'Rd8+', 'Kg7', 'Rxc8', 'Rxc7', 'Nxg6',
+        ],
+      },
+    ],
+  },
+  'aislado-rubinstein-znosko-borovsky': {
+    title: 'Rubinstein – Znosko-Borovsky, San Petersburgo 1909',
+    pdfPage: 197,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6', 'Bg5', 'Be7', 'e3', 'Nbd7', 'Nf3', 'O-O', 'Qc2', 'b6', 'cxd5', 'exd5',
+          'Bd3', 'Bb7', 'O-O-O', 'Ne4', 'h4', 'f5', 'Kb1', 'c5', 'dxc5', 'bxc5', 'Nxe4', 'fxe4', 'Bxe4', 'dxe4', 'Qb3+', 'Kh8',
+          'Qxb7', 'exf3', 'Rxd7', 'Qe8', 'Rxe7', 'Qg6+', 'Ka1', 'Rab8', 'Qe4', 'Qxe4', 'Rxe4', 'fxg2', 'Rg1', 'Rxf2', 'Rf4', 'Rc2',
+          'b3', 'h6', 'Be7', 'Re8', 'Kb1', 'Re2', 'Bxc5', 'Rd8', 'Bd4', 'Rc8', 'Rg4',
+        ],
+      },
+    ],
+  },
 };

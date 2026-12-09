@@ -59,6 +59,14 @@
   z-index: 2;
 }
 
+.grau-board .board-square-number {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+  font: 600 4cqw / 1 var(--f-display);
+}
+
 /* Casillas: 8×8 exactas, a1 oscura (cuadrante inferior izquierdo de cada mosaico de 2×2). Sin imágenes. */
 .grau-board cg-board {
   background: repeating-conic-gradient(var(--sq-dark) 0 25%, var(--sq-light) 0 50%) 0 0 / 25% 25%;
