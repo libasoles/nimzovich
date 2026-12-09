@@ -41,7 +41,19 @@ export function replayGame(sans: readonly string[], startFen: string = START_FEN
   const fens = [makeFen(pos.toSetup())];
   const moves: GameMove[] = [];
 
-  sans.forEach((san, index) => {
+  sans.forEach((token, index) => {
+    // «b:d6» / «w:f4»: la jugada la hace ese bando aunque no le toque, porque el texto nombra solo sus jugadas
+    // («...♘f6, ...♗e7»). El otro bando no mueve: no se inventan sus respuestas.
+    const forzada = /^([wb]):(.+)$/.exec(token);
+    const san = forzada ? forzada[2]! : token;
+    if (forzada) {
+      const color: Color = forzada[1] === 'w' ? 'white' : 'black';
+      if (pos.turn !== color) {
+        if (color === 'white') pos.fullmoves += 1;
+        pos.turn = color;
+      }
+      pos.epSquare = undefined;
+    }
     const move = parseSan(pos, san);
     // chessops' parseSan returns undefined for illegal or malformed SAN; drops/promotions
     // have no `from`, which never occurs in standard games.

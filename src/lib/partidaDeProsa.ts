@@ -8,6 +8,10 @@ const PREFIJO = 'jugadas:';
 
 export const TITULO_DE_PROSA = 'Jugadas del texto';
 
+/**
+ * Cada jugada es SAN, o «b:SAN» / «w:SAN» si el texto nombra solo las jugadas de un bando y ese bando juega seguido
+ * (ver replayGame): «4... d6 y proseguir con ...♘f6, ...♗e7».
+ */
 export function idDeProsa(sans: readonly string[]): string {
   return PREFIJO + sans.join(' ');
 }

@@ -216,4 +216,17 @@ describe('rehypeJugadasDePartida', () => {
     expect(botones.map(({ dataPly }) => dataPly)).toEqual([13, 14]);
     expect(String(botones[0]!.dataPartida)).toContain('Bb3 Ne4');
   });
+
+  it('las jugadas seguidas de un solo bando se juegan solas, sin inventar las respuestas del otro', () => {
+    const prosa = p(t('La restricción puede comenzar con 4... d6 y proseguir con ...♘f6, ...♗e7, ...O-O, ...♖e8 y ...♗f8, con lo que'));
+    const linea = p(strong('1. e4 e5 2. ♘f3 ♘c6 3. d4 exd4 4. ♘xd4 d6 5. ♗e2 ♘f6 6. ♘c3 ♗e7 7. O-O O-O 8. f4! ♖e8! 9. ♗e3 ♗f8'));
+    procesar(prosa, linea);
+
+    const botones = enlazadas(prosa);
+    expect(botones).toHaveLength(6);
+    expect(new Set(botones.map(({ dataPartida }) => dataPartida))).toEqual(
+      new Set(['jugadas:e4 e5 Nf3 Nc6 d4 exd4 Nxd4 b:d6 b:Nf6 b:Be7 b:O-O b:Re8 b:Bf8']),
+    );
+    expect(botones.map(({ dataPly }) => dataPly)).toEqual([8, 9, 10, 11, 12, 13]);
+  });
 });

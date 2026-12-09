@@ -81,4 +81,16 @@ describe('jugarDesde', () => {
     const hecha = jugarDesde('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1', 'e1', 'g1');
     expect(hecha?.move).toMatchObject({ san: 'O-O', to: 'g1' });
   });
+
+  it('«b:» y «w:» juegan seguidas las jugadas de un bando, sin que el otro mueva', () => {
+    const negras = replayGame(['e4', 'e5', 'b:d6', 'b:Nf6']);
+    expect(negras.moves.map(({ san, color, moveNumber }) => [san, color, moveNumber])).toEqual([
+      ['e4', 'white', 1], ['e5', 'black', 1], ['d6', 'black', 2], ['Nf6', 'black', 3],
+    ]);
+    expect(negras.fens.at(-1)!.split(' ')[0]).toBe('rnbqkb1r/ppp2ppp/3p1n2/4p3/4P3/8/PPPP1PPP/RNBQKBNR');
+
+    const blancas = replayGame(['w:d4', 'w:Nf3']);
+    expect(blancas.moves.map(({ color, moveNumber }) => [color, moveNumber])).toEqual([['white', 1], ['white', 2]]);
+    expect(blancas.fens.at(-1)!.split(' ')[0]).toBe('rnbqkbnr/pppppppp/8/8/3P4/5N2/PPP1PPPP/RNBQKB1R');
+  });
 });

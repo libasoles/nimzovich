@@ -1,7 +1,7 @@
 import { ejemplos } from '../data/ejemplos';
 import { replayGame, type GameMove } from '../components/game/replayGame';
 import { sanDelLibro, type Nodo } from './rehypeNotasDePartida';
-import { idDeProsa } from './partidaDeProsa';
+import { idDeProsa, jugadasDeProsa } from './partidaDeProsa';
 
 const TITULO = /^h[2-6]$/;
 const PIEZAS: Record<string, string> = { Rey: 'K', Dama: 'Q', Torre: 'R', Alfil: 'B', Caballo: 'N' };
@@ -131,9 +131,11 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
   let anterior: Enlace | undefined;
   const jugadas = jugadasDe(bloque);
   const variantes: string[][] = [];
+  const rachas = rachasDe(jugadas);
+  const miembros = new Set(rachas.flatMap((racha) => racha.jugadas.slice(1)));
   for (let i = 0; i < jugadas.length; i++) {
     const jugada = jugadas[i]!;
-    if (jugada.nodo.tagName === 'button') continue;
+    if (jugada.nodo.tagName === 'button' || miembros.has(jugada)) continue;
     const candidatos: Enlace[] = [];
     // Un bloque habla de la partida que lo precede (su comentario) o de la que lo sigue (la línea que la anuncia). Una
     // jugada que solo juega otra partida del apartado se le lleva únicamente si llega por el mismo camino que la vecina;
@@ -186,6 +188,7 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
     anterior = elegido;
     volverBoton(jugada.nodo, elegido.partida.id, elegido.linea, elegido.ply);
   }
+  enlazarRachas(rachas, partidas);
 }
 
 /**
@@ -287,6 +290,73 @@ function tramoDesde(previa: Jugada | undefined, jugadas: readonly Jugada[]): Jug
   return tramo;
 }
 
+/**
+ * Las rachas de un bando: jugadas seguidas del mismo color con el número que sigue cada vez («4... d6 y proseguir con
+ * ...♘f6, ...♗e7»). El texto nombra solo esas jugadas, así que el tablero las juega sin respuestas del otro bando,
+ * aunque no sean legales como partida. Cada racha va con su primera jugada primero.
+ */
+interface Racha {
+  jugadas: Jugada[];
+  /** La jugada que precede a la primera en el bloque, si la hay. */
+  previa: Jugada | undefined;
+}
+
+function rachasDe(jugadas: readonly Jugada[]): Racha[] {
+  const rachas: Racha[] = [];
+  let inicio = 0;
+  const cerrar = (fin: number) => {
+    if (fin - inicio > 1) rachas.push({ jugadas: jugadas.slice(inicio, fin), previa: jugadas[inicio - 1] });
+  };
+  jugadas.forEach((jugada, i) => {
+    const previa = jugadas[i - 1];
+    if (i > inicio && previa && jugada.color === previa.color && jugada.numero === previa.numero + 1 && jugada.nodo.tagName !== 'button') return;
+    cerrar(i);
+    inicio = i;
+  });
+  cerrar(jugadas.length);
+  return rachas;
+}
+
+/** Las jugadas (SAN) de la línea a la que llega un botón, hasta esa jugada incluida o sin ella. */
+function lineaHasta(boton: Nodo, partidas: readonly Partida[], incluida: boolean): string[] | undefined {
+  const { dataPartida, dataLinea, dataPly } = boton.properties ?? {};
+  const ply = Number(dataPly) - (incluida ? 0 : 1);
+  const prosa = jugadasDeProsa(String(dataPartida));
+  if (prosa) return prosa.slice(0, ply);
+  const partida = partidas.find((candidata) => candidata.id === dataPartida);
+  const linea = partida?.lineas[Number(dataLinea)];
+  return partida?.desdeInicio && linea ? linea.slice(0, ply).map((move) => sanDelLibro(move.san)) : undefined;
+}
+
+/**
+ * Cada racha de un bando se vuelve una partida del texto: la línea a la que ya llegó su primera jugada, y luego solo
+ * las jugadas nombradas, sin las respuestas del otro bando. Si la jugada que precede a la racha la continúa pero llegó
+ * a otra línea (una variante), la racha sigue esa variante.
+ */
+function enlazarRachas(rachas: readonly Racha[], partidas: readonly Partida[]) {
+  for (const { jugadas, previa } of rachas) {
+    const [primera] = jugadas;
+    if (primera!.nodo.tagName !== 'button') continue;
+    const mismaLinea = (a: Nodo, b: Nodo) => a.properties?.dataPartida === b.properties?.dataPartida && a.properties?.dataLinea === b.properties?.dataLinea;
+    const prefijo = previa && previa.nodo.tagName === 'button' && continua(previa, primera!) && !mismaLinea(previa.nodo, primera!.nodo)
+      ? lineaHasta(previa.nodo, partidas, true)
+      : lineaHasta(primera!.nodo, partidas, false);
+    if (prefijo) enlazarRacha(jugadas, prefijo);
+  }
+}
+
+/** Enlaza una racha a una partida del texto que parte de `prefijo` (la línea del libro hasta antes de su primera jugada). */
+function enlazarRacha(racha: readonly Jugada[], prefijo: readonly string[]): boolean {
+  if (prefijo.length !== mediaJugada(racha[0]!) - 1) return false;
+  const marca = racha[0]!.color === 'white' ? 'w' : 'b';
+  const sans = [...prefijo, ...racha.map((jugada) => `${marca}:${jugada.san}`)];
+  const largo = legales(sans) - prefijo.length;
+  if (largo <= 0) return false;
+  const id = idDeProsa(sans.slice(0, prefijo.length + largo));
+  racha.slice(0, largo).forEach((jugada, n) => volverBoton(jugada.nodo, id, 0, prefijo.length + n + 1));
+  return true;
+}
+
 /** Si el bloque no tiene más que jugadas, sus números y signos («**4. ♘f3**»). */
 function soloJugadas(bloque: Nodo): boolean {
   const suelto = (nodo: Nodo): string => {
@@ -308,6 +378,7 @@ function soloJugadas(bloque: Nodo): boolean {
 function enlazarProsa(bloques: readonly Nodo[]) {
   const secuencias: Jugada[][] = [];
   const todas: Jugada[] = [];
+  const rachas: Racha[] = [];
   // En qué bloque está cada jugada, para no enlazar la mención de una jugada en el comentario que sigue a su línea.
   const bloqueDe = new Map<Jugada, number>();
   // Los bloques donde empieza una línea («1. e4 …»), enlazada o no: una mención suelta solo mira la línea más reciente.
@@ -318,6 +389,7 @@ function enlazarProsa(bloques: readonly Nodo[]) {
     const jugadas = jugadasDe(bloque);
     if (!jugadas.length) continue;
     todas.push(...jugadas);
+    rachas.push(...rachasDe(jugadas));
     if (jugadas.some((jugada) => jugada.numero === 1 && jugada.color === 'white' && jugada.numerada)) inicios.push(indice);
     for (const jugada of jugadas) bloqueDe.set(jugada, indice);
     let i = 0;
@@ -349,8 +421,9 @@ function enlazarProsa(bloques: readonly Nodo[]) {
   }
   // Las repeticiones sueltas de una jugada de una secuencia, más adelante en el apartado.
   const enSecuencia = new Set(secuencias.flat());
+  const miembros = new Set(rachas.flatMap((racha) => racha.jugadas.slice(1)));
   for (const jugada of todas) {
-    if (enSecuencia.has(jugada) || jugada.nodo.tagName === 'button') continue;
+    if (enSecuencia.has(jugada) || jugada.nodo.tagName === 'button' || miembros.has(jugada)) continue;
     const ultimoInicio = inicios.filter((inicio) => inicio <= bloqueDe.get(jugada)!).at(-1);
     for (const secuencia of secuencias) {
       // Una línea anterior solo si es la más reciente; una posterior («…d6 y proseguir …f6» antes de la línea) también.
@@ -392,4 +465,5 @@ function enlazarProsa(bloques: readonly Nodo[]) {
       if (sigue && (base[ply] ? base[ply]!.san !== jugada.san : alFinal)) enlazarVariante(jugadas, i, anterior, variantes);
     }
   }
+  enlazarRachas(rachas, []);
 }
