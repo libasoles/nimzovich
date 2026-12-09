@@ -135,7 +135,10 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
     const jugada = jugadas[i]!;
     if (jugada.nodo.tagName === 'button') continue;
     const candidatos: Enlace[] = [];
-    for (const partida of partidas) {
+    // Un bloque se refiere a la partida que lo precede («<PartidaDelLibro/>» y su comentario); sin ninguna antes, a todas.
+    const previas = partidas.filter((partida) => partida.posicion < posicion);
+    const vigentes = previas.length ? [previas.at(-1)!] : partidas;
+    for (const partida of vigentes) {
       partida.lineas.forEach((moves, linea) => {
         const indice = moves.findIndex((move) => move.moveNumber === jugada.numero && move.color === jugada.color);
         if (indice >= 0 && sanDelLibro(moves[indice]!.san) === jugada.san) candidatos.push({ partida, linea, ply: indice + 1 });

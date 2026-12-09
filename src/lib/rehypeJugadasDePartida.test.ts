@@ -196,4 +196,11 @@ describe('rehypeJugadasDePartida', () => {
 
     expect(enlazadas(prosa).map(({ dataPartida }) => dataPartida)).not.toContain(enlazadas(vieja)[0]!.dataPartida);
   });
+
+  it('una jugada que la partida vigente no juega no se lleva a otra partida del apartado', () => {
+    const prosa = p(t('Pero 4... ♘e4 no resuelve el problema.'));
+    procesar(h3('Centro'), partida('puesto-central'), partida('caballo-a-la-banda'), prosa);
+
+    expect(enlazadas(prosa)).toEqual([]);
+  });
 });
