@@ -197,10 +197,13 @@ describe('rehypeJugadasDePartida', () => {
     expect(enlazadas(prosa).map(({ dataPartida }) => dataPartida)).not.toContain(enlazadas(vieja)[0]!.dataPartida);
   });
 
-  it('una jugada que la partida vigente no juega no se lleva a otra partida del apartado', () => {
-    const prosa = p(t('Pero 4... ♘e4 no resuelve el problema.'));
+  it('una jugada que la partida más cercana juega distinto es su variante, no la jugada de otra partida', () => {
+    const prosa = p(t('Pero 4... ♘e4 no resuelve el problema, pues seguiría 5. d3 ♘c5? 6. d4.'));
     procesar(h3('Centro'), partida('puesto-central'), partida('caballo-a-la-banda'), prosa);
 
-    expect(enlazadas(prosa)).toEqual([]);
+    const botones = enlazadas(prosa);
+    expect(botones).toHaveLength(4);
+    expect(String(botones[0]!.dataPartida)).toContain('e4 e5 f4 exf4 Nf3 Nf6 e5 Ne4 d3 Nc5 d4');
+    expect(botones.map(({ dataPly }) => dataPly)).toEqual([8, 9, 10, 11]);
   });
 });

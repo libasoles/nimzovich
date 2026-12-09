@@ -135,13 +135,25 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
     const jugada = jugadas[i]!;
     if (jugada.nodo.tagName === 'button') continue;
     const candidatos: Enlace[] = [];
-    // Un bloque se refiere a la partida que lo precede («<PartidaDelLibro/>» y su comentario); sin ninguna antes, a todas.
-    const previas = partidas.filter((partida) => partida.posicion < posicion);
-    const vigentes = previas.length ? [previas.at(-1)!] : partidas;
-    for (const partida of vigentes) {
+    // Un bloque habla de la partida que lo precede (su comentario) o de la que lo sigue (la línea que la anuncia). Una
+    // jugada que solo juega otra partida del apartado se le lleva únicamente si llega por el mismo camino que la vecina;
+    // si la vecina llega a esa jugada por otro camino («4... ♘e4» tras 1. e4 e5 2. f4), es una variante de la vecina.
+    const vecinas = [partidas.filter((partida) => partida.posicion < posicion).at(-1), partidas.find((partida) => partida.posicion > posicion)]
+      .filter((partida): partida is Partida => !!partida);
+    let desviada: Enlace | undefined;
+    for (const partida of partidas) {
       partida.lineas.forEach((moves, linea) => {
         const indice = moves.findIndex((move) => move.moveNumber === jugada.numero && move.color === jugada.color);
-        if (indice >= 0 && sanDelLibro(moves[indice]!.san) === jugada.san) candidatos.push({ partida, linea, ply: indice + 1 });
+        if (indice < 0 || sanDelLibro(moves[indice]!.san) !== jugada.san) return;
+        if (!vecinas.includes(partida)) {
+          const camino = moves.slice(0, indice).map((move) => sanDelLibro(move.san)).join(' ');
+          const largas = vecinas.flatMap((vecina) => vecina.lineas.map((l) => l.map((move) => sanDelLibro(move.san)))).filter((sans) => sans.length >= indice);
+          if (largas.length && !largas.some((sans) => sans.slice(0, indice).join(' ') === camino)) {
+            desviada ??= { partida: vecinas.find((vecina) => vecina.posicion < posicion) ?? vecinas[0]!, linea: 0, ply: 0 };
+            return;
+          }
+        }
+        candidatos.push({ partida, linea, ply: indice + 1 });
       });
     }
     // Una jugada que vuelve atrás en la línea que se venía siguiendo («… 9. ♘c3 f5. O bien 6. ♗xc6 ♗xc6 7. ♘c3») no
@@ -154,7 +166,7 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
       continue;
     }
     if (!candidatos.length) {
-      if (!enlazarVariante(jugadas, i, anterior, variantes)) anterior = undefined;
+      if (!enlazarVariante(jugadas, i, anterior ?? desviada, variantes)) anterior = undefined;
       continue;
     }
     // Si la jugada que sigue a esta continúa la secuencia, se prefiere la línea que también la juega.
@@ -341,7 +353,9 @@ function enlazarProsa(bloques: readonly Nodo[]) {
     if (enSecuencia.has(jugada) || jugada.nodo.tagName === 'button') continue;
     const ultimoInicio = inicios.filter((inicio) => inicio <= bloqueDe.get(jugada)!).at(-1);
     for (const secuencia of secuencias) {
-      if (bloqueDe.get(secuencia[0]!) !== ultimoInicio) continue;
+      // Una línea anterior solo si es la más reciente; una posterior («…d6 y proseguir …f6» antes de la línea) también.
+      const inicio = bloqueDe.get(secuencia[0]!)!;
+      if (inicio <= bloqueDe.get(jugada)! && inicio !== ultimoInicio) continue;
       const ply = secuencia.findIndex((j) => j.numero === jugada.numero && j.color === jugada.color && j.san === jugada.san);
       if (ply >= 0) {
         // «3. d4» en el comentario que sigue a la línea donde se juega: el tablero ya está ahí.
@@ -351,6 +365,28 @@ function enlazarProsa(bloques: readonly Nodo[]) {
         volverBoton(jugada.nodo, idDeProsa(secuencia.map((j) => j.san)), 0, ply + 1);
         break;
       }
+    }
+  }
+  // Una jugada numerada que la secuencia más reciente no juega («3... d6» tras «1. e4 e5 2. ♘f3 ♘c6 3. d4 exd4!») es una
+  // variante: parte de la posición de esa secuencia justo antes de la jugada.
+  for (const [indice, bloque] of bloques.entries()) {
+    const base = secuencias.filter((secuencia) => bloqueDe.get(secuencia[0]!)! <= indice).at(-1);
+    if (!base) continue;
+    const anterior: Enlace = {
+      partida: { id: '', posicion: 0, lineas: [base.map((jugada) => ({ san: jugada.san }) as GameMove)], desdeInicio: true },
+      linea: 0,
+      ply: 0,
+    };
+    const jugadas = jugadasDe(bloque);
+    const variantes: string[][] = [];
+    for (let i = 0; i < jugadas.length; i++) {
+      const jugada = jugadas[i]!;
+      if (jugada.nodo.tagName === 'button' || !jugada.numerada) continue;
+      // Solo si la secuencia llega a esa jugada y juega otra distinta: seguirla no es una variante.
+      const ply = (jugada.numero - 1) * 2 + (jugada.color === 'black' ? 1 : 0);
+      // Y con al menos una jugada más: una sola («Para impedir 4... ♕h4+») no es una línea.
+      const sigue = jugadas[i + 1] && continua(jugada, jugadas[i + 1]!);
+      if (sigue && base[ply] && base[ply]!.san !== jugada.san) enlazarVariante(jugadas, i, anterior, variantes);
     }
   }
 }
