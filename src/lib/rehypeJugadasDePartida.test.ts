@@ -187,4 +187,13 @@ describe('rehypeJugadasDePartida', () => {
     expect(botones.length).toBeGreaterThanOrEqual(3);
     expect(new Set(botones.slice(1).map(({ dataPartida }) => dataPartida)).size).toBe(1);
   });
+
+  it('una jugada suelta no se enlaza a una línea anterior si otra línea empezó después', () => {
+    const vieja = p(strong('1. e4 e5 2. d4 exd4 3. c3 ♘f6! 4. e5 ♘e4!'));
+    const nueva = p(strong('1. e4 e5 2. f4 exf4 3. ♘f3 ♘f6! 4. e5'));
+    const prosa = p(t('Aquí 4... ♘e4 no basta.'));
+    procesar(h3('Centro'), vieja, nueva, partida('caballo-a-la-banda'), prosa);
+
+    expect(enlazadas(prosa).map(({ dataPartida }) => dataPartida)).not.toContain(enlazadas(vieja)[0]!.dataPartida);
+  });
 });

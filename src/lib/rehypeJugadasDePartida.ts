@@ -295,12 +295,15 @@ function enlazarProsa(bloques: readonly Nodo[]) {
   const todas: Jugada[] = [];
   // En qué bloque está cada jugada, para no enlazar la mención de una jugada en el comentario que sigue a su línea.
   const bloqueDe = new Map<Jugada, number>();
+  // Los bloques donde empieza una línea («1. e4 …»), enlazada o no: una mención suelta solo mira la línea más reciente.
+  const inicios: number[] = [];
   // La última secuencia del texto, mientras un renglón de solo jugadas pueda continuarla.
   let abierta: Jugada[] | undefined;
   for (const [indice, bloque] of bloques.entries()) {
     const jugadas = jugadasDe(bloque);
     if (!jugadas.length) continue;
     todas.push(...jugadas);
+    if (jugadas.some((jugada) => jugada.numero === 1 && jugada.color === 'white' && jugada.numerada)) inicios.push(indice);
     for (const jugada of jugadas) bloqueDe.set(jugada, indice);
     let i = 0;
     if (abierta && soloJugadas(bloque)) {
@@ -333,7 +336,9 @@ function enlazarProsa(bloques: readonly Nodo[]) {
   const enSecuencia = new Set(secuencias.flat());
   for (const jugada of todas) {
     if (enSecuencia.has(jugada) || jugada.nodo.tagName === 'button') continue;
+    const ultimoInicio = inicios.filter((inicio) => inicio <= bloqueDe.get(jugada)!).at(-1);
     for (const secuencia of secuencias) {
+      if (bloqueDe.get(secuencia[0]!) !== ultimoInicio) continue;
       const ply = secuencia.findIndex((j) => j.numero === jugada.numero && j.color === jugada.color && j.san === jugada.san);
       if (ply >= 0) {
         // «3. d4» en el comentario que sigue a la línea donde se juega: el tablero ya está ahí.
