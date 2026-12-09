@@ -43,10 +43,11 @@ const disponibles = new Set((await getCollection('capitulos')).map((chapter) => 
       </div>
       <div class="parts lexicos">
         <section id="consulta" aria-labelledby="titulo-consulta">
-          <h3 id="titulo-consulta">Glosario y diccionario</h3>
+          <h3 id="titulo-consulta">Editorial</h3>
           <ul class="chapter-list appendix">
             <li><a href={sitePath('/glosario/')}>Glosario</a></li>
             <li><a href={sitePath('/diccionario/')}>Diccionario</a></li>
+            <li><a href={sitePath('/resumenes/')}>Resúmenes</a></li>
           </ul>
         </section>
       </div>

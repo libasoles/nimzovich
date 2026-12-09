@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { resumenes } from '../data/resumenes';
+import { indice } from '../lib/indice';
+import { chapterHref, sitePath } from '../lib/sitePath';
+
+const disponibles = new Set((await getCollection('capitulos')).map((capitulo) => capitulo.id));
+const grupos = indice
+  .map((capitulo) => ({ ...capitulo, resumen: resumenes.find(({ capitulo: id }) => id === capitulo.id) }))
+  .filter(({ id, resumen }) => resumen && disponibles.has(id));
+---
+<Base title="Resúmenes · Mi sistema" fontScale>
+  <main id="contenido" class="wrap chapter lexico resumenes">
+    <header class="chapter-header">
+      <a class="chapter-part" href={sitePath('/#indice')}>Índice</a>
+      <h1>Resúmenes</h1>
+    </header>
+    <p class="lexico-intro">Los principios de cada capítulo, sección por sección.</p>
+    {grupos.map(({ id, part, title, resumen }) => (
+      <section id={`capitulo-${id}`} aria-labelledby={`titulo-${id}`}>
+        <h2 id={`titulo-${id}`}><a href={chapterHref(part, id)}>{title}</a></h2>
+        {resumen!.secciones.map(({ titulo, puntos }) => (
+          <>
+            <h3>{titulo}</h3>
+            <ul>
+              {puntos.map((punto) => <li>{punto}</li>)}
+            </ul>
+          </>
+        ))}
+      </section>
+    ))}
+  </main>
+</Base>
