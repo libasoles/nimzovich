@@ -166,6 +166,9 @@ function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: En
   // Si continúa una secuencia que la partida no juega (la de «1. e4 e5 2. f4»), es de esa secuencia, no una variante.
   const previa = jugadas[desde - 1];
   if (previa && previa.nodo.tagName !== 'button' && continua(previa, primera)) return false;
+  // Tampoco parte de otra posición si es la blanca que sigue a una blanca ya enlazada, con la respuesta negra omitida
+  // («6. g4 y 7. ♘xe5»): esa posición no se conoce, y buscarle otra base la llevaría a una línea ajena.
+  if (previa && previa.nodo.tagName === 'button' && previa.color === 'white' && primera.color === 'white' && primera.numero === previa.numero + 1) return false;
   const previas = (primera.numero - 1) * 2 + (primera.color === 'black' ? 1 : 0);
   // Solo parte de una partida a la que el mismo bloque ya se refirió con una jugada suya.
   if (!anterior?.partida.desdeInicio || previas === 0) return false;

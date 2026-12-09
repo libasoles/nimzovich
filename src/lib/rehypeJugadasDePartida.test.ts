@@ -159,4 +159,12 @@ describe('rehypeJugadasDePartida', () => {
     expect(enlazadas(salto)).toEqual([]);
     expect(enlazadas(prosa)).toEqual([]);
   });
+
+  it('no lleva a una línea ajena la blanca que sigue a otra con la respuesta negra omitida', () => {
+    const prosa = p(t('Si 4... ♗g4 5. h3 ♗xf3 (mejor que 5... ♗h5?, a lo que seguiría 6. g4 y 7. ♘xe5)'));
+    procesar(h3('El cambio'), partida('aliviar-la-tension'), prosa);
+
+    const ids = enlazadas(prosa).map(({ dataPartida }) => String(dataPartida));
+    expect(ids.some((id) => id.includes('Bd7'))).toBe(false);
+  });
 });
