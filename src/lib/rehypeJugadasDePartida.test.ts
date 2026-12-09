@@ -229,4 +229,13 @@ describe('rehypeJugadasDePartida', () => {
     );
     expect(botones.map(({ dataPly }) => dataPly)).toEqual([8, 9, 10, 11, 12, 13]);
   });
+
+  it('una variante en un bloque sin jugadas de la partida parte de la partida que lo precede', () => {
+    const prosa = p(t('Si 9. exd5, entonces 9... ♘b6, seguido de la captura en "d5".'));
+    procesar(h3('Lee – Nimzovich'), partida('lee-nimzovich'), prosa);
+
+    const botones = enlazadas(prosa);
+    expect(botones.map(({ dataPly }) => dataPly)).toEqual([17, 18]);
+    expect(String(botones[0]!.dataPartida)).toContain('exd5 Nb6');
+  });
 });

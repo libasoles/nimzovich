@@ -168,7 +168,10 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
       continue;
     }
     if (!candidatos.length) {
-      if (!enlazarVariante(jugadas, i, anterior ?? desviada, variantes)) anterior = undefined;
+      // Sin jugada previa en el bloque, una variante parte de la partida que lo precede («Si 9. exd5, entonces 9… ♘b6»).
+      const precedente = vecinas.find((partida) => partida.posicion < posicion);
+      const base = anterior ?? desviada ?? (precedente ? { partida: precedente, linea: 0, ply: 0 } : undefined);
+      if (!enlazarVariante(jugadas, i, base, variantes)) anterior = undefined;
       continue;
     }
     // Si la jugada que sigue a esta continúa la secuencia, se prefiere la línea que también la juega.
