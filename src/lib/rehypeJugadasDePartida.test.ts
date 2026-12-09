@@ -238,4 +238,11 @@ describe('rehypeJugadasDePartida', () => {
     expect(botones.map(({ dataPly }) => dataPly)).toEqual([17, 18]);
     expect(String(botones[0]!.dataPartida)).toContain('exd5 Nb6');
   });
+
+  it('una variante en un bloque que precede a la partida parte de esa partida', () => {
+    const prosa = p(t('O 3. e5 ♘d5 4. c4 ♘b6 5. d4 d6, y las negras amenazan con recuperar los tres tiempos'));
+    procesar(h3('Nimzovich – Yates'), p(strong('1. e4 ♘c6 2. ♘f3 ♘f6 3. ♘c3')), prosa, partida('nimzovich-yates'));
+
+    expect(enlazadas(prosa).map(({ dataPly }) => dataPly)).toEqual([5, 6, 7, 8, 9, 10]);
+  });
 });

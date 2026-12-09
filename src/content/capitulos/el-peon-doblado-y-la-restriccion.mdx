@@ -1,0 +1,1006 @@
+---
+title: El peón doblado y la restricción
+part: el-juego-de-posicion
+order: 2
+pdfPages: [162, 182]
+printedPages: [160, 180]
+status: completo
+examples:
+  - doblado-cohn
+  - doblado-haakanson
+  - doblado-janowski
+  - doblado-rosselli-147
+  - doblado-nimzovich-samisch
+  - doblado-spielmann
+  - doblado-perlis
+  - doblado-yates-olland
+  - doblado-teichmann
+  - doblado-billecard
+  - doblado-diagrama-153
+  - doblado-kupchik
+  - doblado-gottschall
+  - doblado-blackburne
+  - doblado-shoosmith
+  - doblado-van-vliet
+  - doblado-rubinstein
+  - doblado-rosselli
+  - doblado-johner
+---
+
+import { Diagram } from '../../components/board/Diagram';
+import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+
+## 1 La afinidad entre *peón doblado* y *restricción*
+
+### El peón doblado debe favorecer la ejecución de planes enemigos de restricción. ¿Cuál es la desventaja de un peón doblado? Concepción de debilidades pasivas (estáticas) y activas (dinámicas). ¿Cuándo es conveniente desligar los peones doblados contrarios? El único aspecto fuerte del peón doblado
+
+La restricción es concebible sin la presencia de peones doblados contrarios, pero una restricción absoluta, que se extiende por amplios sectores del tablero y que casi impide respirar al enemigo, sólo es posible con la desventaja de un peón doblado. ¿Qué queremos decir, exactamente, por operar bajo esta desventaja? Sobre todo esto: que en caso de avance en orden cerrado, pueden intervenir fenómenos paralizantes.
+
+<Diagram client:visible fen="8/ppp2ppp/3p4/4p3/4P3/2PP4/P1P2PPP/8 w - - 0 1" caption={"Diagrama 144. Esquema. Después de d3-d4-d5, el avance c3-c4-c5 se para con ...b6, pues no existe un peón \"b\" blanco que pueda colaborar en la ruptura"} />
+
+Veamos, por ejemplo, el diagrama 144. Si en lugar de "c2", las blancas tuviesen un peón en "b2", sería posible el avance d4-d5, seguido de c4, b4 y c5. En la posición del diagrama, sin embargo, al no existir un peón "b", toda tentativa de transferir el ataque (véase capítulo sobre la cadena de peones) será inútil. Al avance d4-d5 y c4, la respuesta será ...b6, y el ulterior avance c4-c5 resultará imposible de llevar a cabo. Lo que hemos aprendido acerca de la principal debilidad de peones doblados compactos (que podemos calificar como debilidad activa o dinámica) nos permite formular esta regla: que es gratificante incitar al poseedor de la masa de peones, cuyo valor atacante se ve disminuido por la presencia de peones doblados, a que avance los peones. En el caso que estamos considerando, y si las blancas realizan el avance d3-d4, las negras, actuando conforme al espíritu de la regla, deberían inducir a su oponente a proseguir acciones en el centro. Mientras se dediquen a frenar el avance d3-d4, el defecto estructural de los peones doblados no se pondrá claramente de manifiesto. Sólo con el avance se revelarán las debilidades.
+
+Debemos diferenciar una debilidad activa de otra pasiva (estática). Esta última, a diferencia de nuestro ejemplo anterior, se pone en evidencia lanzando nuestros peones adelante en un asalto. Supongamos que, en el diagrama 131, el peón "d" blanco se encuentra en "d5" (en lugar de "d3"), el rey blanco en "g1", y que hay una torre blanca en "e2". Las negras, por su parte, tienen el rey en "f8" y una torre en "c8". Aquí, la debilidad estática del peón doblado es grande, pues con 1... c6 2. dxc6 ♖xc6, o bien 2. c4 cxd5 3. cxd5 ♖c3, seguido de ...♖a3, las negras logran ventaja. La regla, por tanto, es: Cuando un peón doblado constituye una debilidad pasiva, lo indicado es un avance contra dicho peón, pues el desdoblamiento del peón no debe causarnos inquietud. El mal sólo se habrá disipado a medias. Parte de la debilidad ha desaparecido, pero por la que queda detrás (el segundo peón), su poseedor sentirá profundos remordimientos.
+
+<PartidaDelLibro client:visible id="doblado-cohn" />
+
+Pasemos ahora al diagrama 145. Las negras (conducidas por el autor de este libro) permitieron a su oponente, E. Cohn, desplegar la iniciativa, en la esperanza de que el juego resultante condujese a una simplificación, después de la cual no sería, en el final, demasiado difícil explotar el peón doblado. La partida prosiguió así:
+
+**16... ♕d7 17. ♕e1 ♘g6 18. ♗d3 ♗f6 19. ♕f2 19... ♗e5**
+
+Las negras confían en la casilla "e5".
+
+**20. ♖c2 ♖f8 21. ♔h1 b6 22. ♖f3 ♖ae8 23. ♖cf2 ♘h8 24. ♕h5 c6 25. g4 f6**
+
+Ahora Cohn se dejó arrastrar por la idea de un interesante ataque, pero que en definitiva conduciría a que se simplifique la partida, y a que permita explotar la indefensión de su configuración de peones ("e3", "e4").
+
+**26. c5 ♗xf4 27. ♖xf4 dxc5 28. ♗c4+ ♘f7 29. g5 ♖e5 30. ♖f5 ♖xf5 31. exf5**
+
+La victoria podría forzarse con 31... ♔h8, ya que a 32. g6 se respondería 32... ♘h6, y a 32. ♗xf7, 32... ♕xf7 33. g6 ♕d5+, seguido de ...h6. Las negras, por tanto, adoptaron una correcta estrategia de espera, pues el ataque de flanco debe fallar contra el dominio de la columna central, con el punto fuerte de las negras ("e5"), y puesto que el final es desesperado para las blancas. Aunque la estrategia de espera era correcta, también existía la opción de jugar activamente, ya que los peones blancos de "e3" y "e4" constituyen una seria debilidad. La actividad podría desplegarse más o menos así: 16... ♘d7 (en lugar de 16... ♕d7) 17. ♘f3 ♘f6 18. ♕c2 c6! Sacrifican el peón "d" a cambio del peón "e" blanco. Después de 19. ♖cd1 ♕e7, se produce el "cambio de peones", con lo que, una vez desaparecido el peón delantero, las negras pueden bombardear a placer el peón de "e3".
+
+La regla principal dice así: *Tanto los peones doblados aislados como los "compactos" o aquellos que avanzan, deben ser cuestionados (es decir, atacados por peones). Un complejo enemigo de peones doblados que no ha iniciado su avance, antes de ser cuestionado, debería ser invitado a avanzar.*
+
+### 1a El único aspecto fuerte del peón doblado
+
+Según hemos visto, una masa de peones lastrada por un peón doblado contiene una cierta debilidad latente, que se hace sentir a la hora de avanzar la masa. Como ya hemos dicho, calificamos tal debilidad de debilidad dinámica. Si la masa se encuentra en reposo, sosteniendo su configuración, puede ser fuerte. Volvamos al diagrama 144. Después de que las blancas jugasen d4, se alcanza una posición de la que sólo pueden obtener las mayores dificultades. Lo que queremos decir es que las negras difícilmente disponen de los medios posicionales para obligar a su oponente a jugar dxe5 o d5. Por otra parte, esto sería mucho más fácil si el peón blanco estuviese en "b2", en lugar de "c2". El peón doblado permite, en realidad, una mayor resistencia. Es difícil explicar por qué es así. Tal vez se debe a un acto igualitario de justicia, una tentativa por compensar la debilidad dinámica con fuerza estática. Tal vez se debe a que interviene la columna "b". En cualquier caso, la experiencia ha demostrado que el peón doblado "c" favorece la resistencia en esta formación.
+
+En esta tenacidad podemos constatar el único aspecto fuerte del peón doblado. Véase la partida Haakanson - Nimzovich, en esta misma página, y también mis luchas contra Johner y Rosselli, (páginas 179 y 178)
+
+## 2 Los complejos de peones doblados¹ más característicos
+
+### El complejo de peones doblados como instrumento de ataque
+
+Veamos de nuevo el diagrama 144. La formación más fuerte para las blancas es la que se alcanza después de haber jugado d4. Esta formación debería preservarse el mayor tiempo posible. Después de d5, sin embargo, la debilidad de la posición blanca se pone en evidencia, de modo que es una necesidad estratégica para las negras inducir a las blancas a efectuar tal avance y, si es posible, sin ayuda de ...c5. El motivo es que después de ...c5, d5, la posibilidad de cuestionar el peón (con ...c6) se habría esfumado, así como también la de ocupar la casilla "c5" con un caballo.
+
+En la misma posición, muchos jugadores, con negras, cometen el error de hacer rápido ...d5, procedimiento que va contra las reglas, según las cuales un complejo doblado rival debe ser incitado a la acción. Luego, y sólo luego, podrán ser explotadas las debilidades (dinámicas) del complejo de peones doblados.
+
+Incluiremos ahora algunos ejemplos para ilustrar la lucha entre una fuerza defensora que trata de sostener la posición y otra atacante, que busca inclinar el juego a su favor. Primero, un caso en que el bando defensor (las blancas) echa por tierra, con una sola jugada, todos los triunfos de su mano.
+
+#### Haakanson – Nimzovich (1921)
+
+<PartidaDelLibro client:visible id="doblado-haakanson" />
+
+**1. d4 ♘f6 2. c4 e6 3. ♘f3 b6 4. ♗g5 h6 5. ♗xf6 ♕xf6 6. e4 ♗b7 7. ♘c3 ♗b4 8. ♕d3 ♗xc3+ 9. bxc3 d6**
+
+Ahora, tras ...e5, se producirá el complejo doblado de que hemos estado hablando.
+
+**10. ♕e3 ♘d7 11. ♗d3 e5 12. O-O O-O 13. a4 a5 14. ♘e1**
+
+Las blancas están bien y es improbable que las negras puedan obligarles a avanzar (d5). El mejor plan era 14. ♘d2, seguido de 15. f3, con lo que la dama, algo expuesta, obtendría una casilla de retirada en "f2". Siguió:
+
+**14... ♖ae8 15. f3 ♕e6!**
+
+Ahora, las blancas debían jugar 16. d5, pero en lugar de ello, optaron por:
+
+**16. ♘c2,**
+
+pero perdieron un peón, y con él la partida, después de:
+
+**16... exd4! 17. cxd4 f5! 18. d5 ♕e5 19. ♕d4 ♘c5 20. ♖ad1 fxe4 21. fxe4 ♘xd3 22. ♖xd3 ♕xe4**.
+
+El siguiente ejemplo es de mayor calibre. Se trata de la partida **Janowski – Nimzovich**, San Petersburgo 1914.
+
+<PartidaDelLibro client:visible id="doblado-janowski" />
+
+**1. d4 ♘f6 2. c4 e6 3. ♘c3 ♗b4 4. e3 b6 5. ♗d3 ♗b7 6. ♘f3 ♗xc3+ 7. bxc3 d6 8. ♕c2 ♘bd7 9. e4 e5 10. O-O O-O 11. ♗g5 h6 12. ♗d2 ♖e8 13. ♖ae1**
+
+¹ Literalmente, "el complejo doble" (*der Doppelkomplex*), pero como en castellano sólo se emplea el término "peón doblado", aquel concepto debe corresponderse con éste. N.d.T.
+
+¿Cómo pueden las negras incitar a las blancas a emprender acciones en el centro?
+
+**13... ♘h7**
+
+Otra posibilidad era l3... ♘f8 14. h3 ♘g6 15. ♘h2 ♖e7!, y si ahora 16. f4 exf4 17. ♗xf4 ♕e8, las blancas no disponen de una forma cómoda de defender su peón de "e4".
+
+**14. h3 ♘hf8 15. ♘h2 ♘e6! 16. ♗e3**
+
+¡Resistiéndose!
+
+**16... c5**
+
+Las negras no ven otra forma de romper la obstinación de su rival.
+
+**17. d5 ♘f4! 18. ♗e2 ♘f8**
+
+La debilidad de "c4", junto con la posesión de la casilla "f4", da a las negras posibilidades de ataque en ambos flancos.
+
+Puesto que, como hemos visto, a menudo es difícil inducir al oponente -que se mantiene a la espera, en postura *agazapada* a emprender acciones, de modo que sólo cuando consigamos obligarlo a abandonar esa actitud, podremos explotar el complejo de peones doblados. En este sentido puede resultar muy instructiva la siguiente apertura.
+
+#### Nimzovich – Rosselli, Baden-Baden 1925.
+
+<PartidaDelLibro client:visible id="doblado-rosselli-147" />
+
+**1. ♘f3 d5 2. b3 c5 3. e3 ♘c6 4. ♗b2 ♗g4? 5. h3! ♗xf3 6. ♕xf3 e5 7. ♗b5 ♕d6**
+
+Las blancas podían haber infligido aquí a su rival un peón doblado, con 8. ♗xc6+ bxc6 9. e4, pero ¿qué habrían conseguido? ¿Cómo se puede obligar a las negras a jugar ...d4?
+
+**8. e4**
+
+Renunciando a la idea por tiempo indefinido.
+
+**8... d4**
+
+Pero ahora, con el avance ...d4 ya efectuado, el complejo doblado es muy deseable para las blancas, con cuyo propósito jugaron:
+
+**9. ♘a3**
+
+Amenazando 10. ♘c4 ♕c7 11. ♗xc6+ bxc6, y la partida prosiguió así:
+
+**9... f6! 10. ♘c4 ♕d7 11. ♕h5+ g6 12. ♕f3 ♕e7**
+
+Falla 12... O-O-O debido a 13. ♘a5 ♘♖e7 14. ♕xf6.
+
+**13. ♕g4**
+
+La diagonal "c8-h3" pronto llevó a las negras a resignarse al peón doblado, a fin de evitar otras contrariedades. Véase toda la lucha en la partida ilustrativa n° 34.
+
+Si se encuentra en posesión de un complejo doblado, el jugador debe tener en cuenta el hecho de que su movilidad es muy limitada y, en consecuencia, debe planear sus jugadas con precisión, en función de las posibilidades de ambos bandos. Lo que quiero decir con esto se verá claramente en las partidas que siguen.
+
+#### Nimzovich – Samisch, Dresde 1926.
+
+<PartidaDelLibro client:visible id="doblado-nimzovich-samisch" />
+
+**1. e4 e5 2. ♘c3 ♘f6 3. ♘f3 ♘c6 4. ♗c4 ♗b4 5. d3 d6 6. g3 ♗g4 7. ♗e2 h6 8. ♗e3 ♗xe3+ 9. bxe3 ♕d7**
+
+Las blancas eran conscientes del complejo de peones doblados y, en consecuencia, trazaron su plan de forma que el peón "d" permaneciese en "d3" o, como mucho, nunca avanzase más allá de "d4". Obsérvense las jugadas de tipo artesano de las piezas blancas, a fin de encajar en las condiciones creadas por la configuración central de peones. Cuando se opera con capital reducido (y la ligera movilidad de los peones blancos es análoga), se requiere una economía muy racionalizada. La continuación fue:
+
+**10. ♕e2! O-O-O 11. ♕d2!**
+
+Si las blancas hubiesen jugado de inmediato 1 O.♕d2, la respuesta habría sido 10... O-O-O, y la dama blanca se encontraría en una posición muy incómoda en "d2". Después de 1 O.♕c2, la respuesta 10... O-O-O permitiría 11. O-O, seguido de ♖fb1, y las blancas contarían con una excelente disposición, incluido el puesto de su dama, que no es un factor insignificante.
+
+**11... ♘h7 12. h3! ♗xh3**
+
+12... ♘xf3!, pero las blancas están mejor, gracias al par de alfiles.
+
+**13. ♘g1 ♗g4 14. f3 ♗e6 15. d4**
+
+Las blancas ganaron pieza y la partida.
+
+Hemos sometido el complejo de peones doblados a un análisis muy exigente. A la vista de este análisis, muchos incidentes cotidianos se nos aparecen bajo una nueva luz.
+
+<PartidaDelLibro client:visible id="doblado-spielmann" />
+
+En la posición del diagrama 148, a la que se ha llegado después de las jugadas 1. e4 e5 2. ♘f3 ♘c6 3. ♘c3 ♘f6 4. ♗b5 ♗b4 5. O-O O-O 6. d3 d6 7. ♗g5 ♗xc3 8. bxc3 ♕e7 9. ♖e1 ♘d8 10. d4, se dice que las blancas tienen una posición de ataque en el centro. En mi opinión, esto no es cierto. Lo sería si el peón blanco de "c2" estuviese situado en "b2". Tal como son las cosas, la posición en apariencia atacante del peón "d4" sólo tiene el principal propósito de ocultar la debilidad de su propio campo, a saber: sus peones doblados de la columna "c". Una vez que se produzca el avance d5, esta debilidad (dinámica) resultará obvia. Por consiguiente, la configuración de peones que refleja el diagrama 148 debe considerarse característica de las posiciones que llamamos *agazapadas.* La partida siguió así:
+
+**10... ♘c6 11. ♗c1 h6**
+
+Lo correcto aquí era 11... c5, y después de 12. dxe5 dxe5 13. ♘xe5?, 13... ♘c7.
+
+**12. ♗f1 ♖d8 13. g3 ♕e7 14. ♘h4**
+
+Las blancas tratan de jugar 15. f4. Así pues, ¿tenían las blancas la iniciativa en el centro? No, la situación es ésta: puesto que en su jugada 11 las negras no aprovecharon la ocasión de molestar a su oponente, las blancas pudieron, a partir de una posición *agazapada,* poner en marcha un ataque. La continuación fue como sigue (se trata de la excelente partida
+
+#### Spielmann – Rubinstein, Karlsbad 1911):
+
+**14... d5 15. f4! exf4 16. e5 ♘e4 17. ♖xf4 f5 18. exf6 ♘xf6 19. f5 ♘f8 20. ♕f3**
+
+Y Rudolf Spielmann ganó en brillante estilo:
+
+**20... ♕f7 21. ♗d3 ♗d7 22. ♗f4 ♖e8 23. ♗e5 c5 24. ♔h1 c4 25. ♗e2 ♗e6 26. ♕f4 ♘8d7 27. ♗f3 ♖e7 28. ♖e2 ♖f8 29. ♖g1 ♕e8 30. ♖eg2 ♖ff7 31. ♕h6! ♔f8 32. ♘g6+**
+
+Espectacular penetración.
+
+**32... hxg6 33. ♕h8+ ♘g8 34. ♗d6**
+
+Las negras, encerradas y clavadas por todas partes, no pueden oponerse a la invasión de "g8" por la columna.
+
+**34... ♕d8 35. ♖xg6 ♘df6 36. ♖xf6! ♖xf6 37. ♖xg7!**
+
+Las negras se rindieron.
+
+Pasaremos ahora a estudiar la siguiente forma de complejo de peones doblados. Véanse los diagramas 149 y 149a.
+
+<Diagram client:visible fen="8/p1p2ppp/2pp4/8/4P3/8/PPP2PPP/8 w - - 0 1" caption={"Diagrama 149."} />
+
+<Diagram client:visible fen="8/ppp2p1p/4pp2/8/3P4/8/PPP2PPP/8 w - - 0 1" caption={"Diagrama 149a."} />
+
+Estas posiciones son muy similares. El peón blanco central se encuentra en "e4" o "d4", según que el complejo de peones doblados negros se halle en el flanco de dama o en el de rey. La importancia de esta configuración de peones radica en el hecho de que las negras pueden considerar su peón de "c6" (o de "f6") como una compensación por el centro perdido, ya que cualquiera de estos peones ejerce una acción hacia el centro. Esa acción se manifiesta en el hecho de que las blancas (en el diagrama 149a) no pueden utilizar la casilla "e5" como puesto avanzado. Por otra parte, las negras disponen de la amenaza ...e5, y también de la posibilidad ...f5, ...f4, ...♖g8 (en este caso, las blancas podrían jugar g3), ...h5, ...f4 y ...h4. En otras palabras, la masa de peones "e6", "f6" y "f7", que en primera instancia es defensiva, puede desplegarse y disponerse en orden de ataque. Su debilidad radica en el peón "h" aislado. Las blancas tratarán de neutralizar el ataque de las negras que hemos pergeñado (con ...♖g8, ...f5, etc.) situando sus peones en "f4", "g3" y "h2", y sus caballos quizá en "f3" y "g2". El juego estará entonces igualado. Resulta, sin embargo, extremadamente difícil para las negras decidir el momento adecuado para salir de su postura defensiva, con ...f5. Sigue un ejemplo.
+
+#### Nimzovich – Perlis, Ostende 1907
+
+<PartidaDelLibro client:visible id="doblado-perlis" />
+
+**1. e4 e6 2. d4 d5 3. ♘c3 ♘f6 4. ♗g5 dxe4 5. ♘xe4 ♗e7 6. ♗xf6 ♖xf6 7. ♘f3 ♘d7 8. ♕d2 ♖g8**
+
+Esta jugada podía haber sido diferida.
+
+**9. O-O-O ♘f8**
+
+Protege el peón "h", débil y aislado.
+
+**10. c4 c6 11. g3 ♕e7 12. ♗g2 b6 13. ♖he1 ♗b7 14. ♔b1 O-O-O**
+
+Perlis ha sacado buen provecho defensivo a su complejo de peones doblados, y pronto considerará que ha llegado el momento de utilizarlo como arma ofensiva.
+
+**15. ♘c3 ♔b8**
+
+**16. ♕e3**
+
+Las blancas resienten penosamente no disponer de la casilla "e5".
+
+**16... ♘g6**
+
+Se amenaza ya con el avance ...f5-f4, pues el caballo negro vigila ahora el punto "e5".
+
+**17. h4 f5 18. ♘e5**
+
+¡Por fin!
+
+**18... f4! 19. ♕f3 ♘xe5 20. dxe5 fxg3 21. fxg3 ♗b4**
+
+Con juego igualado.
+
+**22. a3 ♗xc3 23. ♕xc3 c5 24. ♗xb7 ♕xb7 25. ♖d6 ♖xd6 26. exd6 ♖d8 27. ♖d1 ♕e4+ 28. ♔a2 ♖d7**
+
+Dos jugadas después se acordaron tablas.
+
+El tratamiento de este problema fue menos convincente en la partida que sigue.
+
+#### Yates – Olland, Scheveningen 1913.
+
+<PartidaDelLibro client:visible id="doblado-yates-olland" />
+
+**1. e4 e6 2. d4 d5 3. ♘c3 ♘f6 4. ♗g5 dxe4 5. ♗xf6?**
+
+Antes había que jugar 5. ♘xe4.
+
+**5... ♖xf6 6. ♘xe4 f5?**
+
+El momento del avance parece prematuro. Era un plan mejor la construcción de la posición característica (es decir, del esqueleto de peones), mediante ...b6, ...c6, ...♘d7, ...♕c7, ...♗b7 y ...O-O-O, de forma similar a la partida anterior.
+
+**7. ♘c3 ♗g7**
+
+El alfil de "g7" asume ahora la protección de la casilla "e5", pero el peón "f" -ahora avanzado- era un guardián mucho mejor.
+
+**8. ♘f3 O-O**
+
+A 8... ♘c6, recomendación mía, 9. ♗b5 O-O I O.♗xc6 bxc6 11. ♕d3! ♖b8 12. O-O-O, Y es probable que toda tentativa negra de atacar falle, debido a la invasión blanca en "e5", por ejemplo: 12... ♕e7 13. ♘e5 ♕b4 14. b3, etc.
+
+**9. ♗c4?**
+
+Era mejor 9. ♕d2, seguido de 10. O-O-O.
+
+**9... b6?**
+
+9... ♘c6 10. ♘e2 e5! 11. dxe5 ♘xe5 habría dado a los alfiles negros más espacio para maniobrar, por ejemplo: 12. ♘xe5 ♗xe5 13. c3 ♗e6, y las negras están bien. Lo importante es que surge la posibilidad de jugar ...e5. Véanse observaciones introductorias a los diagramas 149 y 149a.
+
+**10. ♕d3 ♗b7 11. O-O-O ♘d7 12. ♖he1 ♕f6 13. ♔b1 ♖ad8 14. ♕e3 c5?**
+
+Parece mejor 14... c6, para mantener a raya el peón "d" y, al mismo tiempo, preparar el avance ...b5, seguido de ...♘b6. La jugada 6... f5? no ha dado buen resultado. La masa de peones negros no va a ninguna parte, y el avance g2-g4 está en el aire.
+
+**15. d5 e5 16. g4**
+
+En esta posición, las blancas deberían contentarse con su peón "d" pasado. Lo mejor que podrían hacer es maniobrar para restringir el peón "e" negro, a base de ♘d2 y f3, con lo que las blancas estarían bien. La jugada 16. g4 conduce a grandes complicaciones.
+
+**16... fxg4 17. ♘g5 ♗h6 18. ♘ce4 ♕g6 19. f4 exf4 20. ♕xf4**
+
+y tras algunos errores por parte de las negras, Yates se impuso en la jugada 44.
+
+En la partida que acabamos de ver, el complejo de peones doblados negros no se manifestó como instrumento de ataque. Un caso muy distinto es el de la siguiente partida, en la que el complejo de peones doblados "c7, c6 y d6", se enfrenta a los peones blancos de "c2" y "e4". Podemos considerar esta estructura como idéntica en características a las posiciones esquemáticas de los diagramas 149 y 149a.
+
+### El complejo de peones doblados como instrumento de ataque
+
+#### Teichmann – Bernstein, San Petersburgo 1914.
+
+<PartidaDelLibro client:visible id="doblado-teichmann" />
+
+**1. e4 e5 2. ♘f3 ♘c6 3. ♘c3 ♘f6 4. ♗b5 d6 5. d4 ♗d7 6. O-O ♗e7 7. ♖e1 exd4 8. ♘xd4 O-O 9. ♗xc6 bxc6 10. b3 ♖e8**
+
+Además del problema de cómo extraer la adecuada ventaja de su complejo de peones doblados, las negras tienen otro problema por resolver: la restricción del centro enemigo.
+
+**11. ♗b2 ♗f8 12. ♕d3 g6 13. ♖ad1 ♗g7 14. f3**
+
+Las blancas desprecian la posibilidad de obtener una posición agresiva en el centro, con f4, y optan por una posición segura.
+
+**14... ♕b8**
+
+El último preparativo "de piezas" para que la proyectada ruptura ...f5 tenga el efecto deseado.
+
+**15. ♗c1 ♕b6**
+
+Mejor, según Lasker, era 15... a5 (amenazando ...a4!) 16. ♘a4! c5. Si 16. a4, entonces 16... c 517. ♘db5 ♗c6, seguido de ...♘d7, con buen juego de las negras.
+
+**16. ♘a4 ♕b7 17. ♘b2! c5 18. ♘e2 ♗b5 19. c4 ♗c6 20. ♘c3**
+
+La textual pretende parar el avance ...a5-a4. Las blancas no pueden jugar a4, porque entonces el peón "b" se convertiría en un bebé debilitado, que les privaría de toda perspectiva de ganar.
+
+**20... ♘d7 21. ♗e3 ♘b6 22. ♖b1 a5 23. ♗f2**
+
+*Ver diagrama siguiente*
+
+Ahora, las negras deberían jugar 23... ♕c8, amenazando 24... a4, y si 24. ♘d5, entonces 24... ♘xd5 25. cxd5 ♗d7, seguido de ...a4. Las blancas apenas cuentan con otras cartas, aparte de 24. ♘d5, o esa es nuestra impresión. El avance ...c5 libera la casilla "d5", permitiendo que las blancas jueguen ♘d5 en algún momento, pero de todos modos, es una jugada de doble filo. Si, no obstante, la premisa prioritaria es mantener restringido el peón "e" blanco, y existe una réplica efectiva a ♘d5, el avance ...c5 puede estar justificado. La *contraformación* elegida en esta partida por el primer jugador (peones en las casillas "c4", "b3" y "a2", con caballos en las casillas "b2" y "c3") la considero apropiada, pero insuficiente para ganar. Las partidas entre los más fuertes jugadores con estas líneas han finalizado todas en tablas.
+
+<Diagram client:visible fen="r3r1k1/1qp2pbp/1nbp2p1/p1p5/2P1P3/1PNq1P2/PN3BPP/1R2R1K1 b - - 0 23" caption={"Diagrama 150a. Utilización agresiva del complejo de peones doblados. Las blancas obtienen su puesto avanzado en \"d5\". Obsérvense las medidas que uno y otro bando adoptan para apoyar (o neutralizar) el avance ...a5-a4"} />
+
+Por otra parte, sostengo que el avance ...d6-d5 es malo, ya que puede desembocar con facilidad en juegos seriamente restringidos. La instructiva partida que sigue ilustra este aspecto.
+
+#### Billecard – Bernstein, Ostende 1907.
+
+<PartidaDelLibro client:visible id="doblado-billecard" />
+
+**1. e4 e5 2. ♘f3 ♘c6 3. ♘c3 ♘f6 4. ♗b5 d6 5. d4 exd4 6. ♘xd4 ♗d7 7. O-O ♗e7 8. ♗xc6 bxc6 9. b3 O-O 10. ♗b2 d5 11. e5 ♘e8 12. ♕d2!**
+
+Las blancas consideran que los peones doblados no serán más fuertes avanzando.
+
+**12... c5 13. ♘de2 c6 14. ♖ad1 ♕c7 15. ♘f4 ♕b7**
+
+Se amenazaba capturar en "d5" de caballo.
+
+**16. ♘a4**
+
+Esta jugada pretende crear un bloqueo, ocupando la casilla "c5", donde un caballo blanco sería molesto para las negras y, desde luego, totalmente paralizador, de encontrarse los peones negros en "c6", "c7" y "d5".
+
+**16... c4 17. ♗d4 cxb3 18. axb3?**
+
+Más lógico parece 18. cxb3.
+
+**18... ♘c7 19. ♘d3 ♘e6 20. ♘dc5 ♕c7 21. ♘xd7 ♕xd7 22. ♕e3 ♘xd4 23. ♕xd4 ♖ab8 24. ♘c5 ♕f5 25. ♘d3**
+
+Las blancas dominan el punto "c5", pero de haber jugado 18. cxb3, la presión sobre la columna "c" se habría reforzado de forma considerable. Con este procedimiento, parece quedar refutado el avance 1 O. ..d 5. El estudiante interesado en las profundas conexiones lógicas se dirá a sí mismo: "Qué fácil es bloquear el complejo c7+c6+d5, pues aunque las negras logren desdoblar los peones y a pesar del error de las blancas (captura 18. axb3? en lugar de 18. cxb3), ¡la movilidad de los peones negros de "c6" y "d5" sigue siendo tan pequeña como antes! " Esta conclusión es correcta por completo. Los peones de "c7", "c6" y "d5" son ciertamente susceptibles de ser bloqueados. En otras palabras, la relación entre el peón doblado y la restricción, sobre la que enfatizamos al comienzo de este capítulo, puede asumirse como previsible. A medida que avancemos, esta opción acabará convirtiéndose en certeza. Sugiero repasar la partida Leonhardt - Nimzovich, San Sebastián 1912, página 59.
+
+## 3 La restricción. Las *misteriosas* jugadas de torre. Jugadas liberadoras y seudoliberadoras, y cómo deben combatirse
+
+Hubo un tiempo en que se me atacaba continuamente, con el propósito de ridiculizarme por mis ideas. Incluso había algunos críticos que, de forma irónica, calificaban de "misteriosas" mis jugadas de torre. Una jugada de este tipo se encuentra en el diagrama 152, en cuya posición las blancas pretenden realizar el avance d3-d4 tan pronto como les sea posible. De modo que el desplazamiento de la torre negra a ...e8 tiene como fin dificultar esa jugada liberadora. Aquí tenemos interés en ejecutar una maniobra preventiva. Sólo es la manifestación externa de la jugada lo que resulta misterioso (pues la torre se sitúa en una columna cerrada). Su fundamento estratégico, sin embargo, está claro. Exigirles a las piezas sólo una directa actividad atacante lleva el sello de un *movedor de madera.* Con buen criterio, una mente ajedrecística sutil les pedirá también a las piezas que realicen maniobras preventivas. Es típica la siguiente situación: una acción liberadora (normalmente, un avance de peón) planeada por el oponente nos concederá una columna abierta. El potencial que representará la apertura de esta columna (que no depende de nosotros, pero que si se produce, nos permitirá apoderarnos de ella), sugiere como positiva su ocupación previa, de paso que desalentamos a nuestro rival a proceder a la jugada liberadora. Así pues, la *misteriosa* jugada de torre es un indiscutible ingrediente de una estrategia racional. El aficionado estudioso deberá considerarla a menudo y, eventualmente, ensayarla, a fin de luchar contra el tópico que establece que una torre tiene que desplegar la máxima actividad. Estoy en condiciones de afirmar que contener el avance liberador es mucho más eficaz que la momentánea pasividad de la torre.
+
+Consideremos algunos ejemplos.
+
+Blancas: ♔g l, ♖c l, ♖f1, ♗e2, ♘f3, ♙a2, ♙b2, ♙d4, ♙e3, ♙f2, ♙g2, ♙h2.
+
+Negras: ♔g8, ♖d7, ♖f8, ♗b7, ♘f6, ♙a5, ♙b6, ♙c6, ♙d5, ♙f7, ♙g7, ♙h7.
+
+En esta posición esquemática, las blancas juegan ♖fd l, en espera de la respuesta ...c5, a fin de, tras dxc5, bxc5, aprovechar las columnas "c" y "d" para presionar sobre los peones colgantes que resultan de la operación (en "d5" y "c5").
+
+La *misteriosa* jugada de torre se produce generalmente en la apertura, aunque también tiene su papel en los primeros compases del medio juego.
+
+<Diagram client:visible fen="8/pp1bqp2/r4p2/1n2pPp1/r1p1P1P1/P1P2q2/RBP5/RN6 w - - 0 1" caption={"Diagrama 151. Centro y flanco de dama, en la partida von Gottschall – Tarrasch (1888). Las torres blancas están asfixiadas. La torre de \"a2\" carece de elasticidad, y difícilmente podrá actuar en el flanco de rey"} />
+
+<Diagram client:visible fen="r2q1rk1/pp4pp/2nbbp2/2p1p3/4P3/2PPBN2/PP2Q1PP/R2N1RK1 b - - 0 14" caption={"Diagrama 152. Blackburne – Nimzovich, San Petersburgo 1914. Las negras efectúan la misteriosa jugada de torre ...♖e8, asumiendo la función preventiva de disuadir el avance d3-d4"} />
+
+En el diagrama 153, las negras juegan tranquilamente 1... ♖a7, y si 2. a3, entonces sigue 2... ♖fa8. Las blancas sólo pueden ejecutar su plan de jugar b4 y c5 a costa de algunas concesiones al oponente.
+
+*Ver diagrama siguiente*
+
+<PartidaDelLibro client:visible id="doblado-diagrama-153" />
+
+El juego podría discurrir así:
+
+**1... ♖a7 2. a3 ♖fa8 3. ♕b2 ♕d8 4. b4 axb4**
+
+**5. axb4 ♕b8 6. ♖fb1**
+
+Si 6. ♖ha7?, ♕fxa7, y las negras controlan la columna "a".
+
+**6... ♔f8 7. c5 bxc5 8. ♖xa7 ♖xa7 9. bxc5 ♕xb2 10. ♖xb2 ♖a3 11. ♖c2 ♗c8! 12. c6!**
+
+Lo mejor. No 12. cxd6 cxd6 13. ♘b5 ♖a1+ 14. ♕f2 ♗a6, y el juego está igualado.
+
+**12... ♘e8**
+
+Seguido de ...f5, con algún contrajuego.
+
+<PartidaDelLibro client:visible id="doblado-kupchik" />
+
+Un nuevo ejemplo (diagrama 154) que procede de la partida Kupchik - Capablanca, Lake Hopatcong 1926. Después de la jugada 19 de las blancas, se llegó a la posición del diagrama. La cadena de peones requiere un ataque negro a la base, es decir, al peón blanco de "c3", mediante las jugadas ...a6, ...b5, ...a5 y ...b4. No obstante, las negras deben prevenir el avance enemigo g2-g4. Con esta idea in mente, Capablanca jugó:
+
+**19... h5! 20. ♖ef1 ♖h6!!**
+
+La *misteriosa* jugada de torre, pues las negras prevén el avance que las blancas proyectan (h3 y g4), Y quieren estar listas para el ataque en la columna "h" cuando esto suceda.
+
+**21. ♗e1 g6 22. ♗h4 ♔f7! 23. ♕e1 a6**
+
+¡En el momento justo!
+
+**24. ♗a4 b5 25. ♗d1 ♗c6 26. ♖h3**
+
+Aquí lo indicado era una jugada defensiva en el flanco de dama.
+
+**26... a5 27. ♗g5 ♖hh8 28. ♕h4 b4 29. ♕e1**
+
+O bien 29. ♗f6 ♗e7.
+
+**29... ♖b8 30. ♖hf3 a4**
+
+Las negras llevaron el ataque a buen término.
+
+**31. ♖3f2 a3 32. b3 cxb3 33. ♗xb3 ♗b5 34. ♖g1 ♕xc3**
+
+En esta partida la maniobra de torre ( ...♖f6-h6-h8) produce un efecto plástico, y seguramente reportará placer a todo aquel que reproduzca el juego.
+
+<PartidaDelLibro client:visible id="doblado-gottschall" />
+
+En el diagrama 154a, correspondiente a la partida von Gottschall - Nimzovich, Hannover 1926, las negras quisieron explotar su mayoría en el ala de rey con la maniobra ...♔g6-f5, seguida de ...e6-e5 . A ...♕g6, sin embargo, las blancas podrían responder g4. En consecuencia, me decidí por la *misteriosa* jugada de torre (¡pues también es posible en el final!)).
+
+**28... ♖h8!**
+
+Después de:
+
+**29. ♖d1 ♔g6 30. ♖d4 ♔f5 31. ♗d2,**
+
+siguió otra jugada *misteriosa* de torre.
+
+**31... ♖f8**
+
+Aunque, a decir verdad, sería más preciso calificarla de "semimisteriosa", pues mientras que ...♖h8 respondía a propósitos preventivos, ...♖f8 tenía la diferencia esencial de ser puramente activa. Siguió:
+
+**32. ♗e1 e5 33. fxe5 fxe5 34. ♖h4 g5 35. ♖b4**
+
+Si 35. ♖xh5??, ♔g6+.
+
+**35... ♔e6+ 36. ♔e2 e4 37. ♗f2 ♖f3**
+
+El peón pasado, la penetración de la torre en campo contrario y una cierta debilidad del peón "c" blanco, condujeron lentamente a la destrucción de la posición blanca.
+
+La *misteriosa* jugada de torre, con la que se sitúa una torre en una columna cerrada que sólo puede ser abierta por el oponente (es decir, que si no lo hace, nuestra torre permanecerá sin nada que hacer), nunca debe realizarse, si no es a conciencia y con la intención de sacrificar alguna fuerza efectiva de la torre. Este sacrificio se hace para impedir una determinada maniobra liberadora del contrario o, al menos, para dificultarla en lo posible. Si, no obstante, percibimos que una maniobra liberadora divisada por nuestro oponente es ilusoria, pues no tiene un efecto realmente liberador, entonces sería antieconómico realizar tal sacrificio. En la partida Blackburne - Nimzovich, antes citada, salta a la vista la diferencia entre una jugada *realmente* liberadora y otra ilusoria, y la partida también es pertinente para nuestra concepción de la estrategia profiláctica, por lo que la ofrecemos íntegra a continuación.
+
+#### Partida n° 34
+
+**Blackburne – Nimzovich**
+
+San Petersburgo 1914
+
+<PartidaDelLibro client:visible id="doblado-blackburne" />
+
+**1. e3 d6 2. f4 e5 3. fxe5 dxe5 4. ♘c3 ♗d6**
+
+La mejor jugada, pues el desarrollo prioritario de los caballos, tal y como preconizaba Lasker, está aquí fuera de duda. La razón es la configuración de peones y la prevención de jugadas liberadoras de peón.
+
+**5. e4 ♗e6**
+
+Anticipándose a 6. ♘c4.
+
+**6. ♘f3 f6**
+
+Las negras juegan, como resultará evidente en su octavo movimiento, para impedir el avance d4 que, en cierto sentido, tendría un efecto liberador, ya que la mayoría central blanca se haría sentir. Las negras conseguirán paralizar la mayoría enemiga en el centro, y el lector se preguntará por qué las negras conceden a su oponente la posibilidad de jugar d4 en su séptima jugada.
+
+**7. d3**
+
+Las blancas, con buen criterio, se abstienen de avanzar dos casillas su peón "d", pues 7. d4 sería la jugada seudo liberadora típica, que sólo serviría para crear nuevas debilidades. Por ejemplo: 7. d4 ♘d7! 8. d5 (pues de otro modo, ...e xd4, con juego sobre el peón aislado blanco de "e4") 8... ♘f1, seguido de la ocupación de la casilla "c5" por parte de un caballo o un alfil.
+
+**7... ♘e7 8. ♗e3 c5!**
+
+Con ayuda de los recursos de que disponen en la columna "d", las negras obligan ahora a su rival a situarse a la defensiva. Véanse sus dos siguientes jugadas.
+
+**9. ♕d2 ♘bc6 10. ♗e2 ♘d4 11. O-O O-O 12. ♘d1 ♘ec6 13. c3**
+
+La recompensa que las negras han merecido con su sistemático esquema operativo. Ahora "d3" es una debilidad.
+
+**13... ♘xe2+ 14. ♕xe2 ♖e8!**
+
+La *misteriosa* jugada de torre, que, en caso de que las blancas jueguen d4, amenaza con hacer la situación muy incómoda para ellas en la columna "e". Además, habilita la casilla "f8" para el alfil de "d6".
+
+**15. ♘h4 ♗f8 16. ♘f5 ♔h8!**
+
+Las blancas han utilizado muy adecuadamente la columna "f", su única ventaja. La jugada negra, pese a su modestia, tiene su significado en el plano posicional. Las negras se aseguran así la eventual posibilidad ...g6 y ...f5, sin tener que preocuparse por un jaque de caballo en "h6".
+
+**17. g4 ♕d7!**
+
+Permite parar el siempre amenazador avance g5. Por ejemplo: 18. g5 g6 19. ♘g3 f5!, con excelente juego (véase comentario anterior).
+
+**18. ♘f2 a5**
+
+El peón "a" blanco es constantemente amenazado, y si ahora 19. b3, es posible 19... a4. Es obvio que el flanco de dama blanco está bajo la influencia de su débil centro.
+
+**19. a3 b5**
+
+Aquí hubiera sido más fuerte 19... ♗b3, aunque de esta forma dejarían de frenar el avance g4-g5. Pese a todo, había que jugar 19... ♗b3 (¡pues no debemos permitir que nuestros conceptos defensivos nos esclavicen!) 20. g5 fxg5 21. ♗xg5 c4! (sugerencia de Lasker) 22. dxc4 ♕e6 23. ♘e3 ♕g6 24. ♕g4 ♗c5!, y las negras ganan. O bien 23. ♕f3! ♗xc4 24. ♖d1, y las negras tienen una ligera ventaja.
+
+**20. ♖ad1 ♖ab8**
+
+Podían haberse ahorrado algunos tiempos, jugando de inmediato 20... b4.
+
+**21. ♖d2 b4 22. axb4 axb4!**
+
+Si 22... c xb4, entonces 23. d4!
+
+**23. c4**
+
+<Diagram client:visible fen="1r2rb1k/3q2pp/2n1bp2/2p1pN2/1pP1P1P1/3PB3/1P1RQN1P/5RK1 b - - 0 23" caption={"Diagrama 155. Las negras deben jugar ahora sus cartas"} />
+
+**23... ♖a8?**
+
+Las negras habían conseguido una posición estratégicamente casi ganada, aunque no pueden permitirse guardar sus triunfos por más tiempo. Así, podían haber jugado 23... ♘d4, forzando 24. ♗xd4, o bien 23... g6, seguido de ...♗h6, dominando la diagonal. Por ejemplo: 23... g6 24. ♘g3 ♘d4! 25. ♗xd4 cxd4, seguido de ...♗h6. O aun, si 25. ♕d l (en lugar del cambio), 25... ♖ba8, seguido de ...♕a4, forzando el cambio de damas, con un buen final para las negras. También podía jugarse en otro orden, por ejemplo: 23... ♘d4 24. ♗xd4 cxd4 25. ♕f3 (lo mejor) 25... g 626. ♘g3 ♕e7 27. ♘d l ♗h6 28. ♖g2 ♗g5!, seguido de ...♖b8-a8-al, etc.
+
+**24. ♕f3 ♖a2?**
+
+Seguía siendo posible ...♘d4.
+
+**25. g5**
+
+Gracias a un golpe táctico (la siguiente jugada blanca), este avance, que parecía haberse impedido, es posible después de todo.
+
+**25... g6 26. ♘g4!**
+
+Esta jugada les quita a las negras los frutos de su profundo plan de campaña. Siguió:
+
+**26... ♖xf5 27. ♘xf6 ♘d4 28. ♕f2**
+
+28. ♕h5 habría ganado aún más rápidamente.
+
+**28... ♕c6 29. ♘xe8 ♕xe8 30. ♗xd4 exd4 31. exf5**
+
+y las blancas ganaron fácilmente.
+
+Lo que hemos aprendido de esta partida es a distinguir entre jugadas liberadoras y seudoliberadoras. Vale la pena tomar nota de la forma en que las negras pudieron contener los avances d4 y, hasta el momento de la aberración, g5. Me permito resaltar la importancia del tema con el siguiente postulado: *No existen las jugadas liberadoras absolutas.* Una jugada liberadora en una posición en la que no se ha completado el desarrollo suele ser, en la inmensa mayoría de los casos, completamente ilusoria, y viceversa, una jugada que no entra en la categoría de liberadora, puede, llegado el caso (por ejemplo: un exceso de tiempos a su favor) conducir a un juego muy libre.
+
+<Diagram client:visible fen="rnbq1rk1/ppp2pbp/6p1/2PPp3/1P2P3/P2B2N1/1B2QPPP/2R2RK1 b - - 0 1" caption={"Diagrama 156. Debido al retraso en desarrollo, la jugada \"liberadora\" ...f7-f5 se traduce en una prematura apertura de líneas y, en consecuencia, en una posición desfavorable para las negras"} />
+
+Detengámonos, por ejemplo, en la posición del diagrama 156. Las blancas, obviamente, tienen una sustancial ventaja en desarrollo y, dadas las circunstancias, la jugada liberadora de las negras, ...f7-f5, sólo conduce a una prematura apertura de líneas. Por ejemplo: 1... f 52. exf5 ♖xf5 3. ♘h5, seguido de f4, con un fuerte ataque. Esta asociación de ideas era desconocida para la escuela seudoclásica, que no sabía absolutamente nada de jugadas liberadoras. El avance ...f5 de las negras, en una posición con la configuración central de peones como la del diagrama, era recomendado por dicha escuela en el 80% de los casos. Esta proporción la hemos reducido a un 60% aproximadamente, ya que incluso después de la jugada defensiva blanca 3. f3 (tras los movimientos 1... f 52. exf5 ♖xf5), la fuerza del par de peones negros (de "e5" y "f5") es relativa. Nos hemos encontrado, de pronto, con la célula madre de la acción restrictiva. Debido a su importancia, le consagraremos una sección independiente.
+
+## 4 El germen de la acción restrictiva contra una mayoría de peones. La lucha contra una mayoría central
+
+### La mayoría cualitativa
+
+Es imposible representar el germen de la restricción a base de diagramas, de modo que adoptaré otro método. Las negras, diríamos, tienen una mayoría: peones en las casillas "a5" y "b5" contra un peón blanco en la casilla "a3", o quizá peones negros en "e5" y "f5" contra uno blanco en "f3", además de otras piezas, cuya posición concreta no nos importa a efectos teóricos. En ambos casos, el segundo jugador amenaza con crear un peón pasado, y en el segundo, también con atacar el enroque del primer jugador con el movimiento ...f4 y la maniobra ...♖f5-h5, o ...♖f5-g5, o incluso ...h5, etc. En este caso, también cabe considerar la opción de instalar un caballo en la casilla "e3".
+
+¿En qué consiste la idea de la restricción? La idea de la restricción radica en la forma de neutralizar el peón enemigo, a cuyo efecto utilizaremos la columna abierta y dos posibles casillas de bloqueo: en caso del avance ...e4, la jugada f4, seguida de un eventual ♗e3 para bloquear el peón "e" negro en esa casilla y, por otra parte, si las negras efectúan el avance ...f4, la idea es impedir todo avance ulterior con ♘e4. Este caballo, gracias a su radio de acción, hará que la tentativa de ataque del segundo jugador resulte difícil de llevar a cabo. De eso se deduce que el germen de la acción restrictiva es una columna abierta, combinada, además, con dos posibilidades de bloqueo.
+
+A una mayoría central no se le debe permitir que avance mucho, pues de otro modo la cuña ejercerá amenazas demasiado penosas. Por ejemplo, en la posición ♔g l, ♙f2, ♙g2, ♙h2 (blancas) - ♙e4, ♙f4, ♙g7, ♙h7 (negras), con el número de piezas añadidas que al lector se le ocurra, las negras, con ...f3 (la cuña), amenazan cortar las líneas de comunicación de las blancas entre sus peones "g" y "h" y el resto de la segunda fila, y el ataque negro puede entonces reputarse como muy fuerte. Por consiguiente, es necesario fijar una mayoría central enemiga en su cuarta fila (por ejemplo, con los peones negros en "e5" y "f5" y uno blanco en "f3").
+
+El concepto de la mayoría cualitativa es fácil de asimilar para cualquiera que haya entendido bien el tema de la cadena de peones. En la posición, con peones blancos en "a2", "b2", "c3", "d4", "e5", "f4", "g4" y "h3", y negros en "a7", "b7", "c5", "d5", "e6", "f7", "g7" y "h7", las blancas tienen una mayoría cualitativa en el flanco de rey, y las negras en el de dama. La mayoría más avanzada hacia el campo contrario se considera, como es natural, cualitativamente superior.
+
+## 5 Las distintas formas de restricción examinadas en detalle
+
+(a) La lucha contra peones centrales móviles
+
+(b) La restricción de una mayoría cualitativa
+
+(c) La restricción de complejos de peones doblados
+
+(d) Mi variante *especial* y el tema de la restricción
+
+### (a) La lucha contra peones centrales móviles
+
+Las blancas, con un peón en "e4" contra peones negros en "d6" y "f7" (o bien peón blanco en "d4" contra peones negros en "e6" y "c6"). Una formación de peones de este tipo puede surgir, por ejemplo, después de:
+
+**1. e4 e5 2. ♘f3 ♘c6 3. ♗b5 d6 4. d4 exd4 5. ♘xd4 ♗d7**
+
+La acción restrictiva comenzará con ...♘f6, ...♗e7, ...O-O, ...♖e8 y ...♗f8. Otra importante ayuda para paralizar el centro blanco es asumir una estructura más pasiva, con peones en "d6" y "f6". La posición con un peón blanco en "e4" contra peones negros en "d6" y "f6" es típica, y yo la llamo *posición de sierra,* porque el peón de "e4" queda cortado entre los dos dientes que son los peones negros.
+
+La secuencia de acontecimientos en una maniobra dirigida contra un centro móvil es normalmente ésta:
+
+1. la posición pasiva *de sierra.*
+2. la acción más agresiva de una torre, que presiona sobre el centro.
+3. convertir en retrasado o aislado un peón central que antes era móvil.
+4. frenado mecánico del mismo con una pieza bloqueadora.
+5. ganar el peón.
+
+El propósito del bando restrictivo en una partida puede ser resumido así: *Primero, restringir; luego, bloquear; ¡por último, destruir!* Llevar esto a la práctica es difícil, pero gratificante, y el proceso resulta instructivo para el que estudia. Por ello, el análisis de la posición que se produce después de: 1. e4 e5 2. ♘f3 d6 3. d4 exd4 4. ♘xd4 constituye un excelente entrenamiento, y no puedo sino recomendárselo encarecidamente al lector.
+
+La partida ilustrativa que sigue parece complicada, pero en realidad sólo lo es en sus temas, de los cuales el dominante es la lucha contra el peón blanco de "e4".
+
+#### Partida n° 35
+
+**Shoosmith – Nimzovich**
+
+Ostende 1907
+
+<PartidaDelLibro client:visible id="doblado-shoosmith" />
+
+**1. d4 ♘f6 2. c4 d6 3. ♘f3 ♘bd7 4. ♘c3 e5 5. e4 ♗e7 6. ♗d3 O-O 7. O-O exd4!**
+
+Si 7... ♖e8, entonces 8. d5, y las negras estarán restringidas durante mucho tiempo. Por ejemplo: 7... ♖e8 8. d5 ♘c5 9. ♗e3 ♘xd3 10. ♕xd3 ♘d7 11. b4 a5 12. a3, etc .
+
+**8. ♘xd4 ♖e8 9. b3 ♘e5 10. ♗c2 a6**
+
+Este avance pronto resultará inteligible.
+
+**11. ♗b2 ♗d7 12. h3 ♗f8 13. f4 ♘g6 14. ♕f3 c6 15. ♖ae1 b5**
+
+Ahora la situación es clara: las negras miran de reojo el peón "e" blanco y, al mismo tiempo, buscan desembarazarse del molesto peón "c", puesto que éste hace retrasado al peón de "d6".
+
+**16. ♕d3 ♕c7 17. ♔h1 ♖ad8 18. ♗b1 b4!!**
+
+Esto tiene que ver con una formación en cadena, aunque aquí es ciertamente inusual. El plan para los eslabones de la cadena sería: peones blancos en "b3" y "c4", peón negro en "b4" ¡y caballo negro en "c5"! ¿Por qué no podemos, a título excepcional, permitir que un oficial interprete el papel de un peón en la cadena? El plan consiste en la maniobra ...♗c8, ...♘d7-c5 y ...a5-a4, atacando la base enemiga de "b3". En consecuencia, 18... b4!! implicaba la transferencia del ataque de "c4" a "b3".
+
+**19. ♘d1 ♗c8 20. ♕f3 ♘d7 21. ♘f5 ♘c5 22. g4?**
+
+Un error que deja, por un momento, mal defendida la casilla "f4", y ese breve momento es lo bastante largo como para que las negras irrumpan brillantemente en campo contrario.
+
+**22... ♘e6 23. ♕g3 ♗b7 24. h4 d5 25. e5 c5 26. cxd5 ♖xd5 27. ♔g1**
+
+Si 27. ♗e4?, ♖xd l!
+
+**27... ♖d2 28. ♘fe3 ♕c6**
+
+Las blancas se rindieron.
+
+En este punto remito al lector a mis partidas contra Teichmann (n° 2, página 41) Y Blackburne (n° 34, página 170).
+
+### (b) La restricción de una mayoría cualitativa
+
+Supongamos que, en el diagrama 153, el caballo negro se encuentra en "c5" en lugar de "f6". Entonces tendríamos un caso típico de restricción de una mayoría cualitativa. Si ahora 1. ♘xc5, sigue l ...bxc5, y el avance de las blancas está contenido. Si, sin embargo, 1. a3, con idea de seguir 2. b4, entonces l ...a4! 2. b4 ♘b3!, y este fuerte caballo compensa la posibilidad de que las blancas lleguen a jugar c5. El estudiante debe tomar nota de que la acción del peón "a" negro está compuesta por partes iguales de efecto pasivo y agresivo, ya que este peón (o el peón de "h5" en el diagrama 157) es el verdadero pilar de toda la maniobra restrictiva. En ambas posiciones, el avance del peón blanco de "a3" (o, respectivamente, el de "h3") será respondido avanzando, a su vez, el peón de banda ( ...a4 o ...h4).
+
+<Diagram client:visible fen="r6r/1p1kbp2/p3p1p1/3pPn1p/3P1P2/3B1NP1/PP4KP/4RR2 w - - 0 1" caption={"Diagrama 157. La mayoría cualitativa blanca está frenada. Si 1. h3, sigue 1... h4! 2. g4 ♘g3, con eficacia probada"} />
+
+Otro ejemplo típico lo tenemos en la siguiente posición.
+
+*Ver diagrama siguiente*
+
+Aquí, el avance en orden cerrado planeado por las blancas, a base de ♕g3, h4 y g5, no puede contenerse indefinidamente. Este avance (imaginemos, por un momento, que las negras ya han jugado lo que parece inevitable, ...f6) expondría la base de la cadena negra de peones. Mucho peor para las negras es, sin embargo, el ataque en el flanco de rey que tal avance significa. El plan correcto para las negras sería contener los avances enemigos h4 y g5 el mayor tiempo posible, a fin de permitir que su rey escape del sector. Con esta idea, las negras jugaron:
+
+<PartidaDelLibro client:visible id="doblado-van-vliet" />
+
+**21... ♘h7 22. ♘f3 ♕e7 23. ♕g3 ♖fe8 24. h4 f6 25. ♖a1**
+
+Las blancas, como es obvio, también tienen debilidades.
+
+**25... ♕b7 26. ♖fe1 ♔f7 27. ♖e2**
+
+Si 27. g5, entonces 27... h xg5 28. hxg5 ♔e7!, con posición defendible.
+
+**27... ♖h8!**
+
+¡La misteriosa jugada de torre!
+
+**28. ♔f2 ♘f8 29. g5 hxg5 30. hxg5 ♘d7**
+
+Puede decirse que el ataque blanco en el flanco de rey se ha consumido, ya que después de 31. ♖xf6 ♖xf6 32. ♕g6+ ♔e7 33. ♕g7+ ♔d6, las negras tendrían un juego soberbio. La partida siguió así:
+
+**31. ♖xf6 ♖xf6 32. ♘h4 ♖ag8 33. ♘g6 ♖h5 34. ♖g1 ♖g5**
+
+Con ventaja de las negras.
+
+El estudiante hará bien en memorizar el recurso aquí exhibido.
+
+### (c) La restricción de complejos de peones doblados
+
+Junto con la debilidad dinámica de un complejo así, sobre la que a menudo hemos enfatizado, debemos caracterizar como decisivos los siguientes factores:
+
+1. el alfil prisionero.
+2. espacio restringido y las consiguientes dificultades para encontrar una defensa.
+
+<Diagram client:visible fen="r1b2rk1/p1q1bppp/2p1pn2/2ppN3/2P2P2/1P1PP3/PB1NQ1PP/R4RK1 w - - 0 1" caption={"Diagrama 159. El alfil de \"c8\" está muerto en vida (prisionero en su propio campo)"} />
+
+La Apertura Bird y la Apertura Inglesa nos ofrecen ejemplos del primer tema. En la Bird tenemos dos casos, el primero de los cuales se refleja en el diagrama 159, y luego en la siguiente variante:
+
+**(I) 1. f4 d5 2. ♘f3 c5 3. d3 ♘c6 4. ♘c3 ♗g4!**
+
+**5. g3 ♗xf3!! 6. exf3 e6 7. ♗g2 f5! 8. O-O d4**
+
+Delicioso juego. El alfil blanco está ahora prisionero en su propio campo, mientras que la debilidad negra de "e6" es fácilmente defendible.
+
+**9. ♘b1 b5 10. a4 b4 11. ♘d2 ♘a5 12. ♕e2 ♔f7 13. ♖e1 ♕d7 14. ♘c4 ♘xc4 15. dxc4 ♘f6**
+
+Las negras (según el Dr. Erdman) marcan el ritmo.
+
+**(II) 1. e3 e5 2. c4 ♘f6 3. ♘c3 ♘c6 4. ♘f3 ♗b4**
+
+**5. ♗e2**
+
+Si 5. d4, exd4 6. exd4 d5 7. ♘e2, con juego igualado.
+
+**5... O-O 6. O-O ♖e8 7. a3 ♗xc3 8. bxc3 d6**
+
+Las blancas se vieron lastradas toda la partida por su alfil de casillas negras, que no puede activarse, Nimzovich - Réti, Breslau 1925.
+
+<Diagram client:visible fen="rr4k1/p1pqbppp/B1p1p3/2Pp4/qP1P1P2/P3P3/6PP/R4RK1 w - - 0 1" caption={"Diagrama 160. Sin el peón de \"c7\", las negras tendrían libertad de movimientos. Pero en esta situación no disponen de jugadas útiles"} />
+
+<Diagram client:visible fen="2n5/p1p1kppp/2p5/2NpP3/3K1P2/1P6/P1P3PP/8 w - - 0 1" caption={"Diagrama 161. El efecto que el caballo bloqueador ejerce sobre el complejo de peones doblados contrario es demoledor"} />
+
+Los diagramas 160 y 161 se incluyen para ilustrar el segundo tema. El último nos muestra un caballo cuyo efecto sobre el complejo de peones doblados es enorme. No sólo es ilusorio el valor colectivo de la mayoría negra, sino que cada componente de esa mayoría parece tener los días contados. En tales condiciones, es indudable que la mayoría blanca se impondrá, y nada cambiaría el hecho de que ambos bandos contasen con sendas torres (por ejemplo: blanca en "a4", negra en "d8" o "b6"). La partida está perdida para las negras. Esto demuestra hasta qué punto un peón doblado restringido puede paralizar toda una posición.
+
+### (d) Mi variante *especial* y el tema de la restricción
+
+La línea de juego en cuestión es:
+
+**1. c4 e5 2. ♘c3 ♘f6 3. ♘f3 ♘c6 4. e4**
+
+Ya en 1924 había ensayado (después de 1. f4 c5 2. e4 ♘c6 3. d3 g6) la jugada 4. c4, cuyo motivo visualicé como un bastidor de bloqueo a lo ancho de medio tablero, y en una revista publiqué el siguiente comentario a dicha partida: "Dado que esta jugada no está inspirada por la esperanza de prevenir ni dificultar el avance ...d5, requiere una especial explicación. Las negras desean formar la configuración e6-d5. Hecho esto, considerarán extender su formación de ataque al flanco de dama con ...♘d4 cuando la oportunidad se presente, a fin de, tras ♘xd4, ...c xd4, presionar sobre la casilla "c2" por la columna "c". La textual se efectúa para impedir la posible extensión del juego en el flanco de dama. El agujero de "d4" no parece ser algo importante".
+
+Cuando hoy me pregunto dónde reuní el coraje suficiente para concebir un plan que iba contra todas las tradiciones ajedrecísticas, pienso que la respuesta es que fue mi intensa preocupación por el problema del bloqueo lo que me ayudó a hacerlo. En relación con este problema, siempre estaba buscando nuevas formas, de modo que en Dresde (1926), con negras, después de 1. e4 c5 2. ♘f3 ♘c6 3. ♘c3, me aventuré con la jugada 3... e5, lo que, por entonces, causó verdadera sensación. Mi variante predilecta, al comienzo indicada, debe considerarse como un simple paso adelante en un sendero que ya se había abierto. El competente teórico danés Dr. O. H. Krause, ha llevado a cabo una original indagación acerca de la posibilidad de combinar las jugadas e4 y c4, en las que, al margen de mi análisis, ha llegado a conclusiones similares a las mías.
+
+## Partidas ilustrativas
+
+Para cerrar el capítulo, estudiaremos tres partidas muy instructivas.
+
+### Partida n° 36
+
+**Nimzovich – Rubinstein**
+
+Dresde 1926
+
+<PartidaDelLibro client:visible id="doblado-rubinstein" />
+
+Esta partida ilustra el efecto de las medidas preventivas y la idea de la movilidad colectiva.
+
+**1. c4 e5 2. ♘f3 ♘f6 3. ♘c3 d5 4. cxd5 ♘xd5 5. e4**
+
+Una novedad, que al precio de un peón "d" retrasado, pretende asegurarse otras ventajas.
+
+**5... ♘b4**
+
+Era preferible 5... ♘xc3 6. bxc3 g6.
+
+**6. ♗c4! e6**
+
+No era posible explotar de inmediato la debilidad blanca de "d3". Por ejemplo: 6... ♘d3+ 7.♔e2! ♘f4+ 8.♔f1, con la amenaza 9. d4. O bien 6... ♘d3+ 7.♔e2 ♘xc1+ 8. ♖xc1 ♘c6 9. ♗b5 ♗d7 1 O.♗xc6, con mejor final.
+
+**7. O-O ♘8c6**
+
+Era mejor 7... a6, si bien es cierto que incluso en tal caso, las blancas, con 8. a3 ♘4c6 9. d3 y 1 O.♗e3, tendrían un juego excelente.
+
+**8. d3 ♘d4**
+
+Se amenazaba 9. a3 .
+
+**9. ♘xd4 cxd4 10. ♘e2**
+
+Las blancas están ahora muy bien. La debilidad de "d3" está cubierta, y la movilidad colectiva del flanco de rey (f4!) es considerable. Por último, y lo más importante, el alfil aparentemente bloqueado de "c4", juega un papel preventivo (contra un posible ...e5), todo lo cual concede al blanco una acusada ventaja.
+
+**10... a6**
+
+Ante la amenaza 11. ♗b5+ ♗d7 12. ♘xd4.
+
+**11. ♘g3 ♗d6 12. f4**
+
+Aquí habría sido fuerte 12. ♕g4. Veamos: 12... O-O 13. ♗g5! ♗e7 14. ♗h6 ♗f6 15. ♗xg7 ♗xg7 16. ♘h5. O bien 13... e 514. ♕h4, seguido de sacrificio en "g7" (♘h5xg7). La mejor respuesta a 12. ♕g4 habría sido 12... ♕f6. Por ejemplo: 12... ♕f6 13. f4, pero incluso en este caso, la superioridad posicional de las blancas hubiera resultado muy acusada. Después de la menos incisiva jugada textual, las negras pueden igualar.
+
+**12... O-O 13. ♕f3**
+
+¹ Los próximos dos diagramas no están numerados, respetando la edición alemana. N.d.T.
+
+<Diagram client:visible fen="r1b2r1k/1pq3pp/p1np4/5p2/2Bp1P2/3P1QN1/PP1BR1PP/5RK1 w - - 0 17" />
+
+Ya no existe un ataque de mate directo. Por ejemplo: 13. e5 ♗c7! 14. ♕g4 ♔h8 15. ♘h5 ♖g8 16. ♖f3 f5! 17. exf6 ♖xf6 18. ♕h4 ♖g6 19. ♖h3 ♕e7, y las negras amenazan consolidar su posición con ...♗d7 y ...♖ag8.
+
+**13... ♔h8 14. ♗d2 f5 15. ♖ae1 ♘c6**
+
+Rubinstein se ha defendido hábilmente, pero las blancas guardan una carta en la manga: la columna "e".
+
+**16. ♖e2 ♕c7**
+
+Esto no es bueno. En posiciones restringidas nunca debería renunciarse a la posibilidad de una jugada futura. Pero aquí ...♕c7 abandona la posibilidad de jugar ...♕f6 tras exf5, ...e xf5. La jugada correcta, por tanto, era 16... ♗d7, y si entonces 17. exf5 (lo mejor), 17... e xf5 18. ♖f1 ♕f6, y las negras están mucho mejor de lo que quedaron en la partida.
+
+**17. exf5 exf5 18. ♘h1**
+
+El caballo emprende un largo periplo, con destino final en "g5", a fin de apoyar, por todos los medios, al alfil de rey, que ahora ha dejado su papel preventivo y campa a sus anchas. Entretanto, la columna "e", abandonada por así decir a su propia suerte, realiza un desesperado pero eficaz esfuerzo por sobrevivir. Esta vitalidad de la columna "e" da sentido a la maniobra de caballo.
+
+**18... ♗d7 19. ♘f2 ♖ae8 20. ♖fe1 ♖xe2 21. ♖xe2 ♘d8**
+
+Ahora vemos que a 21... ♖e8 continuaría 22. ♕d5.
+
+**22. ♘h3 ♗c6**
+
+Aquí, 22... ♖e8 permitiría una combinación muy agradable: 23. ♕h5! ♖xe2 24. ♘g5 h6 25. ♕g6 hxg5 26. ♕h5++.
+
+**23. ♕h5 g6 24. ♕h4 ♔g7 25. ♕f2**
+
+El enroque negro sigue estando fuertemente defendido, de modo que las blancas tratan, antes de proseguir su ataque, de forzar un reagrupamiento de las piezas contrarias.
+
+**25... ♗c5**
+
+O bien 25... ♕b6 26. b4, seguido de ♗c3!
+
+**26. b4 ♗b6 27. ♕h4**
+
+El tema del retorno que, como tal, sólo suele encontrarse en los problemas. También habría sido bueno 27. ♕e l ♗e4 28. ♘f2, ganando un peón con ♘xe4, etc.
+
+**27... ♖e8**
+
+La respuesta a 27... ♖f6 hubiera sido 28. ♘g5 h6 29. ♘h7, ganando en el acto.
+
+**28. ♖e5! ♘f7**
+
+Si 28... h6, seguiría 29. g4, con un ataque muy fuerte. Después de la textual, las blancas fuerzan un elegante camino hacia la victoria.
+
+**29. ♗xf7 ♕xf7**
+
+En caso de 29... ♖xe5 30. fxe5 ♕xf7 31. ♘g5 ♕g8 32. e6 ♗d5 33. ♕f4, las blancas ganan fácilmente.
+
+**30. ♘g5 ♕g8 31. ♖xe8 ♗xe8 32. ♕e1!**
+
+<Diagram client:visible fen="5bq1/1p4kp/pb4p1/5pN1/1P1p1P2/3P4/P2B2PP/4Q1K1 b - - 0 32" caption={"Una posición que, curiosamente, está perdida para las negras, pues las blancas pueden forzar el mate con una secuencia decisiva"} />
+
+**32... ♗c6**
+
+Si 32... ♔f8, las blancas ganan con 33. ♕e5 ♗d8 (lo mejor, pues si 33... ♕xa2, sigue 34. ♕f6+ ♔g8 35. ♘e6, o bien 34... ♗f7 35. ♘xf7 y ♕xb6) 34. ♘e6+ ♔e7 35. ♕c5+ 35... ♔d7 36. ♘f8+! Obsérvese cómo las blancas, en su jugada 35, renuncian al descubierto, y cómo el rey negro se queda atrapado entre sus propias piezas.
+
+**33. ♕e7+ ♔h8**
+
+A 33... ♔h6, obviamente, sigue 34. ♘e6.
+
+**34. b5**
+
+¡Estrechando el cerco! A 34... a xb5, 35. ♘e6 h5! 36. ♕f6+ ♔h7 37. ♘g5+ ♔h6 38. ♗b4 conduce al mate.
+
+**34... ♕g7**
+
+Desesperación.
+
+**35. ♕xg7+ ♔xg7 36. bxc6**
+
+y las blancas ganaron.
+
+### Partida n° 37
+
+**Nimzovich – Rosselli**
+
+Baden-Baden 1925
+
+<PartidaDelLibro client:visible id="doblado-rosselli" />
+
+Esta partida ilustra la restricción de un complejo de peones doblados de forma verdaderamente asombrosa.
+
+**1. ♘f3 d5 2. b3 c5 3. e3 ♘c6 4. ♗b2 ♗g4 5. h3 ♗xf3 6. ♕xf3 e5 7. ♗b5 ♕d6 8. e4**
+
+Nos encontramos ante una posición en la que las blancas no doblan de inmediato los peones negros, con 8. ♗xc6+ bxc6, sino que lo hacen con una maniobra de rodeo. Después de 8. ♗xc6+? bxc6, nunca podríamos obligar a este obstinado oponente a que acceda a nuestros deseos y realice el avance ...d4. Las negras (después de 8. ♗xc6+ bxc6 9. e4) sencillamente jugarían 9... ♘f6.
+
+**8... d4 9. ♘a3**
+
+Amenaza 10. ♘c4 ♕c7 11. ♗xc6+ bxc6, y la debilidad de los peones doblados es evidente.
+
+**9... f6 10. ♘c4 ♕d7 11. ♕h5+**
+
+La maniobra de la dama tiene por objeto impedir el enroque negro en el flanco de dama, no en el de rey, como pudiera pensarse.
+
+**11... g6 12. ♕f3 ♕e7**
+
+No 12... O-O-O, debido a 13. ♘a5, y la jugada de cobertura ...♘♖e7 no es posible, porque el peón "f" quedaría colgando.
+
+**13. ♕g4!**
+
+Ahora la dama se congratula del puesto de observación que ha conquistado. Esta maniobra de la dama blanca tiene un aire absolutamente hipermoderno.
+
+**13... ♔f7**
+
+La amenaza era 14. ♕e6+ ♔d8 ( l 4... ♗e7 15. ♘a5) 15. ♗xc6, y el desagradable peón doblado es un hecho.
+
+**14. f4! h5 15. ♕f3 exf4 16. ♗xc6**
+
+En el momento preciso, pues la dama negra no puede permitirse retomar en "c6". Si 16... ♕xc6, 17. ♕xf4 ♖e8 18. O-O!! ♕xe4 (a 18... ♖xe4, 19. ♘e5+! ) 19. ♕c7+!!, ganando ( l 9... ♕e7 20. ♘d6+, seguido de ♘xe8).
+
+**16... bxc6**
+
+Por último, las blancas han logrado su objetivo, aunque a costa de un peón, pero esto no jugará un papel importante en esta posición concreta.
+
+**17. O-O g5**
+
+La posición negra puede ser demolida, pero las blancas deben impedir la maniobra ...♘g8-e7-g6-e5. Para hacer saltar la posición enemiga, se requieren tres jugadas de peón: ( 1 ) c3; (2) e5; y (3) h4. Si las blancas se contentasen sólo con dos, su trabajo quedaría hecho a medias. En la partida se realizan las tres jugadas.
+
+**18. c3 ♖d8**
+
+La torre queda felizmente encadenada al peón de "d4".
+
+**19. ♖ae1! ♘e7 20. e5 ♘f5 21. cxd4! ♘xd4**
+
+Si 21... cxd4, 22. exf6 ♔xf6 23. ♕e4, y ahora 23... ♘g3 falla por 24. ♗xd4+.
+
+**22. ♕e4 ♗e7**
+
+La respuesta a 22... f5 habría sido 23.Wb l, ¡una jugada de ataque en el más moderno espíritu! Por ejemplo: 22... f 523.Wb l ♔e6 (protegiendo el peón "f") 24. ♕d3! y ♘d6!, con ataque decisivo.
+
+**23. h4**
+
+La posición negra, debidamente minada, se viene abajo como un castillo de naipes.
+
+**23... ♕d7 24. exf6 ♗xf6 25. hxg5**
+
+Las negras se rindieron.
+
+Tras 25... ♗g7 26. ♘e5+ ♗xe5 27. ♕xe5, el desvalido rey negro parece una figura patética.
+
+Mi querido colega Kmoch¹ se caracteriza por un acusado espíritu crítico, que le hace incapaz de entusiasmarse por algo sin pasarlo previamente por su tamiz (al revés que mucha gente, que se entusiasma sin preguntarse mucho por las razones de su entusiasmo). Es decir, que nuestro hombre tiene a ♖ala ser objetivo. .. Bien, pues debo decir que Kmoch está literalmente enamorado de la partida Nimzovich - Rosselli.
+
+¹ Hans Kmoch (1894-1973), maestro internacional austríaco y prestigioso autor y periodista. N.d.T.
+
+### Partida n° 38
+
+**Johner – Nimzovich**
+
+Dresde 1926
+
+<PartidaDelLibro client:visible id="doblado-johner" />
+
+Esta partida ilustra la restricción total. Podría compararse con la *Inmortal del Zugzwang,* Samisch - Nimzovich, Copenhague 1923, aunque personalmente considero superior la que ahora vamos a comentar.
+
+**1. d4 ♘f6 2. c4 e6 3. ♘c3 ♗b4 4. e3 O-O**
+
+Las negras tratan de crear el complejo de peones doblados en condiciones favorables (véase partida n° 29).
+
+**5. ♗d3 c5 6. ♘f3 ♘c6 7. O-O ♗xc3 8. bxc3 d6**
+
+El diagnóstico para el complejo de peones doblados ("c3-c4") es ligeramente favorable a las negras. Con todo, después de 9. e4 e5 1 O.d5 ♘a5, las negras no podrían erigir la barricada que en la partida consiguen a bajo costo, pues su peón "c" habría estado mucho mejor situado en "c7" en este caso.
+
+**9. ♘d2!**
+
+Una excelente idea. En respuesta a 9... e5 10. d5 ♘a5, la intención es pedir explicaciones al caballo de "a5", con 11. ♘b3 .
+
+**9... b6 10. ♘b3?**
+
+Había tiempo suficiente para esto. Antes tenía que jugar 1 O.f4. Si, entonces, 1 O. ..e 5, podría seguir l Uxe5 dxe5 12. d5 ♘a5 13. ♘b3 ♘b7 14. e4 ♘e8, y el punto débil de "c4", que ahora puede ser atacado desde "d6", sería protegido con ♕e2, ya que las blancas pueden utilizar la columna "f", junto con a4-a5, como base de operaciones. La partida estaría entonces más o menos equilibrada.
+
+**10... e5! 11. f4**
+
+Pero ahora la respuesta a 11. d5 sería 11... e4!, y después de 12. ♘e2, ♘e5!, o bien 12. dxc6 exd3, con ventaja negra.
+
+**11... e4**
+
+También era posible 11... ♕e7. Si 12. fxe5 dxe5 13. d5, entonces l 3... ♘d8 14. e4 ♘e8, y las negras, con ...♘d6 y ...f6, obtienen una fuerte posición defensiva (véase comentario a la décima jugada).
+
+**12. ♗e2 ♕d7!**
+
+Las negras ven en los peones blancos del ala de rey (peones "f", "g" y "h") una mayoría cualitativa. La textual supone un complicado sistema de restricción. Otro más sencillo podría haberse iniciado con 12... ♘e8. Por ejemplo: 13. g4 (ó 13. f5 ♕g5) l 3... f5 14. dxc5! (observe el lector el alfil *muerto* de "c1", y considere lo mal situadas que están las piezas blancas para lanzar un ataque sobre la columna "g") l 4... d xc5 15. ♕d5+ ♕xd5 16. cxd5 ♘e7 17. ♖d l ♘d6, y las negras tienen mejor Juego.
+
+**13. h3 ♘e7 14. ♕e1**
+
+En caso de 14. ♘d2, las negras también obtenían ventaja. Por ejemplo: l4... ♘f5 (con idea de ...♘g3 para cambiar el alfil "e2", que protege el peón de "c4") 15. ♕e l g6 16. g4 ♘g7 17. ♕h4 ♘fe8, y la configuración de peones aconseja la ruptura 18... f7-f5 y, en definitiva, la torpeza del complejo de peones doblados dificulta las acciones de las blancas en el flanco de rey.
+
+**14... h5! 15. ♗d2**
+
+15. ♕h4 no daría resultado, debido a l 5... ♘f5 16. ♕g5 ♘h7 17. ♕xh5 ♘g3. 
+
+**15... ♕f5!**
+
+Por sorprendente que parezca, la dama se dirige a "h7", donde quedaría muy bien situada para anular el flanco de rey enemigo, con ...h4. Hay que admitir que la maniobra restrictiva ...♕d7-f5-h7 constituye una notable concepción.
+
+**16. ♔h2 ♕h7! 17. a4 ♘f5**
+
+Amenazando l 8... ♘g4+ 19. hxg4 hxg4+ 20. ♔g l g3!, etc.
+
+**18. g3 a5!**
+
+En esta posición, el peón "b" retrasado no tiene significación negativa para las negras.
+
+**19. ♖g1 ♘h6 20. ♗f1 ♗d7 21. ♗e1 ♖ae8**
+
+Las negras quieren provocar el avance d4-d5 para operar tranquilas en el flanco de rey.
+
+**22. d5**
+
+De no ser así, seguiría ...♗e6, forzando, en cualquier caso, el avance d5.
+
+**22... ♔h8 23. ♘d2 ♖g8**
+
+Ahora comienza el ataque. ¿Puede considerarse la maniobra ...♕d7-f5-h7 una maniobra de ataque? Sí y no. No, porque la idea esencial de la maniobra era restringir a los peones blancos del flanco de rey. Sí, porque toda acción restrictiva es el preludio lógico del ataque, y porque todo complejo inmóvil de peones tiende a ser una debilidad y, por tanto, antes o después se convertirá en objetivo de ataque.
+
+**24. ♗g2 g5 25. ♘f1 ♖g7 26. ♖a2 ♘f5 27. ♗h1**
+
+Las blancas han dispuesto hábilmente todas sus piezas en la mejor formación defensiva posible.
+
+**27... ♖eg8 28. ♕d1 ♖xf4**
+
+Las negras abren para ellas la columna "g", pero, al mismo tiempo, también la columna "e" para su oponente. Esta jugada, por tanto, requería ser cuidadosamente sopesada.
+
+**29. exf4 ♗c8 30. ♕b3 ♗a6 31. ♖e2**
+
+Las blancas aprovechan su oportunidad. Ahora el peón "e" negro debe ser protegido. Si se hubiesen limitado a tomar medidas defensivas como, por ejemplo, 31. ♗d2, entonces se habrían encontrado con una bonita combinación: 31... ♖g6! 32. ♗e1 ♘g4+ 33. hxg4 hxg4+ 34. ♕g2 ♗xc4! 35. ♕xc4, y ahora sigue la tranquila 35... e3, y el mate con ...♕h3 sólo puede pararse con ♘xe3, que, sin embargo, costaría la dama a las blancas.
+
+**31... ♘h4 32. ♖e3**
+
+Naturalmente, yo esperaba aquí 32. ♘d2, porque el único remedio de las blancas consiste en atacar el peón "e" contrario. Pero lo cierto es que tal jugada habría permitido un cómico sacrificio de dama. Veamos: 32. ♘d2 ♗c8! 33. ♘xe4 ♕f5! 34. ♘f2 ♕xh3+! 35. ♘xh3 ♘g4++. La clave de ...♗c8 y ...♕f5 radica en que no se puede invertir el orden de estos movimientos. Por ejemplo: 32. ♘d2 ♕f5? (en lugar de 32... ♗c8) 33. ♕d1! ♗c8 34. ♕f1, y todo queda protegido. Después de 32... ♗c8?, en cambio, no sirve 33. ♕d l, por 33... ♗h3!!, y la posición blanca se derrumba (34. ♔xh3 ♕f5+, etc.).
+
+**32... ♗c8 33. ♕c2 ♗xh3! 34. ♗xe4**
+
+34. ♕xh3 ♕f5+ 35. ♕h2 habría desembocado en un mate en tres.
+
+**34... ♗f5**
+
+Lo mejor, pues ahora las blancas ya no podrán contener el avance ...h5-h4. Tras la caída del peón "h" blanco, la defensa es desesperada.
+
+**35. ♗xf5 ♘xf5 36. ♖e2 h4 37. ♖♖g2 hxg3+ 38. ♔g1 ♕h3 39. ♘e3 ♘h4 40. ♔f1 ♖e8!**
+
+Un golpe final muy preciso. Se amenaza 41... ♘xg2 42. ♖axg2 ♕h1+ 43 .♕e2 ♕xg2+!, y las blancas están indefensas contra esta amenaza. Si 41 .We l, 41... ♘f3+ 42. ♔d1 (fl ) ♕h1+ conduce al mate.
+
+Las blancas se rindieron.
+
+¡Una de las mejores partidas de bloqueo que jamás he jugado!

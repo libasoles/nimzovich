@@ -2215,4 +2215,313 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       ] },
     ],
   },
+  'doblado-cohn': {
+    title: 'Diagrama 145. Un plan activo es cambiar el peón "d6" por el de "e4", pero ¿cómo se logra esto?',
+    pdfPage: 163,
+    startFen: 'r2qr1k1/ppp2ppp/3p4/4n1p1/2P1PN2/4P3/PP1QB1PP/2R2RK1 b - - 0 16',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Qd7', 'Qe1', 'Ng6', 'Bd3', 'Bf6', 'Qf2', 'Be5', 'Rc2', 'Rf8', 'Kh1', 'b6', 'Rf3', 'Rae8', 'Rcf2', 'Nh8', 'Qh5',
+          'c6', 'g4', 'f6', 'c5', 'Bxf4', 'Rxf4', 'dxc5', 'Bc4+', 'Nf7', 'g5', 'Re5', 'Rf5', 'Rxf5', 'exf5',
+        ],
+      },
+      {
+        title: '16… Cd7',
+        moves: [
+          'Nd7', 'Bf3', 'Nf6', 'Qc2', 'c6', 'Rcd1', 'Qe7',
+        ],
+      },
+    ],
+  },
+  'doblado-haakanson': {
+    title: 'Haakanson – Nimzovich',
+    pdfPage: 164,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'Nf6', 'c4', 'e6', 'Nf3', 'b6', 'Bg5', 'h6', 'Bxf6', 'Qxf6', 'e4', 'Bb7', 'Nc3', 'Bb4', 'Qd3', 'Bxc3+',
+          'bxc3', 'd6', 'Qe3', 'Nd7', 'Bd3', 'e5', 'O-O', 'O-O', 'a4', 'a5', 'Ne1', 'Rae8', 'f3', 'Qe6', 'Nc2', 'exd4',
+          'cxd4', 'f5', 'd5', 'Qe5', 'Qd4', 'Nc5', 'Rad1', 'fxe4', 'fxe4', 'Nxd3', 'Rxd3', 'Qxe4',
+        ],
+      },
+    ],
+  },
+  'doblado-janowski': {
+    title: 'Diagrama 146. Juegan negras. ¿Cómo pueden provocar el avance del peón "d" blanco?',
+    pdfPage: 164,
+    diagramPly: 25,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'e3', 'b6', 'Bd3', 'Bb7', 'Nf3', 'Bxc3+', 'bxc3', 'd6', 'Qc2', 'Nbd7',
+          'e4', 'e5', 'O-O', 'O-O', 'Bg5', 'h6', 'Bd2', 'Re8', 'Rae1', 'Nh7', 'h3', 'Nhf8', 'Nh2', 'Ne6', 'Be3', 'c5',
+          'd5', 'Nf4', 'Be2', 'Nf8',
+        ],
+      },
+      {
+        title: '13… Cf8',
+        moves: [
+          'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'e3', 'b6', 'Bd3', 'Bb7', 'Nf3', 'Bxc3+', 'bxc3', 'd6', 'Qc2', 'Nbd7',
+          'e4', 'e5', 'O-O', 'O-O', 'Bg5', 'h6', 'Bd2', 'Re8', 'Rae1', 'Nf8', 'h3', 'Ng6', 'Nh2', 'Re7', 'f4', 'exf4',
+          'Bxf4', 'Qe8',
+        ],
+      },
+    ],
+  },
+  'doblado-rosselli-147': {
+    title: 'Diagrama 147. Juegan blancas, que se abstienen de infligir a su rival un complejo doblado (8. ♗xc6+ bxc6), pues comprenden la imposibilidad de forzar el avance del peón "d" contrario',
+    pdfPage: 165,
+    diagramPly: 14,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Nf3', 'd5', 'b3', 'c5', 'e3', 'Nc6', 'Bb2', 'Bg4', 'h3', 'Bxf3', 'Qxf3', 'e5', 'Bb5', 'Qd6', 'e4', 'd4',
+          'Na3', 'f6', 'Nc4', 'Qd7', 'Qh5+', 'g6', 'Qf3', 'Qe7', 'Qg4',
+        ],
+      },
+      {
+        title: '8. Axc6+',
+        moves: [
+          'Nf3', 'd5', 'b3', 'c5', 'e3', 'Nc6', 'Bb2', 'Bg4', 'h3', 'Bxf3', 'Qxf3', 'e5', 'Bb5', 'Qd6', 'Bxc6+', 'bxc6',
+          'e4', 'Nf6',
+        ],
+      },
+    ],
+  },
+  'doblado-nimzovich-samisch': {
+    title: 'Nimzovich – Samisch',
+    pdfPage: 165,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e5', 'Nc3', 'Nf6', 'Nf3', 'Nc6', 'Bc4', 'Bb4', 'd3', 'd6', 'g3', 'Bg4', 'Be2', 'h6', 'Be3', 'Bxe3+',
+          'bxe3', 'Qd7', 'Qe2', 'O-O-O', 'Qd2', 'Nh7', 'h3', 'Bxh3', 'Ng1', 'Bg4', 'f3', 'Be6', 'd4',
+        ],
+      },
+    ],
+  },
+  'doblado-spielmann': {
+    title: 'Diagrama 148. La posición blanca de ataque en el centro ha ayudado a disimular sus propias debilidades dinámicas ("c2" y "c3"). Su posición, por tanto, debe considerarse agazapada',
+    pdfPage: 166,
+    diagramPly: 19,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e5', 'Nf3', 'Nc6', 'Nc3', 'Nf6', 'Bb5', 'Bb4', 'O-O', 'O-O', 'd3', 'd6', 'Bg5', 'Bxc3', 'bxc3', 'Qe7',
+          'Re1', 'Nd8', 'd4', 'Nc6', 'Bc1', 'h6', 'Bf1', 'Rd8', 'g3', 'Qe7', 'Nh4', 'd5', 'f4', 'exf4', 'e5', 'Ne4',
+          'gxf4', 'f5', 'exf6', 'Nxf6', 'f5', 'Nf8', 'Qf3', 'Qf7', 'Bd3', 'Bd7', 'Bf4', 'Re8', 'Be5', 'c5', 'Kh1', 'c4',
+          'Be2', 'Be6', 'Qf4', 'N8d7', 'Bf3', 'Re7', 'Re2', 'Rf8', 'Rg1', 'Qe8', 'Reg2', 'Rff7', 'Qh6', 'Kf8', 'Ng6+', 'hxg6',
+          'Qh8+', 'Ng8', 'Bd6', 'Qd8', 'Rxg6', 'Ndf6', 'Rxf6', 'Rxf6', 'Rxg7',
+        ],
+      },
+    ],
+  },
+  'doblado-perlis': {
+    title: 'Diagrama 150. Las negras han aprovechado el potencial defensivo de su complejo de peones doblados. El teórico puesto avanzado de las blancas ("e5") no se puede usar',
+    pdfPage: 167,
+    diagramPly: 30,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nf6', 'Bg5', 'dxe4', 'Nxe4', 'Be7', 'Bxf6', 'gxf6', 'Nf3', 'Nd7', 'Qd2', 'Rg8',
+          'O-O-O', 'Nf8', 'c4', 'c6', 'g3', 'Qe7', 'Bg2', 'b6', 'Rhe1', 'Bb7', 'Kb1', 'O-O-O', 'Nc3', 'Kb8', 'Qe3', 'Ng6',
+          'h4', 'f5', 'Ne5', 'f4', 'Qf3', 'Nxe5', 'dxe5', 'fxg3', 'fxg3', 'Bb4', 'a3', 'Bxc3', 'Qxc3', 'c5', 'Bxb7', 'Qxb7',
+          'Rd6', 'Rxd6', 'exd6', 'Rd8', 'Rd1', 'Qe4+', 'Ka2', 'Rd7',
+        ],
+      },
+    ],
+  },
+  'doblado-yates-olland': {
+    title: 'Yates – Olland',
+    pdfPage: 167,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nf6', 'Bg5', 'dxe4', 'Bxf6', 'gxf6', 'Nxe4', 'f5', 'Nc3', 'Bg7', 'Nf3', 'O-O',
+          'Bc4', 'b6', 'Qd3', 'Bb7', 'O-O-O', 'Nd7', 'Rhe1', 'Qf6', 'Kb1', 'Rad8', 'Qe3', 'c5', 'd5', 'e5', 'g4', 'fxg4',
+          'Ng5', 'Bh6', 'Nce4', 'Qg6', 'f4', 'exf4', 'Qxf4',
+        ],
+      },
+    ],
+  },
+  'doblado-teichmann': {
+    title: 'Teichmann – Bernstein',
+    pdfPage: 168,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e5', 'Nf3', 'Nc6', 'Nc3', 'Nf6', 'Bb5', 'd6', 'd4', 'Bd7', 'O-O', 'Be7', 'Re1', 'exd4', 'Nxd4', 'O-O',
+          'Bxc6', 'bxc6', 'b3', 'Re8', 'Bb2', 'Bf8', 'Qd3', 'g6', 'Rad1', 'Bg7', 'f3', 'Qb8', 'Bc1', 'Qb6', 'Na4', 'Qb7',
+          'Nb2', 'c5', 'Ne2', 'Bb5', 'c4', 'Bc6', 'Nc3', 'Nd7', 'Be3', 'Nb6', 'Rb1', 'a5', 'Bf2',
+        ],
+      },
+      {
+        title: '23… Dc8',
+        moves: [
+          'e4', 'e5', 'Nf3', 'Nc6', 'Nc3', 'Nf6', 'Bb5', 'd6', 'd4', 'Bd7', 'O-O', 'Be7', 'Re1', 'exd4', 'Nxd4', 'O-O',
+          'Bxc6', 'bxc6', 'b3', 'Re8', 'Bb2', 'Bf8', 'Qd3', 'g6', 'Rad1', 'Bg7', 'f3', 'Qb8', 'Bc1', 'Qb6', 'Na4', 'Qb7',
+          'Nb2', 'c5', 'Ne2', 'Bb5', 'c4', 'Bc6', 'Nc3', 'Nd7', 'Be3', 'Nb6', 'Rb1', 'a5', 'Bf2', 'Qc8', 'Nd5', 'Nxd5',
+          'cxd5', 'Bd7', 'a3', 'a4',
+        ],
+      },
+    ],
+  },
+  'doblado-billecard': {
+    title: 'Billecard – Bernstein',
+    pdfPage: 169,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e5', 'Nf3', 'Nc6', 'Nc3', 'Nf6', 'Bb5', 'd6', 'd4', 'exd4', 'Nxd4', 'Bd7', 'O-O', 'Be7', 'Bxc6', 'bxc6',
+          'b3', 'O-O', 'Bb2', 'd5', 'e5', 'Ne8', 'Qd2', 'c5', 'Nde2', 'c6', 'Rad1', 'Qc7', 'Nf4', 'Qb7', 'Na4', 'c4',
+          'Bd4', 'cxb3', 'axb3', 'Nc7', 'Nd3', 'Ne6', 'Ndc5', 'Qc7', 'Nxd7', 'Qxd7', 'Qe3', 'Nxd4', 'Qxd4', 'Rab8', 'Nc5', 'Qf5',
+          'Nd3',
+        ],
+      },
+    ],
+  },
+  'doblado-diagrama-153': {
+    title: 'Diagrama 153. Las blancas planean a2-a3, seguido de b4 y c5. Las negras se oponen a ese plan con ...♖a7 y ...♖fa8, a fin de atenuar sus efectos',
+    pdfPage: 171,
+    startFen: 'r4rk1/2pbqppp/1p1p1n2/p2Pp3/2P1P3/1PNN1P2/P1Q3PP/R4RK1 b - - 0 1',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Ra7', 'a3', 'Rfa8', 'Qb2', 'Qd8', 'b4', 'axb4', 'axb4', 'Qb8', 'Rfb1', 'Kf8', 'c5', 'bxc5', 'Rxa7', 'Rxa7', 'bxc5',
+          'Qxb2', 'Rxb2', 'Ra3', 'Rc2', 'Bc8', 'c6', 'Ne8',
+        ],
+      },
+    ],
+  },
+  'doblado-kupchik': {
+    title: 'Diagrama 154. Las negras (Capablanca) inician una acción preventiva contra el avance g2-g4, y la culminan con gran virtuosismo',
+    pdfPage: 171,
+    startFen: '5rk1/pbq3pp/1p1bpr2/1B1p1p2/2pP1P2/2P1PR2/PP1BQ1PP/4R2K b - - 0 19',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'h5', 'Ref1', 'Rh6', 'Be1', 'g6', 'Bh4', 'Kf7', 'Qe1', 'a6', 'Ba4', 'b5', 'Bd1', 'Bc6', 'Rh3', 'a5', 'Bg5',
+          'Rhh8', 'Qh4', 'b4', 'Qe1', 'Rb8', 'Rhf3', 'a4', 'R3f2', 'a3', 'b3', 'cxb3', 'Bxb3', 'Bb5', 'Rg1', 'Qxc3',
+        ],
+      },
+    ],
+  },
+  'doblado-gottschall': {
+    title: 'Diagrama 154a. von Gottschall – Nimzovich, Hannover 1926',
+    pdfPage: 171,
+    startFen: 'r7/1p3kp1/2p1pp2/2P4p/p2R1P2/P3B1PP/1P3K2/8 b - - 0 28',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Rh8', 'Rd1', 'Kg6', 'Rd4', 'Kf5', 'Bd2', 'Rf8', 'Be1', 'e5', 'fxe5', 'fxe5', 'Rh4', 'g5', 'Rb4', 'Ke6+', 'Ke2',
+          'e4', 'Bf2', 'Rf3',
+        ],
+      },
+    ],
+  },
+  'doblado-blackburne': {
+    title: 'Blackburne – Nimzovich',
+    pdfPage: 172,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e3', 'd6', 'f4', 'e5', 'fxe5', 'dxe5', 'Nc3', 'Bd6', 'e4', 'Be6', 'Nf3', 'f6', 'd3', 'Ne7', 'Be3', 'c5',
+          'Qd2', 'Nbc6', 'Be2', 'Nd4', 'O-O', 'O-O', 'Nd1', 'Nec6', 'c3', 'Nxe2+', 'Qxe2', 'Re8', 'Nh4', 'Bf8', 'Nf5', 'Kh8',
+          'g4', 'Qd7', 'Nf2', 'a5', 'a3', 'b5', 'Rad1', 'Rab8', 'Rd2', 'b4', 'axb4', 'axb4', 'c4', 'Ra8', 'Qf3', 'Ra2',
+          'g5', 'g6', 'Ng4', 'gxf5', 'Nxf6', 'Nd4', 'Qf2', 'Qc6', 'Nxe8', 'Qxe8', 'Bxd4', 'exd4', 'exf5',
+        ],
+      },
+    ],
+  },
+  'doblado-shoosmith': {
+    title: 'Shoosmith – Nimzovich',
+    pdfPage: 175,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'Nf6', 'c4', 'd6', 'Nf3', 'Nbd7', 'Nc3', 'e5', 'e4', 'Be7', 'Bd3', 'O-O', 'O-O', 'exd4', 'Nxd4', 'Re8',
+          'b3', 'Ne5', 'Bc2', 'a6', 'Bb2', 'Bd7', 'h3', 'Bf8', 'f4', 'Ng6', 'Qf3', 'c6', 'Rae1', 'b5', 'Qd3', 'Qc7',
+          'Kh1', 'Rad8', 'Bb1', 'b4', 'Nd1', 'Bc8', 'Qf3', 'Nd7', 'Nf5', 'Nc5', 'g4', 'Ne6', 'Qg3', 'Bb7', 'h4', 'd5',
+          'e5', 'c5', 'cxd5', 'Rxd5', 'Kg1', 'Rd2', 'Nfe3', 'Qc6',
+        ],
+      },
+    ],
+  },
+  'doblado-van-vliet': {
+    title: 'Diagrama 158. Van Vliet – Nimzovich, Ostende 1907',
+    pdfPage: 176,
+    startFen: 'r4rk1/3q1pp1/2b2n1p/ppp1pP2/3pP1P1/PP1B3q/1BPN3P/4RRK1 b - - 0 21',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Nh7', 'Nf3', 'Qe7', 'Qg3', 'Rfe8', 'h4', 'f6', 'Ra1', 'Qb7', 'Rfe1', 'Kf7', 'Re2', 'Rh8', 'Kf2', 'Nf8', 'g5',
+          'hxg5', 'hxg5', 'Nd7', 'gxf6', 'gxf6', 'Nh4', 'Rag8', 'Ng6', 'Rh5', 'Rg1', 'Rg5',
+        ],
+      },
+    ],
+  },
+  'doblado-rubinstein': {
+    title: 'Nimzovich – Rubinstein',
+    pdfPage: 178,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'c4', 'e5', 'Nf3', 'Nf6', 'Nc3', 'd5', 'cxd5', 'Nxd5', 'e4', 'Nb4', 'Bc4', 'e6', 'O-O', 'N8c6', 'd3', 'Nd4',
+          'Nxd4', 'exd4', 'Ne2', 'a6', 'Ng3', 'Bd6', 'f4', 'O-O', 'Qf3', 'Kh8', 'Bd2', 'f5', 'Rae1', 'Nc6', 'Re2', 'Qc7',
+          'exf5', 'exf5', 'Nh1', 'Bd7', 'Nf2', 'Rae8', 'Rfe1', 'Rxe2', 'Rxe2', 'Nd8', 'Nh3', 'Bc6', 'Qh5', 'g6', 'Qh4', 'Kg7',
+          'Qf2', 'Bc5', 'b4', 'Bb6', 'Qh4', 'Re8', 'Re5', 'Nf7', 'Bxf7', 'Qxf7', 'Ng5', 'Qg8', 'Rxe8', 'Bxe8', 'Qe1', 'Bc6',
+          'Qe7+', 'Kh8', 'b5', 'Qg7', 'Qxg7+', 'Kxg7', 'bxc6',
+        ],
+      },
+    ],
+  },
+  'doblado-rosselli': {
+    title: 'Nimzovich – Rosselli',
+    pdfPage: 180,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Nf3', 'd5', 'b3', 'c5', 'e3', 'Nc6', 'Bb2', 'Bg4', 'h3', 'Bxf3', 'Qxf3', 'e5', 'Bb5', 'Qd6', 'e4', 'd4',
+          'Na3', 'f6', 'Nc4', 'Qd7', 'Qh5+', 'g6', 'Qf3', 'Qe7', 'Qg4', 'Kf7', 'f4', 'h5', 'Qf3', 'exf4', 'Bxc6', 'bxc6',
+          'O-O', 'g5', 'c3', 'Rd8', 'Rae1', 'Ne7', 'e5', 'Nf5', 'cxd4', 'Nxd4', 'Qe4', 'Be7', 'h4', 'Qd7', 'exf6', 'Bxf6',
+          'hxg5',
+        ],
+      },
+    ],
+  },
+  'doblado-johner': {
+    title: 'Johner – Nimzovich',
+    pdfPage: 181,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'e3', 'O-O', 'Bd3', 'c5', 'Nf3', 'Nc6', 'O-O', 'Bxc3', 'bxc3', 'd6',
+          'Nd2', 'b6', 'Nb3', 'e5', 'f4', 'e4', 'Be2', 'Qd7', 'h3', 'Ne7', 'Qe1', 'h5', 'Bd2', 'Qf5', 'Kh2', 'Qh7',
+          'a4', 'Nf5', 'g3', 'a5', 'Rg1', 'Nh6', 'Bf1', 'Bd7', 'Be1', 'Rae8', 'd5', 'Kh8', 'Nd2', 'Rg8', 'Bg2', 'g5',
+          'Nf1', 'Rg7', 'Ra2', 'Nf5', 'Bh1', 'Reg8', 'Qd1', 'gxf4', 'exf4', 'Bc8', 'Qb3', 'Ba6', 'Re2', 'Nh4', 'Re3', 'Bc8',
+          'Qc2', 'Bxh3', 'Bxe4', 'Bf5', 'Bxf5', 'Nxf5', 'Re2', 'h4', 'Rgg2', 'hxg3+', 'Kg1', 'Qh3', 'Ne3', 'Nh4', 'Kf1', 'Re8',
+        ],
+      },
+    ],
+  },
 };
