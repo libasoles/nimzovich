@@ -167,4 +167,15 @@ describe('rehypeJugadasDePartida', () => {
     const ids = enlazadas(prosa).map(({ dataPartida }) => String(dataPartida));
     expect(ids.some((id) => id.includes('Bd7'))).toBe(false);
   });
+
+  it('una variante que vuelve atrás en la línea de la partida lleva todas sus jugadas a su propia posición', () => {
+    const prosa = p(t('5. ♘xe5 ♗d7 6. ♗xc6 ♗xc6 7. O-O ♗d6, y las negras están bien. O bien 6. ♗xc6 ♗xc6 7. ♘c3 ♗b4'));
+    procesar(h3('El cambio'), partida('aliviar-la-tension'), prosa);
+
+    const botones = enlazadas(prosa);
+    const variante = botones.slice(-4);
+    expect(new Set(variante.map(({ dataPartida }) => dataPartida)).size).toBe(1);
+    expect(String(variante[0]!.dataPartida)).toContain('Bxc6 Bxc6 Nc3 Bb4');
+    expect(variante.map(({ dataPly }) => dataPly)).toEqual([11, 12, 13, 14]);
+  });
 });

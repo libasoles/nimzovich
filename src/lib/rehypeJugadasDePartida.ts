@@ -141,6 +141,15 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
         if (indice >= 0 && sanDelLibro(moves[indice]!.san) === jugada.san) candidatos.push({ partida, linea, ply: indice + 1 });
       });
     }
+    // Una jugada que vuelve atrás en la línea que se venía siguiendo («… 9. ♘c3 f5. O bien 6. ♗xc6 ♗xc6 7. ♘c3») no
+    // continúa esa línea: abre una variante desde la posición anterior, aunque sus primeras jugadas también estén en ella.
+    const previa = jugadas[i - 1];
+    if (anterior && previa && previa.nodo.tagName === 'button' && jugada.numerada && !continua(previa, jugada)
+      && mediaJugada(jugada) <= mediaJugada(previa)
+      && candidatos.some((c) => c.partida === anterior!.partida && c.linea === anterior!.linea)
+      && enlazarVariante(jugadas, i, anterior, variantes)) {
+      continue;
+    }
     if (!candidatos.length) {
       if (!enlazarVariante(jugadas, i, anterior, variantes)) anterior = undefined;
       continue;
@@ -223,6 +232,9 @@ function enlazadaEntera(jugadas: readonly { nodo: Nodo }[]): boolean {
 }
 
 type Jugada = ReturnType<typeof jugadasDe>[number];
+
+/** Posición de la jugada en la partida, contada en medias jugadas. */
+const mediaJugada = (jugada: Jugada) => (jugada.numero - 1) * 2 + (jugada.color === 'black' ? 2 : 1);
 
 /** Si `siguiente` continúa a `previa` en número y color, como parte de la misma secuencia. */
 function continua(previa: Jugada, siguiente: Jugada): boolean {
