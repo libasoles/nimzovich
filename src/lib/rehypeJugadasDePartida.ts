@@ -112,9 +112,14 @@ export default function rehypeJugadasDePartida() {
         if (id) partidas.push(partidaDe(id, i));
       }
       const bloques: Nodo[] = [];
+      // Los bloques que abren una secuencia propia de la prosa: dejan atrás a las partidas anteriores como base.
+      const propias = new Set<number>();
+      for (let i = inicio; i < fin; i++) {
+        if (!idDePartida(hijos[i]!) && abreSecuenciaPropia(hijos[i]!, partidas)) propias.add(i);
+      }
       for (let i = inicio; i < fin; i++) {
         if (idDePartida(hijos[i]!)) continue;
-        if (partidas.length) enlazar(hijos[i]!, i, partidas);
+        if (partidas.length) enlazar(hijos[i]!, i, partidas, propias);
         bloques.push(hijos[i]!);
       }
       enlazarProsa(bloques);
@@ -127,7 +132,24 @@ export default function rehypeJugadasDePartida() {
   };
 }
 
-function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
+/**
+ * Si el bloque trae una secuencia desde «1.» (al menos dos jugadas encadenadas) que ninguna línea de las partidas del
+ * apartado juega como comienzo. Es una partida del texto (ver enlazarProsa): lo que sigue habla de ella.
+ */
+function abreSecuenciaPropia(bloque: Nodo, partidas: readonly Partida[]): boolean {
+  const jugadas = jugadasDe(bloque);
+  for (const [i, primera] of jugadas.entries()) {
+    if (primera.numero !== 1 || primera.color !== 'white' || !primera.numerada) continue;
+    const tramo = [primera, ...tramoDesde(primera, jugadas.slice(i + 1))];
+    const sans = tramo.slice(0, legales(tramo.map((jugada) => jugada.san))).map((jugada) => jugada.san);
+    if (sans.length < 2) continue;
+    const jugada = partidas.some((partida) => partida.lineas.some((linea) => sans.every((san, n) => linea[n] && sanDelLibro(linea[n]!.san) === san)));
+    if (!jugada) return true;
+  }
+  return false;
+}
+
+function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], propias: ReadonlySet<number>) {
   let anterior: Enlace | undefined;
   const jugadas = jugadasDe(bloque);
   const variantes: string[][] = [];
@@ -170,8 +192,10 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
     if (!candidatos.length) {
       // Sin jugada previa en el bloque, una variante parte de la partida que lo precede («Si 9. exd5, entonces 9… ♘b6»).
       // Si la partida viene después («O 3. e5 …» antes de la línea que la anuncia), parte de esa.
+      // Si entre esa partida y el bloque se abrió una secuencia propia de la prosa, el bloque habla de ella, no de la partida.
       const precedente = vecinas.find((partida) => partida.posicion < posicion) ?? vecinas[0];
-      const base = anterior ?? desviada ?? (precedente ? { partida: precedente, linea: 0, ply: 0 } : undefined);
+      const intermedia = precedente && [...propias].some((i) => i > Math.min(precedente.posicion, posicion) && i < Math.max(precedente.posicion, posicion));
+      const base = anterior ?? desviada ?? (precedente && !intermedia ? { partida: precedente, linea: 0, ply: 0 } : undefined);
       if (!enlazarVariante(jugadas, i, base, variantes)) anterior = undefined;
       continue;
     }
@@ -447,18 +471,22 @@ function enlazarProsa(bloques: readonly Nodo[]) {
   // Una jugada numerada que la secuencia más reciente no juega («3... d6» tras «1. e4 e5 2. ♘f3 ♘c6 3. d4 exd4!») es una
   // variante: parte de la posición de esa secuencia justo antes de la jugada.
   for (const [indice, bloque] of bloques.entries()) {
-    const base = secuencias.filter((secuencia) => bloqueDe.get(secuencia[0]!)! <= indice).at(-1);
-    if (!base) continue;
-    const anterior: Enlace = {
-      partida: { id: '', posicion: 0, lineas: [base.map((jugada) => ({ san: jugada.san }) as GameMove)], desdeInicio: true },
-      linea: 0,
-      ply: 0,
-    };
     const jugadas = jugadasDe(bloque);
     const variantes: string[][] = [];
     for (let i = 0; i < jugadas.length; i++) {
       const jugada = jugadas[i]!;
-      if (jugada.nodo.tagName === 'button' || !jugada.numerada) continue;
+      // La secuencia más reciente que ya empezó cuando aparece la jugada (una anterior del mismo bloque también cuenta:
+      // «… 6... ♕g5 … (o 1. e4 e5 2. f4 ♗c5)» habla de la secuencia anterior, no de la que se abre después).
+      const base = secuencias.filter((secuencia) => {
+        const inicio = bloqueDe.get(secuencia[0]!)!;
+        return inicio < indice || (inicio === indice && jugadas.findIndex((j) => j.nodo === secuencia[0]!.nodo) < i);
+      }).at(-1);
+      if (!base || jugada.nodo.tagName === 'button' || !jugada.numerada) continue;
+      const anterior: Enlace = {
+        partida: { id: '', posicion: 0, lineas: [base.map((j) => ({ san: j.san }) as GameMove)], desdeInicio: true },
+        linea: 0,
+        ply: 0,
+      };
       // Solo si la secuencia llega a esa jugada y juega otra distinta: seguirla no es una variante.
       const ply = (jugada.numero - 1) * 2 + (jugada.color === 'black' ? 1 : 0);
       // Y con al menos una jugada más: una sola («Para impedir 4... ♕h4+») no es una línea.

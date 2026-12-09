@@ -245,4 +245,35 @@ describe('rehypeJugadasDePartida', () => {
 
     expect(enlazadas(prosa).map(({ dataPly }) => dataPly)).toEqual([5, 6, 7, 8, 9, 10]);
   });
+
+  it('una variante tras una secuencia propia de la prosa parte de esa secuencia, no de la partida que quedó atrás', () => {
+    const evans = p(strong('1. e4 e5 2. ♘f3 ♘c6 3. ♗c4 ♗c5 4. b4'));
+    const rehusar = p(t('Podemos rehusar el gambito con 4... ♗b6, como sucedería tras 4... ♗xb4 5. c3. Al jugar 4... ♗xb4, las negras'));
+    const b6 = p(strong('4... ♗b6 5. b5'));
+    const d4 = p(strong('5... ♘d4'));
+    const ahora = p(t('Ahora, si 6. ♘xe5, entonces 6... ♕g5, con un fuerte ataque. Se debe rehusar el Gambito de Rey con la respuesta 2... ♗c5 (o 1. e4 e5 2. f4 ♗c5)'));
+    procesar(
+      h3('7. La captura'), p(strong('1. e4 e5 2. d4 exd4! 3. c3')), partida('gambito-central'),
+      p(t('Las negras pueden hacer 3... ♘f6')), evans, rehusar, b6, d4, ahora,
+    );
+
+    const ids = (nodo: Nodo) => enlazadas(nodo).map(({ dataPartida, dataPly }) => [dataPartida, dataPly]);
+    const evansBase = 'jugadas:e4 e5 Nf3 Nc6 Bc4 Bc5 b4';
+    expect(ids(rehusar)).toContainEqual([`${evansBase} Bxb4 c3`, 8]);
+    expect(ids(rehusar)).toContainEqual([`${evansBase} Bxb4 c3`, 9]);
+    expect(ids(rehusar).every(([id]) => String(id).startsWith(evansBase))).toBe(true);
+    expect(ids(ahora)).toContainEqual([`${evansBase} Bb6 b5 Nd4 Nxe5 Qg5`, 11]);
+    expect(ids(ahora).some(([id]) => String(id).startsWith('jugadas:e4 e5 d4 '))).toBe(false);
+  });
+
+  it('las alternativas a una misma jugada («3... ♘f6, ... 3... ♗c5?») parten de la posición del diagrama', () => {
+    const prosa = p(t('Las negras pueden hacer 3... ♘f6, o cualquier otra jugada de desarrollo, con excepción de 3... ♗c5? Por ejemplo: 3... ♘c6 4. cxd4 d5, o incluso 3... c6 4. cxd4 d5. Ahora'));
+    procesar(h3('7. La captura'), p(strong('1. e4 e5 2. d4 exd4! 3. c3')), partida('gambito-central'), prosa);
+
+    expect(enlazadas(prosa).map(({ dataPartida, dataLinea, dataPly }) => [dataPartida, dataLinea, dataPly])).toEqual([
+      ['jugadas:e4 e5 d4 exd4 c3 Nf6', 0, 6], ['jugadas:e4 e5 d4 exd4 c3 Bc5', 0, 6],
+      ['gambito-central', 0, 6], ['gambito-central', 0, 7], ['gambito-central', 0, 8],
+      ['gambito-central', 1, 6], ['gambito-central', 1, 7], ['gambito-central', 1, 8],
+    ]);
+  });
 });
