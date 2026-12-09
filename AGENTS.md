@@ -14,6 +14,8 @@ Toda mención a un diagrama en la prosa («diagrama 2», «véase diagrama 15»,
 
 No bloquees la pantalla del lector. Nada de modales, fondos que tapen la página ni capas que impidan leer, scrollear o tocar el resto. Lo que se abre (diagramas, notas, menús, ayudas) va en un globo no modal anclado al elemento que lo abrió. Se cierra con Esc, con la cruz, tocando fuera o tocando de nuevo el origen. Ver [Diseño](docs/diseno.md#interacción).
 
+Si una jugada de la prosa no es clickeable o se enlaza a la posición equivocada, leé [Enlazado de jugadas](docs/enlazado-de-jugadas.md) antes de tocar `rehypeJugadasDePartida`. Ahí están las heurísticas, los casos del libro que las motivaron y cómo diagnosticar. Nunca se arregla cambiando el texto del capítulo. Al sumar o cambiar una heurística, agregá el caso a ese documento y un test. Ese documento también guía el traslado de estas reglas al libro de Grau.
+
 ## Glosario y diccionario
 
 Los conceptos de ajedrez y de Nimzovich van en `src/data/glosario.ts`; las palabras cultas, poco usadas o propias de la traducción («en cuña»), en `src/data/diccionario.ts`. El texto del capítulo no se toca: el subrayado y el globo salen de `formas`. Al agregar un capítulo, revisá si trae conceptos o palabras nuevas y sumalos. Detalle en [Diseño](docs/diseno.md#capítulos).

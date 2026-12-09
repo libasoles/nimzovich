@@ -1,0 +1,92 @@
+# Enlazado de jugadas de la prosa
+
+Cómo decide `src/lib/rehypeJugadasDePartida.ts` qué jugadas de un párrafo se vuelven botones (`button.jg.jg-partida`) y a qué partida, línea y media jugada llevan. Este documento reúne las heurísticas que se fueron ajustando a medida que aparecían párrafos del libro que no se enlazaban (o se enlazaban mal). El comportamiento que ve el lector está en [Diseño](diseno.md#capítulos); acá está el porqué y el cómo.
+
+**Regla de oro:** el texto del libro no se toca. Si una jugada no es clickeable, el arreglo está en la heurística, nunca en el capítulo.
+
+## Vocabulario
+
+- **Apartado:** lo que hay entre dos subtítulos. Una jugada solo se enlaza a partidas de su apartado.
+- **Partida:** una `<PartidaDelLibro id=…/>` (datos en `ejemplos.ts`, con una o varias líneas).
+- **Bloque:** un párrafo o renglón del apartado.
+- **Partida del texto:** una secuencia que la prosa describe y que ninguna partida juega tal cual. No existe en `ejemplos.ts`: el id lleva las jugadas (`jugadas:e4 e5 Nf3 …`, ver `partidaDeProsa.ts`) y el tablero fijo las reproduce.
+- **Vecinas de un bloque:** la partida que lo precede (su comentario) y la que lo sigue (la línea que la anuncia). Un bloque habla de ellas, no de otras partidas del apartado.
+
+## Cómo se leen las jugadas (`jugadasDe`)
+
+`rehypeFigurinas` marca las jugadas (`.jg`) y los números (`.nj`, y `.nj-puntos` para «9…»). De ahí se deduce, para cada jugada, número y color: un número impreso fija el contador; «…» o `nj-puntos` indican negras; después de cada jugada se avanza el color. También se anotan dos banderas, que deciden casi todo:
+
+- `numerada`: el número va impreso justo antes («9. exd5»).
+- `pegada`: entre la jugada anterior y esta solo hay espacios o comas.
+
+`continua(previa, siguiente)` dice si una jugada sigue a la anterior dentro de la misma secuencia: número y color correlativos, **y** una blanca debe llevar su número impreso, **y** una negra debe llevar número o ir pegada a la blanca. Con eso se cortan, a propósito, «tanto el avance d3 como d4» y «1. h4, seguido de h5». `tramoDesde` junta las jugadas que se encadenan.
+
+## Catálogo de casos y reglas
+
+Los tests están en `src/lib/rehypeJugadasDePartida.test.ts`.
+
+### 1. Jugada que la partida también juega
+
+Ejemplo: **`7. d5 ♘e7`** bajo la partida. Se enlaza si **número + color + SAN** coinciden con alguna línea.
+
+- Si hay varias líneas o partidas posibles: se sigue la línea de la jugada anterior; si no, la partida más cercana (por posición en el árbol) y su primera línea.
+- Si la jugada que sigue continúa la secuencia, se prefiere la línea que también juega esa siguiente («3… Dxd5, sigue 4. Cc3, y si 3… Cxd5, 4. e4» elige la línea correcta por la segunda jugada).
+- Un bloque habla de sus vecinas. Una jugada que solo juega una partida *no vecina* se le lleva únicamente si llega por el mismo camino que la vecina. Si la vecina llega a esa posición por otro camino («4… ♘e4» tras 1. e4 e5 2. f4), es una variante de la vecina, no una jugada de la otra partida. (Error que hubo: «4… Ce4» saltaba a otra partida del apartado.)
+
+### 2. Variante: jugada numerada que la partida no juega
+
+Ejemplos: «4… ♗d7 pierde un peón tras 5. exd5 ♘xd4»; **«Si 9. exd5, entonces 9… ♘b6»**; **«O 3. e5 ♘d5 4. c4 ♘b6 5. d4 d6»**.
+
+La variante parte de la posición de la partida *justo antes* de esa jugada y sigue mientras cada jugada continúe a la anterior y sea legal (`legales`). El resultado es una partida del texto cuyo id lleva el prefijo de la línea base más la variante.
+
+- **Base:** de los bloques ya armados (`variantes`, de la última a la primera) y, al final, la línea de la partida. Así una alternativa («5… ♗h5?») parte de donde corresponde y una continuación («6. ♕xf3») sigue a la variante que le toca.
+- **Quién da la base (`anterior`):** la línea de la jugada ya enlazada en el mismo bloque. **Si el bloque no tiene ninguna**, el respaldo es la partida vecina: primero la que lo **precede** («Si 9. exd5…» en el comentario de la 9. Ad3) y, si no hay, la que lo **sigue** («O 3. e5 …» antes de la línea que anuncia a la partida de Yates). La legalidad de la secuencia completa desde la posición inicial es la red de seguridad contra bases equivocadas.
+- **Negra sin número** pegada a la blanca que la partida sí juega («3. ♘c3 ♘f6» donde la partida responde otra cosa) también abre variante.
+- **Vuelta atrás en la línea de la partida** («… 9. ♘c3 f5. O bien 6. ♗xc6 ♗xc6 7. ♘c3»): una numerada cuya media jugada es ≤ la de la anterior y que no la continúa abre su propia posición, aunque sus primeras jugadas coincidan con la línea.
+- **No se enlaza** (porque la posición no se puede conocer): una blanca que sigue a otra con la respuesta negra omitida («6. g4 y 7. ♘xe5»); una jugada de una secuencia que continúa a otra no jugada por la partida (es de esa secuencia); una jugada con su anterior ausente.
+
+### 3. Secuencias de la prosa que empiezan en «1.» (partidas del texto)
+
+Ejemplo: «1. e4 c5 2. ♘f3 ♘f6», la apertura de Tarrasch 1912, un diagrama descrito en texto.
+
+- Si no se juega entera en una línea de una partida del apartado, forma su propia partida del texto, aunque las primeras jugadas coincidan: el tablero muestra lo que describe la prosa.
+- **Renglones de solo jugadas** («**4. ♘f3**», «4… ♘c6 5. d3») que siguen en número y color a la última secuencia la **extienden**, aunque haya prosa en medio. Esos renglones tienen audio aunque tengan menos de cuatro palabras.
+- **Repeticiones sueltas** («(9. d5)») más adelante en el apartado se enlazan, pero **solo a la línea más reciente que empezó en «1.»**. Una anterior, no. Una posterior sí («…d6 y proseguir …f6» antes de la línea).
+- **No** se enlaza la mención en el bloque que sigue inmediatamente a la línea donde se juega («3. d4» en el comentario): el tablero ya está ahí.
+- **Variantes de una secuencia de la prosa** («3… d6» tras «1. e4 e5 2. ♘f3 ♘c6 3. d4 exd4!»; «En caso de 7. ♗b3, sigue 7… ♘e4» tras la última jugada de la línea): se arman desde la secuencia más reciente. Exigen al menos dos jugadas encadenadas; una sola («Para impedir 4… ♕h4+») no es una línea.
+
+### 4. Jugadas de un solo bando
+
+Ejemplo: «4… d6 y proseguir con …♘f6, …♗e7, …O-O, …♖e8 y …♗f8».
+
+El libro enseña una idea, no una partida: no se inventan las respuestas del otro bando. La racha (mismo color, número creciente) parte de la línea hasta su primera jugada y juega solo las nombradas. En el id van como `b:SAN` / `w:SAN` (`jugadas:e4 e5 … Nxd4 b:d6 b:Nf6`) y `replayGame` deja jugar al bando indicado aunque no le toque. Sigue mientras la jugada sea posible en el tablero.
+
+## Cómo diagnosticar una jugada que no es clickeable
+
+1. Leé el bloque en el `.mdx` y escribí la lista de jugadas con número, color, `numerada` y `pegada`. Casi siempre el problema es una de las dos banderas o la ausencia de una base.
+2. Preguntate de qué caso es (arriba) y qué base debería tener. ¿La partida está antes o después del bloque? ¿Hay una jugada del mismo bloque ya enlazada?
+3. Escribí **primero un test** con el texto del libro y la partida real (`partida('id')` usa `ejemplos.ts`; `procesar(h3(…), partida(…), prosa)` arma el apartado) y verificá que falla.
+4. Cambiá la heurística lo mínimo y corré `pnpm test` completo: las reglas se pisan entre sí. Cada restricción de esta lista (partida ajena, línea más reciente, respuesta omitida…) existe porque una versión más permisiva enlazaba mal. Un enlace de menos es un defecto menor; uno a la posición equivocada es peor.
+5. Un arreglo puede enlazar jugadas que estaban sueltas en otros capítulos: compará la cantidad de `jg-partida` en `dist` antes y después.
+
+`pnpm build` exige Node ≥ 22.23.4 (Astro). Con una versión menor falla y `dist` queda viejo, así que no sirve para comprobar.
+
+## Para aplicarlo en el libro de Grau
+
+Grau (`../grau/src/lib/rehypeJugadasDePartida.ts`, ~500 líneas) tiene una implementación **anterior y distinta**, no la misma con otro nombre:
+
+| | Nimzovich | Grau |
+| --- | --- | --- |
+| Origen de las partidas | `PartidaDelLibro id` → `ejemplos.ts` | Resolver por imports del MDX (`{...sterkGrau}`, `partida={x}`) |
+| Partidas del texto | sí (`jugadas:`) | sí (`secuenciasDesdeElInicio`, `partidasDelTexto`) |
+| Variantes numeradas que la partida no juega (caso 2) | sí | no |
+| Respaldo a la partida vecina sin jugada previa | sí | no (no hay variantes) |
+| Rachas de un solo bando `b:`/`w:` (caso 4) | sí | no |
+| Lectura de jugadas | marcas de `rehypeFigurinas` (`nj`, `nj-puntos`, `jg`) | propia (`leerJugadas`, `sanDeEspanol`) |
+
+(Tabla según una lectura rápida del código de Grau: confirmalo antes de portar.)
+
+- **Portable tal cual (no dependen del libro):** las reglas de `continua` / `tramoDesde`, la validación de legalidad (`legales` con `replayGame`), el encadenado de variantes (`variantes`), el formato de id con `b:`/`w:` y su soporte en `replayGame`, y el orden de preferencia entre candidatos.
+- **Hay que adaptar:** la fuente de datos (el resolver de Grau en lugar de `ejemplos[id]`), la lectura de números y colores (notación en español «Cg5, Cxg5», «8. …, Axe6») y los tests, con partidas de Grau.
+- **No copiar el archivo entero:** conviene extraer las funciones puras (lectura de jugadas, `continua`, base de variantes) y llevar a Grau, una por una, las reglas del catálogo, cada una con su test. Se esperan más casos del tipo 2, porque los comentarios de Grau traen más variantes en prosa.
+- Los mismos criterios de conservadurismo valen allá: ante la duda, no enlazar.
