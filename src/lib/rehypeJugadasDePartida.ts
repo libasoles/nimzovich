@@ -386,7 +386,10 @@ function enlazarProsa(bloques: readonly Nodo[]) {
       const ply = (jugada.numero - 1) * 2 + (jugada.color === 'black' ? 1 : 0);
       // Y con al menos una jugada más: una sola («Para impedir 4... ♕h4+») no es una línea.
       const sigue = jugadas[i + 1] && continua(jugada, jugadas[i + 1]!);
-      if (sigue && base[ply] && base[ply]!.san !== jugada.san) enlazarVariante(jugadas, i, anterior, variantes);
+      // También la que sigue a la última jugada de la secuencia sin otra jugada de por medio («En caso de 7. ♗b3, sigue 7... ♘e4»).
+      const alFinal = ply === base.length
+      && !bloques.slice(bloqueDe.get(base.at(-1)!)! + 1, indice).some((intermedio) => jugadasDe(intermedio).length);
+      if (sigue && (base[ply] ? base[ply]!.san !== jugada.san : alFinal)) enlazarVariante(jugadas, i, anterior, variantes);
     }
   }
 }

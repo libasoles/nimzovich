@@ -206,4 +206,14 @@ describe('rehypeJugadasDePartida', () => {
     expect(String(botones[0]!.dataPartida)).toContain('e4 e5 f4 exf4 Nf3 Nf6 e5 Ne4 d3 Nc5 d4');
     expect(botones.map(({ dataPly }) => dataPly)).toEqual([8, 9, 10, 11]);
   });
+
+  it('una variante de dos jugadas en el bloque que sigue a la última de la línea parte de ella', () => {
+    const linea = p(strong('1. e4 e5 2. ♘f3 ♘c6 3. ♗c4 ♗c5 4. c3 ♘f6 5. d4 exd4 6. e5 d5'));
+    const prosa = p(t('En caso de 7. ♗b3, sigue 7... ♘e4, con una firme posición central.'));
+    procesar(linea, prosa);
+
+    const botones = enlazadas(prosa);
+    expect(botones.map(({ dataPly }) => dataPly)).toEqual([13, 14]);
+    expect(String(botones[0]!.dataPartida)).toContain('Bb3 Ne4');
+  });
 });
