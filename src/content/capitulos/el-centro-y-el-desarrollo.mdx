@@ -26,6 +26,7 @@ examples:
 
 import { PartidaDelLibro } from "../../components/game/PartidaDelLibro";
 import { DiagramaDelLibro } from "../../components/board/DiagramaDelLibro";
+import NotaJugadaOmitida from '../../components/NotaJugadaOmitida.astro';
 
 {/* PDF 13 · impresa 11 */}
 
@@ -205,7 +206,13 @@ Las blancas pueden crear más problemas a su oponente que en el ejemplo anterior
 
 <PartidaDelLibro client:visible id="aliviar-la-tension" />
 
-Retrasadas en desarrollo, las negras se encuentran ante la amenaza 5. ♘xe5. ¿Qué deben hacer? Cubrirse con 4... ♗d7 es tan desacertado como 4... ♗g4. Ambas jugadas tienen el inconveniente de que no contribuyen a resolver la tensión en el centro. Por otro lado, hacer 4... ♗d7 pierde un valioso peón tras 5. exd5 ♘xd4 6. ♗xd7+ ♕xd7 7. ♘xd4 exd4 8. ♕xd4, mientras que 4... ♗g4 podría responderse con 5. h3 (que en este caso es una jugada resolutiva), por ejemplo: 5... ♗xf3 (mejor que jugar 5... ♗h5?, a lo que seguiría 6. g4 y 7. ♘xe5) {/* PDF 17 · impresa 15 */} 6. ♕xf3! (desde aquí la dama ejerce decisiva influencia sobre el centro) 6... ♘f6 7. exd5 e4 (cualquier otra jugada pierde un peón) 8. ♕e3! ♕xd5 9. c4, con una considerable ventaja de las blancas.
+Retrasadas en desarrollo, las negras se encuentran ante la amenaza 5. ♘xe5. ¿Qué deben hacer? Cubrirse con 4... ♗d7 es tan desacertado como 4... ♗g4. Ambas jugadas tienen el inconveniente de que no contribuyen a resolver la tensión en el centro. Por otro lado, hacer 4... ♗d7 pierde un valioso peón tras 5. exd5 ♘xd4 6. ♗xd7+ ♕xd7 7. ♘xd4 exd4 8. ♕xd4, mientras que 4... ♗g4 podría responderse con 5. h3 (que en este caso es una jugada resolutiva), por ejemplo: 5... ♗xf3 (mejor que jugar 5... ♗h5?, a lo que seguiría 6. g4 y 7. ♘xe5)<sup><button id="llamada-nota-jugada-omitida" type="button" popovertarget="nota-jugada-omitida" aria-label="Nota del editor" aria-expanded="false" aria-controls="nota-jugada-omitida">1</button></sup> {/* PDF 17 · impresa 15 */} 6. ♕xf3! (desde aquí la dama ejerce decisiva influencia sobre el centro) 6... ♘f6 7. exd5 e4 (cualquier otra jugada pierde un peón) 8. ♕e3! ♕xd5 9. c4, con una considerable ventaja de las blancas.
+
+<NotaJugadaOmitida>
+
+En el libro falta la respuesta de las negras entre 6. g4 y 7. ♘xe5. Nota del editor.
+
+</NotaJugadaOmitida>
 
 Es relativamente mejor para las negras cambiar en "e4", 4... dxe4, pues con esta liquidación no se permiten el lujo de mantener una posición inestable en el centro. Ahora puede seguir 5. ♘xe5 ♗d7 (las negras amenazan ganar pieza con 6... ♘xe5) 6. ♗xc6 ♗xc6 7. O-O ♗d6 8. ♘xc6 bxc6 9. ♘c3 f5, y las negras tienen un desarrollo satisfactorio y no están mal. O bien 6. ♗xc6 ♗xc6 7. ♘c3 ♗b4 8. O-O ♗xc3 9. bxc3, y ahora tal vez 9... ♘e7. Después de 10. ♕g4 O-O 11. ♘xc6 ♘xc6 12. ♕xe4, las blancas tienen un peón más, pero las negras se apoderan de la columna "e" con 12... ♖e8, y ahora 13. ♕f3 ♘a5 (el proceso de desarrollo ha finalizado y comienza la fase de maniobras), seguido eventualmente de ...c6 y la ocupación de las casillas débiles blancas "c4" y "d5", con ...♘c4 y ...♕d5, y las negras quedan mejor. Así pues, una oportuna liquidación ha permitido al segundo jugador reconducir su desarrollo por el camino correcto.
 
