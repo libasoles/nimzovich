@@ -22,6 +22,9 @@ const OBRAS = [
   'La partida moderna de ajedrez',
   'Nuevos conceptos acerca del ajedrez moderno',
   'Inmortal del Zugzwang',
+  'Sydsvenska Dagbladet Snällposten',
+  'Neue Wiener Schachzeitung',
+  'Rigaer Rundschau',
 ];
 
 function texto(nodo: Nodo): string {

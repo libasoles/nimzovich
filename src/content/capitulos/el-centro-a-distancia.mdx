@@ -1,0 +1,804 @@
+---
+title: Introducción al juego de posición y el problema del centro a distancia
+part: el-juego-de-posicion
+order: 1
+pdfPages: [141, 161]
+printedPages: [139, 159]
+status: completo
+examples:
+  - distancia-riga
+  - distancia-diagrama-124
+  - distancia-diagrama-125
+  - distancia-giese
+  - distancia-alekhine-128
+  - distancia-michel-130
+  - distancia-capablanca-martinez
+  - distancia-filidor
+  - distancia-berndtsson
+  - distancia-opocensky
+  - distancia-alekhine-139
+  - distancia-yates
+  - distancia-rubinstein-nimzovich
+  - distancia-michel
+  - distancia-tarrasch
+  - distancia-grunfeld
+  - distancia-kline
+  - distancia-levenfish
+---
+
+import { Diagram } from '../../components/board/Diagram';
+import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+
+## 1 La relación entre los elementos y el juego de posición
+
+Como pronto podrá ver el lector, mi concepción del juego posicional se basa, en gran parte, en el conocimiento que hemos laboriosamente adquirido con el estudio de los elementos del juego. Esto es, sobre todo, cierto en lo que respecta a los temas de centralización y restricción, tal y como los he formulado. La conexión que existe entre elementos y posición tiene la ventaja de que me permite darle a la obra una cierta unidad estructural, para beneficio del lector. No obstante, sería un error por mi parte inspirar expectativas de que explorar el espíritu del juego de posición pueda hacerse sin mayores dificultades. En primer lugar, el juego de posición contiene otras ideas, además de aquéllas con las que ya nos hemos encontrado, como, por ejemplo, la ley de la *superprotección,* descubierta por mí, o la muy difícil estrategia relacionada con el centro. En segundo lugar, la transmisión de las ideas que hemos aprendido de los elementos a un nuevo campo, el del juego de posición, es bastante difícil. El grado de dificultad podríamos compararlo al que experimenta un compositor musical que pretende adaptar una sonata de violín a toda una orquesta. Sin embargo, y por distinto que sea el terreno en que nos movemos, los temas y motivos, todo en conjunto gana en amplitud y profundidad. Permítasenos explicarlo con un caso concreto en ajedrez, por ejemplo, el tema de la *restricción.* En los *elementos,* ese tema afecta a un campo relativamente reducido. Un peón pasado debe mantenerse bajo vigilancia, o debe impedirse el avance de una cadena de peones enemigos que ha ganado libertad de movimientos. En el juego de posición, por otra parte, el tema de la restricción tiene una presencia mucho más imponente. Ahora se trata, a menudo, de mantener a raya a todo un flanco. En partidas en las que el jugador restringe las piezas de su rival, depositando una gran confianza en la situación (pienso, por ejemplo, en mi partida contra Johner, Dresde 1926), donde tenemos dominados todo el tablero, ambos flancos y cada rincón.
+
+El segundo caso aún es peor para el estudiante, pues el tema en este caso alcanza una dimensión épica, con una serie de jugadas aparentemente sin sentido, una y otra vez, que se intercalan con el tema al modo en que el acompañamiento en una pieza musical sigue a la melodía. Muchos piensan que el acompañamiento y el juego de maniobras son algo de lo que puede prescindirse. Más aún, algunos colegas y amigos creen que el traslado del juego de uno a otro objetivo es una manifestación decadente. Lo cierto, sin embargo, es que esas evoluciones tienen mucho sentido, porque sirven para trazar el camino estratégico —digo bien: estratégico, no sólo psicológico—, que permitirá inclinar la balanza a base de las pequeñas ventajas acumuladas, la ventaja en espacio y la consiguiente mayor capacidad de desplazamiento de nuestras tropas a uno u otro sector del tablero.
+
+## 2 Acerca de los pensamientos tóxicos que impiden un adecuado entendimiento del juego de posición, a saber: (a) la obsesión por hacer siempre algo, que caracteriza a tantos aficionados, y (b) la valoración exagerada del principio de acumulación de pequeñas ventajas, pie del que cojean muchos maestros
+
+Hay, por lo que parece, buen número de aficionados para quienes el juego posicional no significa nada. Veinte años de experiencia en la enseñanza del ajedrez me han convencido, no obstante, de que este problema es fácil de resolver, puesto que se deriva de una deficiente exposición de la materia. Sostengo que no hay nada intrínsecamente misterioso en el juego posicional, y que a cada aficionado que haya estudiado mis *elementos* en la primera parte de este libro, debe resultarle relativamente fácil penetrar en el espíritu de mi ajedrez. Sólo tiene que: (1) destruir las semillas que atascan su entendimiento, y (2) llevar a cabo en el tablero los preceptos que se difunden en el resto de la obra.
+
+Una típica y muy extendida concepción errónea, es la asunción por parte de muchos aficionados de que cada movimiento debe proponerse un fin concreto, de modo que el jugador sólo buscará movimientos que amenacen algo, o una amenaza que debe parar por su cuenta, y descartará otras posibles jugadas, como las de espera u otras concebidas para poner la casa en orden, etc. Las jugadas posicionales, tal y como las concibo, no son, en general, ni amenazadoras ni defensivas, sino más bien jugadas concebidas para darle seguridad a nuestra posición en un amplio sentido, y a tal fin es preciso que nuestras piezas establezcan contacto con las casillas estratégicamente importantes del enemigo o con las de nuestro propio campo. Esto se desarrollará más adelante cuando estudiemos la *superprotección* y la lucha contra las jugadas liberadoras del contrario.
+
+Cuando un jugador posicional, que entiende cómo proteger su posición en el sentido más amplio, se enfrenta a otro puramente combinativo, este último, cuyos pensamientos sólo están ocupados por el ataque, sólo se preocupará por dos tipos de *contrajugadas,* y busca jugadas defensivas de su oponente, o bien calcula sus posibilidades de contraataque.
+
+Ahora bien, el jugador posicional lo confunde al elegir una jugada que no encaja en ninguna de estas categorías. La jugada en cuestión pone sus piezas en contacto con algún punto clave, y este contacto produce efectos milagrosos. Su posición resulta de pronto fortalecida y el ataque contrario se ve reducido a la nada. El jugador posicional protege una casilla no sólo para asegurar dicha casilla, sino también porque sabe que la pieza que emplea para ese fin ganará en fuerza al ponerse en contacto con la casilla en cuestión. Esto también lo desarrollaremos al tratar de la *superprotección.*
+
+Ahora nos detendremos en una partida que constituye una admirable ilustración de la difundida mala interpretación a que me he referido. En esa partida yo tenía las piezas blancas contra un aficionado muy conocido, y en modo alguno flojo, quien, sin embargo, actuaba bajo la impresión de que una partida de ajedrez "correcta" debía desarrollarse más o menos conforme a este guión: un bando enroca en el flanco de rey y el otro en el de dama. Ambos contrincantes lanzan sendos ataques violentos de peones contra los respectivos enroques ¡y el que llega antes, gana! Pronto veremos reducida al absurdo esta concepción de aficionado.
+
+La partida se jugó en Riga, en 1910.
+
+<PartidaDelLibro client:visible id="distancia-riga" />
+
+**1. e4 e5 2. ♘f3 ♘c6 3. d4 exd4 4. ♘xd4 d6**
+
+Esta jugada es posible, pero sólo en conexión con una fuerte estructura defensiva, que puede alcanzarse, quizá, con ...♘f6, ...♗e7, ...O-O y ...♖e8, con presión sobre el peón "e" blanco.
+
+**5. ♘c3 ♘f6 6. ♗e2 ♗e7 7. ♗e3 ♗d7 8. ♕d2 a6? 9. f3 O-O 10. O-O-O b5**
+
+El ataque parece difícilmente justificado aquí, de modo que la expresión de mi oponente ("¡Voy a por ti!"), cargada por el ansia de la batalla, me pareció un tanto ridícula. Lo entendí de inmediato, pues estaba claro que esperaba la respuesta 11. g4, con la consiguiente carrera de peones en ambos flancos, según el lema al que hemos aludido: "Ganará el que llegue antes".
+
+<Diagram client:visible fen="r2q1rk1/2pbbppp/p1np1n2/1p6/3NP3/2N1BP2/PPPQB1PP/2KR3R w - - 0 11" caption={"Diagrama 123. La tentativa de ataque 10... b5? es derrotada por una jugada posicional"} />
+
+Lo que hice, sin embargo, fue:
+
+**11. ♘d5**
+
+Con esta jugada, con la que se ocupa un puesto avanzado en la columna "d", las blancas obedecen a otro principio del juego posicional, a saber, que un prematuro ataque de flanco debe ser castigado con juego en el centro. Siguió:
+
+**11... ♘xd5 12. exd5 ♘xd4 13. ♗xd4**
+
+Las blancas tienen ya una posición mucho mejor, con piezas centralizadas que difícilmente pueden rechazadas, por ejemplo, con 13... ♗f6 14. f4 ♖e8 15. ♗f3, seguido de ♖he1. Las negras tienen un flanco de dama desorganizado, con debilidades de cara al final. La moraleja es: ¡No piense únicamente en el ataque! Jugadas de protección, que nos vienen impuestas por las exigencias de la posición, a menudo son mucho más prudentes.
+
+Otra concepción errónea puede encontrarse incluso entre los maestros. Muchos de ellos, y numerosos aficionados fuertes, tienen la impresión de que el juego de posición se refiere antes que nada a la acumulación de pequeñas ventajas, a fin de explotarlas en el final. Se dice, además, que este tipo de juego es el más gratificante en el plano estético.
+
+En contradicción con esto, debo decir que la acumulación de pequeñas ventajas no es, en modo alguno, el rasgo más importante del juego de posición. Estamos inclinados a conceder a ese tipo de operaciones un papel muy subalterno. La dificultad de este método se ha exagerado considerablemente. No es fácil de entender cómo puede considerarse bello al mezquino almacenaje de valores. ¿No recuerda este procedimiento, en algún sentido, las actividades de un viejo avaro? Y si es así, ¿a quién podría ocurrírsele que tales actividades tengan algo de hermoso? Observemos aquí el hecho de que hay otros asuntos a los que debe dirigirse la atención del jugador posicional, y que dejan la *acumulación* muy en la sombra.
+
+¿Cuáles son tales asuntos y en qué veo la idea del verdadero juego de posición? La respuesta es breve y la resumiré en un solo sustantivo: *profilaxis.*
+
+## 3 Mi concepción original del juego de posición: la conocida idea de la acumulación de pequeñas ventajas sólo es de segundo o tercer orden. Mucho más importante es la profilaxis (medidas preventivas), tanto externa como interna. Mi nuevo principio de la superprotección: su formulación y significado
+
+Como ya he observado en varias ocasiones, ni el ataque ni la defensa son, en mi opinión, conceptos que pertenezcan al juego de posición, que consiste, por el contrario, en la aplicación enérgica y sistemática de medidas profilácticas. Lo más importante de todo lo demás es abortar ciertas posibilidades que, en el aspecto posicional, serían indeseables. Tales posibilidades, aparte de las contrariedades a que está expuesto el jugador inexperto, sólo son de dos tipos. Una es la posibilidad de que el oponente pueda realizar una jugada *liberadora.* El jugador posicional debe disponer, en consecuencia, sus piezas de forma tal que impidan las jugadas liberadoras del contrario. En relación con esto, deberíamos tomar nota de que tenemos que examinar cada caso que se produce para comprobar si la jugada en cuestión es realmente liberadora, pues como ya señalaba en mi artículo sobre *La partida moderna de ajedrez,* del Dr. Tarrasch, el proverbio "no es oro todo lo que reluce" es aplicable a las jugadas liberadoras. Muchas de ellas sólo conducen a una apertura desfavorable de la posición, mientras que otras jugadas liberadoras sí deben considerarse reacciones normales, y como tales deben ser tranquilamente asumidas, pues sería pretencioso tratar de impedir lo imposible, como lo es luchar contra fenómenos naturales. Aunque el tema de las jugadas liberadoras se considerará detenidamente en otro lugar, a propósito de la *restricción,* no es inoportuno ilustrarlo ahora con dos ejemplos.
+
+<PartidaDelLibro client:visible id="distancia-diagrama-124" />
+
+Como ejemplo de jugada liberadora incorrecta, veamos la posición del diagrama 124. En posiciones similares, la ruptura ...e5 se catalogaría de *jugada liberadora,* puesto que abre la posición restringida de las negras y, además, emprende actividad en el centro, lo que parece una medida apropiada para contrarrestar el avance envolvente de las blancas en el ala de dama. Las blancas, en cualquier caso, jugaron correctamente:
+
+**1. b4!**
+
+En lugar de 1. ♖e1.
+
+**1... e5? 2. dxe5 ♘xe5 3. ♗f4! ♘xf3+ 4. ♕xf3 ♕d8 5. h3**
+
+Seguido de 6. ♖ad1 y la ocupación de la casilla "d4" (punto de bloqueo) por un alfil o un caballo, con juego superior de las blancas. Las negras se habían retrasado en desarrollo, y como consecuencia de ello, su maniobra liberadora fracasó.
+
+<PartidaDelLibro client:visible id="distancia-diagrama-125" />
+
+Nuestro segundo ejemplo demuestra que no es posible contener de modo permanente un avance liberador, cuando la posición está madura para su realización. En casos así, nuestro objetivo, por tanto, debe limitarse a dificultar en lo posible la realización de la maniobra liberadora. No tenemos que obstinarnos en impedirla cuando, dadas las circunstancias, es evidente que se trata de una misión imposible.
+
+La posición del diagrama 125 se produjo después de estas jugadas:
+
+**1. e4 e5 2. ♘f3 ♘c6 3. ♗c4 ♗e7 4. d4 d6 5. d5 ♘b8**
+
+La cadena de peones resultante sugiere que las blancas deben efectuar el avance c4-c5, y las negras ...f7-f5. Medidas radicales para impedir la ruptura ...f5, como por ejemplo 6. ♗d3 ♘f6 7. h3 O-O 8. g4?, no guardan sintonía con la posición. Por otra parte, lo indicado parece:
+
+**6. ♗d3 ♘f6 7. c4 O-O 8. ♘c3 ♘e8 9. ♕e2**, con el fin de responder a 9... f5 con 10. exf5 ♗xf5 11. ♗xf5 ♖xf5 12. ♘e4.
+
+Observamos, entonces, que la prevención de jugadas liberadoras, en tanto sea necesaria y factible, es de gran importancia en el juego de posición. Tal prevención es lo que debe entenderse como *profilaxis externa.* Mucho más difícil, sin embargo, es captar la idea de la *profilaxis interna,* ya que aquí estamos hablando de una concepción enteramente nueva. En realidad, no nos preocupa erradicar un mal, que nunca ha sido entendido así y que sin embargo puede ejercer, y en general ejerce, un efecto desestabilizador sobre la posición. El mal radica en que nuestras piezas no están en contacto o no guardan el suficiente contacto con sus propios puntos estratégicamente importantes. Puesto que concibo esta condición como un mal, me he visto obligado a plantear la proposición estratégica siguiente: *debemos superproteger nuestros puntos estratégicamente importantes, concediéndoles un exceso de fuerza defensiva en relación con la fuerza atacante, disponer una reserva defensiva.* Mi formulación de este argumento es ésta: *tanto los puntos débiles,* y *con más razón aún, los puntos fuertes, es decir, todos los puntos que podemos englobar en el concepto de estratégicamente importantes, deben ser superprotegidos.* Si las piezas están implicadas en tal misión, se verán recompensadas por el hecho de que se encontrarán bien situadas en todos los aspectos.
+
+Aquí procede mencionar dos observaciones adicionales. La primera es que, como hemos demostrado a propósito de nuestro estudio del peón pasado, se da la curiosa circunstancia de que las casillas de bloqueo suelen ser, por regla general, buenas casillas a todos los efectos, y las piezas asignadas para la misión del bloqueo suelen ser gratificadas, a veces inesperadamente, por la posibilidad de dinamizar su actividad desde su casilla de bloqueo.
+
+<PartidaDelLibro client:visible id="distancia-giese" />
+
+La idea de superprotección no es, en cierto sentido, sino la bosquejada, aunque de forma ampliada, como podemos ver en el ejemplo del diagrama 126. Aquí las blancas superprotegen el peón avanzado de "e5", pues la defensa que le aporta el peón "d" es insuficiente, dado que las blancas piensan responder a ...c5 con dxc5 (entregando la base de peones para ocuparla con piezas). Las blancas superprotegerán luego el peón "e" con piezas.
+
+**9. ♘d2**
+
+La partida continuó:
+
+**9... ♘e7 10. ♘f3! ♘g6 11. ♖e1! ♗b4**
+
+Para llevar el alfil a "c7" y, a pesar de que el peón blanco de "e5" está superprotegido, finalmente ...f6.
+
+**12. c3 ♗a5 13. ♗f4!**
+
+Tercera superprotección.
+
+**13... O-O 14. ♗g3 ♗c7 15. ♘g5**
+
+Ahora se pone de manifiesto, de forma drástica, el dinamismo latente en la superprotección. Las piezas superprotectoras, que parecían sin vida, de pronto hacen acto de presencia.
+
+**15... ♖fe8 16. ♘f4 ♘h8 17. ♕g4 ♘f8 18. ♖e3**
+
+El viejo soldado huele a lucha y se frota las manos.
+
+**18... b6 **
+
+Era mejor 18... ♗d8.
+
+**19. ♘h5 ♘hg6 20. ♖f3 ♖e7**
+
+<Diagram client:visible fen="r4nk1/p1b1rppp/qpp1p1n1/3pP1NN/3P2Q1/2P2RB1/PP3PPP/R5K1 w - - 4 21" caption={"Diagrama 127. ¡La carrera de la pieza superprotectora!"} />
+
+**21. ♘f6+ ♔h8**
+
+Ahora las blancas podían haber ganado inmediatamente, con 22. ♘fxh7 ♘xh7 23. ♘xf7+ ♖xf7 24. ♖xf7. Fue una buena idea sobreproteger un punto de importancia estratégica, y la recompensa se produjo en forma de un amplio radio de actividad de las piezas comprometidas en esa misión. Sólo un ejemplo más, puesto que dedicaremos un capítulo entero a la superprotección en todos sus aspectos.
+
+<PartidaDelLibro client:visible id="distancia-alekhine-128" />
+
+En el diagrama 128, después de:
+
+**15. ♖ad1 ♖ae8**,
+
+siguió una maniobra que parecía inapropiada, 16. ♖d2 y 17. ♖fd1 . ¿Por qué? Porque la dama en "d3" (y quizá el peón de "d4") es la clave de la posición blanca y, por consiguiente, lo indicado es la superprotección. En realidad, tras algunas jugadas, las dos torres demuestran ser combatientes muy serviciales, pues protegen a su rey de forma admirable.
+
+**16. ♖d2 ♕g5 17. ♖fd1 ♗a7!! 18. ♘f4 ♘f5 19. ♘b5 ♗b8**
+
+Ahora debería haberse jugado ♖e2 y ♖de1, con lo que las piezas superprotectoras se habrían visto recompensadas.
+
+La segunda observación es que la regla de la superprotección se aplica de la forma más natural a puntos particularmente fuertes, a casillas centrales importantes, susceptibles de ser atacadas, con fuerza a fuertes casillas de bloqueo o a fuertes peones pasados. Los puntos débiles ordinarios no deberían ser superprotegidos bajo ninguna circunstancia, ya que esto podría conducir a que las piezas defensoras ocupasen posiciones pasivas. No importa lo débil que sea el peón que constituye la base de una importante cadena de peones: ese peón debe ser superprotegido. Para ilustrar esto, volvamos a nuestra vieja amiga, la cadena con los peones "d" y "e" a cada lado. Véase el diagrama 129 y compárese con el 129a.
+
+<Diagram client:visible fen="r4rk1/pp3ppp/1bn1p3/3pP3/3P4/3RBN2/PP3PPP/3R2K1 w - - 0 1" caption={"Diagrama 129. La base superprotegida \"d4\" incrementa la importancia del peón de \"e5\". Las torres actúan como piezas superprotectoras"} />
+
+<Diagram client:visible fen="3r1nk1/pp3ppp/1bn1p3/3r4/3P4/1N1RBN2/PP3PPP/3R2K1 w - - 0 1" caption={"Diagrama 129a. Aquí las torres blancas no actúan como piezas superprotectoras, sino que son un ejemplo de defensa pasiva de un punto débil"} />
+
+En el primero, las torres protegen la base débil de la cadena de peones (toda base así se considera, de algún modo, débil, puesto que carece de la defensa más efectiva de un peón). Con todo, esta protección refuerza el peón de "e5", ya que, como sabemos, reforzar la base supone, al mismo tiempo, reforzar toda la cadena. Pido al lector que vuelva a reproducir mi partida con Tarrasch (n° 18), en la que, tras superproteger la casilla "d4", logré un fuerte ataque que condujo a la victoria. El alma del ataque fue el peón de "e5", que podía "confiar" plenamente en su compañero de "d4", que por entonces gozaba de muy buena salud. Por otra parte, en la posición del diagrama 129a, no existe el peón de "e5" y, por consiguiente, el papel que las torres blancas jugarían queda muy restringido. En realidad, del papel responsable no queda nada salvo la tediosa obligación de impedir que el contrario gane el peón de "d4". En otras palabras, la disposición de la superprotección, en el caso del diagrama 129a, no supone ningún plan futuro de ataque (en marcado contraste con el diagrama 129) y, en consecuencia, sólo existe una disposición pasiva de las piezas defensoras. Recapitulando, la ley de la superprotección se aplica, en general, sólo a los puntos fuertes. Los puntos débiles sólo requieren superprotección en aquellos casos en que pueden reforzar otros puntos fuertes.
+
+## 4 La profilaxis y la movilidad colectiva de una masa de peones constituyen el postulado principal del juego de posición tal como lo entiendo
+
+En última instancia, el juego de posición no es sino la lucha entre la movilidad (de una masa de peones) por un lado, y los esfuerzos de restricción, por otro. En esta lucha tan compleja, la profilaxis, aunque esencial, no pasa de ser un medio para lograr el objetivo.
+
+Es de la mayor importancia procurar la movilidad de nuestra masa de peones, pues una masa móvil puede causar un efecto devastador en su ansia expansiva. Esta movilidad no siempre se conjura por la presencia de un peón que tal vez no ha avanzado al mismo nivel que el resto del avance conjunto. Ese peón retrasado puede, por ejemplo, utilizarse como protector de sus amigos adelantados. En el caso de una masa móvil debemos, por tanto, buscar la movilidad colectiva, y no la individual de cada peón.
+
+<PartidaDelLibro client:visible id="distancia-michel-130" />
+
+En el diagrama 130, podríamos esperar que, antes o después, se produjese el avance del peón "d" a "d4", a fin de desembarazarse del peón retrasado. En la partida, sin embargo, se jugó correctamente:
+
+**17. f4 ♕e7 18. e4! ♗c6 19. g4**
+
+Diagrama 130a, y las blancas ganaron fácilmente (véase partida n° 23, al final de este capítulo).
+
+<Diagram client:visible fen="r4rk1/1p2q2p/p1bbppp1/2p5/P1P1PPP1/2N4q/1B1P3P/R4RK1 b - - 0 19" caption={"Diagrama 130a. Los peones \"e\", \"f\" y \"g\", con el apoyo del alfil en la diagonal \"b2-h8\", forman las tropas de asalto. Con el avance \"d2-d3\", las blancas protegen \"c4\" y \"e4\""} />
+
+En la partida Nimzovich – Rubinstein (Dresde 1926), no me apresuré a desprenderme de mi peón retrasado. Así, después de las jugadas de apertura:
+
+**1. c4 c5 2. ♘f3 ♘f6 3. ♘c3 d5 4. cxd5 ♘xd5 5. e4 ♘b4 6. ♗c4 e6 7. O-O ♘8c6**,
+
+si las negras hubiesen hecho 7... a6, no me habría apresurado a efectuar el avance del peón "d", ya que 8. d4 cxd4 9. ♕xd4 ♕xd4 10. ♘xd4 ♗c5 11. ♗e3 ♗xd4 12. ♗xd4 ♘c2! 13. ♖ad1 ♘xd4 14. ♖xd4 ♘c6 15. ♖d2 b5, seguido de ...♗b7 y ...♔e7, sólo habría conducido a un juego igualado. Más bien, me habría decantado por 8. d2-d3 (caso de 8. a3 ♘c6), y tras el desarrollo de mi alfil por "e3" y de mis piezas mayores, optaría por la preparación de un ataque.
+
+**8. d3 ♘d4**
+
+De otro modo, 9. a3 .
+
+**9. ♘xd4 cxd4 10. ♘e2**
+
+Las blancas lograron, después del avance f2-f4, una masa móvil de peones, bien apoyada por el alfil de "c4". (Esta partida puede verse como apéndice del capítulo siguiente).
+
+Espero que el buen trato dispensado al peón retrasado nos valdrá la simpatía de más de un jugador de ajedrez. Algunos lectores, por otra parte, habrán pensado que nuestra ley de la superprotección es demasiado rigurosa, así que nos hemos visto obligados a compensarla. La mayoría de los aficionados se siente incómoda cuando su espacio para maniobrar es restringido, y más aún cuando alguien le recomienda que sobreproteja una casilla misteriosa, que ni siquiera está atacada. A tales lectores, nuestro amable trato del peón retrasado puede servirles de consuelo.
+
+Ahora pasaremos nuestra atención hacia una región terrible en la que el aficionado, y a veces también el maestro, suele extraviarse: el centro.
+
+## 5 El centro. El error típico y reiterativo de una insuficiente vigilancia del territorio central. El centro: los Balcanes¹ del tablero. El popular, pero dudoso traslado del ataque del centro a los flancos. La invasión del centro. La ocupación de casillas centrales
+
+Es del dominio público que en ciertas posiciones es preciso dirigir nuestras piezas contra el centro enemigo, por ejemplo, en aquellas posiciones que se caracterizan por la presencia de peones blancos en "e4" y "f4", y negros en "d6" y "f7" (o peones blancos en "d4" y "c4" vs. negros en "c7" y "e6"). Sin embargo, no es tan conocido que es absolutamente necesario mantener el centro bajo permanente observación, aun cuando nuestra posición se encuentre bien guarecida tras una barricada. El centro son los Balcanes del tablero: la lucha puede estallar allí en cualquier momento. Consideremos, por ejemplo, la posición comentada en el diagrama 97, que desde el punto de vista del centro parece bastante inocua. Sin embargo, después de las jugadas:
+
+**1. e4 e5 2. ♘f3 ♘c6 3. ♗c4 ♗c5 4. ♘c3 ♘f6 5. d3 d6 6. ♗g5 h6 7. ♗h4 g5 8. ♗g3**,
+
+el centro negro se ve amenazado por dos incursiones: (1) ♗b5, seguido de d3-d4. (2) ♘d5, seguido de c2-c3 y d4.
+
+Un nuevo ejemplo lo tenemos en la apertura de la partida Capablanca - López Martínez, jugada en Buenos Aires 1914.
+
+<PartidaDelLibro client:visible id="distancia-capablanca-martinez" />
+
+**1. e4 e5 2. ♗c4 ♗c5 3. ♘c3 ♘f6 4. d3 ♘c6 5. ♗g5 h6 6. ♗h4 g5**
+
+Otra posibilidad es 6... d6 7. ♘d5 g5 8. ♗g3 ♗e6, con la amenaza 9... ♗xd5 10. exd5 ♘e7 11. ♗b5+ c6 12. dxc6 bxc6, y las negras dominan el centro.
+
+**7. ♗g3 h5 8. h4 g4 9. ♕d2 d6 10. ♘ge2 ♕e7 11. O-O**
+
+Las negras pensaban que podían jugar así:
+
+**11... a6**
+
+Pero lo cierto es que la pérdida de tiempo es más seria de lo que parece, pues aunque la posición es, en apariencia, cerrada, puede abrirse en cualquier momento (algo que es aplicable al 90% de todas las posiciones con el centro cerrado).
+
+¹ A principios del siglo XX, los Balcanes fueron el epicentro de numerosos conflictos geopolíticos. Esa imagen —como una lúcida percepción del Nimzovich visionario— sigue vigente hoy día. Recuérdese la expresión *el polvorín de los Balcanes*. N.d.T.
+
+<Diagram client:visible fen="r1b1k2r/1pp1qp2/p1np1n2/2b1p2p/2B1P1pP/2NP2B1/PPPQNPP1/R4RK1 w kq - 0 12" caption={"Diagrama 131. Capablanca – Martínez. Las blancas castigan la jugada 11... a6 (una pérdida de tiempo) con la agresión al centro"} />
+
+**12. ♘d5 ♘xd5 13. exd5 ♘d4 14. ♘xd4 ♗xd4 15. c3 ♗b6 16. d4 f6!**
+
+Y como señalé en su día, las blancas podían haber logrado una ventaja decisiva con 17. ♖fe1 (Capablanca jugó la más floja 17. ♖ae1) 17... ♗d7 (17... O-O 18. dxe5 fxe5 19. ♖xe5 ♗xf2+ 20. ♕xf2 ♕xe5 21. ♗xe5 ♖xf2 22. ♔xf2 dxe5 23. ♖e1, ganando; pero no 23. d6+? ♔g7 24. dxc7 b5, seguido de ...♖a7). 18. a4 O-O-O 19. a5 ♗a7 20. b4, seguido de ♖eb1 y b5, con ataque ganador.
+
+Estos ejemplos nos enseñan que la función de un caballo en "c3" no sólo radica en contener un avance de peón a "d5". No, el caballo así situado tiene la obligación -siempre y cuando el enemigo le conceda una oportunidad- de realizar una invasión del centro, ocupando "d5" por su propia cuenta. Esa oportunidad a menudo la conceden los aficionados, que tienen una acusada tendencia a iniciar maniobras de flanco antes de que estén justificadas, sin prestar la debida atención al hecho de que quizá estén alejando demasiados efectivos del centro. Esto explica cómo ha podido pervivir durante tantos años la siguiente línea de juego, incluso en torneos de Grandes Maestros:
+
+**1. e4 e5 2. ♘c3 ♘f6 3. ♗c4 ♗c5 4. d3 ♘c6 5. f4 d6 6. f5?**
+
+<Diagram client:visible fen="r1bqk2r/ppp2ppp/2np1n2/2b1pP2/2B1P3/2NP4/PPP3PP/R1BQK1NR b - - 0 6" caption={"Diagrama 132. La última jugada, 6. f5?, no encaja en el espíritu del control central, sino que constituye una salida de tono que debilita el centro. ¿Cómo debe castigarse?"} />
+
+Naturalmente, 6. ♘f3 es el movimiento adecuado. Ahora, con 6... ♘d4, seguido de ...c6, ...b5, ...a5, ...♕b6 y, llegado el momento, ...d5, las negras logran un excelente juego en el centro y flanco de dama, que les reporta una considerable ventaja.
+
+Otro ejemplo, aunque esta vez no tan acusado, acerca de los males que acechan a quien se desvía del centro hacia alguno de los flancos. Algo que nunca se repetirá lo bastante al estudioso.
+
+<PartidaDelLibro client:visible id="distancia-filidor" />
+
+**1. e4 e5 2. ♘f3 d6 3. d4 ♘f6 4. dxe5 ♘xe4 5. ♗d3 ♘c5 6. ♗f4 ♘xd3+**
+
+Las negras tenían aquí la oportunidad, con 6... ♘e6, seguido de ...d5, de elaborar una buena posición, conforme a principios científicos, pues el caballo de "e6" habría sido nuestro eficiente y elástico bloqueador.
+
+**7. ♕xd3 ♘c6 8. O-O**
+
+8. ♘c3, seguido de 9. O-O-O, aún hubiera sido mejor.
+
+**8... ♗e7 9. exd6 ♗xd6 10. ♗xd6 ♕xd6 11. ♕xd6 cxd6**
+
+*Ver diagrama siguiente*
+
+El procedimiento correcto era 12. ♘c3, y después de 13. ♘b5 y 14. ♘d4, el caballo quedaría muy bien centralizado, y las blancas tendrían un juego superior.
+
+<Diagram client:visible fen="r1b1k2r/pp3ppp/2np4/8/8/5N2/PPP2PPP/RN3RK1 w kq - 0 12" caption={"Diagrama 133. En lugar de 12. ♖e1+ ♗e6 13. ♘g5. ¿Qué estrategia central era la indicada en esta posición?"} />
+
+**12. ♖e1+? ♗e6 13. ♘g5**
+
+El cambio de frente característico de jugadores no posicionales.
+
+**13... ♔d7 14. c3**
+
+La posición blanca no es envidiable.
+
+También resultará instructivo dar aquí un ejemplo característico del desdén que a veces incluso fuertes jugadores muestran hacia la estrategia central.
+
+#### Partida n° 27
+
+**K. Berndtsson – S. J. Bjurulf**
+
+Suecia 1920
+
+<PartidaDelLibro client:visible id="distancia-berndtsson" />
+
+**1. d4 d5 2. ♘f3 ♘f6 3. ♗f4 e6 4. e3 c5 5. c3 b6**
+
+La mejor línea parece ser 5... ♘c6!, y si ahora 6. ♘bd2, ♗e7 7. h3 (anticipándose a ...♘h5) 7... ♗d6! 8. ♘e5 ♗xe5 9. dxe5 ♘d7 10. ♘f3, y sigue una lucha feroz en torno a la casilla "e5" (diagrama 134).
+
+<Diagram client:visible fen="r1bqk2r/pp1n1ppp/2n1p3/2ppP3/5B2/2P1PN1P/PP3PP1/R2QKB1R b KQkq - 2 10" caption={"Diagrama 134. Juegan negras. Ejemplo típico de la lucha sobre una casilla central (aquí, \"e5\")"} />
+
+Recomiendo encarecidamente al jugador posicional en ciernes que se ejercite en tales luchas centrales. En la presente posición, un buen plan sería 10... a6! 11. ♗d3 f6! (no 11... ♕c7, debido a 12. O-O ♘dxe5 13. ♘xe5 ♘xe5 14. ♕h5, y las blancas ganan), a fin de, tras 12. exf6 ♕xf6, apoderarse de la disputada casilla e5, con ...e5. El lector debería estudiar detenidamente esta posición. La jugada 5... b6 es un típico error, que parece ignorar el hecho de que existe un teatro bélico central.
+
+**6. ♘bd2 ♗d6 7. ♘e5**
+
+Esta jugada es agradable, aunque existía una posibilidad táctica que tal vez fuese mejor: 7. ♗b5+ ♗d7? 8. ♗xd6 ♗xb5 9. dxc5. La jugada 7. ♘e5 sin duda es más lógica, ya que debido a la pérdida de tiempo relacionada con 5... b6, el centro está maduro para ser invadido.
+
+**7... ♗xe5 8. dxe5 ♘fd7 9. ♕g4 ♖g8 10. ♘f3 ♘c6 11. ♗d3 ♘f8**
+
+<Diagram client:visible fen="r1bqknr1/p4ppp/1pn1p3/2ppP3/5BQ1/2PBPN2/PP3PPP/R3K2R w KQq - 7 12" caption={"Diagrama 135. Juegan blancas. La casilla \"e5\" está en manos de las blancas. Pero ¿a dónde debería dirigirse el ataque: flanco de dama, de rey o centro?"} />
+
+**12. ♘g5**
+
+Las blancas cometen el error estratégico de subestimar la importancia del punto "e5", la casilla clave en esta posición. La razón es que bajo circunstancia alguna debería dirigirse el ataque de tal forma que comprometiese el punto mencionado. El camino correcto era permanecer pasivo en el flanco de rey, realizar el avance e4 en el centro y luego pasar al flanco de dama, con b4 y a4. Una variante de muestra: 12. O-O ♗b7 13. b4! c4 (y no 13... cxb4 14. cxb4 ♘xb4, debido a 15. ♗g5, ganando pieza o creando otras dificultades igual de desagradables) 14. ♗c2 ♕c7 15. a4 a6! (si 15... O-O-O, entonces 16. a5 bxa5 17. b5!, con ataque ganador) 16. e4! O-O-O 17. ♗e3 ♔c7 18. a5!, con ataque decisivo.
+
+**12... ♕c7! 13. ♗xh7 ♖h8 14. ♗c2**
+
+<Diagram client:visible fen="r1b1kn1r/p1q2pp1/1pn1p3/2ppP1N1/5BQ1/2P1P3/PPB2PPP/R3K2R b KQq - 2 14" caption={"Diagrama 136. Juegan negras. ¿Cómo deberían castigar las blancas el descuido del punto \"e5\"?"} />
+
+**14... ♗b7?**
+
+Por peligroso que parezca, las negras debían haber conquistado aquí el punto "e5", sencillamente con 14... ♘xe5!, con mejor juego. Por ejemplo: 15. ♕g3 f6 16. ♘f3 ♘xf3+ 17. ♕xf3 e5! 18. ♕xd5 ♗b7 19. ♗a4+ ♔e7, y las negras ganan pieza. O bien 14... ♘xe5 15. ♗a4+ ♔e7, con la amenaza 16... ♘d3+. Por otra parte, la respuesta 15... ♗d7 habría sido mala, ya que las blancas, con 16. ♗xd7+ ♘8xd7 17. ♘xe6! fxe6 18. ♕xe6+ ♔d8 19. ♕xd5, obtendrían un fuerte ataque, con tres peones por el caballo sacrificado. Pero como ya se ha indicado, con la idea ...♘xe5, siguiendo . . .m e7 al jaque en "a4", las negras habrían quedado con un juego excelente. Los acontecimientos estratégicos de esta partida se resumen como sigue: 5... b6  no guardaba relación con el centro y, por tanto, las blancas se hicieron fuertes en el punto "e5", pero en su jugada 12 no prestaron la suficiente atención a esta importante casilla, y podían haber perdido toda su ventaja. A continuación veremos cómo se ejerce una estrategia central dominante.
+
+**15. ♘f3 g6 16. ♗g5?**
+
+Apenas escapado por milagro de los peligros en el centro, el conductor de las blancas —siempre en búsqueda de una combinación— de nuevo sacrifica su principal triunfo estratégico, el punto "e5". Las piezas superprotectoras (♘f3, ♗f4) debían haber permanecido en sus puestos, y el camino a seguir se indicó en el comentario a la jugada 12.
+
+**16... ♘xe5!**
+
+Ahora las negras muestran decisión.
+
+**17. ♘xe5 ♕xe5**
+
+<Diagram client:visible fen="r3kn1r/pb3p2/1p2p1p1/2ppq1B1/6Q1/2P1P3/PPB2PPP/R3K2R w KQq - 0 18" caption={"Diagrama 137. Las blancas pueden y deben recuperar el punto \"e5\". ¿Cómo?"} />
+
+**18. h4**
+
+Era absolutamente imprescindible para las blancas recuperar el punto "e5", con 18. ♗f4!, y si 18... ♕h5, entonces 19. ♕g3 f6 20. ♗d6, y las negras difícilmente podrían consolidar su posición, amenazada por todas partes. Después de la textual, las negras, por el contrario, pueden sentirse plenamente seguras.
+
+**18... b5?**
+
+No sólo es una pérdida de tiempo, sino que debilita el peón de "c5" y permite a4. La jugada correcta era 18... ♘d7, y si 19. ♗a4, entonces 19... f6 20. ♗f4 ♕e4! 21. ♗b5 g5, o bien 21... O-O-O, y las negras están bien.
+
+**19. O-O ♘h7 20. ♗f4 ♕h5 21. ♕xh5 gxh5 22. a4**
+
+y las blancas ganaron un final bien conducido.
+
+La moraleja de esta partida es la siguiente:
+
+1. Vigilancia sobre el centro (ver 5ª jugada negra, 12ª blanca y siguientes, 14ª negra).
+2. Superprotección del punto clave (véanse jugadas 12 y 16 de las blancas).
+3. No se desvíe prematuramente de su ataque (jugadas 12 y 16 de las blancas).
+4. Una vez desaparecidos los peones del punto clave, éste debe ser ocupado por piezas (jugada 18 de las blancas).
+
+## 6 ¿Cuál es el *leitmotiv*¹ de una correcta estrategia? Respuesta: La superprotección del centro, con una ulterior centralización de fuerzas, debidamente ejecutada. Al ataque de flanco debe responderse con una reacción central. El *jugador central* merece la victoria
+
+En la característica partida que acabamos de comentar, hemos visto cómo la desviación del ataque del centro a un flanco, y lo que en principio es equivalente, la negligencia de las casillas centrales clave, conducen a curiosas situaciones. Esta "desviación" a veces se produce también en partidas de maestros. Sólo tenemos que recordar al lector la partida Opocensky – Nimzovich, Marienbad 1925, página 135.
+
+<PartidaDelLibro client:visible id="distancia-opocensky" />
+
+**13. ♘e2? ♘h5 14. ♕d2 g6 15. g4 ♘g7 16. ♘g3 c6!**
+
+La desviación del caballo, ahora completada, ha modificado tanto la situación que las negras —que se encontraban muy restringidas en el flanco de dama- ¡pueden aventurarse a pasar al ataque! La centralización siempre ha sido característica del juego magistral. El maestro checo Opocensky no era, por supuesto, una excepción. Alekhine empleó esta estrategia con especial predilección, y eso (con juego contra casillas enemigas de un determinado color) constituyó el *leitmotiv* de sus partidas. Aun cuando la soga parecía ceñirse sobre la garganta de su rey, siempre encontraba tiempo para acumular tropas en el centro. Un ejemplo lo tenemos en la partida Nimzovich - Alekhine, Semmering Baden 1926.
+
+<PartidaDelLibro client:visible id="distancia-alekhine-139" />
+
+**1. e4 ♘f6 2. ♘c3 d5 3. e5 ♘fd7 4. f4 e6 5. ♘f3 c5 6. g3 ♘c6 7. ♗g2 ♗e7 8. O-O O-O 9. d3 ♘b6**
+
+Las negras caen en ciertas dificultades, al haber omitido 9... f6 . Siguió:
+
+**10. ♘e2 d4 11. g4**
+
+El inicio de un violento ataque.
+
+**11... f6 12. exf6 gxf6**
+
+De otro modo, seguiría la centralización del caballo, con ♘g3-e4.
+
+**13. ♘g3 ♘d5! 14. ♕e2 ♗d6! 15. ♘h4**
+
+<Diagram client:visible fen="r1bq1rk1/pp5p/2nbpp2/2pn4/3p1PPN/3P2N1/PPP1Q1BP/R1B2RK1 b - - 5 15" caption={"Diagrama 139. Nimzovich – Alekhine, Semmering Baden 1926. El peón de \"g4\" y el caballo \"h4\" ilustran una diversión de flanco, mientras que las negras, con su peón \"d4\" y el caballo \"d5\", apuntalan la posición centralizada de sus piezas"} />
+
+¹ Tema recurrente. N.d.T.
+
+**15... ♘ce7! 16. ♗d2 ♕c7 17. ♕f2**
+
+Ahora la fuerza latente en la posición negra centralizada, se puso de manifiesto con la sorprendente continuación:
+
+**17... c4! 18. dxc4 ♘e3!**,
+
+y Alekhine logró igualar el juego.
+
+También yo, tanto en el plano teórico como en el práctico, estoy a favor de la centralización. Echemos un vistazo a mi partida contra Yates (Semmering Baden 1926), en la que yo llevaba las piezas negras.
+
+<PartidaDelLibro client:visible id="distancia-yates" />
+
+**1. e4 e6 2. d4 d5 3. ♘c3 ♗b4 4. exd5 exd5 5. ♗d3 ♘e7 6. ♘ge2 O-O 7. O-O ♗g4 8. f3 ♗h5 9. ♘f4 ♗g6 10. ♘ce2 ♗d6 11. ♕e1**
+
+Aquí 11. ♗xg6, seguido de 12. ♘d3, habría respondido al espíritu de la centralización, y las casillas "c5" y "e5" habrían quedado bajo perpetua observación.
+
+**11... c5! 12. dxc5 ♗xc5+ 13. ♔h1 ♘bc6**
+
+**14. ♗d2 ♖e8 15. ♘xg6 hxg6!**
+
+Esto crea un punto central en "f5".
+
+**16. f4**
+
+El normal desarrollo hubiera sido 16. ♕h4 ♘f5 17. ♕xd8 ♖axd8, y las negras tienen una ligera ventaja en el final.
+
+**16... ♘f5 17. c3 d4! 18. c4 ♕b6 19. ♖f3 ♗b4**
+
+Para limpiar la casilla "e3".
+
+**20. a3 ♗xd2 21. ♕xd2 a5 22. ♘g1 ♖e3 23. ♕f2 ♖ae8 24. ♖d1 ♕b3 25. ♖d2 ♘d6 26. c5 ♘c4! 27. ♗xc4 ♕xc4**
+
+El peón "c" blanco es débil, el bloqueador de "d3" ha sido eliminado, y la presión central cada vez es más penosa para las blancas.
+
+**28. ♖c2 ♕d5! 29. ♖c1 ♕e4!**
+
+<Diagram client:visible fen="4r1k1/1p3pp1/2n3p1/p1P5/3pqP2/P3rR2/1P3QPP/2R3NK w - - 4 30" caption={"Diagrama 140. Yates – Nimzovich, Semmering Baden 1926. Posesión de la columna \"e\", peón pasado en \"d4\" y la dama en \"e4\", que culmina una posición muy centralizada de las negras"} />
+
+Con esta jugada, las negras culminan su centralización. Ahora Yates sacrifica un peón, para defenderse de la creciente presión sobre la columna "e", pero perdió el final.
+
+**30. f5 ♖xf3 31. ♕xf3 ♕xf5**
+
+Numerosos ejemplos adicionales de centralización se encuentran en abundancia en las partidas de maestros.
+
+Ahora procederemos al análisis de *juego central vs juego de flanco.* La partida entre Nimzovich y Alekhine, que vimos en la página anterior, aporta un ejemplo de cómo se desarrolla normalmente una lucha así. El jugador *central* siempre tiene mejores perspectivas, sobre todo en las posiciones recurrentes que a continuación bosquejaremos. Un bando ha emprendido una diversión contra el flanco de rey enemigo de aspecto gratificante. Todo parece estar en un perfecto orden, pero (¡siempre hay un pero!) su oponente mantiene una columna abierta en el centro, y con asombrosa regularidad, el ataque de flanco naufraga, estrellándose contra las rocas.
+
+<Diagram client:visible fen="r3r1k1/ppp2ppp/5q2/4p3/4Pn2/4QN2/PPPR1PPP/3R2K1 w - - 0 1" caption={"Diagrama 141. Ilustra el tema columna central vs. ataque de flanco. El caballo de \"f4\" es la baza principal del supuesto \"ataque de las negras\""} />
+
+Observaremos en primer lugar (diagrama 141) el plan de una situación así. En la posición del diagrama, el ataque de las negras siempre está condenado al fracaso, porque sus torres se encuentran bajo la desagradable obligación de tener que proteger su base (es decir, la séptima y octava filas) contra la eventual penetración de las torres blancas, dispuestas a lanzarse a la aventura. Además, "e5" no está lo bastante protegido, y esto, una vez más, no es puramente accidental, puesto que el caballo de "f3" está centralizado, en armonía con el resto de la estructura blanca. Como todo el asunto es de extraordinaria importancia para la comprensión del espíritu del dogma sobre el centro, lo ilustraremos con una partida completa:
+
+#### Partida n° 28
+
+**Rubinstein – Nimzovich**
+
+San Sebastián 1912
+
+<PartidaDelLibro client:visible id="distancia-rubinstein-nimzovich" />
+
+**1. d4 ♘f6 2. c4 d6 3. ♘f3 ♘bd7 4. ♘c3 e5 5. e4 ♗e7**
+
+También es posible aquí el inmediato fianchetto del alfil rey negro.
+
+**6. ♗e2 O-O 7. O-O ♖e8 8. ♕c2 ♗f8 9. b3 c6**
+
+La variante correcta, como apuntó Lasker, era 9... g6, luego ...♗g7, seguido de ...e xd4 y ...♘e5.
+
+**10. ♗b2 ♘h5?**
+
+Una diversión que me costó 2.500 francos y el primer premio del torneo.
+
+**11. g3 ♘b8 12. ♖ad1**
+
+Va tomando forma la influencia de la columna central.
+
+**12... ♕f6 13. ♘b1! ♗h3 14. ♖fe1 ♘f4**
+
+Que podría llevar el caballo a "f4" en cualquier circunstancia, lo había previsto al jugarlo a "h5". Una desgracia, pues de no ser así, tal vez me habría abstenido de emprender semejante diversión.
+
+<Diagram client:visible fen="rn2rbk1/pp3ppp/2pp1q2/4p3/2PPPn2/1P3NPb/PBQ1BP1P/1N1RR1K1 w - - 7 15" caption={"Diagrama 142. Rubinstein (blancas) probó la fragilidad de la demostración de las negras en el ala de rey"} />
+
+**15. dxe5 dxe5 16. ♘xe5! ♖xe5 17. ♗f1**
+
+Tras las jugadas 17. ♗xe5 ♘xe2+ 18. ♕xe2 ♕xe5 19. ♖d8 -¡la columna central!-, las blancas también tendrían ventaja.
+
+**17... ♘d7 18. ♕d2**
+
+Ahora las piezas negras embarcadas en la diversión del flanco de rey están en el aire.
+
+**18... ♗xf1 19. ♖xf1 ♘h3+ 20. ♔g2 ♘g5**
+
+Amenaza mate en dos .
+
+**21. f4 ♕g6 22. fxg5 ♖xe4**
+
+Si 22... ♕xe4+, 23. ♔h3 ♖e7 24. ♖de1, y las blancas ganan pieza; lo mejor era 22... ♖e7, pero las blancas ganarían de todos modos.
+
+**23. ♕xd7 ♖e2+ 24. ♖f2**
+
+Las blancas se impusieron.
+
+Fue ésta la mayor catástrofe que me ocurrió en los 22 años de mi carrera ajedrecística. Como una variación sobre el mismo tema, véase la partida Kline - Capablanca, (página 157, al final del capítulo).
+
+## 7 El abandono del centro
+
+Ya en 1911 y 1912 había publicado algunas notas sobre partidas en las que manifesté lo que entonces era una idea totalmente nueva, a saber: que el centro no debe necesariamente ser ocupado por peones, que las piezas orientadas hacia el centro, o incluso líneas que llevan al centro, podrían, sostenía yo, ocupar el lugar de los peones, siendo la clave principal que tenían capacidad para restringir a los peones centrales enemigos. Expuse esta idea en 1913, en un artículo que envié al periódico sueco *Sydsvenska Dagbladet Snällposten* (cuyo redactor de ajedrez era Lindström) y también a Georg Marco, director de la revista vienesa. El diario sueco lo publicó de inmediato, mientras que en la *Neue Wiener Schachzeitung* apareció publicado con considerable retraso (en 1923). La revista lo explicó así: "Este artículo estaba listo para ser publicado en nuestra revista, pero la guerra obligó a suspender nuestras actividades. El maestro Marco lo ha puesto a nuestra disposición y lo publicamos con sumo agrado, tanto más cuanto que es de la máxima actualidad en esta era de la escuela neorromántica". A continuación se transcribe el citado artículo:
+
+### El abandono del centro, un prejuicio
+
+(Acerca de la variante 3... dxe4)
+
+Cuando las negras, en la muy discutida variante de la Defensa Francesa, 1. e4 e6 2. d4 d5 3. ♘c3, juegan 3... dxe4, de acuerdo a la opinión general, están abandonando el centro. A mi juicio, tal concepto se basa en una percepción deficiente, o puramente errónea, acerca de lo que es de verdad el centro. A continuación, trataré de (1) demostrar que dicha opinión se basa en un prejuicio, y (2) situar el centro en su desarrollo histórico.
+
+En primer lugar, debemos definir el concepto *centro.*
+
+Lo primero que tenemos que hacer es atenernos al significado de la palabra en sí: centro significa la parte media del tablero. Es decir, se trata de casillas -¡casillas, no peones!-. Esta cuestión es fundamental, y no debe olvidarse en ningún momento.
+
+La importancia del centro, el complejo de casillas del medio del tablero como base para futuras operaciones, está fuera de cuestión. Vale la pena recordar aquí un comentario del Dr. Emanuel Lasker a una partida: "Las blancas," escribió, "no están lo bastante bien en el centro como para emprender operaciones de flanco". Esto está perfectamente concebido y, al mismo tiempo, ilustra la estrecha relación entre centro y flancos, siendo el centro el principio dominante, y los flancos el subordinado.
+
+Que el control del centro es cuestión prioritaria es, aparte de otras consideraciones, claro por una cosa, pues si hemos construido nuestro juego en el centro, tendremos entonces la posibilidad de ejercer influencia sobre ambos flancos y, al mismo tiempo, podremos lanzarnos a una incursión de ala, si la oportunidad se presenta. Pero sin una buena situación central, sin una posición central sana, tal diversión es impensable.
+
+Hemos hablado del control del centro. ¿Qué queremos decir con ello? ¿Cómo está condicionado?
+
+La opinión general sostiene que el centro debe ser ocupado con peones. Lo ideal es situarlos en "e4" y "d4" ("e5" y "d5" para las negras), pero en realidad la presencia de estos dos peones presume la ocupación del centro, siempre y cuando los correspondientes peones enemigos estén ausentes.
+
+¿Es ése realmente el caso? ¿Está justificado que después de las jugadas 1. e4 e6 2. d4 d5 3. ♘c3 dxe4, pueda hablarse de que el peón de "d4" ha conquistado el centro (diagrama I)? La pregunta es igualmente válida para el peón de "e4" en el diagrama II.
+
+<Diagram client:visible fen="rnbqkbnr/ppp2ppp/4p3/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4" caption={"Diagrama I."} />
+
+<Diagram client:visible fen="r2qk2r/p1pbbppp/2pp1n2/8/3NP3/8/PPP2PPP/RNBQR1K1 w - - 0 1" caption={"Diagrama II."} />
+
+Si en una batalla, envío a un puñado de soldados a luchar por un territorio en disputa, sin haber hecho nada por impedir que el enemigo bombardee la posición, jamás se me ocurriría hablar de conquista del territorio en cuestión. Obviamente, no. Entonces, ¿por qué sí lo hacemos en ajedrez?
+
+De esto se deduce que el control del centro no depende meramente de su ocupación física por parte de peones, sino más bien de una general efectividad allí, y esto queda determinado por otros factores.
+
+Este pensamiento lo he formulado así: con la desaparición de un peón del centro (en referencia, por ejemplo, a la variante citada, después de 3... dxe4 4. ♘xe4), el centro dista mucho de haber sido abandonado por las negras. La verdadera concepción del centro es bastante más amplia. Desde luego, los peones, al ser muy estables, son muy apropiados para participar en el control del centro. No obstante, piezas situadas en puestos centrales pueden muy bien ocupar su lugar. También, por otro lado, la presión ejercida sobre el centro enemigo por torres o alfiles de largo alcance dirigidas contra el mismo, puede tener una importancia similar.
+
+Nos encontramos con este último caso en la variante 3... dxe4. Esta jugada, tan erróneamente descrita como "un abandono del centro", incrementa, en realidad, la influencia efectiva de las negras sobre el centro de modo considerable. Debido a la desaparición del peón "d5" (¡pues también era una obstrucción!), las negras quedan con las manos libres en la columna "d" y en la gran diagonal "a8-h1", que pueden ocupar con el avance ...b6. ¡Obstrucción!: ése es el aspecto negativo de la ocupación del centro con peones. Un peón es, por naturaleza, por su estabilidad, un buen constructor de centro, pero también, lamentablemente, una obstrucción.
+
+Que la efectiva influencia sobre el centro es independiente del número de peones que lo ocupen, resulta evidente en numerosos ejemplos de los que, por su abundancia, sólo citaremos dos:
+
+1. Piezas en el centro. Peones negros en "d5" y "e6", restringidos por un caballo blanco en ("e5") y un peón en "c3" (diagrama III, posición de la partida Nimzovich - Levenfish, Karlsbad 1911).
+
+   <Diagram client:visible fen="3rr1k1/p2b3p/2p1pqp1/2bpN3/8/2P5/PP1NQPPP/4RR1K w - - 0 1" caption={"Diagrama III."} />
+
+2. El par de peones aislados en "d5" y "c6", estrictamente bloqueados por las piezas blancas (diagrama IV).
+
+   <Diagram client:visible fen="1r4k1/p2bqpp1/1rp2n1p/2Np4/3R4/1PQBP3/P4PPP/2R3K1 w - - 0 1" caption={"Diagrama IV."} />
+
+Los dos casos citados nos muestran un bloqueo. Pero *bloqueo* es un término flexible, y a menudo una pequeña restricción, inducida por una molesta torre, cuya función básica era contener el avance del centro enemigo, puede ser el preludio a una absoluta parálisis, que concluye con su frenado mecánico.
+
+Los casos en que se ejerce presión sobre el centro enemigo son innumerables. En el caso del diagrama II, por ejemplo, el curso de los acontecimientos puede conducir a un bloqueo, con la consiguiente desaparición del peón "e", o a incómodas posiciones para las piezas defensoras, que, en definitiva, conducirán a la caída del *afortunado poseedor* del centro.
+
+Todo esto nos enseña que contar las cabelleras de los peones que se hallan en el centro no significa nada, literalmente nada. Reducir a mera aritmética el punto de partida de una filosofía del centro no puede sino ser un procedimiento erróneo. Estoy seguro de que en pocos años nadie considerará 3... dxe4 como un *abandono* del centro, y con la desaparición de tal premisa se despejará el camino hacia un nuevo y brillante desarrollo de la filosofía y estrategia ajedrecísticas.
+
+Una última palabra sobre la génesis de este prejuicio, estrechamente vinculado a la historia del juego de posición. Primero llegó Steinitz, pero todo lo que tenía que decir era tan poco familiar y él mismo era una figura tan destacada, que sus "modernos principios" no pudieron hacerse rápidamente populares. Luego siguió Tarrasch, quien retomó las ideas de Steinitz y las sirvió al público en forma diluida. Ahora consideramos la aplicación a nuestro caso. Steinitz fue, repito, grande y profundo, pero nunca más grande ni más profundo que en su concepción del centro. Cuando en su defensa a la Ruy López ( ...d6), pudo reducir al peón "e4" enemigo, perfectamente sano según toda apariencia, a una debilidad patente a ojos de todos, su logro tuvo la categoría de hazaña insuperable. Nada más lejos en sus pensamientos que una concepción formalista o aritmética del centro...
+
+Hasta aquí el artículo, y ahora pasaremos a ilustrar el contenido de este capítulo con una serie de partidas ilustrativas, en particular la número 30, que ilustra el problema cardinal acerca del centro.
+
+## Partidas ilustrativas
+
+### Partida n° 29
+
+**Nimzovich – Michel**
+
+Semmering Baden 1926
+
+<PartidaDelLibro client:visible id="distancia-michel" />
+
+Esta partida ilustra la idea de la movilidad colectiva, y toca también el tema de la profilaxis.
+
+**1. ♘f3 d5 2. b3 ♘f6 3. ♗b2 c5 4. e3 e6**
+
+Novedad. Las negras renuncian al desarrollo del caballo por "c6", puesto que podría ser clavado con ♗b5.
+
+**5. ♘e5 ♘bd7 6. ♗b5 a6?**
+
+6... ♗d6 era mucho mejor que la textual, primero por lo que respecta al desarrollo, y segundo, porque las blancas amenazan con utilizar la diagonal "a1-h8", sobre todo para apoyar su puesto avanzado de "e5". Así que se necesitaba una urgente medida profiláctica. Por ejemplo: 6... ♗d6! 7. ♘xd7 ♘xd7 8. ♗xd7+ ♕xd7 9. ♗xf6 gxf6, y los peones doblados tienen sus pros y sus contras. Por otro lado, también consideramos 6... ♗e7 mejor que la jugada textual.
+
+**7. ♗xd7+ ♘xd7 8. ♘xd7 ♗xd7 9. O-O f6**
+
+Admitiendo la debilidad de la gran diagonal. También era de considerar 9... ♗d6 10. ♕g4 ♕c7, seguido de ...O-O-O.
+
+**10. c4 dxc4**
+
+La amenaza era 11. cxd5 exd5 12. ♕h5+, seguido de ♕xd5 .
+
+**11. bxc4 ♗d6 12. ♕h5+ g6 13. ♕h6 ♗f8 14. ♕h3**
+
+El mejor lugar para la dama, y difícil de encontrar. 14... e5  sólo serviría para entregar la casilla "d5" a las blancas. Por ejemplo: 14... e5 15. ♕g3 (con la amenaza 16. ♘xe5) 15... ♘g7 16. e4, seguido de 17. d3 Y ♘c3-d5, con ventaja blanca.
+
+**14... ♗e7 15. ♘c3 O-O 16. a4!**
+
+Las blancas planean situar sus peones en "e4" y "f4", lo que dejaría retrasado el peón "d". Puesto que sacrifican la fuerza efectiva de su peón "d", primero paralizan los tres peones negros del flanco de dama.
+
+**16... ♗d6 17. f4 ♕e7 18. e4 ♗c6 19. g4**
+
+Un *rodillo* de peones que difícilmente puede volverse inocuo.
+
+**19... f5**
+
+Si las negras no actúan, las blancas pueden elegir entre un ataque directo, por un lado, y juego contra el peón "c", por otro. A 19... ♖ae8, por ejemplo, el segundo plan podría llevarse a cabo con 20. ♕e3, seguido de a5 y ♗a3, y por fin, expulsando al alfil defensor con e5. Después de la textual, la partida se decide por un ataque de mate.
+
+**20. gxf5 exf5**
+
+o bien 20... gxf5 21 .♕f2.
+
+**21. e5**
+
+La variante que sigue puede dedicarse a los amantes de las complicaciones combinativas: 21. ♘d5 (en lugar de 21. e5) 21... ♕xe4 22. ♖ae1 ♕xc4 23. ♘e7+ ♗xe7 24. ♖xe7 ♖f7 25. ♖xf7 ♕xf7 26. ♕c3 ♔f8!, y las negras parecen tener defensa suficiente.
+
+**21... ♗c7 22. ♘d5 ♗xd5**
+
+Si las negras, en su jugada 21, hubiesen llevado el alfil a la casilla "b8", podrían ahora responder a la invasión del caballo con 22... ♕e6, aunque eso tampoco les reportaría mayores garantías defensivas. Por ejemplo: 21... ♗b8 22. ♘d5 ♕e6 23. ♘f6+ ♖xf6 24. exf6 ♕e4 (contrajuego) 25. f7+, y las blancas ganan. Si 25... ♕xf7, 26. ♕xh7+ ♔f8 27. ♕g7+ ♔e8 28. ♖e1, etc.
+
+**23. cxd5 ♕d7 24. e6!**
+
+Las negras se rindieron.
+
+Si 24... ♕xd5, la respuesta 25. ♕h6 fuerza el mate o la pérdida de la torre. Si 24... ♕e7, la dama fatal juega a "c3" y no hay respuesta adecuada.
+
+### Partida n° 30
+
+**Tarrasch – Mieses**
+
+Berlín 1916
+
+<PartidaDelLibro client:visible id="distancia-tarrasch" />
+
+Esta partida demuestra lo fácil que un temprano abandono del centro puede conducir al desastre. No obstante, este procedimiento nos parece ser, en sí mismo, perfectamente practicable, siempre y cuando pongamos sobre la mesa toda la tenacidad de que dispongamos, y no nos permitamos sucumbir a la tentación de un camino fácil, que podría llevar a punto muerto. Si lo hacemos así, nuestras perspectivas de futuro serán buenas. Para otro ejemplo, véase la partida n° 26.
+
+**1. e4 e6 2. d4 d5 3. ♘c3 dxe4**
+
+Entrega el centro, pero abre la columna "d" y la gran diagonal "a8-h1" para presionar sobre el centro blanco.
+
+**4. ♘xe4 ♘d7 5. ♘f3 ♘gf6 6. ♗d3 ♘xe4**
+
+Mejor hubiera sido 6... b6, pero la textual es perfectamente jugable.
+
+**7. ♗xe4 ♘f6 8. ♗d3**
+
+En caso de 8. ♗g5, ♗e7 9. ♗xf6, y lo mejor para las negras es 9... gxf6.
+
+**8... b6 9. ♗g5 ♗b7 10. O-O ♗e7 11. ♕e2 O-O 12. ♖ad1 h6?**
+
+La tenacidad, o firmeza de propósito, imprescindible en el ajedrez de torneo, no acompaña aquí a las negras. ¿Por qué no 12... ♕d5? Si 13. c4 ♕a5 14. d5, entonces 14... ♖ae8!, con fuertes *contraamenazas.* Por ejemplo: si 15. dxe6?, ♗xf3, seguido de 16... ♕xg5. El porqué de que la casilla "d5" sea una bendición es evidente. La clave, en primer lugar, es que se trata de un puesto avanzado en la columna "d" y, en segundo lugar, lo mismo sucede con la diagonal "a8-h1" y, por último, la casilla "d5" es una casilla de bloqueo. La enorme importancia estratégica para las negras de la casilla "d5" deja claro que ¡hasta el más ligero contacto con ese punto hace maravillas!
+
+**13. ♗f4 ♕d5**
+
+Ahora esta jugada es desfavorable, ya que el peón "c" está colgando. La posición negra no es envidiable.
+
+**14. c4 ♕a5 15. ♗xc7 ♗xf3**
+
+Aquí había que considerar 15... ♖ac8, y después de 16. ♗e5 ♖fd8, el avance de la mayoría blanca de peones queda considerablemente obstaculizado.
+
+**16. gxf3! ♕xa2?**
+
+Las negras no se resignan a perder un peón y, en su tentativa por mantener la igualdad material, pierden la dama. Haciendo 16... ♖fc8 17. ♗e5 ♘d7! (con vistas a la amenaza 18.mh l, seguido de ♖g1), podían haber ofrecido mayor resistencia. Pues si ahora 18. ♗e4, 18... ♘xe5 19. ♗xa8 ♘g6, y las negras amenazan 20... ♘f4, con un ulterior ...♗d6 y ...♕h5.
+
+**17. ♖a1 ♕b3 18. ♗c2 ♕b4 19. ♖a4**
+
+Las negras se rindieron.
+
+Una limpia caza de dama.
+
+En la siguiente partida se produce una situación muy similar, en la que Tartakower consigue hacer del punto "d5", que Mieses había descuidado en la partida anterior, la base para emprender un ataque, que ejecuta con gran virtuosismo.
+
+### Partida n° 31
+
+**Grünfeld – Tartakower**
+
+Semmering Baden 1926
+
+<PartidaDelLibro client:visible id="distancia-grunfeld" />
+
+**1. d4 d5 2. c4 dxc4 3. ♘f3 ♗g4 4. ♘e5 ♗h5 5. ♘xc4**
+
+La mejor respuesta a 5. ♘c3 sería 5... ♘d7, y el orgulloso caballo de "e5" se vería obligado a declarar sus intenciones.
+
+**5... e6 6. ♕b3**
+
+Amenazando tanto 7. ♕xb7 como 7. ♕b5+.
+
+**6... ♘c6 7. e3 ♖b8!**
+
+Las negras no dudan en emplear la torre para defender un peón.
+
+**8. ♘c3 ♘f6 9. ♗e2 ♗xe2 10. ♘xe2 ♗b4+ 11. ♘c3 O-O**
+
+Ambos bandos han completado su desarrollo, y la partida está más o menos igualada. El centro blanco, de otro modo bien protegido, acusa una excesiva inmovilidad. Mi sistema, sin embargo, explica que todo complejo inmóvil tiende a convertirse en una debilidad. Lo cierto de esta proposición quedará aquí rápidamente demostrada.
+
+**12. O-O ♘d5!**
+
+El caballo se siente aquí en casa, al no ser posible 13. e4 por 13... ♘xd4.
+
+**13. ♘xd5**
+
+Si 13. ♘e4, el resultado sería la movilización del flanco de dama negro, con 13... b5 14. ♘e5 ♘xe5 15. dxe5 c5 16. a3 c4. O bien 14. ♘cd2 e5, y el juego blanco está desordenado.
+
+**13... ♕xd5! 14. ♕c2 e5**
+
+El centro blanco ya está siendo demolido.
+
+**15. ♘xe5 ♘xe5 16. dxe5 ♕xe5 17. ♗d2 ♗xd2 18. ♕xd2 ♖fd8 19. ♕c2 ♖d5!**
+
+Las negras utilizan magníficamente la casilla "d5".
+
+**20. ♖ad1 ♖bd8 21. ♖xd5 ♖xd5 22. ♖d1 g6 23. ♖xd5 ♕xd5 24. a3 c5**
+
+Las negras tienen una clara ventaja en el final: mayoría de peones en el flanco de dama, dominio de la columna "d" y, por último, pero no menos importante, la posición centralizada de su dama. Con todo, la ventaja sigue sin ser decisiva.
+
+**25. h3 b5 26. f4 c4 27. ♕c3 ♕e4!**
+
+Prosigue la centralización. La mayoría blanca de peones es mucho más fácilmente explotable que la negra (pues, por ejemplo, si las blancas hubiesen jugado 26. f3, su rival responde 26... f5, controlando "e4").
+
+**28. ♔f2 a5**
+
+Todo el final es jugado por Tartakower con maravillosa precisión y artística elegancia. *Tartakower estaba considerado por Nimzovich el tercero de los maestros de su tiempo, en el dominio del final. Nota del Editor.*
+
+**29. g4 h6 30. h4 ♕h1!**
+
+Sólo ahora (y esta tardanza es digna de elogio) abandona la dama negra su posición central para emprender una maniobra de diversión.
+
+**31. ♔g3 ♕g1+ 32. ♔f3 ♕h2! 33. g5 h5 34. ♔e4 ♕xh4 35. ♕xa5 ♕h1+ 36. ♔e5 ♕c6!**
+
+A fin de responder a 37. ♕e1 con la siguiente maniobra: 37... ♕c5+ 38. ♔e4 ♕f5+, seguido de ...♕c2, ganando.
+
+**37. ♕a4 h4 38. f5**
+
+El canto del cisne...
+
+**38... gxf5 39. ♔xf5 ♕f3+ 40. ♔e5 h3 41. ♔d4 ♕g4+**
+
+Las blancas se rindieron.
+
+### Partida n° 32
+
+**Kline – Capablanca**
+
+Nueva York 1913
+
+<PartidaDelLibro client:visible id="distancia-kline" />
+
+Esta partida ilustra el tema *columnas centrales contra ataque de flanco.*
+
+**1. d4 ♘f6 2. ♘f3 d6 3. c3 ♘bd7 4. ♗f4 c6 5. ♕c2 ♕c7 6. e4 e5 7. ♗g3 ♗e7**
+
+Las blancas tienen posición de ataque en el centro, lo que sin duda es una ventaja. La debilidad de "e4", sin embargo (enseguida veremos por qué es débil "e4"), pronto obligará a las blancas a ceder su ventaja.
+
+**8. ♗d3 O-O 9. ♘bd2 ♖e8! 10. O-O ♘h5**
+
+A fin de cambiar el alfil.
+
+**11. ♘c4 ♗f6 12. ♘e3 ♘f8 13. dxe5**
+
+Puesto que el alfil se necesita en "d3" para proteger el peón "e", el peón de "d4" sólo puede ser defendido de un caballo en "e6" cambiándose. El estudiante debería pensar detenidamente sobre el tema empleado, con idea de forzar al oponente a declarar sus intenciones (es decir, si piensa jugar 13. dxe5, como en este caso, o 13. d5). En el siguiente capítulo se tratará este asunto con más detalle.
+
+**13... dxe5 14. ♗h4 ♕e7 15. ♗xf6 ♕xf6?**
+
+Con esta jugada y la siguiente, las negras emprenden una desviación contraria al espíritu de la apertura. El procedimiento correcto era hacer ...♘e6 y doblar torres en la columna "d", con lo que las negras habrían conseguido explotar la posición un tanto incómoda del alfil blanco en "d3".
+
+**16. ♘e1 ♘f4? 17. g3 ♘h3+ 18. ♔h1 h5 19. ♘3g2 g5 20. f3 ♘g6 21. ♘e3! h4**
+
+<Diagram client:visible fen="r1b1r1k1/pp3p2/2p2qn1/4p1p1/4P2p/2PBNPPn/PPQ4P/R3NR1K w - - 0 22" caption={"Diagrama 143. El caballo de \"h3\" tiene la retirada cortada. Las blancas deben penetrar en \"f5\", que inclinaría la situación a su favor"} />
+
+La invasión de "f5" por parte del caballo habría decidido, según mi análisis, la partida a favor de las blancas. La retirada del caballo negro de "h3" está cortada. La tentativa de rescate, por medio de un avance temerario de peones en el flanco de rey, a menudo concede la oportunidad de un contragolpe decisivo, mediante invasión en el centro (en el caso presente, con ♘f5). Por ejemplo: 22. ♘f5 hxg3 23. hxg3 ♘xf5 24. exf5 ♘e7 25. ♔g2 ♔g7 (¿es mejor el sacrificio de peón 25... g4 26. fxg4 ♘g5?) 26. ♔xh3 ♖h8+ 27. ♔g2 ♕h6 28. ♔f2 ♕h2+ 29. ♘g2 ♖h3 30. ♔e1 ♖xg3 31. ♘e3 . Por otra parte, el movimiento 26. ♖h1 también es jugable, e incluso demostré que es ganador para las blancas, según análisis publicado en el periódico *Rigaer Rundschau.*
+
+**22. g4?? ♘hf4**
+
+Ahora el caballo disfruta de su recobrada libertad, y las negras, tras una dudosa excursión que podía haber finalizado fatalmente, recuperan la línea de juego correcta (en la columna "d") y prosiguen la lucha hacia la victoria con absoluta maestría. Lo que sigue apenas requiere algunas notas:
+
+**23. ♖f2 ♘xd3 24. ♘xd3 ♗e6 25. ♖d1 ♖ed8 26. b3 ♘f4 27. ♘g2 ♘xd3 28. ♖xd3 ♖xd3 29. ♕xd3 ♖d8**
+
+Posiblemente fuese mejor 29... ♗xg4.
+
+**30. ♕e2 h3 31. ♘e3 a5 32. ♖f1 a4 33. c4 ♖d4 34. ♘c2 ♖d7 35. ♘e3 ♕d8 36. ♖d1 ♖xd1+ 37. ♘xd1 ♕d4**
+
+Centralización y dominio de la columna "d".
+
+**38. ♘f2 b5 39. cxb5 axb3 40. axb3 ♗xb3**
+
+Amenaza 41... ♕a1+.
+
+**41. ♘xh3 ♗d1 42. ♕f1 cxb5 43. ♔g2 b4 44. ♕b5 b3 45. ♕e8+ ♔g7 46. ♕e7 b2 47. ♘xg5 ♗b3**
+
+Las blancas se rindieron.
+
+### Partida n° 33
+
+**Rubinstein – Levenfish**
+
+Karlsbad 1911
+
+<PartidaDelLibro client:visible id="distancia-levenfish" />
+
+Esta partida ilustra el siguiente plan de acción, juego en una columna contra el centro enemigo: primero, restricción; luego, bloqueo; finalmente, ¡destrucción!
+
+**1. e4 e6 2. d4 d5 3. ♘c3 ♘f6 4. ♗g5 ♗e7 5. e5 ♘fd7 6. ♗xe7 ♕xe7 7. ♕d2 O-O 8. f4 c5 9. ♘f3 f6**
+
+Más en el espíritu de un correcto ataque a una cadena de peones sería jugar antes 9... cxd4 10. ♘xd4, y sólo entonces ...f6. Pero tras 10... f6 11. exf6 ♕xf6, la posición, después de todo, es similar a la de la partida.
+
+**10. exf6 ♕xf6 11. g3 ♘c6 12. O-O-O a6 13. ♗g2 ♘b6**
+
+El ataque diagonal (de "g2" a "d5") es un elemento necesario en el plan de operaciones de las blancas. El alfil de "g2" mantiene a raya el avance liberador ...e5 mejor que cualquier otra disposición de piezas.
+
+**14. ♖he1 ♘c4 15. ♕f2 b5 16. dxc5!**
+
+¡Bravo! El ataque de flanco ...♘xb2 no intimida a las blancas, puesto que un ataque de flanco por sí solo nunca puede arruinar una posición fuertemente centralizada. El juego de las blancas está centralizado, ya que mantienen las columnas centrales y la presión sobre ellas se hace ya sentir. Por otro lado, tienen opciones de ocupar "d4" y "e5". Observe ahora cómo el ataque de flanco de las negras es rechazado con acciones centrales.
+
+**16... ♘xb2 17. ♔xb2 b4 18. ♘d4! bxc3+ 19. ♔a1**
+
+Una torre pronto se zampará el peón "c" negro.
+
+**19... ♘xd4**
+
+Si 19... ♗d7, entonces sigue 20. ♘xe6 ♗xe6 21. ♖xe6, continuando con 22. ♗xd5.
+
+**20. ♕xd4 ♖b8 21. ♖e3 g5**
+
+Ahora las negras optan por el otro flanco.
+
+**22. ♖xc3 gxf4 23. gxf4 ♗d7 24. c6 ♕xd4 25. ♖xd4 ♗e8 26. ♗h3 ♖f6 27. c7**
+
+Me hubiera gustado más que la decisión tuviese lugar en un final de alfiles, en lugar de que el desenlace fuese protagonizado por el peón pasado. En una posición, por ejemplo, como ésta: ♔e5, ♗h3, ♙a2, ♙c3, ♙f4, ♙h2 (blancas) - ♔e7, ♗f7, ♙a6, ♙d5, ♙e6, ♙h7 (negras). Las blancas juegan 1. f5 exf5 2. ♗xf5, y ganan el peón "d" y con él la partida. Entonces tendríamos la idea general de forma más acusada, a saber, primero mantener los peones "e" y "d" restringidos, luego bloquearlos y, por fin, destruirlos. Pero tal y como se jugó, la partida fue muy instructiva (obsérvense las jugadas 13, 16 Y 18).
+
+**27... ♖c8 28. ♖xd5 ♖xc7 29. ♗xe6+**
+
+Las negras se rindieron.
+
+## El camino para dominar el juego de posición
+
+1. Debe considerarse refutado el concepto erróneo de que cada jugada persigue un fin inmediato, pues existen las jugadas de espera, que también tienen derecho a vivir.
+2. La profilaxis tiene que ser considerada la idea motriz del juego de posición. Es preciso neutralizar las jugadas enemigas de liberación y evitar, al mismo tiempo, la desorganización de las piezas propias, manteniéndolas en contacto con las casillas estratégicamente importantes.
+3. Hay que tener un gran respeto por la estrategia central, evitando la tentación de jugar en un flanco (por temor a una invasión central del contrario), ¡y actuando bajo la consigna de la centralización!
+4. Se debe procurar la movilidad colectiva de una masa de peones, y no la movilidad individual de cada peón.
+5. Tenemos que habituarnos a considerar el dominio del centro como una cuestión de bloqueo y que, por tanto, el número de peones centrales no tiene por qué ser decisivo.
+6. No es el ataque ni la defensa, sino la consolidación, lo que confiere al juego de posición un carácter específico.

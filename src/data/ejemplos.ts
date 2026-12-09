@@ -2524,4 +2524,278 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       },
     ],
   },
+  'distancia-riga': {
+    title: 'Nimzovich – Aficionado, Riga 1910',
+    pdfPage: 142,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e5', 'Nf3', 'Nc6', 'd4', 'exd4', 'Nxd4', 'd6', 'Nc3', 'Nf6', 'Be2', 'Be7', 'Be3', 'Bd7', 'Qd2', 'a6',
+          'f3', 'O-O', 'O-O-O', 'b5', 'Nd5', 'Nxd5', 'exd5', 'Nxd4', 'Bxd4',
+        ],
+      },
+    ],
+  },
+  'distancia-diagrama-124': {
+    title: 'Diagrama 124. Las blancas juegan b2-b4, permitiendo que su oponente realice el avance ...e6-e5. ¿Es una decisión correcta?',
+    pdfPage: 144,
+    startFen: 'r1b2rk1/1pq1bppp/p1n1pn2/2Pp4/3P4/P1NB1N2/1P3PPP/R1BQ1RK1 w - - 0 1',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'b4', 'e5', 'dxe5', 'Nxe5', 'Bf4', 'Nxf3+', 'Qxf3', 'Qd8', 'h3',
+        ],
+      },
+    ],
+  },
+  'distancia-diagrama-125': {
+    title: 'Diagrama 125',
+    pdfPage: 144,
+    diagramPly: 10,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Be7', 'd4', 'd6', 'd5', 'Nb8', 'Bd3', 'Nf6', 'c4', 'O-O', 'Nc3', 'Ne8',
+          'Qe2', 'f5', 'exf5', 'Bxf5', 'Bxf5', 'Rxf5', 'Ne4',
+        ],
+      },
+    ],
+  },
+  'distancia-giese': {
+    title: 'Diagrama 126. Nimzovich – Giese. Juegan blancas. ¿Qué punto debe ser superprotegido?',
+    pdfPage: 145,
+    startFen: 'r3kbnr/pp1n1ppp/q1p1p3/3pP3/3P4/8/PPP1NPPP/RNBQ1RK1 w kq - 0 9',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Nd2', 'Ne7', 'Nf3', 'Ng6', 'Re1', 'Bb4', 'c3', 'Ba5', 'Bf4', 'O-O', 'Bg3', 'Bc7', 'Ng5', 'Rfe8', 'Nf4', 'Nh8',
+          'Qg4', 'Nf8', 'Re3', 'b6', 'Nh5', 'Nhg6', 'Rf3', 'Re7', 'Nf6+', 'Kh8',
+        ],
+      },
+      {
+        title: '22. Cfxh7',
+        moves: [
+          'Nd2', 'Ne7', 'Nf3', 'Ng6', 'Re1', 'Bb4', 'c3', 'Ba5', 'Bf4', 'O-O', 'Bg3', 'Bc7', 'Ng5', 'Rfe8', 'Nf4', 'Nh8',
+          'Qg4', 'Nf8', 'Re3', 'b6', 'Nh5', 'Nhg6', 'Rf3', 'Re7', 'Nf6+', 'Kh8', 'Nfxh7', 'Nxh7', 'Nxf7+', 'Rxf7', 'Rxf7',
+        ],
+      },
+    ],
+  },
+  'distancia-alekhine-128': {
+    title: 'Diagrama 128. Nimzovich – Alekhine, Baden-Baden 1925. La última jugada fue 14... ♕c5-f5! Siguió 15. ♖ad1 ♖ae8. ¿Qué punto requiere superprotección?',
+    pdfPage: 146,
+    startFen: 'r4rk1/1pp1nppp/1bnp4/p4q2/2PP4/PPNQ2P1/1B2NPKP/R4R2 w - - 0 15',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Rad1', 'Rae8', 'Rd2', 'Qg5', 'Rfd1', 'Ba7', 'Nf4', 'Nf5', 'Nb5', 'Bb8',
+        ],
+      },
+    ],
+  },
+  'distancia-michel-130': {
+    title: 'Diagrama 130. Nimzovich – Michel, Semmering 1926. Las blancas optan por un avance general de peones y dejan a uno de ellos en casa, de niñera. ¿De qué modo?',
+    pdfPage: 147,
+    startFen: 'r2q1rk1/1p1b3p/p2bppp1/2p5/P1P5/2N1P2q/1B1P1PPP/R4RK1 w - - 0 17',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'f4', 'Qe7', 'e4', 'Bc6', 'g4',
+        ],
+      },
+    ],
+  },
+  'distancia-capablanca-martinez': {
+    title: 'Capablanca – López Martínez',
+    pdfPage: 148,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e5', 'Bc4', 'Bc5', 'Nc3', 'Nf6', 'd3', 'Nc6', 'Bg5', 'h6', 'Bh4', 'g5', 'Bg3', 'h5', 'h4', 'g4',
+          'Qd2', 'd6', 'Nge2', 'Qe7', 'O-O', 'a6', 'Nd5', 'Nxd5', 'exd5', 'Nd4', 'Nxd4', 'Bxd4', 'c3', 'Bb6', 'd4', 'f6',
+        ],
+      },
+    ],
+  },
+  'distancia-filidor': {
+    title: 'Línea del libro',
+    pdfPage: 149,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e5', 'Nf3', 'd6', 'd4', 'Nf6', 'dxe5', 'Nxe4', 'Bd3', 'Nc5', 'Bf4', 'Nxd3+', 'Qxd3', 'Nc6', 'O-O', 'Be7',
+          'exd6', 'Bxd6', 'Bxd6', 'Qxd6', 'Qxd6', 'cxd6', 'Re1+', 'Be6', 'Ng5', 'Kd7', 'c3',
+        ],
+      },
+      {
+        title: '12. Cc3',
+        moves: [
+          'e4', 'e5', 'Nf3', 'd6', 'd4', 'Nf6', 'dxe5', 'Nxe4', 'Bd3', 'Nc5', 'Bf4', 'Nxd3+', 'Qxd3', 'Nc6', 'O-O', 'Be7',
+          'exd6', 'Bxd6', 'Bxd6', 'Qxd6', 'Qxd6', 'cxd6', 'Nc3',
+        ],
+      },
+    ],
+  },
+  'distancia-berndtsson': {
+    title: 'K. Berndtsson – S. J. Bjurulf',
+    pdfPage: 150,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'd5', 'Nf3', 'Nf6', 'Bf4', 'e6', 'e3', 'c5', 'c3', 'b6', 'Nbd2', 'Bd6', 'Ne5', 'Bxe5', 'dxe5', 'Nfd7',
+          'Qg4', 'Rg8', 'Nf3', 'Nc6', 'Bd3', 'Nf8', 'Ng5', 'Qc7', 'Bxh7', 'Rh8', 'Bc2', 'Bb7', 'Nf3', 'g6', 'Bg5', 'Nxe5',
+          'Nxe5', 'Qxe5', 'h4', 'b5', 'O-O', 'Nh7', 'Bf4', 'Qh5', 'Qxh5', 'gxh5', 'a4',
+        ],
+      },
+      {
+        title: '5… Cc6',
+        moves: [
+          'd4', 'd5', 'Nf3', 'Nf6', 'Bf4', 'e6', 'e3', 'c5', 'c3', 'Nc6', 'Nbd2', 'Be7', 'h3', 'Bd6', 'Ne5', 'Bxe5',
+          'dxe5', 'Nd7', 'Nf3',
+        ],
+      },
+    ],
+  },
+  'distancia-opocensky': {
+    title: 'Diagrama 138. Las blancas cometen el error de desviar el caballo "c3" al flanco de rey',
+    pdfPage: 152,
+    startFen: 'r2q1rk1/pbpnbppp/1p1p1n2/3Pp3/1PP1P3/P1NB1N2/1BQ2PPP/R4RK1 w - - 0 13',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Ne2', 'Nh5', 'Qd2', 'g6', 'g4', 'Ng7', 'Ng3', 'c6',
+        ],
+      },
+    ],
+  },
+  'distancia-alekhine-139': {
+    title: 'Nimzovich – Alekhine, Semmering Baden 1926',
+    pdfPage: 152,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'Nf6', 'Nc3', 'd5', 'e5', 'Nfd7', 'f4', 'e6', 'Nf3', 'c5', 'g3', 'Nc6', 'Bg2', 'Be7', 'O-O', 'O-O',
+          'd3', 'Nb6', 'Ne2', 'd4', 'g4', 'f6', 'exf6', 'gxf6', 'Ng3', 'Nd5', 'Qe2', 'Bd6', 'Nh4', 'Nce7', 'Bd2', 'Qc7',
+          'Qf2', 'c4', 'dxc4', 'Ne3',
+        ],
+      },
+    ],
+  },
+  'distancia-yates': {
+    title: 'Yates – Nimzovich, Semmering Baden 1926',
+    pdfPage: 153,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'Nc3', 'Bb4', 'exd5', 'exd5', 'Bd3', 'Ne7', 'Nge2', 'O-O', 'O-O', 'Bg4', 'f3', 'Bh5',
+          'Nf4', 'Bg6', 'Nce2', 'Bd6', 'Qe1', 'c5', 'dxc5', 'Bxc5+', 'Kh1', 'Nbc6', 'Bd2', 'Re8', 'Nxg6', 'hxg6', 'f4', 'Nf5',
+          'c3', 'd4', 'c4', 'Qb6', 'Rf3', 'Bb4', 'a3', 'Bxd2', 'Qxd2', 'a5', 'Ng1', 'Re3', 'Qf2', 'Rae8', 'Rd1', 'Qb3',
+          'Rd2', 'Nd6', 'c5', 'Nc4', 'Bxc4', 'Qxc4', 'Rc2', 'Qd5', 'Rc1', 'Qe4', 'f5', 'Rxf3', 'Qxf3', 'Qxf5',
+        ],
+      },
+    ],
+  },
+  'distancia-rubinstein-nimzovich': {
+    title: 'Rubinstein – Nimzovich',
+    pdfPage: 154,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'Nf6', 'c4', 'd6', 'Nf3', 'Nbd7', 'Nc3', 'e5', 'e4', 'Be7', 'Be2', 'O-O', 'O-O', 'Re8', 'Qc2', 'Bf8',
+          'b3', 'c6', 'Bb2', 'Nh5', 'g3', 'Nb8', 'Rad1', 'Qf6', 'Nb1', 'Bh3', 'Rfe1', 'Nf4', 'dxe5', 'dxe5', 'Nxe5', 'Rxe5',
+          'Bf1', 'Nd7', 'Qd2', 'Bxf1', 'Rxf1', 'Nh3+', 'Kg2', 'Ng5', 'f4', 'Qg6', 'fxg5', 'Rxe4', 'Qxd7', 'Re2+', 'Rf2',
+        ],
+      },
+    ],
+  },
+  'distancia-michel': {
+    title: 'Nimzovich – Michel',
+    pdfPage: 157,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Nf3', 'd5', 'b3', 'Nf6', 'Bb2', 'c5', 'e3', 'e6', 'Ne5', 'Nbd7', 'Bb5', 'a6', 'Bxd7+', 'Nxd7', 'Nxd7', 'Bxd7',
+          'O-O', 'f6', 'c4', 'dxc4', 'bxc4', 'Bd6', 'Qh5+', 'g6', 'Qh6', 'Bf8', 'Qh3', 'Be7', 'Nc3', 'O-O', 'a4', 'Bd6',
+          'f4', 'Qe7', 'e4', 'Bc6', 'g4', 'f5', 'gxf5', 'exf5', 'e5', 'Bc7', 'Nd5', 'Bxd5', 'cxd5', 'Qd7', 'e6',
+        ],
+      },
+    ],
+  },
+  'distancia-tarrasch': {
+    title: 'Tarrasch – Mieses',
+    pdfPage: 158,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'Nc3', 'dxe4', 'Nxe4', 'Nd7', 'Nf3', 'Ngf6', 'Bd3', 'Nxe4', 'Bxe4', 'Nf6', 'Bd3', 'b6',
+          'Bg5', 'Bb7', 'O-O', 'Be7', 'Qe2', 'O-O', 'Rad1', 'h6', 'Bf4', 'Qd5', 'c4', 'Qa5', 'Bxc7', 'Bxf3', 'gxf3', 'Qxa2',
+          'Ra1', 'Qb3', 'Bc2', 'Qb4', 'Ra4',
+        ],
+      },
+    ],
+  },
+  'distancia-grunfeld': {
+    title: 'Grünfeld – Tartakower',
+    pdfPage: 159,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'd5', 'c4', 'dxc4', 'Nf3', 'Bg4', 'Ne5', 'Bh5', 'Nxc4', 'e6', 'Qb3', 'Nc6', 'e3', 'Rb8', 'Nc3', 'Nf6',
+          'Be2', 'Bxe2', 'Nxe2', 'Bb4+', 'Nc3', 'O-O', 'O-O', 'Nd5', 'Nxd5', 'Qxd5', 'Qc2', 'e5', 'Nxe5', 'Nxe5', 'dxe5', 'Qxe5',
+          'Bd2', 'Bxd2', 'Qxd2', 'Rfd8', 'Qc2', 'Rd5', 'Rad1', 'Rbd8', 'Rxd5', 'Rxd5', 'Rd1', 'g6', 'Rxd5', 'Qxd5', 'a3', 'c5',
+          'h3', 'b5', 'f4', 'c4', 'Qc3', 'Qe4', 'Kf2', 'a5', 'g4', 'h6', 'h4', 'Qh1', 'Kg3', 'Qg1+', 'Kf3', 'Qh2',
+          'g5', 'h5', 'Ke4', 'Qxh4', 'Qxa5', 'Qh1+', 'Ke5', 'Qc6', 'Qa4', 'h4', 'f5', 'gxf5', 'Kxf5', 'Qf3+', 'Ke5', 'h3',
+          'Kd4', 'Qg4+',
+        ],
+      },
+    ],
+  },
+  'distancia-kline': {
+    title: 'Kline – Capablanca',
+    pdfPage: 159,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'd4', 'Nf6', 'Nf3', 'd6', 'c3', 'Nbd7', 'Bf4', 'c6', 'Qc2', 'Qc7', 'e4', 'e5', 'Bg3', 'Be7', 'Bd3', 'O-O',
+          'Nbd2', 'Re8', 'O-O', 'Nh5', 'Nc4', 'Bf6', 'Ne3', 'Nf8', 'dxe5', 'dxe5', 'Bh4', 'Qe7', 'Bxf6', 'Qxf6', 'Ne1', 'Nf4',
+          'g3', 'Nh3+', 'Kh1', 'h5', 'N3g2', 'g5', 'f3', 'Ng6', 'Ne3', 'h4', 'g4', 'Nhf4', 'Rf2', 'Nxd3', 'Nxd3', 'Be6',
+          'Rd1', 'Red8', 'b3', 'Nf4', 'Ng2', 'Nxd3', 'Rxd3', 'Rxd3', 'Qxd3', 'Rd8', 'Qe2', 'h3', 'Ne3', 'a5', 'Rf1', 'a4',
+          'c4', 'Rd4', 'Nc2', 'Rd7', 'Ne3', 'Qd8', 'Rd1', 'Rxd1+', 'Nxd1', 'Qd4', 'Nf2', 'b5', 'cxb5', 'axb3', 'axb3', 'Bxb3',
+          'Nxh3', 'Bd1', 'Qf1', 'cxb5', 'Kg2', 'b4', 'Qb5', 'b3', 'Qe8+', 'Kg7', 'Qe7', 'b2', 'Nxg5', 'Bb3',
+        ],
+      },
+    ],
+  },
+  'distancia-levenfish': {
+    title: 'Rubinstein – Levenfish',
+    pdfPage: 160,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nf6', 'Bg5', 'Be7', 'e5', 'Nfd7', 'Bxe7', 'Qxe7', 'Qd2', 'O-O', 'f4', 'c5',
+          'Nf3', 'f6', 'exf6', 'Qxf6', 'g3', 'Nc6', 'O-O-O', 'a6', 'Bg2', 'Nb6', 'Rhe1', 'Nc4', 'Qf2', 'b5', 'dxc5', 'Nxb2',
+          'Kxb2', 'b4', 'Nd4', 'bxc3+', 'Ka1', 'Nxd4', 'Qxd4', 'Rb8', 'Re3', 'g5', 'Rxc3', 'gxf4', 'gxf4', 'Bd7', 'c6', 'Qxd4',
+          'Rxd4', 'Be8', 'Bh3', 'Rf6', 'c7', 'Rc8', 'Rxd5', 'Rxc7', 'Bxe6+',
+        ],
+      },
+    ],
+  },
 };

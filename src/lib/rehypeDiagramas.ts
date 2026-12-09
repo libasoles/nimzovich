@@ -1,3 +1,4 @@
+import { basename } from 'node:path';
 import { diagramasDelLibro } from './diagramas';
 
 interface Nodo {
@@ -9,7 +10,7 @@ interface Nodo {
 }
 
 const OMITIR = new Set(['a', 'button', 'code', 'pre', 'script', 'style', 'svg', 'figcaption', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
-// «diagrama 15», «diagramas 3 y 4», «diagramas 14, 15 y 16» y, en el apéndice, «diagrama IV».
+// «diagrama 15», «diagramas 3 y 4», «diagramas 14, 15 y 16» y «diagrama IV».
 // Con la bandera `i` también calzan «diagrama v» o «diagrama i», pero no están en el índice.
 const MENCION = /(?<![\p{L}\p{N}])(?<palabra>diagramas?\s+)(?<primero>\d+[a-z]?|[IVXL]+)(?<resto>(?:\s*(?:,|y|e)\s*(?:\d+[a-z]?|[IVXL]+))*)(?![\p{L}\p{N}])/giu;
 const OTRO = /\d+[a-z]?|[IVXL]+/g;
@@ -53,15 +54,18 @@ export function marcarMenciones(value: string, existe: (numero: string) => boole
 
 /** Convierte las menciones «diagrama N» de la prosa en botones que abren ese diagrama. */
 export default function rehypeDiagramas() {
-  const diagramas = diagramasDelLibro();
-  const existe = (numero: string) => diagramas.has(numero);
-  const recorrer = (nodo: Nodo): void => {
-    if (!nodo.children || (nodo.tagName && OMITIR.has(nodo.tagName))) return;
-    nodo.children = nodo.children.flatMap((hijo) => {
-      if (hijo.type === 'text' && hijo.value) return marcarMenciones(hijo.value, existe);
-      recorrer(hijo);
-      return [hijo];
-    });
+  return (arbol: Nodo, archivo: { path?: string }) => {
+    const capitulo = archivo.path && basename(archivo.path, '.mdx');
+    const diagramas = diagramasDelLibro(capitulo);
+    const existe = (numero: string) => diagramas.has(numero);
+    const recorrer = (nodo: Nodo): void => {
+      if (!nodo.children || (nodo.tagName && OMITIR.has(nodo.tagName))) return;
+      nodo.children = nodo.children.flatMap((hijo) => {
+        if (hijo.type === 'text' && hijo.value) return marcarMenciones(hijo.value, existe);
+        recorrer(hijo);
+        return [hijo];
+      });
+    };
+    recorrer(arbol);
   };
-  return recorrer;
 }

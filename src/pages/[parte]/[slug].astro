@@ -27,7 +27,7 @@ const { Content, headings } = await render(chapter);
 // Índice lateral de escritorio: solo si el capítulo tiene varias secciones.
 const secciones = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const conIndice = headings.filter((h) => h.depth === 2).length >= 2;
-const diagramas = Object.fromEntries(diagramasDelLibro());
+const diagramas = Object.fromEntries(diagramasDelLibro(chapter.id));
 ---
 <Base title={`${chapter.data.title} · Mi sistema`} fontScale>
   <main id="contenido" class="wrap chapter">

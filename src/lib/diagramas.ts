@@ -14,8 +14,8 @@ export interface DiagramaDelIndice {
 }
 
 const CAPITULOS = join(process.cwd(), 'src/content/capitulos');
-// «Diagrama 15. Epígrafe» o, si el libro no tiene epígrafe, solo «Diagrama 30a». Los del apéndice
-// van en números romanos: «Diagrama IV».
+// «Diagrama 15. Epígrafe» o, si el libro no tiene epígrafe, solo «Diagrama 30a».
+// Los artículos vuelven a empezar su numeración con romanos.
 const NUMERO = /^Diagrama (\d+[a-z]?|[IVXL]+)(?:\.|$)/;
 
 function atributo(etiqueta: string, nombre: string): string | undefined {
@@ -28,15 +28,20 @@ function agregar(indice: Map<string, DiagramaDelIndice>, diagrama: DiagramaDelIn
   if (numero && !indice.has(numero)) indice.set(numero, diagrama);
 }
 
-let cache: ReadonlyMap<string, DiagramaDelIndice> | undefined;
+interface IndiceDiagramas {
+  generales: Map<string, DiagramaDelIndice>;
+  romanos: Map<string, Map<string, DiagramaDelIndice>>;
+}
+
+let cache: IndiceDiagramas | undefined;
 
 /**
  * Todos los diagramas numerados del libro, por número («2», «15a»): los esquemas, los ejemplos de
  * `ejemplos.ts` (en la posición con que abren) y los `<Diagram>` escritos en los capítulos.
  */
-export function diagramasDelLibro(): ReadonlyMap<string, DiagramaDelIndice> {
-  if (cache) return cache;
+function leerDiagramas(): IndiceDiagramas {
   const indice = new Map<string, DiagramaDelIndice>();
+  const romanos = new Map<string, Map<string, DiagramaDelIndice>>();
 
   for (const [esquema, caption] of Object.entries(ESQUEMAS) as [ModoEsquema, string][]) {
     agregar(indice, { caption, esquema });
@@ -55,12 +60,15 @@ export function diagramasDelLibro(): ReadonlyMap<string, DiagramaDelIndice> {
 
   for (const archivo of readdirSync(CAPITULOS).filter((nombre) => nombre.endsWith('.mdx'))) {
     const fuente = readFileSync(join(CAPITULOS, archivo), 'utf8');
+    const romanosDelCapitulo = new Map<string, DiagramaDelIndice>();
     for (const [etiqueta] of fuente.matchAll(/<Diagram\s[^>]*?\/>/g)) {
       const fen = atributo(etiqueta, 'fen');
       const caption = atributo(etiqueta, 'caption');
       const dividerAfterFile = atributo(etiqueta, 'dividerAfterFile');
       if (fen && caption) {
-        agregar(indice, {
+        const numero = caption.match(NUMERO)?.[1];
+        const destino = numero && /^[IVXL]+$/.test(numero) ? romanosDelCapitulo : indice;
+        agregar(destino, {
           caption,
           fen,
           ...(/^[a-g]$/.test(dividerAfterFile ?? '') && {
@@ -69,8 +77,14 @@ export function diagramasDelLibro(): ReadonlyMap<string, DiagramaDelIndice> {
         });
       }
     }
+    if (romanosDelCapitulo.size) romanos.set(archivo.slice(0, -4), romanosDelCapitulo);
   }
 
-  cache = new Map([...indice].sort(([a], [b]) => a.localeCompare(b, 'es', { numeric: true })));
-  return cache;
+  return { generales: indice, romanos };
+}
+
+export function diagramasDelLibro(capitulo = 'la-revolucion-ajedrecistica'): ReadonlyMap<string, DiagramaDelIndice> {
+  cache ??= leerDiagramas();
+  const diagramas = [...cache.generales, ...(cache.romanos.get(capitulo) ?? [])];
+  return new Map(diagramas.sort(([a], [b]) => a.localeCompare(b, 'es', { numeric: true })));
 }

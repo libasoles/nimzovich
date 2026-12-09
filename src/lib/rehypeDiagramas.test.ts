@@ -34,6 +34,15 @@ describe('marcarMenciones', () => {
 });
 
 describe('diagramasDelLibro', () => {
+  it('resuelve los diagramas romanos dentro del capítulo que los numera', () => {
+    const introduccion = diagramasDelLibro('el-centro-a-distancia');
+    const apendice = diagramasDelLibro('la-revolucion-ajedrecistica');
+    expect(introduccion.get('III')?.fen).toBe('3rr1k1/p2b3p/2p1pqp1/2bpN3/8/2P5/PP1NQPPP/4RR1K w - - 0 1');
+    expect(apendice.get('III')?.fen).not.toBe(introduccion.get('III')?.fen);
+    expect(diagramasDelLibro('el-peon-doblado-y-la-restriccion').get('III')).toBeUndefined();
+    expect(diagramasDelLibro('el-peon-doblado-y-la-restriccion').get('131')).toEqual(introduccion.get('131'));
+  });
+
   it('reúne los esquemas, los ejemplos y los diagramas de los capítulos', () => {
     const diagramas = diagramasDelLibro();
     expect(diagramas.get('1')?.esquema).toBe('frontera');
