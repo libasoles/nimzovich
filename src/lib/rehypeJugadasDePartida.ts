@@ -154,6 +154,17 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
       if (!enlazarVariante(jugadas, i, anterior, variantes)) anterior = undefined;
       continue;
     }
+    // Si la jugada que sigue a esta continúa la secuencia, se prefiere la línea que también la juega.
+    const siguiente = jugadas[i + 1];
+    if (siguiente && siguiente.nodo.tagName !== 'button' && continua(jugada, siguiente)) {
+      const juegaSiguiente = candidatos.filter((c) => {
+        const next = c.partida.lineas[c.linea]![c.ply];
+        return next !== undefined && sanDelLibro(next.san) === siguiente.san;
+      });
+      if (juegaSiguiente.length && juegaSiguiente.length < candidatos.length && !(anterior && juegaSiguiente.every((c) => c.partida !== anterior!.partida || c.linea !== anterior!.linea) && candidatos.some((c) => c.partida === anterior!.partida && c.linea === anterior!.linea))) {
+        candidatos.splice(0, candidatos.length, ...juegaSiguiente);
+      }
+    }
     // Se sigue en la línea de la jugada anterior; si no, la partida más cercana y su primera línea.
     const elegido = candidatos.find((c) => anterior && c.partida === anterior.partida && c.linea === anterior.linea)
       ?? candidatos.sort((a, b) => Math.abs(a.partida.posicion - posicion) - Math.abs(b.partida.posicion - posicion) || a.linea - b.linea)[0]!;
@@ -171,7 +182,10 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[]) {
  */
 function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: Enlace | undefined, variantes: string[][]): boolean {
   const primera = jugadas[desde]!;
-  if (!primera.numerada) return false;
+  // Una negra sin número también abre una variante si responde, pegada, a la blanca que la partida sí juega («3. ♘c3 ♘f6»).
+  const respuesta = desde > 0 && primera.color === 'black' && primera.pegada && jugadas[desde - 1]!.color === 'white'
+    && jugadas[desde - 1]!.numero === primera.numero && jugadas[desde - 1]!.nodo.tagName === 'button';
+  if (!primera.numerada && !respuesta) return false;
   // Si continúa una secuencia que la partida no juega (la de «1. e4 e5 2. f4»), es de esa secuencia, no una variante.
   const previa = jugadas[desde - 1];
   if (previa && previa.nodo.tagName !== 'button' && continua(previa, primera)) return false;

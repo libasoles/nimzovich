@@ -178,4 +178,13 @@ describe('rehypeJugadasDePartida', () => {
     expect(String(variante[0]!.dataPartida)).toContain('Bxc6 Bxc6 Nc3 Bb4');
     expect(variante.map(({ dataPly }) => dataPly)).toEqual([11, 12, 13, 14]);
   });
+
+  it('una negra sin número que la partida no juega abre una variante con todas las jugadas que le siguen', () => {
+    const prosa = p(t('Pasemos a la variante 3. d4 ♘f6 4. ♗g5 ♗e7'));
+    procesar(h3('El cambio'), partida('aliviar-la-tension'), prosa);
+
+    const botones = enlazadas(prosa);
+    expect(botones.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(botones.slice(1).map(({ dataPartida }) => dataPartida)).size).toBe(1);
+  });
 });
