@@ -2218,12 +2218,12 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   'doblado-cohn': {
     title: 'Diagrama 145. Un plan activo es cambiar el peón "d6" por el de "e4", pero ¿cómo se logra esto?',
     pdfPage: 163,
-    startFen: 'r2qr1k1/ppp2ppp/3p4/4n1p1/2P1PN2/4P3/PP1QB1PP/2R2RK1 b - - 0 16',
+    startFen: 'r2qr1k1/ppp2ppp/3p4/4n1b1/2P1PN2/4P3/PP1QB1PP/2R2RK1 b - - 0 16',
     lines: [
       {
         title: 'Línea del libro',
         moves: [
-          'Qd7', 'Qe1', 'Ng6', 'Bd3', 'Bf6', 'Qf2', 'Be5', 'Rc2', 'Rf8', 'Kh1', 'b6', 'Rf3', 'Rae8', 'Rcf2', 'Nh8', 'Qh5',
+          'Qd7', 'Qe1', 'Ng6', 'Bd3', 'Bf6', 'Qf2', 'Be5', 'Rc2', 'Rf8', 'Kh1', 'b6', 'Qf3', 'Rae8', 'Rcf2', 'Nh8', 'Qh5',
           'c6', 'g4', 'f6', 'c5', 'Bxf4', 'Rxf4', 'dxc5', 'Bc4+', 'Nf7', 'g5', 'Re5', 'Rf5', 'Rxf5', 'exf5',
         ],
       },
@@ -2281,7 +2281,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
         title: 'Línea del libro',
         moves: [
           'Nf3', 'd5', 'b3', 'c5', 'e3', 'Nc6', 'Bb2', 'Bg4', 'h3', 'Bxf3', 'Qxf3', 'e5', 'Bb5', 'Qd6', 'e4', 'd4',
-          'Na3', 'f6', 'Nc4', 'Qd7', 'Qh5+', 'g6', 'Qf3', 'Qe7', 'Qg4',
+          'Na3', 'f6', 'Nc4', 'Qd7', 'Qh5+', 'g6', 'Qf3', 'Qc7', 'Qg4',
         ],
       },
       {
@@ -2294,14 +2294,14 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     ],
   },
   'doblado-nimzovich-samisch': {
-    title: 'Nimzovich – Samisch',
+    title: 'Nimzovich – Sämisch',
     pdfPage: 165,
     lines: [
       {
         title: 'Línea del libro',
         moves: [
-          'e4', 'e5', 'Nc3', 'Nf6', 'Nf3', 'Nc6', 'Bc4', 'Bb4', 'd3', 'd6', 'g3', 'Bg4', 'Be2', 'h6', 'Be3', 'Bxe3+',
-          'bxe3', 'Qd7', 'Qe2', 'O-O-O', 'Qd2', 'Nh7', 'h3', 'Bxh3', 'Ng1', 'Bg4', 'f3', 'Be6', 'd4',
+          'c4', 'e5', 'Nc3', 'Nf6', 'Nf3', 'Nc6', 'e4', 'Bb4', 'd3', 'd6', 'g3', 'Bg4', 'Be2', 'h6', 'Be3', 'Bxc3+',
+          'bxc3', 'Qd7', 'Qc2', 'O-O', 'Qd2', 'Nh7', 'h3', 'Bxh3', 'Ng1', 'Bg4', 'f3', 'Be6', 'd4',
         ],
       },
     ],
@@ -2315,9 +2315,9 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
         title: 'Línea del libro',
         moves: [
           'e4', 'e5', 'Nf3', 'Nc6', 'Nc3', 'Nf6', 'Bb5', 'Bb4', 'O-O', 'O-O', 'd3', 'd6', 'Bg5', 'Bxc3', 'bxc3', 'Qe7',
-          'Re1', 'Nd8', 'd4', 'Nc6', 'Bc1', 'h6', 'Bf1', 'Rd8', 'g3', 'Qe7', 'Nh4', 'd5', 'f4', 'exf4', 'e5', 'Ne4',
+          'Re1', 'Nd8', 'd4', 'Ne6', 'Bc1', 'c6', 'Bf1', 'Rd8', 'g3', 'Qc7', 'Nh4', 'd5', 'f4', 'exf4', 'e5', 'Ne4',
           'gxf4', 'f5', 'exf6', 'Nxf6', 'f5', 'Nf8', 'Qf3', 'Qf7', 'Bd3', 'Bd7', 'Bf4', 'Re8', 'Be5', 'c5', 'Kh1', 'c4',
-          'Be2', 'Be6', 'Qf4', 'N8d7', 'Bf3', 'Re7', 'Re2', 'Rf8', 'Rg1', 'Qe8', 'Reg2', 'Rff7', 'Qh6', 'Kf8', 'Ng6+', 'hxg6',
+          'Be2', 'Bc6', 'Qf4', 'N8d7', 'Bf3', 'Re7', 'Re2', 'Rf8', 'Rg1', 'Qe8', 'Reg2', 'Rff7', 'Qh6', 'Kf8', 'Ng6+', 'hxg6',
           'Qh8+', 'Ng8', 'Bd6', 'Qd8', 'Rxg6', 'Ndf6', 'Rxf6', 'Rxf6', 'Rxg7',
         ],
       },
@@ -2332,7 +2332,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
         title: 'Línea del libro',
         moves: [
           'e4', 'e6', 'd4', 'd5', 'Nc3', 'Nf6', 'Bg5', 'dxe4', 'Nxe4', 'Be7', 'Bxf6', 'gxf6', 'Nf3', 'Nd7', 'Qd2', 'Rg8',
-          'O-O-O', 'Nf8', 'c4', 'c6', 'g3', 'Qe7', 'Bg2', 'b6', 'Rhe1', 'Bb7', 'Kb1', 'O-O-O', 'Nc3', 'Kb8', 'Qe3', 'Ng6',
+          'O-O-O', 'Nf8', 'c4', 'c6', 'g3', 'Qc7', 'Bg2', 'b6', 'Rhe1', 'Bb7', 'Kb1', 'O-O-O', 'Nc3', 'Kb8', 'Qe3', 'Ng6',
           'h4', 'f5', 'Ne5', 'f4', 'Qf3', 'Nxe5', 'dxe5', 'fxg3', 'fxg3', 'Bb4', 'a3', 'Bxc3', 'Qxc3', 'c5', 'Bxb7', 'Qxb7',
           'Rd6', 'Rxd6', 'exd6', 'Rd8', 'Rd1', 'Qe4+', 'Ka2', 'Rd7',
         ],
@@ -2466,7 +2466,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   'doblado-van-vliet': {
     title: 'Diagrama 158. Van Vliet – Nimzovich, Ostende 1907',
     pdfPage: 176,
-    startFen: 'r4rk1/3q1pp1/2b2n1p/ppp1pP2/3pP1P1/PP1B3q/1BPN3P/4RRK1 b - - 0 21',
+    startFen: 'r4rk1/3q1pp1/2b2n1p/ppp1pP2/3pP1P1/PP1B3Q/1BPN3P/4RRK1 b - - 0 21',
     lines: [
       {
         title: 'Línea del libro',
@@ -2484,8 +2484,8 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       {
         title: 'Línea del libro',
         moves: [
-          'c4', 'e5', 'Nf3', 'Nf6', 'Nc3', 'd5', 'cxd5', 'Nxd5', 'e4', 'Nb4', 'Bc4', 'e6', 'O-O', 'N8c6', 'd3', 'Nd4',
-          'Nxd4', 'exd4', 'Ne2', 'a6', 'Ng3', 'Bd6', 'f4', 'O-O', 'Qf3', 'Kh8', 'Bd2', 'f5', 'Rae1', 'Nc6', 'Re2', 'Qc7',
+          'c4', 'c5', 'Nf3', 'Nf6', 'Nc3', 'd5', 'cxd5', 'Nxd5', 'e4', 'Nb4', 'Bc4', 'e6', 'O-O', 'N8c6', 'd3', 'Nd4',
+          'Nxd4', 'cxd4', 'Ne2', 'a6', 'Ng3', 'Bd6', 'f4', 'O-O', 'Qf3', 'Kh8', 'Bd2', 'f5', 'Rae1', 'Nc6', 'Re2', 'Qc7',
           'exf5', 'exf5', 'Nh1', 'Bd7', 'Nf2', 'Rae8', 'Rfe1', 'Rxe2', 'Rxe2', 'Nd8', 'Nh3', 'Bc6', 'Qh5', 'g6', 'Qh4', 'Kg7',
           'Qf2', 'Bc5', 'b4', 'Bb6', 'Qh4', 'Re8', 'Re5', 'Nf7', 'Bxf7', 'Qxf7', 'Ng5', 'Qg8', 'Rxe8', 'Bxe8', 'Qe1', 'Bc6',
           'Qe7+', 'Kh8', 'b5', 'Qg7', 'Qxg7+', 'Kxg7', 'bxc6',
@@ -2501,7 +2501,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
         title: 'Línea del libro',
         moves: [
           'Nf3', 'd5', 'b3', 'c5', 'e3', 'Nc6', 'Bb2', 'Bg4', 'h3', 'Bxf3', 'Qxf3', 'e5', 'Bb5', 'Qd6', 'e4', 'd4',
-          'Na3', 'f6', 'Nc4', 'Qd7', 'Qh5+', 'g6', 'Qf3', 'Qe7', 'Qg4', 'Kf7', 'f4', 'h5', 'Qf3', 'exf4', 'Bxc6', 'bxc6',
+          'Na3', 'f6', 'Nc4', 'Qd7', 'Qh5+', 'g6', 'Qf3', 'Qc7', 'Qg4', 'Kf7', 'f4', 'h5', 'Qf3', 'exf4', 'Bxc6', 'bxc6',
           'O-O', 'g5', 'c3', 'Rd8', 'Rae1', 'Ne7', 'e5', 'Nf5', 'cxd4', 'Nxd4', 'Qe4', 'Be7', 'h4', 'Qd7', 'exf6', 'Bxf6',
           'hxg5',
         ],
@@ -2517,7 +2517,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
         moves: [
           'd4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'e3', 'O-O', 'Bd3', 'c5', 'Nf3', 'Nc6', 'O-O', 'Bxc3', 'bxc3', 'd6',
           'Nd2', 'b6', 'Nb3', 'e5', 'f4', 'e4', 'Be2', 'Qd7', 'h3', 'Ne7', 'Qe1', 'h5', 'Bd2', 'Qf5', 'Kh2', 'Qh7',
-          'a4', 'Nf5', 'g3', 'a5', 'Rg1', 'Nh6', 'Bf1', 'Bd7', 'Be1', 'Rae8', 'd5', 'Kh8', 'Nd2', 'Rg8', 'Bg2', 'g5',
+          'a4', 'Nf5', 'g3', 'a5', 'Rg1', 'Nh6', 'Bf1', 'Bd7', 'Bc1', 'Rae8', 'd5', 'Kh8', 'Nd2', 'Rg8', 'Bg2', 'g5',
           'Nf1', 'Rg7', 'Ra2', 'Nf5', 'Bh1', 'Reg8', 'Qd1', 'gxf4', 'exf4', 'Bc8', 'Qb3', 'Ba6', 'Re2', 'Nh4', 'Re3', 'Bc8',
           'Qc2', 'Bxh3', 'Bxe4', 'Bf5', 'Bxf5', 'Nxf5', 'Re2', 'h4', 'Rgg2', 'hxg3+', 'Kg1', 'Qh3', 'Ne3', 'Nh4', 'Kf1', 'Re8',
         ],

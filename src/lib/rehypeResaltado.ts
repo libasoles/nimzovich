@@ -21,6 +21,7 @@ const OBRAS = [
   '¿Tiene ‘La partida moderna de ajedrez’',
   'La partida moderna de ajedrez',
   'Nuevos conceptos acerca del ajedrez moderno',
+  'Inmortal del Zugzwang',
 ];
 
 function texto(nodo: Nodo): string {
