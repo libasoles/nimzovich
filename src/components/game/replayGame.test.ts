@@ -93,4 +93,11 @@ describe('jugarDesde', () => {
     expect(blancas.moves.map(({ color, moveNumber }) => [color, moveNumber])).toEqual([['white', 1], ['white', 2]]);
     expect(blancas.fens.at(-1)!.split(' ')[0]).toBe('rnbqkbnr/pppppppp/8/8/3P4/5N2/PPP1PPPP/RNBQKB1R');
   });
+
+  it('juega un esquema sin uno de los reyes y no deja el rey oculto en los FEN', () => {
+    // «Blancas: ♖g1, ♗e3, ♙h2. Negras: ♔h7, ♙h6» (las blancas no nombran rey).
+    const game = replayGame(['Bd4', 'w:Rg7+'], '8/7k/7p/8/8/4B3/7P/6R1 w - - 0 1');
+    expect(game.moves.map(({ san, moveNumber }) => [san, moveNumber])).toEqual([['Bd4', 1], ['Rg7+', 2]]);
+    for (const fen of game.fens) expect(fen.split(' ')[0]!.match(/K/g)).toBeNull();
+  });
 });

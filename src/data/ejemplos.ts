@@ -1,7 +1,15 @@
+/** Una flecha del tablero fijo, por ejemplo hacia las casillas que el rey tenía a su alcance. */
+export interface Flecha {
+  from: string;
+  to: string;
+}
+
 export interface Linea {
   title: string;
   moves: readonly string[];
   startFen?: string;
+  /** Flechas que se dibujan en la posición que deja cada media jugada (0 es la de partida). */
+  flechas?: Readonly<Record<number, readonly Flecha[]>>;
 }
 
 export interface Ejemplo {
@@ -3039,6 +3047,74 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
           'b3', 'h6', 'Be7', 'Re8', 'Kb1', 'Re2', 'Bxc5', 'Rd8', 'Bd4', 'Rc8', 'Rg4',
         ],
       },
+    ],
+  },
+  // Posiciones que la prosa describe con palabras («Blancas: ♖g1, ♗e3, ♙h2…») y que el libro no dibuja. Se enlazan desde
+  // un <PosicionDelTexto id=…/> sin salida: el tablero solo aparece, fijo, al tocar una de sus jugadas. Un esquema que
+  // no nombra uno de los reyes lo lleva oculto (ver replayGame).
+  'esquema-columna-f': {
+    title: 'Posición esquemática',
+    pdfPage: 27,
+    startFen: '2rb1k2/8/5p2/8/3N4/8/3R4/5R2 w - - 0 1',
+    lines: [{
+      title: 'Línea del libro',
+      // El libro deja libre la jugada del rey («♔~»): se elige una que no defienda «f6». Tras 1. ♘e6+ puede ir también a
+      // «e8», «e7» o «f7» («g7» está atacada por el caballo).
+      moves: ['Ne6+', 'Kg8', 'Nxd8', 'Rxd8', 'Rxf6'],
+      flechas: { 1: [{ from: 'f8', to: 'e8' }, { from: 'f8', to: 'e7' }, { from: 'f8', to: 'f7' }] },
+    }],
+  },
+  'esquema-columna-g': {
+    title: 'Posición esquemática',
+    pdfPage: 29,
+    startFen: '8/7k/7p/8/8/4B3/7P/6R1 w - - 0 1',
+    lines: [
+      { title: 'Explotación directa', moves: ['Bd4', 'w:Rg7+'] },
+      { title: 'Explotación indirecta', moves: ['Rg3', 'w:Rh3', 'w:Rxh6'] },
+    ],
+  },
+  'esquema-torres-dobladas': {
+    title: 'Posición esquemática',
+    pdfPage: 38,
+    startFen: '4k3/3R1R2/8/4p3/5p2/5b1P/7K/5r2 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Rfe7+', 'Kf8', 'Rf7+', 'Kg8', 'Rg7+', 'Kh8', 'Rh7+', 'Kg8', 'Rhg7+', 'Kh8', 'Rh7+', 'Kg8', 'Rdg7+'] },
+      { title: '1. ♖de7+?', moves: ['Rde7+', 'Kd8', 'Rd7+', 'Kc8', 'Rc7+', 'Kb8'] },
+    ],
+  },
+  'esquema-tablas-torre-caballo': {
+    title: 'Posición esquemática',
+    pdfPage: 38,
+    startFen: '5k2/1R6/5N2/8/8/8/2ppp2K/8 w - - 0 1',
+    lines: [
+      { title: '1. ♘h7+', moves: ['Nh7+', 'Ke8', 'Nf6+', 'Kd8'] },
+      { title: '1. ♖d7', moves: ['Rd7', 'e1=Q', 'Nh7+'] },
+      {
+        title: 'Con torre negra en «c8»',
+        startFen: '2r2k2/1R6/5N2/8/8/8/2ppp2K/8 w - - 0 1',
+        moves: ['Nh7+', 'Ke8', 'Nf6+', 'Kd8', 'Rd7#'],
+      },
+    ],
+  },
+  'esquema-cuarto-caso': {
+    title: 'Posición esquemática',
+    pdfPage: 38,
+    startFen: '2rr3k/RR6/6P1/8/8/7P/6PK/5b2 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Rh7+', 'Kg8', 'Rag7+', 'Kf8', 'Rf7+'] }],
+  },
+  'esquema-quinto-caso': {
+    title: 'Posición esquemática',
+    pdfPage: 38,
+    startFen: '1q5k/R2R4/8/8/8/8/8/8 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Rh7+', 'Kg8', 'Rag7+', 'Kf8', 'Rh8+'] }],
+  },
+  'esquema-romper-contacto': {
+    title: 'Posición esquemática',
+    pdfPage: 39,
+    startFen: 'q4k2/6RR/8/8/8/8/r7/4B3 w - - 0 1',
+    lines: [
+      { title: 'Con alfil en «e1»', moves: ['Bb4+', 'Ke8', 'Rh8#'] },
+      { title: 'Con peón en «e6»', startFen: 'q4k2/6RR/4P3/8/8/8/r7/8 w - - 0 1', moves: ['e7+', 'Ke8', 'Rh8+', 'Kd7'] },
     ],
   },
 };

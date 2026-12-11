@@ -37,7 +37,7 @@ function idDePartida(nodo: Nodo): string | undefined {
   if (nodo.type !== 'mdxJsxFlowElement') return undefined;
   // Un diagrama del libro con su línea («1... ♗b6 2. ♕d2 …» tras el diagrama 15) también es una partida del apartado, pero solo
   // si parte de una posición propia: los que parten del inicio ya los cubren las partidas del texto, y mezclarlos las cambia.
-  if (nodo.name !== 'PartidaDelLibro' && nodo.name !== 'DiagramaDelLibro') return undefined;
+  if (nodo.name !== 'PartidaDelLibro' && nodo.name !== 'DiagramaDelLibro' && nodo.name !== 'PosicionDelTexto') return undefined;
   const id = nodo.attributes?.find((atributo) => atributo.name === 'id')?.value;
   if (typeof id !== 'string' || !ejemplos[id]) return undefined;
   const ejemplo = ejemplos[id]!;
@@ -158,7 +158,11 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
   let anterior: Enlace | undefined;
   const jugadas = jugadasDe(bloque);
   const variantes: string[][] = [];
-  const rachas = rachasDe(jugadas);
+  // Las jugadas de un solo bando que una línea de un esquema (una partida que no parte de la posición inicial) juega tal
+  // cual («1. ♘e6+ ♔~ 2. ♘xd8»: el texto omite al rey negro) no son una racha: se enlazan como cualquier jugada.
+  const juegaUnEsquema = (jugada: Jugada) => partidas.some((partida) => !partida.desdeInicio && partida.lineas.some((linea) =>
+    linea.some((move) => move.moveNumber === jugada.numero && move.color === jugada.color && sanDelLibro(move.san) === jugada.san)));
+  const rachas = rachasDe(jugadas).filter((racha) => !racha.jugadas.every(juegaUnEsquema));
   const miembros = new Set(rachas.flatMap((racha) => racha.jugadas.slice(1)));
   for (let i = 0; i < jugadas.length; i++) {
     const jugada = jugadas[i]!;

@@ -29,7 +29,7 @@ for (const file of files) {
     problems.push(`${file}: el capítulo y el índice deben coincidir.`);
   }
 
-  const elements = [...source.matchAll(/<(?:Partida|Diagrama)DelLibro\s+client:\w+\s+id="([^"]+)"/g)]
+  const elements = [...source.matchAll(/<(?:(?:Partida|Diagrama)DelLibro\s+client:\w+|PosicionDelTexto)\s+id="([^"]+)"/g)]
     .map((match) => match[1]!);
   const declared = new Set(chapter.examples);
   if (declared.size !== chapter.examples.length || !elements.every((example) => declared.has(example))) {

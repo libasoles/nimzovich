@@ -14,6 +14,8 @@ const partida = (id: string): Nodo => ({
   children: [],
 });
 
+const posicion = (id: string): Nodo => ({ ...partida(id), name: 'PosicionDelTexto' });
+
 const diagrama = (id: string): Nodo => ({ ...partida(id), name: 'DiagramaDelLibro' });
 
 function procesar(...children: Nodo[]): Nodo {
@@ -61,6 +63,25 @@ describe('rehypeJugadasDePartida', () => {
     expect(enlazadas(linea).map(({ dataLinea, dataPly }) => [dataLinea, dataPly])).toEqual(
       Array.from({ length: 11 }, (_, n) => [1, n + 1]),
     );
+  });
+
+  it('abre una posición descrita en la prosa en su propia posición (columnas abiertas, «posición esquemática»)', () => {
+    const descripcion = p(t('Consideremos una posición esquemática. Blancas: torres en "f1" y "d2". El juego puede seguir así:'));
+    const linea = p(strong('1. ♘e6+ ♔~ 2. ♘xd8 ♖xd8 3. ♖xf6'));
+    procesar(h3('4. Los obstáculos'), posicion('esquema-columna-f'), descripcion, linea);
+
+    expect(enlazadas(linea).map(({ dataPartida, dataPly }) => [dataPartida, dataPly])).toEqual([
+      ['esquema-columna-f', 1], ['esquema-columna-f', 3], ['esquema-columna-f', 4], ['esquema-columna-f', 5],
+    ]);
+  });
+
+  it('lleva cada secuencia de un esquema a su línea, también con las respuestas omitidas', () => {
+    const prosa = p(t('En esta posición, la maniobra 1. ♗d4 y 2. ♖g7+ sería directa, mientras que 1. ♖g3, 2. ♖h3 y 3. ♖xh6 sería indirecta.'));
+    procesar(h3('2. El esquema'), posicion('esquema-columna-g'), prosa);
+
+    expect(enlazadas(prosa).map(({ dataLinea, dataPly }) => [dataLinea, dataPly])).toEqual([
+      [0, 1], [0, 2], [1, 1], [1, 2], [1, 3],
+    ]);
   });
 
   it('elige la variante que coincide con la jugada', () => {

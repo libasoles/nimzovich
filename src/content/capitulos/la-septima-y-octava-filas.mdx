@@ -17,10 +17,16 @@ examples:
   - ganar-un-tiempo
   - nimzovich-bernstein
   - nimzovich-eliasstamm
+  - esquema-torres-dobladas
+  - esquema-tablas-torre-caballo
+  - esquema-cuarto-caso
+  - esquema-quinto-caso
+  - esquema-romper-contacto
 ---
 
 import { Diagram } from '../../components/board/Diagram';
 import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+import PosicionDelTexto from '../../components/game/PosicionDelTexto.astro';
 import EsquemaFilas from '../../components/board/EsquemaFilas.astro';
 
 {/* PDF 34 · impresa 32 */}
@@ -143,6 +149,8 @@ Si en la posición del diagrama el peón "g" blanco estuviese en "g2", la idea �
 
 ### 2. Las torres dobladas dan jaque perpetuo
 
+<PosicionDelTexto id="esquema-torres-dobladas" />
+
 Dentro del segundo caso especial, tablas por jaque perpetuo, vale la pena detenernos en un frecuente error psicológico. Blancas: ♔h2, ♖d7, ♖f7, ♙h3. Negras: ♔e8, ♖f1, ♗f3, ♙e5, ♙f4. En esta posición, el jugador con blancas (de poca experiencia) ve la situación desesperada de su rey y busca las tablas, con 1. ♖fe7+, al comprender perfectamente que 1. ♖de7+? permitiría al rey negro alcanzar un santuario (1. ♖de7+? ♔d8 2. ♖d7+ ♔c8 3. ♖c7+ ♔b8, y las blancas se quedan sin jaques). Después de:
 
 **1. ♖fe7+ ♔f8 2. ♖f7+ ♔g8 3. ♖g7+ ♔h8 4. ♖h7+,**
@@ -158,6 +166,8 @@ Ahora mira al oponente a los ojos: ¿acaso cree que puede escaparse? Repite los 
 Después de lo cual la partida está perdida, porque el rey alcanza el santuario de "b8". La moraleja que de ello se deriva es que en la variedad no siempre está el gusto. La torre de "d7" era una tenaz guardiana, y como tal no había que distraerla de su puesto de vigilancia.
 
 ### 3. El mecanismo de tablas ♖+♘
+
+<PosicionDelTexto id="esquema-tablas-torre-caballo" />
 
 Blancas: ♔h2, ♖b7, ♘f6. Negras: ♔f8, ♙c2, ♙d2, ♙e2. Las negras tienen tres damas en embrión, de modo que las blancas deben buscar unas tablas salvadoras, por medio del jaque perpetuo. 1. ♘h7+ ♔e8 2. ♘f6+ falla, por 2... ♔d8. La solución es:
 
@@ -175,6 +185,8 @@ El rey negro era un tipo inteligente, que decidió suicidarse en el centro del t
 
 El cuarto caso es muy sencillo, pero es indispensable examinarlo, a causa de la dificultad del quinto caso. Consiste en una maniobra de desviación, con la que el rey contrario es obligado a salir de su rincón, a lo que seguirá una maniobra envolvente.
 
+<PosicionDelTexto id="esquema-cuarto-caso" />
+
 Blancas: ♔h2, ♖a7, ♖b7, ♙g2, ♙g6, ♙h3. Negras: ♔h8, ♖c8, ♖d8, ♗f1.
 
 **1. ♖h7+ ♔g8 2. ♖ag7+ ♔f8 3. ♖f7+**
@@ -182,6 +194,8 @@ Blancas: ♔h2, ♖a7, ♖b7, ♙g2, ♙g6, ♙h3. Negras: ♔h8, ♖c8, ♖d8, 
 Las blancas ganan el alfil. Una condición necesaria para que esta maniobra sea efectiva es que la torre de "h7" quede protegida, pues de no ser así, 3... ♔g8 impediría la captura del alfil. En este cuarto caso, debe tomarse buena nota de la capacidad combinada de las torres para extraer al rey de su rincón (y desviarlo a "f8" o "c8"). Esta capacidad de las torres constituye la base para estudiar el quinto caso.
 
 ### 5. Juego combinado en la 7ª y 8ª filas (con maniobra envolvente en un rincón del tablero)
+
+<PosicionDelTexto id="esquema-quinto-caso" />
 
 Blancas: ♖a7, ♖d7. Negras: ♔h8, ♕b8.
 
@@ -200,6 +214,8 @@ El análisis de esta posición nos muestra dos torres listas para desplegar toda
 A partir de la posición típica, las blancas pueden intentar tres maniobras, con sendos objetivos: a) la búsqueda de ganancias materiales; b) una combinación de mate; c) una combinación para ganar un tiempo.
 
 **a)** Este caso ya ha sido considerado. Si la dama enemiga permanece en cualquier casilla de la octava fila, seguirá 1. ♖h8+, ganándola.
+
+<PosicionDelTexto id="esquema-romper-contacto" />
 
 **b)** En este caso hay que romper el contacto del rey con la torre, lo que puede hacerse mediante jaques, como veremos en el ejemplo siguiente. Blancas: ♖g7, ♖h7, ♗e1. Negras: ♔f8, ♕a8, ♖a2.
 

@@ -87,6 +87,7 @@ export function TableroFijo() {
   }
   const ir = (destino: number) => irA({ partida: pedido.partida, linea: pedido.linea, ply: clampPly(destino, total) });
 
+  const flechas = linea!.flechas?.[ply]?.map(({ from, to }) => [from, to] as [Key, Key]);
   const posicion = libre ? libre.fens[libre.indice]! : fens[ply]!;
   const ultima: GameMove | undefined = libre ? libre.jugadas[libre.indice - 1] : actual;
   function probar(from: Key, to: Key) {
@@ -112,7 +113,7 @@ export function TableroFijo() {
     <section ref={panel} className={`${styles.panel} ${expandido ? styles.expandido : ''}`} aria-label={`Tablero fijo: ${libre ? 'Juego libre' : ejemplo.title}`}>
       <div className={styles.contenido}>
         <div className={styles.tablero}>
-          <Board fen={posicion} onMove={probar} {...(ultima ? { lastMove: [ultima.from, ultima.to] as const } : {})} />
+          <Board fen={posicion} onMove={probar} arrows={libre ? undefined : flechas} {...(ultima ? { lastMove: [ultima.from, ultima.to] as const } : {})} />
         </div>
         <div className={styles.lateral}>
           <div className={styles.cabecera}>

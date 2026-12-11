@@ -15,11 +15,14 @@ examples:
   - diagrama-24
   - diagrama-25
   - nimzovich-aficionado-columnas
+  - esquema-columna-f
+  - esquema-columna-g
 ---
 
 import { Diagram } from '../../components/board/Diagram';
 import { DiagramaDelLibro } from '../../components/board/DiagramaDelLibro';
 import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+import PosicionDelTexto from '../../components/game/PosicionDelTexto.astro';
 import EsquemaColumnas from '../../components/board/EsquemaColumnas.astro';
 
 {/* PDF 23 · impresa 21 */}
@@ -142,6 +145,8 @@ Ataque y defensa se mantienen en equilibrio dinámico, pero con la siguiente jug
 
 las blancas cortan a la torre de "b6" de la defensa, y el peón de "h6" caerá inevitablemente, lo que, a su vez, permitirá la invasión decisiva de las torres blancas por las dos últimas filas. Si las negras tuviesen situadas en la sexta fila sus dos torres (por ejemplo, en "a6" y "b6"), resultaría posible el sacrificio de calidad, 4... ♖xd6, pero en la posición actual, una jugada como 4... ♗xd6 sería muy mala, porque seguiría 5. ♖xh6+ ♔g8 6. ♖h8+ ♔f7 7. ♖1h7+ ♔f6, y ahora una jugada de espera definitiva (perfectamente comprensible tras los golpes precedentes, con una torre dominando la séptima fila y la otra la octava), 8. ♖g7!, anuncia un mate imparable.
 
+<PosicionDelTexto id="esquema-columna-f" />
+
 Consideremos una posición esquemática. Blancas: torres en "f1" y "d2", caballo en "d4". Negras: rey en "f8", torre en "c8", alfil en "d8", peón en "f6". El juego puede seguir así:
 
 **1. ♘e6+ ♔~ 2. ♘xd8 ♖xd8 3. ♖xf6**
@@ -185,6 +190,8 @@ En el diagrama 22 la explotación directa de la columna "f", con la eventual cap
 Cuando alguien decide que su futuro se encuentra en la carrera diplomática porque se {/* PDF 29 · impresa 27 */} siente capaz de dejar a Lloyd George (político británico nacido en Gales, 1863-1945) a la altura del betún, es porque está seguro de sus dotes para la profesión. Pero si lo ha decidido porque espera, de esa forma, poder acceder a los círculos de la clase alta para casarse con la hija de un millonario (en dólares), entonces resulta que la profesión elegida no pasa de ser un simple, pero eficaz trampolín hacia la cuenta corriente de su futuro suegro.
 
 <Diagram client:visible fen="1b3r2/5pk1/8/1p6/1P6/1B6/P5K1/5R2 w - - 0 1" caption="Diagrama 22. El ejemplo más simple de avance restringido en una columna, seguido del traslado de la torre a otra columna: 1. ♖f5xb5-b7" />
+
+<PosicionDelTexto id="esquema-columna-g" />
 
 Como último ejemplo, consideremos este esquema. Blancas: ♖g1, ♗e3, ♙h2. Negras: ♔h7, ♙h6. En esta posición, la maniobra 1. ♗d4 y 2. ♖g7+ sería una explotación directa de la columna "g", mientras que 1. ♖g3, 2. ♖h3 y 3. ♖xh6 sería una explotación indirecta de la misma.
 

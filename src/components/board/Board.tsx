@@ -1,7 +1,7 @@
 import { Chessground } from 'chessground';
 import type { Api } from 'chessground/api';
 import type { Config } from 'chessground/config';
-import type { DrawShape } from 'chessground/draw';
+import type { DrawBrushes, DrawShape } from 'chessground/draw';
 import type { Key } from 'chessground/types';
 import { useEffect, useRef } from 'react';
 import './boardTheme.css';
@@ -25,6 +25,8 @@ export interface BoardProps {
   markers?: readonly Marker[];
   /** Numeración impresa en casillas, por ejemplo "c5:1 d5:2". */
   squareNumbers?: string | undefined;
+  /** Flechas celestes de una casilla a otra, por ejemplo las jugadas que el libro deja libres. */
+  arrows?: readonly (readonly [Key, Key])[] | undefined;
   /** Squares tinted as highlights. */
   highlights?: readonly Key[];
   /** Overrides the label generated from the position. */
@@ -68,6 +70,9 @@ function Coords({ orientation }: { orientation: 'white' | 'black' }) {
   );
 }
 
+/** Celeste del resaltador de las frases destacadas, un poco más firme para que se lea como trazo sobre el tablero. */
+const CELESTE = { key: 'celeste', color: '#4fa8d8', opacity: 0.85, lineWidth: 10 };
+
 const GLYPHS: Record<MarkerKind, string> = { ok: '✓', no: '✕', hint: '?' };
 
 function markerShape({ square, kind }: Marker): DrawShape {
@@ -86,7 +91,7 @@ const NONE: readonly never[] = [];
 /** Piece slide duration; also applies to read-only boards (e.g. game replay). */
 export const ANIMATION_MS = 350;
 
-export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumbers = '', markers = NONE, highlights = NONE, label, lastMove, onMove, freeMovement = false }: BoardProps) {
+export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumbers = '', markers = NONE, arrows = NONE, highlights = NONE, label, lastMove, onMove, freeMovement = false }: BoardProps) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
 
@@ -122,7 +127,7 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumb
       draggable: { enabled: interactive },
       selectable: { enabled: interactive },
       highlight: { lastMove: !!lastMove, check: false, custom },
-      drawable: { enabled: false, visible: true, autoShapes: markers.map(markerShape) },
+      drawable: { enabled: false, visible: true, autoShapes: [...markers.map(markerShape), ...arrows.map(([orig, dest]): DrawShape => ({ orig, dest, brush: 'celeste' }))], brushes: { celeste: CELESTE } as unknown as DrawBrushes },
     };
   };
 
@@ -167,7 +172,7 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumb
   useEffect(() => {
     api.current?.set(config());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fen, orientation, markers, highlights, lastMove, !!onMove, freeMovement]);
+  }, [fen, orientation, markers, arrows.flat().join(), highlights, lastMove, !!onMove, freeMovement]);
 
   const fileBoundary = dividerAfterFile === undefined ? undefined : FILES.indexOf(dividerAfterFile) + 1;
   const dividerPosition = fileBoundary === undefined ? undefined : (orientation === 'white' ? fileBoundary : 8 - fileBoundary) * 12.5;

@@ -68,6 +68,19 @@ Ejemplo (capítulo 2): «Volvamos al diagrama 15. Supongamos que las negras jueg
 
 Un `<DiagramaDelLibro>` cuyo ejemplo parte de una posición propia (`startFen`, en el ejemplo o en alguna línea) cuenta como partida del apartado: sus jugadas se enlazan igual que las de una `<PartidaDelLibro>`. Los diagramas que parten de la posición inicial quedan fuera a propósito: ya los cubren las partidas del texto (caso 3) y mezclarlos cambiaba enlaces que estaban bien. Las variantes (caso 2) no parten de estos diagramas, porque no empiezan en la posición inicial.
 
+### 6. Posición descrita en la prosa
+
+Ejemplo (capítulo 2): «Consideremos una posición esquemática. Blancas: torres en "f1" y "d2", caballo en "d4". Negras: rey en "f8", torre en "c8", alfil en "d8", peón en "f6". El juego puede seguir así: **1. ♘e6+ ♔~ 2. ♘xd8 ♖xd8 3. ♖xf6**». Otros: «Blancas: ♖g1, ♗e3, ♙h2. Negras: ♔h7, ♙h6» (capítulo 2) y las posiciones de «Blancas: … Negras: …» de *La séptima y octava filas*.
+
+El libro no dibuja esa posición, así que no hay diagrama que registrar. Se escribe en `ejemplos.ts` (`esquema-…`, con `startFen` y las líneas que el texto juega, sin «Diagrama N.» en el título) y se la marca en el capítulo con `<PosicionDelTexto id="…" />`, un componente que no dibuja nada, justo antes del párrafo que la describe. `rehypeJugadasDePartida` la trata como una partida del apartado que no parte de la posición inicial (caso 5), y el tablero fijo la abre al tocar la jugada.
+
+- **Reyes que el texto no nombra:** `replayGame` le suma al bando sin rey uno oculto, en la casilla vacía que menos piezas rivales alcanzan, y lo quita de cada FEN que muestra. En esas posiciones el tablero no se puede mover (no hay juego libre).
+- **Jugadas que el texto omite:** «1. ♗d4 y 2. ♖g7+» salta la respuesta negra; la línea la escribe con `w:` (`['Bd4', 'w:Rg7+']`), como en el caso 4. Si el libro deja libre una jugada («♔~»), se elige una y se la documenta en un comentario de `ejemplos.ts`.
+- **Flechas:** `flechas` de la línea (clave: media jugada, 0 es la posición de partida) dibuja flechas celestes de una casilla a otra. En el esquema de la columna «f», tras 1. ♘e6+ salen del rey hacia las casillas que no eligió el libro.
+- **Rachas:** las jugadas blancas seguidas de un esquema («1. ♘e6+ ♔~ 2. ♘xd8») parecen una racha del caso 4. Si la línea de un esquema las juega tal cual, se enlazan como cualquier jugada y no pasan por `enlazarRachas`.
+
+Tests: «abre una posición descrita en la prosa…» y «lleva cada secuencia de un esquema a su línea…».
+
 ## Cómo diagnosticar una jugada que no es clickeable
 
 1. Leé el bloque en el `.mdx` y escribí la lista de jugadas con número, color, `numerada` y `pegada`. Casi siempre el problema es una de las dos banderas o la ausencia de una base.

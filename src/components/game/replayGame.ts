@@ -1,9 +1,11 @@
 import { Chess, castlingSide, normalizeMove } from 'chessops/chess';
 import { makeFen, parseFen } from 'chessops/fen';
+import type { Setup } from 'chessops/setup';
 import { makeSan, parseSan } from 'chessops/san';
 import type { Key } from 'chessground/types';
 import type { Color } from 'chessops/types';
-import { makeSquare, parseSquare } from 'chessops/util';
+import { makeSquare, parseSquare, squareFile, squareRank } from 'chessops/util';
+import type { Square } from 'chessops/types';
 
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
@@ -34,11 +36,60 @@ export class IllegalMoveError extends Error {
   }
 }
 
+/**
+ * Algunos esquemas de la prosa nombran solo las piezas que importan («Blancas: ♖g1, ♗e3, ♙h2»), sin uno de los reyes.
+ * chessops exige uno por bando, así que se le suma uno «oculto» en la casilla vacía que menos piezas rivales alcanzan, y
+ * los FEN que se muestran lo vuelven a quitar.
+ */
+function conReyesOcultos(setup: Setup): { pos: Chess; ocultos: Square[] } {
+  const directa = Chess.fromSetup(setup);
+  if (directa.isOk) return { pos: directa.value, ocultos: [] };
+  const ocultos: Square[] = [];
+  for (const color of ['white', 'black'] as const) {
+    if (!setup.board.pieces(color, 'king').isEmpty()) continue;
+    const rival = setup.board[color === 'white' ? 'black' : 'white'];
+    const libres: { casilla: Square; alcance: number }[] = [];
+    for (let casilla = 0; casilla < 64; casilla++) {
+      if (setup.board.has(casilla)) continue;
+      const alcance = [...rival].filter((origen) => {
+        const pieza = setup.board.get(origen)!;
+        const dc = Math.abs(squareFile(origen) - squareFile(casilla));
+        const dr = Math.abs(squareRank(origen) - squareRank(casilla));
+        if (pieza.role === 'knight') return dc * dr === 2;
+        if (pieza.role === 'king' || pieza.role === 'pawn') return Math.max(dc, dr) <= 2;
+        if (pieza.role === 'rook') return dc === 0 || dr === 0;
+        if (pieza.role === 'bishop') return dc === dr;
+        return dc === 0 || dr === 0 || dc === dr;
+      }).length;
+      libres.push({ casilla, alcance });
+    }
+    // A igual alcance, la más lejana al centro (los rincones primero).
+    libres.sort((a, b) => a.alcance - b.alcance || centro(b.casilla) - centro(a.casilla));
+    for (const { casilla } of libres) {
+      const probada = setup.board.clone();
+      probada.set(casilla, { role: 'king', color });
+      if (Chess.fromSetup({ ...setup, board: probada }).isErr) continue;
+      setup.board.set(casilla, { role: 'king', color });
+      ocultos.push(casilla);
+      break;
+    }
+  }
+  return { pos: Chess.fromSetup(setup).unwrap(), ocultos };
+}
+
+const centro = (casilla: Square) => Math.abs(squareFile(casilla) - 3.5) + Math.abs(squareRank(casilla) - 3.5);
+
+function fenSinOcultos(pos: Chess, ocultos: readonly Square[]): string {
+  const setup = pos.toSetup();
+  for (const casilla of ocultos) setup.board.take(casilla);
+  return makeFen(setup);
+}
+
 /** Plays SAN moves from a start position, recording every position. Throws IllegalMoveError. */
 export function replayGame(sans: readonly string[], startFen: string = START_FEN): ReplayedGame {
   const setup = parseFen(startFen).unwrap();
-  const pos = Chess.fromSetup(setup).unwrap();
-  const fens = [makeFen(pos.toSetup())];
+  const { pos, ocultos } = conReyesOcultos(setup);
+  const fens = [fenSinOcultos(pos, ocultos)];
   const moves: GameMove[] = [];
 
   sans.forEach((token, index) => {
@@ -69,7 +120,7 @@ export function replayGame(sans: readonly string[], startFen: string = START_FEN
       moveNumber: pos.toSetup().fullmoves,
     });
     pos.play(move);
-    fens.push(makeFen(pos.toSetup()));
+    fens.push(fenSinOcultos(pos, ocultos));
   });
 
   return { fens, moves };
@@ -78,7 +129,7 @@ export function replayGame(sans: readonly string[], startFen: string = START_FEN
 /** Juega la jugada que hizo el lector con el mouse o el dedo; nada si no es legal en esa posición. */
 export function jugarDesde(fen: string, from: Key, to: Key): { fen: string; move: GameMove } | undefined {
   const setup = parseFen(fen).unwrap();
-  const pos = Chess.fromSetup(setup).unwrap();
+  const { pos, ocultos } = conReyesOcultos(setup);
   const origen = parseSquare(from);
   const destino = parseSquare(to);
   if (origen === undefined || destino === undefined) return undefined;
@@ -92,7 +143,7 @@ export function jugarDesde(fen: string, from: Key, to: Key): { fen: string; move
   const side = castlingSide(pos, move);
   pos.play(move);
   return {
-    fen: makeFen(pos.toSetup()),
+    fen: fenSinOcultos(pos, ocultos),
     move: { san, from, to: side ? (`${side === 'h' ? 'g' : 'c'}${from[1]}` as Key) : to, color, moveNumber },
   };
 }
