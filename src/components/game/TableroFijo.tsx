@@ -87,7 +87,7 @@ export function TableroFijo() {
   }
   const ir = (destino: number) => irA({ partida: pedido.partida, linea: pedido.linea, ply: clampPly(destino, total) });
 
-  const flechas = linea!.flechas?.[ply]?.map(({ from, to }) => [from, to] as [Key, Key]);
+  const flechas = linea!.flechas?.[ply]?.map(({ from, to, color }) => [from, to, color] as [Key, Key, ('celeste' | 'verde')?]);
   const posicion = libre ? libre.fens[libre.indice]! : fens[ply]!;
   const ultima: GameMove | undefined = libre ? libre.jugadas[libre.indice - 1] : actual;
   function probar(from: Key, to: Key) {

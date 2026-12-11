@@ -2,6 +2,8 @@
 export interface Flecha {
   from: string;
   to: string;
+  /** Celeste (por defecto) para las alternativas; verde para la jugada que el libro sigue. */
+  color?: 'celeste' | 'verde';
 }
 
 export interface Linea {
@@ -3059,9 +3061,9 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     lines: [{
       title: 'Línea del libro',
       // El libro deja libre la jugada del rey («♔~»): se elige una que no defienda «f6». Tras 1. ♘e6+ puede ir también a
-      // «e8», «e7» o «f7» («g7» está atacada por el caballo).
+      // «e8», «e7» o «f7» («g7» está atacada por el caballo): flechas celestes a esas y verde a la elegida.
       moves: ['Ne6+', 'Kg8', 'Nxd8', 'Rxd8', 'Rxf6'],
-      flechas: { 1: [{ from: 'f8', to: 'e8' }, { from: 'f8', to: 'e7' }, { from: 'f8', to: 'f7' }] },
+      flechas: { 1: [{ from: 'f8', to: 'e8' }, { from: 'f8', to: 'e7' }, { from: 'f8', to: 'f7' }, { from: 'f8', to: 'g8', color: 'verde' }] },
     }],
   },
   'esquema-columna-g': {

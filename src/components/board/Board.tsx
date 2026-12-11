@@ -26,7 +26,7 @@ export interface BoardProps {
   /** Numeración impresa en casillas, por ejemplo "c5:1 d5:2". */
   squareNumbers?: string | undefined;
   /** Flechas celestes de una casilla a otra, por ejemplo las jugadas que el libro deja libres. */
-  arrows?: readonly (readonly [Key, Key])[] | undefined;
+  arrows?: readonly (readonly [Key, Key, ('celeste' | 'verde')?])[] | undefined;
   /** Squares tinted as highlights. */
   highlights?: readonly Key[];
   /** Overrides the label generated from the position. */
@@ -72,6 +72,8 @@ function Coords({ orientation }: { orientation: 'white' | 'black' }) {
 
 /** Celeste del resaltador de las frases destacadas, un poco más firme para que se lea como trazo sobre el tablero. */
 const CELESTE = { key: 'celeste', color: '#4fa8d8', opacity: 0.85, lineWidth: 10 };
+/** La jugada que el libro elige, frente a las alternativas celestes. */
+const VERDE = { key: 'verde', color: '#3f9b5c', opacity: 0.9, lineWidth: 10 };
 
 const GLYPHS: Record<MarkerKind, string> = { ok: '✓', no: '✕', hint: '?' };
 
@@ -127,7 +129,7 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumb
       draggable: { enabled: interactive },
       selectable: { enabled: interactive },
       highlight: { lastMove: !!lastMove, check: false, custom },
-      drawable: { enabled: false, visible: true, autoShapes: [...markers.map(markerShape), ...arrows.map(([orig, dest]): DrawShape => ({ orig, dest, brush: 'celeste' }))], brushes: { celeste: CELESTE } as unknown as DrawBrushes },
+      drawable: { enabled: false, visible: true, autoShapes: [...markers.map(markerShape), ...arrows.map(([orig, dest, brush = 'celeste']): DrawShape => ({ orig, dest, brush }))], brushes: { celeste: CELESTE, verde: VERDE } as unknown as DrawBrushes },
     };
   };
 
