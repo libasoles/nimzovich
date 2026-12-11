@@ -54,6 +54,15 @@ describe('rehypeJugadasDePartida', () => {
     expect(enlazadas(linea)[0]).toMatchObject({ type: 'button', className: expect.arrayContaining(['jg', 'jg-partida']) });
   });
 
+  it('lleva toda la secuencia a la línea que la juega entera (diagrama 17, dama negra en d7)', () => {
+    const linea = p(strong('1. ♕h1+ ♔g8 2. ♕h7+ ♔f8 3. ♕h8+ ♔e7 4. ♕xg7+ ♔e6 5. ♕xd7+ ♔xd7 6. g7'));
+    procesar(h3('3. El objetivo'), partida('diagrama-17'), linea);
+
+    expect(enlazadas(linea).map(({ dataLinea, dataPly }) => [dataLinea, dataPly])).toEqual(
+      Array.from({ length: 11 }, (_, n) => [1, n + 1]),
+    );
+  });
+
   it('elige la variante que coincide con la jugada', () => {
     const prosa = p(t('Si 3... ♕xd5, sigue 4. ♘c3, y si 3... ♘xd5, 4. e4, y en ambos casos'));
     procesar(h3('El cambio'), partida('el-cambio'), prosa);

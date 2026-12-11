@@ -215,6 +215,26 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
         candidatos.splice(0, candidatos.length, ...juegaSiguiente);
       }
     }
+    // Entre líneas que comparten el comienzo («1. ♕h1+ … 3. ♕h8+» con la dama negra en b8 o en d7), se prefiere la que
+    // juega más jugadas seguidas de la secuencia: las demás llevarían el tablero a una posición ajena.
+    if (candidatos.length > 1) {
+      const seguidas = (c: Enlace) => {
+        const moves = c.partida.lineas[c.linea]!;
+        let largo = 0;
+        let previa = jugada;
+        for (const siguiente of jugadas.slice(i + 1)) {
+          if (siguiente.nodo.tagName === 'button' || !continua(previa, siguiente)) break;
+          const move = moves[c.ply + largo];
+          if (!move || sanDelLibro(move.san) !== siguiente.san) break;
+          largo++;
+          previa = siguiente;
+        }
+        return largo;
+      };
+      const mejor = Math.max(...candidatos.map(seguidas));
+      const filtrados = candidatos.filter((c) => seguidas(c) === mejor);
+      if (filtrados.length < candidatos.length) candidatos.splice(0, candidatos.length, ...filtrados);
+    }
     // Se sigue en la línea de la jugada anterior; si no, la partida más cercana y su primera línea.
     const elegido = candidatos.find((c) => anterior && c.partida === anterior.partida && c.linea === anterior.linea)
       ?? candidatos.sort((a, b) => Math.abs(a.partida.posicion - posicion) - Math.abs(b.partida.posicion - posicion) || a.linea - b.linea)[0]!;

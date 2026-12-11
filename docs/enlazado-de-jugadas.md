@@ -97,3 +97,7 @@ Grau (`../grau/src/lib/rehypeJugadasDePartida.ts`, ~500 líneas) tiene una imple
 - **Hay que adaptar:** la fuente de datos (el resolver de Grau en lugar de `ejemplos[id]`), la lectura de números y colores (notación en español «Cg5, Cxg5», «8. …, Axe6») y los tests, con partidas de Grau.
 - **No copiar el archivo entero:** conviene extraer las funciones puras (lectura de jugadas, `continua`, base de variantes) y llevar a Grau, una por una, las reglas del catálogo, cada una con su test. Se esperan más casos del tipo 2, porque los comentarios de Grau traen más variantes en prosa.
 - Los mismos criterios de conservadurismo valen allá: ante la duda, no enlazar.
+
+## Líneas que comparten el comienzo
+
+Capítulo 2, diagrama 17: la línea de la dama negra en b8 y la de d7 empiezan igual («1. ♕h1+ … 3. ♕h8+ ♔e7») y solo se separan en 4. ♕xg7+. Si se elige la primera línea candidata, las seis primeras jugadas llevan el tablero a la posición con la dama en b8. Antes de elegir, `enlazar` se queda con las líneas que juegan más jugadas seguidas de la secuencia. Test: «lleva toda la secuencia a la línea que la juega entera».
