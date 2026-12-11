@@ -7,6 +7,7 @@ import DefinicionGlosario from '../../components/layout/DefinicionGlosario.astro
 import { VisorDeDiagramas } from '../../components/board/VisorDeDiagramas';
 import { TableroFijo } from '../../components/game/TableroFijo';
 import { diagramasDelLibro } from '../../lib/diagramas';
+import { idDePosicion } from '../../lib/partidaDeProsa';
 import { indice } from '../../lib/indice';
 import { chapterHref, sitePath } from '../../lib/sitePath';
 
@@ -28,6 +29,10 @@ const { Content, headings } = await render(chapter);
 const secciones = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const conIndice = headings.filter((h) => h.depth === 2).length >= 2;
 const diagramas = Object.fromEntries(diagramasDelLibro(chapter.id));
+// A dónde lleva al tablero fijo la mención «diagrama N» cuando se la oye: la partida del diagrama o, si no tiene, su posición.
+const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero, d]) => d.fen
+  ? [[numero, { partida: d.partida?.id ?? idDePosicion(d.fen), linea: 0, ply: d.partida?.ply ?? 0, titulo: d.caption }]]
+  : []));
 ---
 <Base title={`${chapter.data.title} · Mi sistema`} fontScale>
   <main id="contenido" class="wrap chapter">
@@ -50,6 +55,7 @@ const diagramas = Object.fromEntries(diagramasDelLibro(chapter.id));
       <div class="prose" id="texto-capitulo"><Content components={{ p: Parrafo, ol: ListaNumerada }} /></div>
       <VisorDeDiagramas client:idle diagramas={diagramas} />
       <DefinicionGlosario />
+      <script is:inline type="application/json" id="posiciones-de-diagramas" set:html={JSON.stringify(posiciones)} />
       <TableroFijo client:load />
       <span id="error-lectura" class="error-lectura" role="status"></span>
       {(prev || next) && (
@@ -68,6 +74,8 @@ const diagramas = Object.fromEntries(diagramasDelLibro(chapter.id));
   import { pausaAlTocar } from '../../lib/pausaAlTocar';
 
   const texto = document.querySelector('#texto-capitulo');
+  const posiciones: Record<string, { partida: string; linea: number; ply: number; titulo: string }> =
+    JSON.parse(document.querySelector('#posiciones-de-diagramas')?.textContent || '{}');
   const error = document.querySelector('#error-lectura');
   const selector = 'button.escuchar-parrafo[data-audio]';
   const interactivo = 'input, textarea, select, button, summary, a[href], [contenteditable]:not([contenteditable="false"]), [role="button"]';
@@ -177,7 +185,19 @@ const diagramas = Object.fromEntries(diagramasDelLibro(chapter.id));
     requestAnimationFrame(() => jugada.scrollIntoView({ block: 'start', behavior: suave() }));
   }
 
+  /** La mención «diagrama N» que se está oyendo: el tablero fijo, si está abierto, se lleva a ese diagrama una sola vez. */
+  let diagramaOido: Element | undefined;
+
   function oirJugada(elemento: Element) {
+    const mencion = elemento.closest<HTMLElement>('button.ref-diagrama');
+    if (mencion) {
+      if (mencion === diagramaOido) return;
+      diagramaOido = mencion;
+      const destino = posiciones[mencion.dataset.diagrama ?? ''];
+      if (destino) irA({ ...destino, soloSiAbierto: true });
+      return;
+    }
+    diagramaOido = undefined;
     // La descripción de una posición («Blancas: ♖g1, …») ya muestra el tablero en esa posición.
     const jugada = elemento.closest<HTMLElement>('button.jg-partida, .pos-texto');
     if (!jugada || jugada === jugadaActual || jugada === posicionOida) return;

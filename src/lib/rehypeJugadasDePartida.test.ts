@@ -43,6 +43,19 @@ describe('rehypeJugadasDePartida', () => {
     ]);
   });
 
+  it('toma el diagrama mencionado como posición de las jugadas que siguen, aunque su partida esté en otro apartado', () => {
+    const antes = p(t('Antes se jugó 1. ♖g6 sin más.'));
+    const menciona = p(t('Por ejemplo (véase diagrama 25, y también la partida número 5).'));
+    const linea = p(strong('1. ♖g6! ♖xg6 2. hxg6 ♖g8 3. ♖g1'));
+    procesar(h3('4. Los obstáculos'), antes, menciona, linea);
+
+    expect(enlazadas(linea).map(({ dataPartida, dataLinea, dataPly }) => [dataPartida, dataLinea, dataPly])).toEqual([
+      ['diagrama-25', 0, 1], ['diagrama-25', 0, 2], ['diagrama-25', 0, 3], ['diagrama-25', 0, 4], ['diagrama-25', 0, 5],
+    ]);
+    // Lo que precede a la mención no habla de ese diagrama.
+    expect(enlazadas(antes)).toEqual([]);
+  });
+
   it('enlaza las jugadas de la prosa con el diagrama 22, que el texto desarrolla antes de dibujarlo', () => {
     const prosa = p(t('En el diagrama 22 la columna "f" sería imposible. Sin embargo, la simple 1. ♖f5 gana claramente un peón, y luego puede seguir ♖b5-b7. Puesto que 1. ♖xf7+ no es posible, no puede hablarse de explotación directa.'));
     procesar(h3('5. El avance contenido'), prosa, p(t('Cuando alguien decide...')), diagrama('diagrama-22'));

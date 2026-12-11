@@ -82,6 +82,14 @@ El libro no dibuja esa posición, así que no hay diagrama que registrar. Se esc
 
 Tests: «abre una posición descrita en la prosa…» y «lleva cada secuencia de un esquema a su línea…».
 
+### 7. Diagrama mencionado en la prosa
+
+Ejemplo (capítulo 2, «Las columnas abiertas»): «…que es el objetivo de ataque (véase diagrama 25, y también partida número 5, **Haken – Giese**, página 44)». El diagrama 25 es una `PartidaDelLibro` de `ejemplos.ts` que puede estar en otro apartado.
+
+Una mención «diagrama N» cuyo ejemplo (título «Diagrama N. …») parte de una posición propia (`startFen`) y no está dibujado en el apartado cuenta como una partida del apartado **desde el bloque que lo menciona** (`mencionado` en `Partida`): las jugadas numeradas que siguen y coinciden con alguna de sus líneas se enlazan a él. Lo que precede a la mención no. Si el apartado ya tiene esa partida, no se agrega nada. El texto que describe otro tablero (una posición descrita, una secuencia desde «1.») sigue ganando por cercanía y por las reglas de las vecinas. Los diagramas que parten de la posición inicial quedan fuera, como en el caso 5.
+
+En el audio, la mención `button.ref-diagrama` hace que el tablero fijo, si está abierto, pase al diagrama (`soloSiAbierto` en `IrA`); el destino sale de `#posiciones-de-diagramas` de la página. Tests: «toma el diagrama mencionado como posición de las jugadas que siguen…».
+
 ## Cómo diagnosticar una jugada que no es clickeable
 
 1. Leé el bloque en el `.mdx` y escribí la lista de jugadas con número, color, `numerada` y `pegada`. Casi siempre el problema es una de las dos banderas o la ausencia de una base.

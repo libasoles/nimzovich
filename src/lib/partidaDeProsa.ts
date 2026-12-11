@@ -6,6 +6,15 @@
 
 const PREFIJO = 'jugadas:';
 
+const PREFIJO_POSICION = 'posicion:';
+
+/** Un diagrama del libro sin partida propia («véase diagrama 25»): el id lleva su FEN y el tablero fijo lo muestra tal cual. */
+export const idDePosicion = (fen: string): string => PREFIJO_POSICION + fen;
+
+export function fenDePosicion(id: string): string | undefined {
+  return id.startsWith(PREFIJO_POSICION) ? id.slice(PREFIJO_POSICION.length) : undefined;
+}
+
 export const TITULO_DE_PROSA = 'Jugadas del texto';
 
 /**

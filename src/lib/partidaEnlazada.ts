@@ -10,6 +10,10 @@ export interface IrA {
   ply: number;
   /** Tocar una jugada o la lectura en voz alta fijan el tablero al pie de la pantalla. */
   fijar?: 'toque' | 'audio';
+  /** Solo se atiende si el tablero fijo ya está abierto: la lectura de «véase diagrama N» no lo abre, lo actualiza. */
+  soloSiAbierto?: boolean;
+  /** Título para una posición que no es un ejemplo de ejemplos.ts (el pie del diagrama). */
+  titulo?: string;
 }
 
 const EVENTO = 'partida:ir';
@@ -26,7 +30,7 @@ const ultimas = () => estado().ultimas;
 
 export function irA(pedido: IrA): void {
   ultimas().set(pedido.partida, pedido);
-  if (pedido.fijar) estado().fijada = pedido;
+  if (pedido.fijar || (pedido.soloSiAbierto && estado().fijada)) estado().fijada = pedido;
   document.dispatchEvent(new CustomEvent<IrA>(EVENTO, { detail: pedido }));
 }
 

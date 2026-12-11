@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Key } from 'chessground/types';
 import { ejemplos, type Ejemplo } from '../../data/ejemplos';
-import { jugadasDeProsa, TITULO_DE_PROSA } from '../../lib/partidaDeProsa';
+import { fenDePosicion, jugadasDeProsa, TITULO_DE_PROSA } from '../../lib/partidaDeProsa';
 import { alIrA, irA, ultimaFijada, type IrA } from '../../lib/partidaEnlazada';
 import { Board } from '../board/Board';
 import { Icon } from '../ui/Icon';
@@ -28,6 +28,11 @@ export function TableroFijo() {
   useEffect(() => setLibre(undefined), [pedido]);
 
   useEffect(() => alIrA((nuevo) => {
+    // «Véase diagrama N», leído en voz alta: si el tablero está abierto, pasa a ese diagrama; si no, no lo abre.
+    if (nuevo.soloSiAbierto) {
+      setPedido((actual) => (actual ? { ...nuevo, ...(actual.fijar ? { fijar: actual.fijar } : {}) } : actual));
+      return;
+    }
     if (nuevo.fijar === 'toque') descartadas.current.delete(nuevo.partida);
     if (nuevo.fijar === 'audio' && descartadas.current.has(nuevo.partida)) return;
     setPedido((actual) => (nuevo.fijar || actual?.partida === nuevo.partida ? nuevo : actual));
@@ -67,12 +72,20 @@ export function TableroFijo() {
   });
 
   const ejemplo = useMemo(
-    () => (pedido ? ejemplos[pedido.partida] ?? ejemploDeProsa(pedido.partida) : undefined),
+    () => (pedido ? ejemplos[pedido.partida] ?? ejemploDeProsa(pedido.partida) ?? ejemploDePosicion(pedido.partida, pedido.titulo) : undefined),
     [pedido?.partida],
   );
   const linea = ejemplo?.lines[pedido!.linea];
   const partida = useMemo(
-    () => (ejemplo && linea ? replayGame(linea.moves, linea.startFen ?? ejemplo.startFen) : undefined),
+    () => {
+      if (!ejemplo || !linea) return undefined;
+      try {
+        return replayGame(linea.moves, linea.startFen ?? ejemplo.startFen);
+      } catch {
+        // Un diagrama del libro con una posición que no se puede armar: el tablero fijo no lo muestra.
+        return undefined;
+      }
+    },
     [ejemplo, linea],
   );
   if (!pedido || !ejemplo || !partida) return null;
@@ -86,7 +99,7 @@ export function TableroFijo() {
     if (pedido?.fijar === 'audio') descartadas.current.add(pedido.partida);
     setPedido(undefined);
   }
-  const ir = (destino: number) => irA({ partida: pedido.partida, linea: pedido.linea, ply: clampPly(destino, total) });
+  const ir = (destino: number) => irA({ partida: pedido.partida, linea: pedido.linea, ply: clampPly(destino, total), ...(pedido.titulo ? { titulo: pedido.titulo } : {}) });
 
   const flechas = linea!.flechas?.[ply]?.map(({ from, to, color }) => [from, to, color] as [Key, Key, ('celeste' | 'verde')?]);
   const posicion = libre ? libre.fens[libre.indice]! : fens[ply]!;
@@ -183,4 +196,10 @@ interface Libre {
 function ejemploDeProsa(id: string): Ejemplo | undefined {
   const moves = jugadasDeProsa(id);
   return moves ? { title: TITULO_DE_PROSA, pdfPage: 0, lines: [{ title: TITULO_DE_PROSA, moves }] } : undefined;
+}
+
+/** Un diagrama del libro que no tiene partida (ver partidaDeProsa.ts): el tablero lo muestra sin jugadas. */
+function ejemploDePosicion(id: string, titulo = 'Diagrama'): Ejemplo | undefined {
+  const fen = fenDePosicion(id);
+  return fen ? { title: titulo, pdfPage: 0, startFen: fen, lines: [{ title: titulo, moves: [] }] } : undefined;
 }

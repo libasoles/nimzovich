@@ -12,6 +12,8 @@ export interface DiagramaDelIndice {
   esquema?: ModoEsquema;
   dividerAfterFile?: BoardProps['dividerAfterFile'];
   squareNumbers?: BoardProps['squareNumbers'];
+  /** El ejemplo de ejemplos.ts que parte de este diagrama, para que el tablero fijo lo siga jugada a jugada. */
+  partida?: { id: string; ply: number };
 }
 
 const CAPITULOS = join(process.cwd(), 'src/content/capitulos');
@@ -48,7 +50,7 @@ function leerDiagramas(): IndiceDiagramas {
     agregar(indice, { caption, esquema });
   }
 
-  for (const ejemplo of Object.values(ejemplos)) {
+  for (const [id, ejemplo] of Object.entries(ejemplos)) {
     if (ejemplo.diagramFen) {
       agregar(indice, { caption: ejemplo.title, fen: ejemplo.diagramFen });
       continue;
@@ -56,7 +58,7 @@ function leerDiagramas(): IndiceDiagramas {
     const linea = ejemplo.lines[0];
     if (!linea || !NUMERO.test(ejemplo.title)) continue;
     const fen = replayGame(linea.moves, linea.startFen ?? ejemplo.startFen).fens[ejemplo.diagramPly ?? 0];
-    if (fen) agregar(indice, { caption: ejemplo.title, fen });
+    if (fen) agregar(indice, { caption: ejemplo.title, fen, partida: { id, ply: ejemplo.diagramPly ?? 0 } });
   }
 
   for (const archivo of readdirSync(CAPITULOS).filter((nombre) => nombre.endsWith('.mdx'))) {

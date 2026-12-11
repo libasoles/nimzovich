@@ -2,6 +2,7 @@ import { ejemplos } from '../data/ejemplos';
 import { replayGame, type GameMove } from '../components/game/replayGame';
 import { sanDelLibro, type Nodo } from './rehypeNotasDePartida';
 import { idDeProsa, jugadasDeProsa } from './partidaDeProsa';
+import { idDeEjemploDeDiagrama, numerosMencionados } from './mencionesDeDiagramas';
 
 const TITULO = /^h[2-6]$/;
 const PIEZAS: Record<string, string> = { Rey: 'K', Dama: 'Q', Torre: 'R', Alfil: 'B', Caballo: 'N', Peón: '' };
@@ -33,6 +34,8 @@ interface Partida {
   titulos: string[];
   /** Si arranca de la posición inicial: solo esas líneas sirven de base a una variante de la prosa. */
   desdeInicio: boolean;
+  /** Un diagrama que la prosa menciona («véase diagrama 25») sin dibujarlo en el apartado: solo vale desde la mención. */
+  mencionado?: boolean;
 }
 
 function idDePartida(nodo: Nodo): string | undefined {
@@ -126,6 +129,18 @@ export default function rehypeJugadasDePartida() {
         const id = idDePartida(hijos[i]!);
         if (id) partidas.push(partidaDe(id, i));
       }
+      // Un diagrama mencionado en la prosa («véase diagrama 25») es la posición de las jugadas que siguen, aunque su partida
+      // esté en otro apartado o capítulo, salvo que el texto describa otro tablero. Vale desde el bloque que lo menciona.
+      for (let i = inicio; i < fin; i++) {
+        if (idDePartida(hijos[i]!)) continue;
+        for (const numero of numerosMencionados(texto(hijos[i]!))) {
+          const id = idDeEjemploDeDiagrama(numero);
+          if (!id || partidas.some((partida) => partida.id === id)) continue;
+          const partida = partidaDe(id, i);
+          if (!partida.desdeInicio) partidas.push({ ...partida, mencionado: true });
+        }
+      }
+      partidas.sort((a, b) => a.posicion - b.posicion);
       const bloques: Nodo[] = [];
       // Los bloques que abren una secuencia propia de la prosa: dejan atrás a las partidas anteriores como base.
       const propias = new Set<number>();
@@ -134,7 +149,8 @@ export default function rehypeJugadasDePartida() {
       }
       for (let i = inicio; i < fin; i++) {
         if (idDePartida(hijos[i]!)) continue;
-        if (partidas.length) enlazar(hijos[i]!, i, partidas, propias);
+        const vigentes = partidas.filter((partida) => !partida.mencionado || partida.posicion <= i);
+        if (vigentes.length) enlazar(hijos[i]!, i, vigentes, propias);
         bloques.push(hijos[i]!);
       }
       enlazarProsa(bloques);
