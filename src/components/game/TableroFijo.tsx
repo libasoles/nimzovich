@@ -145,7 +145,7 @@ export function TableroFijo() {
           </div>
           {/* Las flechas, siempre al pie de la columna, a la altura del borde inferior del tablero. */}
           <div className={styles.pasos} role="group" aria-label="Controles del tablero fijo">
-            <button type="button" className={styles.paso} onClick={anterior} disabled={!libre && ply === 0} aria-label="Jugada anterior">◀</button>
+            <button type="button" className={styles.paso} onClick={anterior} disabled={!libre && ply === 0} aria-label="Jugada anterior"><Icon name="chevronLeft" size={24} /></button>
             {expandido && (
               <p className={styles.jugadaPaso} aria-live="polite">
                 {ultima ? (
@@ -156,7 +156,7 @@ export function TableroFijo() {
                 ) : 'Posición inicial'}
               </p>
             )}
-            <button type="button" className={styles.paso} onClick={siguiente} disabled={libre ? libre.indice === libre.jugadas.length : ply === total} aria-label="Jugada siguiente">▶</button>
+            <button type="button" className={styles.paso} onClick={siguiente} disabled={libre ? libre.indice === libre.jugadas.length : ply === total} aria-label="Jugada siguiente"><Icon name="chevronRight" size={24} /></button>
           </div>
         </div>
       </div>

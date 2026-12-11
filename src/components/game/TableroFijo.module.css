@@ -90,6 +90,8 @@
 }
 
 .paso {
+  display: grid;
+  place-items: center;
   min-width: 44px;
   min-height: 40px;
   padding: 6px 12px;
@@ -209,8 +211,10 @@
     --board-max: 240px;
   }
 
+  /* Tan angosta como lo que lleva: la jugada, los iconos y las flechas. */
   .lateral {
-    width: 10.5rem;
+    width: max-content;
+    min-width: 6.5rem;
     flex: none;
   }
 
