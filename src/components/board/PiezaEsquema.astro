@@ -1,0 +1,20 @@
+---
+// Ícono de pieza para los esquemas: los mismos iconos propios que llevan las jugadas (piezasLucide),
+// nunca los signos Unicode (♖ ♔…), que cambian de tamaño según la fuente.
+import { atributosSvg, nodosDePieza, type NombrePieza } from '../game/piezasLucide';
+
+interface Props {
+  pieza: NombrePieza;
+  negra?: boolean;
+}
+const { pieza, negra = false } = Astro.props;
+const { className, ariaLabel, ...atributos } = atributosSvg({ nombre: pieza, negra });
+// En SVG solo los atributos de trazo van en kebab-case (stroke-width…); `viewBox` conserva sus mayúsculas.
+const kebab = (clave: string) => (clave.startsWith('stroke') ? clave.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`) : clave);
+const enKebab = (objeto: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(objeto).map(([clave, valor]) => [kebab(clave), valor]));
+const nodos = nodosDePieza({ nombre: pieza, negra });
+---
+<svg class={className} aria-label={ariaLabel} {...enKebab(atributos)}>
+  {nodos.map(([Tag, attrs, detalle]) => <Tag class={detalle ? 'pieza-detalle' : undefined} {...enKebab(attrs)} />)}
+</svg>

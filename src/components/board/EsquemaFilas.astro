@@ -1,6 +1,7 @@
 ---
 // Esquema sobre la 7ª y la 8ª filas (impresa 40). Las cajas y su jerarquía siguen el libro.
 import EsquemaAmpliable from './EsquemaAmpliable.astro';
+import PiezaEsquema from './PiezaEsquema.astro';
 ---
 <EsquemaAmpliable etiqueta="Esquema sobre la séptima y la octava filas">
 <div class="esquema">
@@ -16,7 +17,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
   <ol class="casos">
     <li>La séptima absoluta y un peón pasado</li>
     <li>Jaque perpetuo con torres dobladas (la pieza vigilante debe mantenerse en su lugar)</li>
-    <li>El mecanismo de tablas <span class="figura">♖</span>+<span class="figura">♘</span></li>
+    <li>El mecanismo de tablas <PiezaEsquema pieza="torre" />+<PiezaEsquema pieza="caballo" /></li>
     <li>Torres dobladas en séptima, con proyección a octava</li>
   </ol>
 
@@ -24,11 +25,11 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     <p class="caja ancha principal"><span class="numero">5</span> Juego combinado en la 7ª y 8ª filas, con maniobra envolvente sobre un rincón</p>
     <span class="rama desde-arriba" aria-hidden="true"></span>
     <p class="caja c-a">Una vez dispuesta la base de operaciones, se elige el procedimiento preciso</p>
-    <p class="caja c-d">Blancas: <span class="figura">♖</span>g7, <span class="figura">♖</span>h7<br />Negras: <span class="figura">♔</span>f8</p>
+    <p class="caja c-d">Blancas: <PiezaEsquema pieza="torre" />g7, <PiezaEsquema pieza="torre" />h7<br />Negras: <PiezaEsquema pieza="rey" />f8</p>
     <span class="rama r2" aria-hidden="true"></span>
     <span class="recta" aria-hidden="true"></span>
     <p class="caja c-b">Maniobra envolvente inmediata</p>
-    <p class="caja c-c">Mate, previa interrupción del contacto <span class="figura">♔</span>/<span class="figura">♖</span></p>
+    <p class="caja c-c">Mate, previa interrupción del contacto <PiezaEsquema pieza="rey" />/<PiezaEsquema pieza="torre" /></p>
     <p class="caja c-e">Combinación ganadora de tiempos</p>
   </div>
 </div>
@@ -59,7 +60,6 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
   /* Cabecera de cada diagrama: pizarra con texto blanco. */
   .principal { font-weight: 700; background: var(--esquema-cabecera); border-color: var(--esquema-cabecera); color: #fff; }
   .caja em { font-style: italic; }
-  .figura { font-size: 1.3em; line-height: 1; }
   .numero { margin-inline-end: 0.35em; color: #f4cf9a; }
 
   /* Ramas: una barra horizontal que une los centros de las cajas hijas, con un tallo al centro de la caja madre. */
