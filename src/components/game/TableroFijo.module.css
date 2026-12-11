@@ -38,8 +38,11 @@
 .cabecera {
   display: block;
 }
-.cabecera > p + p {
-  margin-top: 8px;
+.pie {
+  margin-top: 10px;
+}
+.pie > p + p {
+  margin-top: 2px;
 }
 
 .titulo {

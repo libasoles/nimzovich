@@ -133,8 +133,6 @@ export function TableroFijo() {
                 <Icon name={expandido ? 'compact' : 'expand'} size={22} />
               </button>
             </div>
-            <p className={styles.titulo}>{libre ? 'Juego libre' : ejemplo.title}</p>
-            {!libre && ejemplo.lines.length > 1 && <p className={styles.linea}>{linea!.title}</p>}
             <p className={styles.jugada} {...(expandido ? {} : { 'aria-live': 'polite' as const })}>
               {ultima ? (
                 <>
@@ -162,6 +160,13 @@ export function TableroFijo() {
           </div>
         </div>
       </div>
+      {/* El título va en su propio renglón al pie, para no competir por el ancho con los iconos. */}
+      {!expandido && (
+        <div className={styles.pie}>
+          <p className={styles.titulo}>{libre ? 'Juego libre' : ejemplo.title}</p>
+          {!libre && ejemplo.lines.length > 1 && <p className={styles.linea}>{linea!.title}</p>}
+        </div>
+      )}
     </section>
   );
 }
