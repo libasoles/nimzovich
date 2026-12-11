@@ -40,6 +40,9 @@
 }
 .pie {
   margin-top: 10px;
+  /* No aporta al ancho natural del panel: el título se ajusta al panel y no al revés. */
+  width: 0;
+  min-width: 100%;
 }
 .pie > p + p {
   margin-top: 2px;
