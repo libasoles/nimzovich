@@ -191,8 +191,33 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     .esquema > section:first-child .une::before,
     .esquema > section:first-child .une::after { display: none; }
   }
-  @media (max-width: 32rem) {
-    .esquema > section:last-child > .ramas { grid-template-columns: 1fr; }
-    .esquema > section:last-child > .ramas::before { left: 50%; width: 0; border-right: 0; }
+  /* Columna lateral apilada: las dos cajas hijas sangradas, con un riel a la izquierda y una muesca por caja. */
+  @media (max-width: 46rem) {
+    .esquema > section:last-child > .ramas {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      padding-inline-start: 1.75rem;
+    }
+    .esquema > section:last-child > .ramas::before { display: none; }
+    .esquema > section:last-child > .ramas > .nodo { position: relative; }
+    .esquema > section:last-child > .ramas > .nodo::before {
+      content: '';
+      position: absolute;
+      left: -1rem;
+      top: -1.25rem;
+      width: 1rem;
+      height: calc(50% + 1.25rem);
+      border: 1.5px solid var(--esquema-linea);
+      border-top: 0;
+      border-right: 0;
+    }
+    .esquema > section:last-child > .ramas > .nodo:first-child::after {
+      content: '';
+      position: absolute;
+      left: -1rem;
+      top: 50%;
+      bottom: -1.25rem;
+      border-left: 1.5px solid var(--esquema-linea);
+    }
   }
 </style>
