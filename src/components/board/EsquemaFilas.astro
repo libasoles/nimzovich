@@ -1,6 +1,8 @@
 ---
 // Esquema sobre la 7ª y la 8ª filas (impresa 40). Las cajas y su jerarquía siguen el libro.
+import EsquemaAmpliable from './EsquemaAmpliable.astro';
 ---
+<EsquemaAmpliable etiqueta="Esquema sobre la séptima y la octava filas">
 <div class="esquema">
   <div class="fila dos">
     <p class="caja ancha principal">Elección del objetivo de ataque (prohibida la indecisión)</p>
@@ -30,6 +32,7 @@
     <p class="caja">Combinación ganadora de tiempos</p>
   </div>
 </div>
+</EsquemaAmpliable>
 
 <style>
   .esquema {
@@ -37,7 +40,7 @@
     --alto: 1.5rem;
     --hueco: clamp(0.5rem, 2vw, 1rem);
     margin-block: 1.5rem 2.5rem;
-    font: 600 0.875rem/1.35 var(--f-display);
+    font: 600 1.05rem/1.4 var(--f-display);
     color: var(--ink);
   }
   .fila { display: grid; column-gap: var(--hueco); align-items: stretch; }
