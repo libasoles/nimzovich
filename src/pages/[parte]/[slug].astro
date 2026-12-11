@@ -165,6 +165,8 @@ const diagramas = Object.fromEntries(diagramasDelLibro(chapter.id));
   const suave = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
   let jugadaActual: HTMLButtonElement | undefined;
   let origen: HTMLButtonElement | undefined;
+  /** La descripción de posición que se está oyendo: el tablero se lleva a ella una sola vez. */
+  let posicionOida: Element | undefined;
 
   function tocarJugada(jugada: HTMLButtonElement) {
     const pedido = pedidoDe(jugada, 'toque');
@@ -176,11 +178,13 @@ const diagramas = Object.fromEntries(diagramasDelLibro(chapter.id));
   }
 
   function oirJugada(elemento: Element) {
-    const jugada = elemento.closest<HTMLButtonElement>('button.jg-partida');
-    if (!jugada || jugada === jugadaActual) return;
+    // La descripción de una posición («Blancas: ♖g1, …») ya muestra el tablero en esa posición.
+    const jugada = elemento.closest<HTMLElement>('button.jg-partida, .pos-texto');
+    if (!jugada || jugada === jugadaActual || jugada === posicionOida) return;
+    posicionOida = jugada instanceof HTMLButtonElement ? undefined : jugada;
     const pedido = pedidoDe(jugada, 'audio');
     if (!pedido) return;
-    origen = jugada;
+    origen = jugada instanceof HTMLButtonElement ? jugada : undefined;
     irA(pedido);
   }
 

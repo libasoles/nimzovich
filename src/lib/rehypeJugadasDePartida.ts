@@ -128,6 +128,10 @@ export default function rehypeJugadasDePartida() {
         bloques.push(hijos[i]!);
       }
       enlazarProsa(bloques);
+      for (let i = inicio; i < fin; i++) {
+        const nodo = hijos[i]!;
+        if (nodo.name === 'PosicionDelTexto' && idDePartida(nodo) && hijos[i + 1]) marcarPosicion(hijos[i + 1]!, idDePartida(nodo)!);
+      }
       inicio = fin + 1;
     };
     hijos.forEach((nodo, i) => {
@@ -135,6 +139,36 @@ export default function rehypeJugadasDePartida() {
     });
     cerrar(hijos.length);
   };
+}
+
+const DESCRIBE_LA_POSICION = /Blancas:|En la posición/;
+
+/**
+ * Envuelve en un <span class="pos-texto"> el tramo con que la prosa describe una posición («Blancas: ♖g1, ♗e3, ♙h2. Negras: …»,
+ * «En la posición ♔g1, …»), desde su comienzo hasta la primera jugada numerada. Al oírlo, el tablero fijo ya muestra esa
+ * posición (ply 0 de la línea 0), sin esperar a la primera jugada. El texto no cambia.
+ */
+function marcarPosicion(bloque: Nodo, id: string) {
+  const hijos = bloque.children ?? [];
+  const desde = hijos.findIndex((hijo) => hijo.type === 'text' && DESCRIBE_LA_POSICION.test(hijo.value ?? ''));
+  if (desde < 0) return;
+  const inicial = hijos[desde]!;
+  const corte = DESCRIBE_LA_POSICION.exec(inicial.value!)!.index;
+  let hasta = desde + 1;
+  while (hasta < hijos.length) {
+    const hijo = hijos[hasta]!;
+    if (hijo.type === 'element' && (tiene(hijo, 'nj') || hijo.tagName === 'button')) break;
+    hasta++;
+  }
+  const tramo: Nodo[] = [{ type: 'text', value: inicial.value!.slice(corte) }, ...hijos.slice(desde + 1, hasta)];
+  const marca: Nodo = {
+    type: 'element',
+    tagName: 'span',
+    properties: { className: ['pos-texto'], dataPartida: id, dataLinea: 0, dataPly: 0 },
+    children: tramo,
+  };
+  const antes: Nodo[] = corte > 0 ? [{ type: 'text', value: inicial.value!.slice(0, corte) }] : [];
+  bloque.children = [...hijos.slice(0, desde), ...antes, marca, ...hijos.slice(hasta)];
 }
 
 /**

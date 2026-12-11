@@ -3086,6 +3086,13 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: 'Explotación indirecta', moves: ['Rg3', 'w:Rh3', 'w:Rxh6'] },
     ],
   },
+  // El texto lista «♘c6» entre las blancas, pero el caballo va «a f5, vía e2 y g3»: solo sale de c3 (errata de la edición).
+  'esquema-italiana': {
+    title: 'Posición esquemática',
+    pdfPage: 29,
+    startFen: 'r4rk1/ppp1b1pp/5p2/4p3/4P3/2NP4/PPP3PP/R4RK1 w - - 0 1',
+    lines: [{ title: 'El caballo a f5', moves: ['Ne2', 'w:Ng3', 'w:Nf5', 'g6'] }],
+  },
   'esquema-torres-dobladas': {
     title: 'Posición esquemática',
     pdfPage: 38,

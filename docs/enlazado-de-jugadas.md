@@ -77,6 +77,7 @@ El libro no dibuja esa posición, así que no hay diagrama que registrar. Se esc
 - **Reyes que el texto no nombra:** `replayGame` le suma al bando sin rey uno oculto, en la casilla vacía que menos piezas rivales alcanzan, y lo quita de cada FEN que muestra. En esas posiciones el tablero no se puede mover (no hay juego libre).
 - **Jugadas que el texto omite:** «1. ♗d4 y 2. ♖g7+» salta la respuesta negra; la línea la escribe con `w:` (`['Bd4', 'w:Rg7+']`), como en el caso 4. Si el libro deja libre una jugada («♔~»), se elige una y se la documenta en un comentario de `ejemplos.ts`.
 - **Flechas:** `flechas` de la línea (clave: media jugada, 0 es la posición de partida) dibuja flechas de una casilla a otra (celestes; verde la jugada que el libro sigue). En el esquema de la columna «f», tras 1. ♘e6+ salen del rey hacia las casillas que no eligió el libro.
+- **Descripción:** el tramo de la prosa que da la posición («Blancas: …», «En la posición …») va en un `<span class="pos-texto">` hasta la primera jugada numerada. Al oírlo, el tablero fijo ya muestra la posición, sin esperar a la primera jugada.
 - **Rachas:** las jugadas blancas seguidas de un esquema («1. ♘e6+ ♔~ 2. ♘xd8») parecen una racha del caso 4. Si la línea de un esquema las juega tal cual, se enlazan como cualquier jugada y no pasan por `enlazarRachas`.
 
 Tests: «abre una posición descrita en la prosa…» y «lleva cada secuencia de un esquema a su línea…».

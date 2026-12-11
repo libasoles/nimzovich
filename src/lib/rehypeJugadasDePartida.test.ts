@@ -84,6 +84,17 @@ describe('rehypeJugadasDePartida', () => {
     ]);
   });
 
+  it('marca la descripción de una posición para que el tablero la muestre al oírla, antes de la primera jugada', () => {
+    const prosa = p(t('Como último ejemplo, consideremos este esquema. Blancas: ♖g1, ♗e3, ♙h2. Negras: ♔h7, ♙h6. En esta posición, la maniobra 1. ♗d4 y 2. ♖g7+ sería directa.'));
+    procesar(h3('2. El esquema'), posicion('esquema-columna-g'), prosa);
+
+    const marca = prosa.children!.find((hijo) => hijo.properties?.dataPartida === 'esquema-columna-g')!;
+    expect(marca.properties).toMatchObject({ className: ['pos-texto'], dataLinea: 0, dataPly: 0 });
+    const dentro = (nodo: Nodo): string => (nodo.type === 'text' ? nodo.value! : (nodo.children ?? []).map(dentro).join(''));
+    expect(dentro(marca)).toMatch(/^Blancas: .*Negras: .*En esta posición, la maniobra $/);
+    expect(dentro(prosa)).toContain('Como último ejemplo, consideremos este esquema. Blancas: ');
+  });
+
   it('lleva cada secuencia de un esquema a su línea, también con las respuestas omitidas', () => {
     const prosa = p(t('En esta posición, la maniobra 1. ♗d4 y 2. ♖g7+ sería directa, mientras que 1. ♖g3, 2. ♖h3 y 3. ♖xh6 sería indirecta.'));
     procesar(h3('2. El esquema'), posicion('esquema-columna-g'), prosa);
