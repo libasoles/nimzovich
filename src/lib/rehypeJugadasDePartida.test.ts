@@ -340,4 +340,13 @@ describe('rehypeJugadasDePartida', () => {
       ['gambito-central', 1, 6], ['gambito-central', 1, 7], ['gambito-central', 1, 8],
     ]);
   });
+
+  it('lleva la secuencia a la línea que el texto titula con la casilla citada (diagrama 24, peón blanco en "d3")', () => {
+    const prosa = p(t('Situemos en el diagrama 24, por ejemplo, un peón blanco en "d3", y después de 1. ♘d5 c6 2. ♘c3, el peón "d" negro no sería débil. Si el peón "e" estuviese en "e3", en lugar de "e4", tras 1. ♘d5 c6 2. ♘c3 d5! las blancas no han conseguido nada.'));
+    procesar(h3('6. El puesto avanzado'), partida('diagrama-24'), prosa);
+
+    const r = enlazadas(prosa).map(({ dataLinea, dataPly }) => [dataLinea, dataPly]);
+    expect(r.slice(0, 3)).toEqual([[2, 1], [2, 2], [2, 3]]);
+    expect(r.slice(3)).toEqual([[3, 1], [3, 2], [3, 3], [3, 4]]);
+  });
 });

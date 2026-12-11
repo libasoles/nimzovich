@@ -29,6 +29,8 @@ interface Partida {
   /** Posición del bloque en el árbol, para preferir la partida más cercana. */
   posicion: number;
   lineas: GameMove[][];
+  /** Título de cada línea, por si la prosa la nombra con una casilla («un peón blanco en "d3"»). */
+  titulos: string[];
   /** Si arranca de la posición inicial: solo esas líneas sirven de base a una variante de la prosa. */
   desdeInicio: boolean;
 }
@@ -50,6 +52,7 @@ function partidaDe(id: string, posicion: number): Partida {
     id,
     posicion,
     lineas: ejemplo.lines.map((linea) => replayGame(linea.moves, linea.startFen ?? ejemplo.startFen).moves),
+    titulos: ejemplo.lines.map((linea) => linea.title),
     desdeInicio: !ejemplo.startFen && ejemplo.lines.every((linea) => !linea.startFen),
   };
 }
@@ -66,14 +69,19 @@ interface Enlace {
  * `numerada` dice si el número va impreso justo antes de la jugada; `pegada`, si entre la jugada anterior (o su número)
  * y esta no hay más que espacios o comas.
  */
-function jugadasDe(bloque: Nodo): { nodo: Nodo; numero: number; color: 'white' | 'black'; san: string; numerada: boolean; pegada: boolean }[] {
+function jugadasDe(bloque: Nodo): { nodo: Nodo; numero: number; color: 'white' | 'black'; san: string; numerada: boolean; pegada: boolean; citadas: string[] }[] {
   const salida: ReturnType<typeof jugadasDe> = [];
   let numero = 0;
   let color: 'white' | 'black' = 'white';
   let numerada = false;
   let pegada = false;
+  // Casillas que el texto cita entre comillas antes de cada jugada («un peón blanco en "d3"»), en orden.
+  // rehypeFigurinas vuelve jugada («jg») a una casilla suelta como «d3»: se la cita si una comilla la precede.
+  const citadas: string[] = [];
+  let ultimoTexto = '';
   const visitar = (nodo: Nodo) => {
     if (nodo.type === 'text') {
+      ultimoTexto = nodo.value ?? '';
       if (!/^[\s,;]*$/.test(nodo.value ?? '')) pegada = false;
       return;
     }
@@ -85,8 +93,10 @@ function jugadasDe(bloque: Nodo): { nodo: Nodo; numero: number; color: 'white' |
       return;
     }
     if (tiene(nodo, 'jg')) {
+      if (/^[a-h][1-8]$/.test(texto(nodo)) && /[“"«‘']$/.test(ultimoTexto)) citadas.push(texto(nodo));
+      ultimoTexto = '';
       if (/^\s*(?:…|\.{3})/.test(texto(nodo))) color = 'black';
-      if (numero) salida.push({ nodo, numero, color, san: sanDeJugada(nodo), numerada, pegada });
+      if (numero) salida.push({ nodo, numero, color, san: sanDeJugada(nodo), numerada, pegada, citadas: [...citadas] });
       numerada = false;
       pegada = true;
       if (color === 'black' && numero) numero += 1;
@@ -272,6 +282,18 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
       const mejor = Math.max(...candidatos.map(seguidas));
       const filtrados = candidatos.filter((c) => seguidas(c) === mejor);
       if (filtrados.length < candidatos.length) candidatos.splice(0, candidatos.length, ...filtrados);
+    }
+    // Si el texto sitúa una pieza en una casilla («Situemos en el diagrama 24 un peón blanco en "d3"») y una línea del
+    // mismo comienzo se titula con esa casilla («Peón blanco en d3»), la prosa habla de esa línea. Vale la última casilla
+    // citada que distinga entre las líneas.
+    if (candidatos.length > 1) {
+      for (const casilla of [...jugada.citadas].reverse()) {
+        const nombradas = candidatos.filter((c) => new RegExp(`\\ben [«"]?${casilla}\\b`).test(c.partida.titulos[c.linea] ?? ''));
+        if (nombradas.length && nombradas.length < candidatos.length) {
+          candidatos.splice(0, candidatos.length, ...nombradas);
+          break;
+        }
+      }
     }
     // Se sigue en la línea de la jugada anterior; si no, la partida más cercana y su primera línea.
     const elegido = candidatos.find((c) => anterior && c.partida === anterior.partida && c.linea === anterior.linea)
@@ -546,7 +568,7 @@ function enlazarProsa(bloques: readonly Nodo[]) {
       }).at(-1);
       if (!base || jugada.nodo.tagName === 'button' || !jugada.numerada) continue;
       const anterior: Enlace = {
-        partida: { id: '', posicion: 0, lineas: [base.map((j) => ({ san: j.san }) as GameMove)], desdeInicio: true },
+        partida: { id: '', posicion: 0, lineas: [base.map((j) => ({ san: j.san }) as GameMove)], titulos: [''], desdeInicio: true },
         linea: 0,
         ply: 0,
       };
