@@ -127,6 +127,20 @@
   color: var(--violet);
 }
 
+/* Versión chica: los iconos arriba, la jugada centrada en el espacio libre y las flechas al pie. */
+.panel:not(.expandido) .cabecera {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.panel:not(.expandido) .acciones {
+  float: none;
+  align-self: flex-end;
+}
+.panel:not(.expandido) .jugada {
+  margin-block: auto;
+}
+
 /* Expandido: solo el tablero, las flechas y la jugada. */
 .jugadaPaso {
   display: none;
