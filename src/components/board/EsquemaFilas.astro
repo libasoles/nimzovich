@@ -49,7 +49,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
   .caja {
     margin: 0;
     padding: 0.75rem 0.6rem;
-    border: 3px double var(--ink);
+    border: 1.5px solid var(--esquema-linea);
     background: var(--esquema-fondo);
     text-align: center;
     hyphens: auto;
@@ -97,6 +97,23 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     width: var(--trazo);
     height: calc(var(--alto) * 1.5);
     background: var(--esquema-linea);
+  }
+
+  /* Escritorio: como en el libro, cada caja de abajo baja su propio tallo vertical; no hay barras horizontales. */
+  @media (min-width: 40.0625rem) {
+    .dos > .rama { height: calc(var(--alto) * 1.5); margin: 0; border: 0; }
+    .dos > .rama::before { display: none; }
+    .dos > .c1, .dos > .c2 { position: relative; }
+    .dos > .c1::before, .dos > .c2::before,
+    .dos > .c1::after, .dos > .c2::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      height: calc(var(--alto) * 1.5);
+      border-left: var(--trazo) solid var(--esquema-linea);
+    }
+    .dos > .c1::before, .dos > .c2::before { bottom: calc(100% + 1.5px); }
+    .dos > .c1::after, .dos > .c2::after { top: calc(100% + 1.5px); }
   }
 
   /* Celular: el primer diagrama se apila. Riel a la izquierda con una muesca por caja, y a la derecha uno que baja desde la primera; la segunda baja su propio tallo. */
@@ -169,7 +186,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     .tres > .c-e::before {
       content: '';
       position: absolute;
-      bottom: calc(100% + 3px);
+      bottom: calc(100% + 1.5px);
       left: 1.5rem;
       height: var(--alto);
       border-left: var(--trazo) solid var(--esquema-linea);

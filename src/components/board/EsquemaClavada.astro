@@ -54,7 +54,7 @@
   .caja {
     margin: 0;
     padding: 0.75rem 0.5rem;
-    border: 3px double var(--ink);
+    border: 1.5px solid var(--esquema-linea);
     background: var(--esquema-fondo);
     text-align: center;
     hyphens: auto;
@@ -112,7 +112,7 @@
   .enlace::before, .opciones::before {
     content: '';
     position: absolute;
-    inset: calc(-1 * var(--rama) - 3px) auto auto 50%;
+    inset: calc(-1 * var(--rama) - 1.5px) auto auto 50%;
     height: var(--rama);
     border-inline-start: 2px solid var(--esquema-linea);
   }
