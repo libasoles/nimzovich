@@ -13,6 +13,7 @@
   --ink: #1f1533;
   --muted: #5c5163;
   --violet: #3b2c9e;
+  --esquema-fondo: #faf0c8; /* amarillo suave, complementario del violeta de las cabeceras */
   --violet-soft: #6f5fd0; /* cabeceras de los esquemas, con texto blanco (4,97:1) */
   --lilac: #9486b4;
   /* Familia de la tapa, de la luz a la sombra. */
@@ -38,6 +39,7 @@
   --board-green: var(--slate);
   --board-max: 500px;
   --font-scale: 1;
+  --f-esquema: 'Plus Jakarta Sans', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --f-body: 'Newsreader', Georgia, serif;
   --f-widget: 'EB Garamond', Georgia, serif;

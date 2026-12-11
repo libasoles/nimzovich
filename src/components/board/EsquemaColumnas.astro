@@ -12,7 +12,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
           <div class="nodo">El peón se gana por presión gradual (ataque progresivo)</div>
           <div class="nodo">El peón se elimina por medios violentos (ataque revolucionario)</div>
         </div>
-        <div class="nodo confluencia">Penetración en séptima y octava filas, con las dos figuras características: el ataque en línea y la maniobra envolvente</div>
+        <div class="nodo confluencia une">Penetración en séptima y octava filas, con las dos figuras características: el ataque en línea y la maniobra envolvente</div>
       </div>
       <div class="nodo">Abandono de la columna para ocupar otra, o forzar la creación de un peón pasado para provocar el avance contenido sobre la columna</div>
     </div>
@@ -37,7 +37,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: 1.75rem;
     margin-block: 1.75rem;
-    font-family: var(--f-display);
+    font-family: var(--f-esquema);
     font-size: 1.05rem;
     line-height: 1.4;
     color: var(--ink);
@@ -47,7 +47,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     padding: var(--nodo-pad);
     border: 1.5px solid var(--violet);
     border-radius: 6px;
-    background: var(--panel);
+    background: var(--esquema-fondo);
     text-align: center;
     overflow-wrap: anywhere;
     hyphens: auto;
@@ -83,6 +83,23 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     position: relative;
     margin-block-start: 1.25rem;
   }
+  /* Las dos cajas de arriba convergen en esta: sus tallos bajan hasta una barra y de ahí un tallo llega a la caja. */
+  .une::before {
+    left: 25%;
+    bottom: calc(100% + 0.625rem);
+    width: 50%;
+    height: 0.625rem;
+    border: 1.5px solid var(--violet);
+    border-top: 0;
+  }
+  .une::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    height: 0.625rem;
+    border-left: 1.5px solid var(--violet);
+  }
   .esquema > section:first-child > .ramas { align-items: stretch; }
   @media (max-width: 46rem) {
     .esquema { grid-template-columns: 1fr; font-size: 1.1rem; gap: 2.5rem; }
@@ -90,5 +107,8 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
   @media (max-width: 32rem) {
     .ramas { grid-template-columns: 1fr; }
     .ramas::before { left: 50%; width: 0; border-right: 0; }
+    /* Con las cajas apiladas basta un tallo. */
+    .une::before { left: 50%; bottom: 100%; width: 0; height: 1.25rem; border: 0; border-left: 1.5px solid var(--violet); }
+    .une::after { display: none; }
   }
 </style>
