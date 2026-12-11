@@ -10,9 +10,9 @@
 
 ## Cómo se lee el ajedrez
 
-- Nombrá la pieza y la casilla. Las figuras y las iniciales españolas tienen la misma locución. Las columnas se dicen «a, bé, cé, dé, e, efe, ge, áche». «ce» y «de» llevan tilde porque la voz los deletrea («ce e», «de e») y no dice la letra, y las filas se escriben en letras para la síntesis.
+- Nombrá la pieza y la casilla. Las figuras y las iniciales españolas tienen la misma locución. Las columnas se dicen «a, beh, cé, dé, e, efe, ge, áche». Se escriben así porque la voz deletrea «be», «ce» y «de» («be e», «ce e», «de e») en vez de decir la letra. Las filas se escriben en letras para la síntesis.
 - **Entre jugadas seguidas va una pausa.** Una secuencia como `2… e5 3. c3 f6 4. c4? d5` se lee «e cinco, cé tres, efe seis, cé cuatro? dé cinco»: cada jugada se separa de la siguiente con una coma, salvo que ya la cierre un signo como `?` o `!`. La pausa la agrega `paraLocucion` en [locucion.ts](../src/lib/locucion.ts); no la escribas en el capítulo.
-- Las capturas usan «por». `+` se lee «jaque» y `++` o `#`, «jaque mate». `Dxb4+` se lee «dama por bé cuatro, jaque».
+- Las capturas usan «por». `+` se lee «jaque» y `++` o `#`, «jaque mate». `Dxb4+` se lee «dama por beh cuatro, jaque».
 - Los enroques se leen «enroque corto» o «enroque largo». Las coronaciones incluyen «corona» y el nombre de la pieza elegida.
 - Los ordinales que abren un punteo, como `1.º` o `1.º)`, se leen «Primero.». Dentro de una oración, «la 5ª línea» se lee «la quinta línea».
 - La notación impresa se conserva en el capítulo. Revisá las variantes en el audio. Para un caso particular, registrá la sustitución en [locuciones.json](../src/data/locuciones.json) con los primeros 20 caracteres del SHA-256 del texto visible normalizado a espacios simples. Las sustituciones se aplican antes de la expansión automática. Por ejemplo, la diagonal `a2-g8` se lee «de a dos a ge ocho».

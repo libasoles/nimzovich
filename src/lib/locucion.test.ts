@@ -5,9 +5,9 @@ describe('locución de los capítulos', () => {
   it.each([
     ['1. e4 e5 2. ♘f3', 'e cuatro, e cinco, caballo efe tres'],
     ['2… e5 3. c3 f6 4. c4? d5', 'e cinco, cé tres, efe seis, cé cuatro? dé cinco'],
-    ['5. Dxb4+ Re7 6. Cf3', 'dama por bé cuatro, jaque, rey e siete, caballo efe tres'],
-    ['Si 38. ....., Ta1+?, sigue b1=D+.', 'Si torre a uno, jaque?, sigue bé uno corona dama, jaque.'],
-    ['21… Dxb4++ seguido de 22. O–O–O.', 'dama por bé cuatro, jaque mate seguido de enroque largo.'],
+    ['5. Dxb4+ Re7 6. Cf3', 'dama por beh cuatro, jaque, rey e siete, caballo efe tres'],
+    ['Si 38. ....., Ta1+?, sigue b1=D+.', 'Si torre a uno, jaque?, sigue beh uno corona dama, jaque.'],
+    ['21… Dxb4++ seguido de 22. O–O–O.', 'dama por beh cuatro, jaque mate seguido de enroque largo.'],
     ['Peones en h2-g2-f2, o bien gxh.', 'Peones en áche dos, ge dos, efe dos, o bien ge por áche.'],
     ['♘f6-♖h7 contra ♚h8.', 'caballo efe seis, torre áche siete contra rey áche ocho.'],
     ['Año 1913. Véase el diagrama 2.', 'Año 1913. Véase el diagrama 2.'],

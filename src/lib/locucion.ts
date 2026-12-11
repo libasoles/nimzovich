@@ -1,4 +1,4 @@
-const columnas = ['a', 'bé', 'cé', 'dé', 'e', 'efe', 'ge', 'áche'];
+const columnas = ['a', 'beh', 'cé', 'dé', 'e', 'efe', 'ge', 'áche'];
 const filas = ['uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'];
 const piezas: Record<string, string> = {
   R: 'rey', D: 'dama', T: 'torre', A: 'alfil', C: 'caballo',
