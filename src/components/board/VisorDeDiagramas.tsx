@@ -8,6 +8,8 @@ import styles from './VisorDeDiagramas.module.css';
 const MENCION = 'button.ref-diagrama[data-diagrama]';
 const MARGEN = 8;
 const SEPARACION = 6;
+// Tope de ajustes del tamaño por apertura (ver dimensionar).
+const PASADAS = 4;
 // Lado del tablero en el globo: tan grande como permita el espacio junto a la mención, como mucho el
 // de los tableros del texto y nunca menos que esto.
 const LADO_MAXIMO = 500;
@@ -65,30 +67,40 @@ export function VisorDeDiagramas({ diagramas }: { diagramas: Readonly<Record<str
     }
     if (!elemento.matches(':popover-open')) elemento.showPopover();
     let lado = Number.parseFloat(elemento.style.getPropertyValue('--board-max')) || LADO_MINIMO;
-    const ubicar = () => {
+    let debajo = true;
+    let techo = MARGEN;
+    // El tamaño depende de lo que mide el globo (el pie cambia de renglones según el ancho), así que
+    // se ajusta en pocas pasadas y se detiene: nunca lo dispara el ResizeObserver, o oscilaba sin fin.
+    const dimensionar = () => {
       const ancla = origen.getBoundingClientRect();
       const estilo = getComputedStyle(elemento);
       const bordes = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'] as const;
       const costados = bordes.reduce((total, propiedad) => total + Number.parseFloat(estilo[propiedad]), 0);
-      // Lo que el globo ocupa además del tablero (barra, pie): se mide con el lado actual.
-      const resto = elemento.getBoundingClientRect().height - lado;
       // La barra superior es sticky: el globo no la tapa.
-      const techo = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0) + MARGEN;
+      techo = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0) + MARGEN;
       const tope = Math.min(LADO_MAXIMO, window.innerWidth - 2 * MARGEN - costados);
-      const ladoAbajo = Math.min(tope, window.innerHeight - ancla.bottom - SEPARACION - MARGEN - resto);
-      const ladoArriba = Math.min(tope, ancla.top - techo - SEPARACION - resto);
-      // Debajo si ahí entra el tablero más grande posible o si hay más lugar que arriba. Si no entra
-      // ni el mínimo en ningún lado, va debajo con todo el ancho (igual hay que scrollear para verlo),
-      // nunca encima de la mención.
       const minimo = Math.min(LADO_MINIMO, tope);
-      const noEntra = ladoAbajo < minimo && ladoArriba < minimo;
-      const debajo = noEntra || ladoAbajo >= tope || ladoAbajo >= ladoArriba;
-      const nuevo = Math.round(noEntra ? tope : Math.max(minimo, debajo ? ladoAbajo : ladoArriba));
-      if (Math.abs(nuevo - lado) > 1 || !elemento.style.width) {
+      for (let pasada = 0; pasada < PASADAS; pasada += 1) {
+        // Lo que el globo ocupa además del tablero (barra, pie): se mide con el lado actual.
+        const resto = elemento.getBoundingClientRect().height - lado;
+        const ladoAbajo = Math.min(tope, window.innerHeight - ancla.bottom - SEPARACION - MARGEN - resto);
+        const ladoArriba = Math.min(tope, ancla.top - techo - SEPARACION - resto);
+        // Debajo si ahí entra el tablero más grande posible o si hay más lugar que arriba. Si no entra
+        // ni el mínimo en ningún lado, va debajo con todo el ancho (igual hay que scrollear para verlo),
+        // nunca encima de la mención.
+        const noEntra = ladoAbajo < minimo && ladoArriba < minimo;
+        debajo = noEntra || ladoAbajo >= tope || ladoAbajo >= ladoArriba;
+        const nuevo = Math.round(noEntra ? tope : Math.max(minimo, debajo ? ladoAbajo : ladoArriba));
+        const aplicado = Boolean(elemento.style.width);
+        if (aplicado && Math.abs(nuevo - lado) <= 1) break;
         lado = nuevo;
         elemento.style.setProperty('--board-max', `${lado}px`);
         elemento.style.width = `${lado + costados}px`;
       }
+    };
+    // Solo mueve el globo: no toca su tamaño, así que no puede realimentarse.
+    const colocar = () => {
+      const ancla = origen.getBoundingClientRect();
       const { width, height } = elemento.getBoundingClientRect();
       const izquierda = Math.min(
         Math.max(MARGEN, ancla.left + ancla.width / 2 - width / 2),
@@ -98,8 +110,12 @@ export function VisorDeDiagramas({ diagramas }: { diagramas: Readonly<Record<str
       elemento.style.left = `${izquierda + window.scrollX}px`;
       elemento.style.top = `${Math.max(techo, arriba) + window.scrollY}px`;
     };
+    const ubicar = () => {
+      dimensionar();
+      colocar();
+    };
     ubicar();
-    const observador = new ResizeObserver(ubicar);
+    const observador = new ResizeObserver(colocar);
     observador.observe(elemento);
     window.addEventListener('resize', ubicar);
     return () => {
