@@ -4,6 +4,7 @@ import { Board } from '../board/Board';
 import diagram from '../board/Diagram.module.css';
 import { alIrA, irA, ultimaPosicion, type IrA } from '../../lib/partidaEnlazada';
 import { Icon } from '../ui/Icon';
+import { Figurinas } from './Figurinas';
 import { Jugada } from './Jugada';
 import { pausaAlTocar } from '../../lib/pausaAlTocar';
 import { clampPly, replayGame, type GameMove } from './replayGame';
@@ -274,7 +275,7 @@ export function PartidaDelLibro({ id, notas, lineaInicial = 0 }: {
         </span>
       </div>
       {notasDeLinea && <Comentario clave={claveEn(notasDeLinea, ply)} />}
-      <figcaption className={`${diagram.caption} ${styles.pie}`}>{ejemplo.title}</figcaption>
+      <figcaption className={`${diagram.caption} ${styles.pie}`}><Figurinas>{ejemplo.title}</Figurinas></figcaption>
     </figure>
   );
 }

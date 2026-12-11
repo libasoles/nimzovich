@@ -5,6 +5,7 @@ import { jugadasDeProsa, TITULO_DE_PROSA } from '../../lib/partidaDeProsa';
 import { alIrA, irA, ultimaFijada, type IrA } from '../../lib/partidaEnlazada';
 import { Board } from '../board/Board';
 import { Icon } from '../ui/Icon';
+import { Figurinas } from './Figurinas';
 import { Jugada } from './Jugada';
 import { clampPly, jugarDesde, replayGame, type GameMove } from './replayGame';
 import styles from './TableroFijo.module.css';
@@ -163,8 +164,8 @@ export function TableroFijo() {
       {/* El título va en su propio renglón al pie, para no competir por el ancho con los iconos. */}
       {!expandido && (
         <div className={styles.pie}>
-          <p className={styles.titulo}>{libre ? 'Juego libre' : ejemplo.title}</p>
-          {!libre && ejemplo.lines.length > 1 && <p className={styles.linea}>{linea!.title}</p>}
+          <p className={styles.titulo}><Figurinas>{libre ? 'Juego libre' : ejemplo.title}</Figurinas></p>
+          {!libre && ejemplo.lines.length > 1 && <p className={styles.linea}><Figurinas>{linea!.title}</Figurinas></p>}
         </div>
       )}
     </section>
