@@ -43,6 +43,15 @@ describe('rehypeJugadasDePartida', () => {
     ]);
   });
 
+  it('enlaza las jugadas de la prosa con el diagrama 22, que el texto desarrolla antes de dibujarlo', () => {
+    const prosa = p(t('En el diagrama 22 la columna "f" sería imposible. Sin embargo, la simple 1. ♖f5 gana claramente un peón, y luego puede seguir ♖b5-b7. Puesto que 1. ♖xf7+ no es posible, no puede hablarse de explotación directa.'));
+    procesar(h3('5. El avance contenido'), prosa, p(t('Cuando alguien decide...')), diagrama('diagrama-22'));
+
+    const r = enlazadas(prosa).map(({ dataPartida, dataLinea, dataPly }) => [dataPartida, dataLinea, dataPly]);
+    expect(r).toContainEqual(['diagrama-22', 0, 1]);
+    expect(r).toContainEqual(['diagrama-22', 1, 1]);
+  });
+
   it('enlaza cada jugada de una línea en negrita con su media jugada en la partida', () => {
     const linea = p(strong('7. d5 ♘e7 8. e5 ♘e4'));
     procesar(h3('Nimzovich – Aficionado'), linea, partida('nimzovich-aficionado'));

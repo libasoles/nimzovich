@@ -189,6 +189,17 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: 'Ataque revolucionario', moves: ['Rxh7', 'Kxh7', 'Rh1+', 'Kg8', 'Rh8#'] },
     ],
   },
+  'diagrama-22': {
+    title: 'Diagrama 22. El ejemplo más simple de avance restringido en una columna, seguido del traslado de la torre a otra columna: 1. ♖f5xb5-b7',
+    pdfPage: 29,
+    startFen: '1b3r2/5pk1/8/1p6/1P6/1B6/P5K1/5R2 w - - 0 1',
+    diagramPly: 0,
+    lines: [
+      // El libro no da la respuesta negra: la línea salta a «Txb5» y «Tb7» con `w:`.
+      { title: '1. ♖f5', moves: ['Rf5', 'w:Rxb5', 'w:Rb7'] },
+      { title: '1. ♖xf7+', moves: ['Rxf7+'] },
+    ],
+  },
   'diagrama-24': {
     title: 'Diagrama 24. Las blancas establecen un puesto avanzado en la columna "d"',
     pdfPage: 30,
