@@ -13,8 +13,9 @@
   --ink: #1f1533;
   --muted: #5c5163;
   --violet: #3b2c9e;
-  --esquema-fondo: #faf0c8; /* amarillo suave, complementario del violeta de las cabeceras */
-  --violet-soft: #6f5fd0; /* cabeceras de los esquemas, con texto blanco (4,97:1) */
+  --esquema-fondo: var(--sand); /* cuerpo de los esquemas: la arena del tablero */
+  --esquema-cabecera: #547790; /* la pizarra del tablero oscurecida para texto blanco (4,75:1) */
+  --esquema-linea: #3d5a70; /* bordes y conectores de los esquemas */
   --lilac: #9486b4;
   /* Familia de la tapa, de la luz a la sombra. */
   --amber: #e09a35;

@@ -57,7 +57,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
   }
   .ancha { grid-column: 1 / -1; }
   /* Cabecera de cada diagrama: violeta claro con texto blanco. */
-  .principal { font-weight: 700; background: var(--violet-soft); border-color: var(--violet-soft); color: #fff; }
+  .principal { font-weight: 700; background: var(--esquema-cabecera); border-color: var(--esquema-cabecera); color: #fff; }
   .caja em { font-style: italic; }
   .figura { font-size: 1.3em; line-height: 1; }
   .numero { margin-inline-end: 0.35em; color: #f4cf9a; }
@@ -69,7 +69,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     margin-top: calc(var(--alto) / 2);
     /* Las cajas de una rama de dos columnas tienen su centro al 25 % y al 75 % del tramo. */
     margin-inline: calc(25% - var(--hueco) / 4);
-    border: var(--trazo) solid var(--violet);
+    border: var(--trazo) solid var(--esquema-linea);
     border-bottom: 0;
   }
   .rama::before {
@@ -79,13 +79,13 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     bottom: 100%;
     width: var(--trazo);
     height: calc(var(--alto) / 2 + var(--trazo));
-    background: var(--violet);
+    background: var(--esquema-linea);
   }
   .union {
     margin-top: 0;
     margin-bottom: calc(var(--alto) / 2);
     border-top: 0;
-    border-bottom: var(--trazo) solid var(--violet);
+    border-bottom: var(--trazo) solid var(--esquema-linea);
   }
   .union::before { top: 100%; bottom: auto; }
   /* De la caja 5 parten dos ramas: a la caja que ocupa las columnas 1-2 (centro al 33 %) y a la columna 3 (centro al 83 %). */
@@ -95,7 +95,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     justify-self: center;
     width: var(--trazo);
     height: calc(var(--alto) * 1.5);
-    background: var(--violet);
+    background: var(--esquema-linea);
   }
 
   .casos {

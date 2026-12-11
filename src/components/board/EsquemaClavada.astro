@@ -81,7 +81,7 @@
     position: absolute;
     inset: 0 auto auto 50%;
     height: calc(var(--rama) / 2);
-    border-inline-start: 2px solid var(--violet);
+    border-inline-start: 2px solid var(--esquema-linea);
   }
 
   .rama {
@@ -94,14 +94,14 @@
     position: absolute;
     inset: 0 calc(var(--hueco) / -2) auto 50%;
     height: calc(var(--rama) / 2);
-    border-block-start: 2px solid var(--violet);
-    border-inline-start: 2px solid var(--violet);
+    border-block-start: 2px solid var(--esquema-linea);
+    border-inline-start: 2px solid var(--esquema-linea);
   }
 
   .rama + .rama::before {
     inset-inline: calc(var(--hueco) / -2) 50%;
     border-inline-start: 0;
-    border-inline-end: 2px solid var(--violet);
+    border-inline-end: 2px solid var(--esquema-linea);
   }
 
   .enlace, .opciones {
@@ -114,7 +114,7 @@
     position: absolute;
     inset: calc(-1 * var(--rama) - 3px) auto auto 50%;
     height: var(--rama);
-    border-inline-start: 2px solid var(--violet);
+    border-inline-start: 2px solid var(--esquema-linea);
   }
 
   .opciones { padding-inline-start: 1.75rem; text-align: start; }
@@ -128,7 +128,7 @@
       inset: 0 auto auto 50%;
       height: var(--rama);
       border-block-start: 0;
-      border-inline-start: 2px solid var(--violet);
+      border-inline-start: 2px solid var(--esquema-linea);
       border-inline-end: 0;
     }
   }

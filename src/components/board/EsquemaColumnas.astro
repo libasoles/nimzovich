@@ -45,7 +45,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
   .esquema :global(*) { min-width: 0; }
   .nodo {
     padding: var(--nodo-pad);
-    border: 1.5px solid var(--violet);
+    border: 1.5px solid var(--esquema-linea);
     border-radius: 6px;
     background: var(--esquema-fondo);
     text-align: center;
@@ -55,7 +55,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
   }
   .nodo strong { font-weight: 700; }
   /* Cabecera de cada diagrama: violeta claro con texto blanco, para distinguirlos al apilarse en pantallas angostas. */
-  .nodo:has(strong) { background: var(--violet-soft); border-color: var(--violet-soft); color: #fff; }
+  .nodo:has(strong) { background: var(--esquema-cabecera); border-color: var(--esquema-cabecera); color: #fff; }
   .ramas {
     position: relative;
     display: grid;
@@ -70,12 +70,12 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     bottom: 100%;
     left: 50%;
     height: 1.25rem;
-    border-left: 1.5px solid var(--violet);
+    border-left: 1.5px solid var(--esquema-linea);
   }
   .ramas::before {
     left: 25%;
     width: 50%;
-    border: 1.5px solid var(--violet);
+    border: 1.5px solid var(--esquema-linea);
     border-top: 0;
     border-bottom: 0;
   }
@@ -89,7 +89,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     bottom: calc(100% + 0.625rem);
     width: 50%;
     height: 0.625rem;
-    border: 1.5px solid var(--violet);
+    border: 1.5px solid var(--esquema-linea);
     border-top: 0;
   }
   .une::after {
@@ -98,7 +98,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     bottom: 100%;
     left: 50%;
     height: 0.625rem;
-    border-left: 1.5px solid var(--violet);
+    border-left: 1.5px solid var(--esquema-linea);
   }
   .esquema > section:first-child > .ramas { align-items: stretch; }
   @media (max-width: 46rem) {
@@ -108,7 +108,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     .ramas { grid-template-columns: 1fr; }
     .ramas::before { left: 50%; width: 0; border-right: 0; }
     /* Con las cajas apiladas basta un tallo. */
-    .une::before { left: 50%; bottom: 100%; width: 0; height: 1.25rem; border: 0; border-left: 1.5px solid var(--violet); }
+    .une::before { left: 50%; bottom: 100%; width: 0; height: 1.25rem; border: 0; border-left: 1.5px solid var(--esquema-linea); }
     .une::after { display: none; }
   }
 </style>
