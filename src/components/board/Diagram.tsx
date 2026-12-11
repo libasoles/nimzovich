@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Figurinas } from "../game/Figurinas";
 import { Chess } from "chessops/chess";
 import { makeFen, parseFen } from "chessops/fen";
 import { parseSquare } from "chessops/util";
@@ -146,7 +147,7 @@ export function Diagram({
       />
       {(caption || unverified) && (
         <figcaption className={styles.caption}>
-          {caption}
+          <Figurinas>{caption}</Figurinas>
           {unverified && <em> (posición por verificar)</em>}
         </figcaption>
       )}
