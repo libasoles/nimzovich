@@ -66,6 +66,7 @@ export const diccionario: Palabra[] = [
   { id: 'periplo', palabra: 'Periplo', definicion: 'Viaje largo o recorrido por varias etapas.', formas: 'periplos?' },
   { id: 'pistoletazo-de-salida', palabra: 'Pistoletazo de salida', definicion: 'Señal que da comienzo a una acción, como el disparo que da la salida en una carrera.', formas: 'pistoletazos? de salida' },
   { id: 'poner-el-grito-en-el-cielo', palabra: 'Poner el grito en el cielo', definicion: 'Quejarse o protestar con vehemencia.', formas: 'pon(?:er|en|e|ían|gan) el grito en el cielo' },
+  { id: 'por-descontado', palabra: 'Por descontado', definicion: 'Como cosa segura y que no necesita decirse; por supuesto, desde luego.', formas: 'por descontado' },
   { id: 'por-ende', palabra: 'Por ende', definicion: 'Por lo tanto, en consecuencia.', formas: 'por ende' },
   { id: 'quimerico', palabra: 'Quimérico', definicion: 'Ilusorio o prácticamente imposible de realizar.', formas: 'quim[eé]ric[oa]s?' },
   { id: 'quitar-hierro', palabra: 'Quitar hierro', definicion: 'Restar importancia o gravedad a algo.', formas: 'quitar(?:le)? hierro' },
