@@ -194,7 +194,7 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
       if (mencion === diagramaOido) return;
       diagramaOido = mencion;
       const destino = posiciones[mencion.dataset.diagrama ?? ''];
-      if (destino) irA({ ...destino, soloSiAbierto: true });
+      if (destino) irA({ ...destino, fijar: 'audio', mencion: true });
       return;
     }
     diagramaOido = undefined;

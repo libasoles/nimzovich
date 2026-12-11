@@ -170,7 +170,8 @@ export default function rehypeJugadasDePartida() {
   };
 }
 
-const DESCRIBE_LA_POSICION = /Blancas:|En la posición/;
+// «Si modificamos la posición del diagrama, añadiendo …»: la posición empieza en lo que se añade (cero ancho tras la coma).
+const DESCRIBE_LA_POSICION = /Blancas:|En la posición|(?<=Si modificamos la posición del diagrama,\s)/;
 
 /**
  * Envuelve en un <span class="pos-texto"> el tramo con que la prosa describe una posición («Blancas: ♖g1, ♗e3, ♙h2. Negras: …»,

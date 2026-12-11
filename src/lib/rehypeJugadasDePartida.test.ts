@@ -108,6 +108,18 @@ describe('rehypeJugadasDePartida', () => {
     expect(dentro(prosa)).toContain('Como último ejemplo, consideremos este esquema. Blancas: ');
   });
 
+  it('muestra la posición modificada del diagrama 27 desde que el texto nombra lo que se añade', () => {
+    const prosa = p(t('Si modificamos la posición del diagrama, añadiendo una torre blanca en "d1", retirando el peón de "h2". El curso lógico del juego sería 1. ♖d8+ ♖xd8 2. ♖xd8+ ♘f8, y las blancas conquistan la séptima fila con 3. ♖c8 c5 4. ♖c7.'));
+    procesar(h3('2. El ataque'), posicion('esquema-diagrama-27-modificado'), t('\n'), prosa);
+
+    const marca = prosa.children!.find((hijo) => hijo.properties?.dataPartida === 'esquema-diagrama-27-modificado')!;
+    const dentro = (nodo: Nodo): string => (nodo.type === 'text' ? nodo.value! : (nodo.children ?? []).map(dentro).join(''));
+    expect(dentro(marca)).toMatch(/^añadiendo una torre blanca en "d1", retirando .*sería $/);
+    expect(dentro(prosa).startsWith('Si modificamos la posición del diagrama, añadiendo')).toBe(true);
+    expect(enlazadas(prosa).map(({ dataPartida, dataLinea }) => [dataPartida, dataLinea]).every(([id, linea]) => id === 'esquema-diagrama-27-modificado' && linea === 0)).toBe(true);
+    expect(enlazadas(prosa).length).toBeGreaterThanOrEqual(6);
+  });
+
   it('lleva cada secuencia de un esquema a su línea, también con las respuestas omitidas', () => {
     const prosa = p(t('En esta posición, la maniobra 1. ♗d4 y 2. ♖g7+ sería directa, mientras que 1. ♖g3, 2. ♖h3 y 3. ♖xh6 sería indirecta.'));
     procesar(h3('2. El esquema'), posicion('esquema-columna-g'), prosa);

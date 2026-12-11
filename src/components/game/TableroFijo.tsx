@@ -15,6 +15,9 @@ import styles from './TableroFijo.module.css';
  * <PartidaDelLibro> (o cuando la lectura en voz alta llega a una) y sigue cada jugada que se toca u oye.
  * No es modal: la página se sigue leyendo y scrolleando; la altura del tablero se reserva al pie del documento.
  */
+/** Clave de `descartadas` para todas las menciones de diagramas: desfijar una vale para las siguientes. */
+const MENCIONES = 'mencion-de-diagrama';
+
 export function TableroFijo() {
   const [pedido, setPedido] = useState<IrA | undefined>(() => ultimaFijada());
   /** Partidas que el lector desfijó mientras las seguía el audio: el audio ya no las vuelve a fijar. */
@@ -28,12 +31,13 @@ export function TableroFijo() {
   useEffect(() => setLibre(undefined), [pedido]);
 
   useEffect(() => alIrA((nuevo) => {
-    // «Véase diagrama N», leído en voz alta: si el tablero está abierto, pasa a ese diagrama; si no, no lo abre.
-    if (nuevo.soloSiAbierto) {
-      setPedido((actual) => (actual ? { ...nuevo, ...(actual.fijar ? { fijar: actual.fijar } : {}) } : actual));
-      return;
+    // «Véase diagrama N», leído en voz alta: el tablero pasa a ese diagrama y se abre si estaba cerrado, salvo que el
+    // lector lo haya desfijado mientras seguía el audio.
+    if (nuevo.mencion && descartadas.current.has(MENCIONES)) return;
+    if (nuevo.fijar === 'toque') {
+      descartadas.current.delete(nuevo.partida);
+      descartadas.current.delete(MENCIONES);
     }
-    if (nuevo.fijar === 'toque') descartadas.current.delete(nuevo.partida);
     if (nuevo.fijar === 'audio' && descartadas.current.has(nuevo.partida)) return;
     setPedido((actual) => (nuevo.fijar || actual?.partida === nuevo.partida ? nuevo : actual));
   }), []);
@@ -96,10 +100,10 @@ export function TableroFijo() {
   const actual = moves[ply - 1];
 
   function desfijar() {
-    if (pedido?.fijar === 'audio') descartadas.current.add(pedido.partida);
+    if (pedido?.fijar === 'audio') descartadas.current.add(pedido.mencion ? MENCIONES : pedido.partida);
     setPedido(undefined);
   }
-  const ir = (destino: number) => irA({ partida: pedido.partida, linea: pedido.linea, ply: clampPly(destino, total), ...(pedido.titulo ? { titulo: pedido.titulo } : {}) });
+  const ir = (destino: number) => irA({ partida: pedido.partida, linea: pedido.linea, ply: clampPly(destino, total), ...(pedido.titulo ? { titulo: pedido.titulo } : {}), ...(pedido.mencion ? { mencion: true, fijar: 'audio' as const } : {}) });
 
   const flechas = linea!.flechas?.[ply]?.map(({ from, to, color }) => [from, to, color] as [Key, Key, ('celeste' | 'verde')?]);
   const posicion = libre ? libre.fens[libre.indice]! : fens[ply]!;

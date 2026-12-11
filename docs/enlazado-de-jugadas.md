@@ -88,7 +88,7 @@ Ejemplo (capítulo 2, «Las columnas abiertas»): «…que es el objetivo de ata
 
 Una mención «diagrama N» cuyo ejemplo (título «Diagrama N. …») parte de una posición propia (`startFen`) y no está dibujado en el apartado cuenta como una partida del apartado **desde el bloque que lo menciona** (`mencionado` en `Partida`): las jugadas numeradas que siguen y coinciden con alguna de sus líneas se enlazan a él. Lo que precede a la mención no. Si el apartado ya tiene esa partida, no se agrega nada. El texto que describe otro tablero (una posición descrita, una secuencia desde «1.») sigue ganando por cercanía y por las reglas de las vecinas. Los diagramas que parten de la posición inicial quedan fuera, como en el caso 5.
 
-En el audio, la mención `button.ref-diagrama` hace que el tablero fijo, si está abierto, pase al diagrama (`soloSiAbierto` en `IrA`); el destino sale de `#posiciones-de-diagramas` de la página. Tests: «toma el diagrama mencionado como posición de las jugadas que siguen…».
+En el audio, la mención `button.ref-diagrama` hace que el tablero fijo pase al diagrama y se abra si estaba cerrado (`mencion` en `IrA`); si el lector lo desfija mientras sigue el audio, las menciones siguientes no lo vuelven a abrir; el destino sale de `#posiciones-de-diagramas` de la página. Tests: «toma el diagrama mencionado como posición de las jugadas que siguen…».
 
 ## Cómo diagnosticar una jugada que no es clickeable
 

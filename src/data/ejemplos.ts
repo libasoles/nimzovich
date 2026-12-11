@@ -3093,6 +3093,17 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     startFen: 'r4rk1/ppp1b1pp/5p2/4p3/4P3/2NP4/PPP3PP/R4RK1 w - - 0 1',
     lines: [{ title: 'El caballo a f5', moves: ['Ne2', 'w:Ng3', 'w:Nf5', 'g6'] }],
   },
+  // «Si modificamos la posición del diagrama 27, añadiendo una torre blanca en "d1", retirando el peón de "h2" y situando
+  // un caballo negro en "g6"»: el diagrama 27 (r5k1/p1pR2pp/1p6/8/8/8/PPP3PP/2K5) con esos tres cambios y juegan blancas.
+  'esquema-diagrama-27-modificado': {
+    title: 'Posición esquemática',
+    pdfPage: 35,
+    startFen: 'r5k1/p1pR2pp/1p4n1/8/8/8/PPP3P1/2KR4 w - - 0 1',
+    lines: [
+      { title: '1. ♖d8+', moves: ['Rd8+', 'Rxd8', 'Rxd8+', 'Nf8', 'Rc8', 'c5', 'Rc7'] },
+      { title: '♖1d4-c4', moves: ['R1d4', 'w:Rc4'] },
+    ],
+  },
   'esquema-torres-dobladas': {
     title: 'Posición esquemática',
     pdfPage: 38,
