@@ -29,6 +29,7 @@ Sale de la tapa de la edición (página 1 de `mi_sistema.pdf`).
 - **Coordenadas:** van en tinta oscura, para que se lean sobre las dos casillas.
 - **Borde:** de 3px en `--ink`, sobre `cg-container` y no sobre `.grau-board`. Chessground achica el tablero a un múltiplo de 8 píxeles físicos, y en un celular queda hasta 3 px más chico que el marco. Por eso el borde, las coordenadas y las rayas superpuestas (`::before`/`::after` de `.grau-board`) se miden con `--cg-size`, el tamaño real que pone `Board.tsx`, y no con porcentajes del marco. Si no, a la derecha y abajo aparece una franja de borde más gruesa.
 - **Esquemas del centro y la frontera** (`EsquemaCentro.astro`): usan las mismas casillas, con las líneas y el punto en carmesí.
+- **Esquemas de cajas** (`EsquemaColumnas.astro`, `EsquemaFilas.astro`): la cabecera de cada diagrama lleva fondo violeta claro (`--violet-soft`) y texto blanco, para que se distingan del cuerpo cuando se apilan en pantallas angostas.
 - **Botón principal de las partidas** («Reproducir»): ámbar mezclado con papel.
 
 Todo lo visual de los tableros está en `src/components/board/boardTheme.css`.

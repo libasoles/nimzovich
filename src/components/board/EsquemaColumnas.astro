@@ -53,8 +53,9 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     hyphens: auto;
     -webkit-hyphens: auto;
   }
-  .nodo strong { color: var(--ink); font-weight: 700; }
-  .nodo:has(strong) { background: color-mix(in srgb, var(--panel) 70%, var(--paper)); border-width: 2px; }
+  .nodo strong { font-weight: 700; }
+  /* Cabecera de cada diagrama: violeta claro con texto blanco, para distinguirlos al apilarse en pantallas angostas. */
+  .nodo:has(strong) { background: var(--violet-soft); border-color: var(--violet-soft); color: #fff; }
   .ramas {
     position: relative;
     display: grid;
@@ -84,7 +85,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
   }
   .esquema > section:first-child > .ramas { align-items: stretch; }
   @media (max-width: 46rem) {
-    .esquema { grid-template-columns: 1fr; font-size: 1.1rem; }
+    .esquema { grid-template-columns: 1fr; font-size: 1.1rem; gap: 2.5rem; }
   }
   @media (max-width: 32rem) {
     .ramas { grid-template-columns: 1fr; }

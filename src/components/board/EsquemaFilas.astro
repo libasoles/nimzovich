@@ -56,10 +56,11 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     overflow-wrap: anywhere;
   }
   .ancha { grid-column: 1 / -1; }
-  .principal { font-weight: 700; }
+  /* Cabecera de cada diagrama: violeta claro con texto blanco. */
+  .principal { font-weight: 700; background: var(--violet-soft); border-color: var(--violet-soft); color: #fff; }
   .caja em { font-style: italic; }
   .figura { font-size: 1.3em; line-height: 1; }
-  .numero { margin-inline-end: 0.35em; color: var(--crimson); }
+  .numero { margin-inline-end: 0.35em; color: #f4cf9a; }
 
   /* Ramas: una barra horizontal que une los centros de las cajas hijas, con un tallo al centro de la caja madre. */
   .rama {
