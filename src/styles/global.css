@@ -442,11 +442,8 @@ a:hover { text-decoration-color: currentColor; }
 .resumenes details[open] { padding-bottom: 1.5rem; }
 .resumenes summary { padding-block: 1rem; cursor: pointer; }
 .resumenes summary:hover { color: var(--crimson); }
-.resumenes summary h2 { display: inline; margin: 0 0 0 0.35rem; color: inherit; }
-.resumen-enlace { margin: 0; }
-.resumen-enlace a { color: var(--muted); text-underline-offset: 0.2em; }
-.resumen-enlace a:hover { color: var(--crimson); }
-.resumenes h3 { margin: 1.75rem 0 0.5rem; font: 600 calc(1.1rem * var(--font-scale))/1.3 var(--f-display); color: var(--ink); }
+.resumenes summary h2 { display: inline; margin: 0 0 0 0.35rem; font-size: calc(1.1rem * var(--font-scale)); color: inherit; }
+.resumenes h3 { margin: 1.25rem 0 0.5rem; font: 600 calc(1rem * var(--font-scale))/1.3 var(--f-display); color: var(--ink); }
 .resumenes ul { margin: 0; padding-left: 1.25rem; max-width: 70ch; font: 400 calc(1.0625rem * var(--font-scale))/1.5 var(--f-body); }
 .resumenes li + li { margin-top: 0.4rem; }
 @media (max-width: 40rem) { .lexico-entrada { grid-template-columns: minmax(0, 1fr); } }

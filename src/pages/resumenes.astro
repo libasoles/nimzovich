@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { resumenes } from '../data/resumenes';
 import { indice } from '../lib/indice';
-import { chapterHref, sitePath } from '../lib/sitePath';
+import { sitePath } from '../lib/sitePath';
 
 const disponibles = new Set((await getCollection('capitulos')).map((capitulo) => capitulo.id));
 const grupos = indice
@@ -17,11 +17,10 @@ const grupos = indice
       <h1>Resúmenes</h1>
     </header>
     <p class="lexico-intro">Los principios de cada capítulo, sección por sección.</p>
-    {grupos.map(({ id, part, title, resumen }) => (
+    {grupos.map(({ id, order, title, resumen }) => (
       <section id={`capitulo-${id}`} aria-labelledby={`titulo-${id}`}>
         <details>
-          <summary><h2 id={`titulo-${id}`}>{title}</h2></summary>
-          <p class="resumen-enlace"><a href={chapterHref(part, id)}>Ir al capítulo</a></p>
+          <summary><h2 id={`titulo-${id}`}>{order}. {title}</h2></summary>
           {resumen!.secciones.map(({ titulo, puntos }) => (
             <>
               <h3>{titulo}</h3>
