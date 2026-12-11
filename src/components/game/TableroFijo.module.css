@@ -194,17 +194,22 @@
     flex: none;
   }
 
+  /* El tablero y las flechas comparten el mismo lado, para que queden alineados. */
   .expandido {
-    width: min(30rem, 100vw - 48px);
+    --lado: min(420px, 100dvh - 12rem);
+    width: calc(var(--lado) + 28px);
     padding: 12px 14px;
     max-width: none;
   }
-  .expandido .tablero {
-    width: min(100%, 420px, calc(100dvh - 12rem));
-    --board-max: 420px;
-  }
-  .expandido .pasos {
+  .expandido .tablero,
+  .expandido .pasos,
+  .expandido .cabecera {
+    width: var(--lado);
+    align-self: center;
     padding-inline: 0;
+  }
+  .expandido .tablero {
+    --board-max: 420px;
   }
 }
 
