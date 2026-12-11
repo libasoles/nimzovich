@@ -39,6 +39,16 @@ const PATHS = {
       <path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11" />
     </>
   ),
+  expand: (
+    <>
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </>
+  ),
+  compact: (
+    <>
+      <path d="M14 10h6V4M10 14H4v6M20 4l-6 6M4 20l6-6" />
+    </>
+  ),
   comment: <path d="M4 5h16v11H9l-5 4z" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
 };

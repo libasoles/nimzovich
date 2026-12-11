@@ -100,9 +100,13 @@
   opacity: 0.55;
 }
 
-.desfijar {
+.acciones {
   float: right;
+  display: flex;
   margin: -8px -8px 0 4px;
+}
+
+.accion {
   display: grid;
   place-items: center;
   width: 40px;
@@ -112,9 +116,55 @@
   border: 0;
   color: var(--violet);
 }
-.desfijar:hover:not(:disabled) {
+.accion:hover:not(:disabled) {
   background: var(--panel);
   color: var(--violet);
+}
+
+/* Expandido: solo el tablero, las flechas y la jugada. */
+.jugadaPaso {
+  display: none;
+}
+.expandido {
+  padding: 4px 0 calc(8px + env(safe-area-inset-bottom));
+}
+.expandido .contenido {
+  flex-direction: column;
+  gap: 8px;
+}
+.expandido .tablero {
+  width: min(100%, calc(100dvh - 9rem));
+  --board-max: 100vw;
+  align-self: center;
+}
+.expandido .lateral {
+  display: contents;
+}
+.expandido .cabecera {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+}
+.expandido .cabecera > :not(.acciones) {
+  display: none;
+}
+.expandido .acciones {
+  margin: 0;
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  border-radius: 0 0 0 6px;
+}
+.expandido .pasos {
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 16px;
+}
+.expandido .jugadaPaso {
+  display: block;
+  margin: 0;
+  font-family: var(--f-widget);
+  font-size: calc(1.375rem * var(--font-scale));
+  font-weight: 600;
 }
 
 /* En escritorio, más angosto y flotando en la esquina inferior derecha de la ventana. */
@@ -137,6 +187,19 @@
   .lateral {
     width: 10.5rem;
     flex: none;
+  }
+
+  .expandido {
+    width: min(30rem, 100vw - 48px);
+    padding: 12px 14px;
+    max-width: none;
+  }
+  .expandido .tablero {
+    width: min(100%, 420px, calc(100dvh - 12rem));
+    --board-max: 420px;
+  }
+  .expandido .pasos {
+    padding-inline: 0;
   }
 }
 

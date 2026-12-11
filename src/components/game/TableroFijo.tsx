@@ -19,6 +19,8 @@ export function TableroFijo() {
   /** Partidas que el lector desfijó mientras las seguía el audio: el audio ya no las vuelve a fijar. */
   const descartadas = useRef(new Set<string>());
   const panel = useRef<HTMLElement>(null);
+  /** Tablero agrandado: ocupa todo el ancho en móvil y es algo mayor en escritorio; solo deja las flechas y la jugada. */
+  const [expandido, setExpandido] = useState(false);
   /** Lo que el lector probó sobre el tablero: desde la posición del libro, sus jugadas y las posiciones que dejaron. */
   const [libre, setLibre] = useState<Libre>();
   // Tocar otra jugada de la prosa (o avanzar el audio) vuelve al libro.
@@ -48,7 +50,7 @@ export function TableroFijo() {
       observer.disconnect();
       removeEventListener('resize', medir);
     };
-  }, [!!pedido]);
+  }, [!!pedido, expandido]);
 
   useEffect(() => () => {
     document.documentElement.style.removeProperty('--tablero-fijo-alto');
@@ -107,20 +109,32 @@ export function TableroFijo() {
   };
 
   return (
-    <section ref={panel} className={styles.panel} aria-label={`Tablero fijo: ${libre ? 'Juego libre' : ejemplo.title}`}>
+    <section ref={panel} className={`${styles.panel} ${expandido ? styles.expandido : ''}`} aria-label={`Tablero fijo: ${libre ? 'Juego libre' : ejemplo.title}`}>
       <div className={styles.contenido}>
         <div className={styles.tablero}>
           <Board fen={posicion} onMove={probar} {...(ultima ? { lastMove: [ultima.from, ultima.to] as const } : {})} />
         </div>
         <div className={styles.lateral}>
           <div className={styles.cabecera}>
-            {/* Flota en la esquina: solo le quita ancho al primer renglón del título. */}
-            <button type="button" className={styles.desfijar} onClick={desfijar} aria-label="Desfijar el tablero" title="Desfijar">
-              <Icon name="pinOff" size={22} />
-            </button>
+            {/* Flotan en la esquina: solo le quitan ancho al primer renglón del título. */}
+            <div className={styles.acciones}>
+              <button type="button" className={styles.accion} onClick={desfijar} aria-label="Desfijar el tablero" title="Desfijar">
+                <Icon name="pinOff" size={22} />
+              </button>
+              <button
+                type="button"
+                className={styles.accion}
+                onClick={() => setExpandido(!expandido)}
+                aria-label={expandido ? 'Reducir el tablero' : 'Agrandar el tablero'}
+                aria-pressed={expandido}
+                title={expandido ? 'Reducir' : 'Agrandar'}
+              >
+                <Icon name={expandido ? 'compact' : 'expand'} size={22} />
+              </button>
+            </div>
             <p className={styles.titulo}>{libre ? 'Juego libre' : ejemplo.title}</p>
             {!libre && ejemplo.lines.length > 1 && <p className={styles.linea}>{linea!.title}</p>}
-            <p className={styles.jugada} aria-live="polite">
+            <p className={styles.jugada} {...(expandido ? {} : { 'aria-live': 'polite' as const })}>
               {ultima ? (
                 <>
                   {/* El número, chico y en gris, separado de la jugada; solo la jugada se subraya. */}
@@ -133,6 +147,16 @@ export function TableroFijo() {
           {/* Las flechas, siempre al pie de la columna, a la altura del borde inferior del tablero. */}
           <div className={styles.pasos} role="group" aria-label="Controles del tablero fijo">
             <button type="button" className={styles.paso} onClick={anterior} disabled={!libre && ply === 0} aria-label="Jugada anterior">◀</button>
+            {expandido && (
+              <p className={styles.jugadaPaso} aria-live="polite">
+                {ultima ? (
+                  <>
+                    <span className={styles.numero}>{ultima.moveNumber}{ultima.color === 'black' ? '…' : '.'}</span>
+                    <span className={styles.san}><Jugada move={ultima} showNumber={false} /></span>
+                  </>
+                ) : 'Posición inicial'}
+              </p>
+            )}
             <button type="button" className={styles.paso} onClick={siguiente} disabled={libre ? libre.indice === libre.jugadas.length : ply === total} aria-label="Jugada siguiente">▶</button>
           </div>
         </div>
