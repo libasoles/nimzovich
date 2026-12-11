@@ -8,10 +8,10 @@ interface HastNode {
   children?: HastNode[];
 }
 
-const BLANCAS = '♔♕♖♗♘';
-const NEGRAS = '♚♛♜♝♞';
+const BLANCAS = '♔♕♖♗♘♙';
+const NEGRAS = '♚♛♜♝♞♟';
 const LETRAS = 'RDTAC';
-const NOMBRES: readonly NombrePieza[] = ['rey', 'dama', 'torre', 'alfil', 'caballo'];
+const NOMBRES: readonly NombrePieza[] = ['rey', 'dama', 'torre', 'alfil', 'caballo', 'peon'];
 const FIGURAS = BLANCAS + NEGRAS;
 const OMITIR = new Set(['code', 'pre', 'script', 'style', 'svg']);
 
@@ -20,7 +20,7 @@ const INICIO = String.raw`(?<![\p{L}\p{N}_])`;
 const PUNTOS = String.raw`(?:…|\.{3})`;
 const NUMERO = String.raw`${INICIO}(?<![.,])(?<numero>\d{1,3})(?:(?<punto>\.)(?<espacio>\s*)|(?<puntosNegras>(?:\.\s+|\s*)${PUNTOS},?\s*))`;
 const PIEZA = `[${LETRAS}${FIGURAS}]`;
-const CORONACION = `[DTAC${BLANCAS.slice(1)}${NEGRAS.slice(1)}]`;
+const CORONACION = `[DTAC${BLANCAS.slice(1, -1)}${NEGRAS.slice(1, -1)}]`;
 const JUGADA = String.raw`(?<jugada>(?:[O0][-–][O0](?:[-–][O0])?|${PIEZA}?(?:[a-h][1-8]?|[1-8])?x?[a-h][1-8](?:=${CORONACION})?)(?:\+{1,2}|#)?[!?]{0,2})(?![\p{L}\p{N}_])`;
 const NOTACION = new RegExp(String.raw`(?:${NUMERO}|(?<puntosSueltos>${PUNTOS}\s*)|${INICIO})${JUGADA}|[${FIGURAS}]`, 'gu');
 const FIGURA_EN_JUGADA = new RegExp(`(^${PIEZA}|(?<==)${CORONACION})`, 'u');

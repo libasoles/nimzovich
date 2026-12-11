@@ -33,6 +33,7 @@ const ICONOS = {
     c('20', '7', '2'),
     c('4', '7', '2'),
   ],
+  peon: [p(BASE), p('m14.5 10 1.5 8'), p('M7 10h10'), p('m8 18 1.5-8'), c('12', '6', '4')],
   torre: [p(BASE), d('M10 2v2'), d('M14 2v2'), p('M6 2v5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2'), d('M6 4h12'), CUERPO_TORRE],
   alfil: [
     p(BASE),
@@ -62,6 +63,7 @@ const ETIQUETA: Record<NombrePieza, [blanca: string, negra: string]> = {
   torre: ['Torre blanca', 'Torre negra'],
   alfil: ['Alfil blanco', 'Alfil negro'],
   caballo: ['Caballo blanco', 'Caballo negro'],
+  peon: ['Peón blanco', 'Peón negro'],
 };
 
 export function atributosSvg(pieza: Pieza) {

@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 import { PiezaIcono } from './PiezaIcono';
 import type { NombrePieza } from './piezasLucide';
 
-const BLANCAS = '♔♕♖♗♘';
-const NEGRAS = '♚♛♜♝♞';
-const NOMBRES: readonly NombrePieza[] = ['rey', 'dama', 'torre', 'alfil', 'caballo'];
+const BLANCAS = '♔♕♖♗♘♙';
+const NEGRAS = '♚♛♜♝♞♟';
+const NOMBRES: readonly NombrePieza[] = ['rey', 'dama', 'torre', 'alfil', 'caballo', 'peon'];
 const FIGURA = new RegExp(`([${BLANCAS}${NEGRAS}])`, 'u');
 
 /** Cambia los signos Unicode de pieza (♖, ♞…) por los mismos iconos que llevan las jugadas de los párrafos. */

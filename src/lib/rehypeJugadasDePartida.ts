@@ -4,7 +4,7 @@ import { sanDelLibro, type Nodo } from './rehypeNotasDePartida';
 import { idDeProsa, jugadasDeProsa } from './partidaDeProsa';
 
 const TITULO = /^h[2-6]$/;
-const PIEZAS: Record<string, string> = { Rey: 'K', Dama: 'Q', Torre: 'R', Alfil: 'B', Caballo: 'N' };
+const PIEZAS: Record<string, string> = { Rey: 'K', Dama: 'Q', Torre: 'R', Alfil: 'B', Caballo: 'N', Peón: '' };
 
 const clases = (nodo: Nodo): string[] => {
   const valor = nodo.properties?.className;

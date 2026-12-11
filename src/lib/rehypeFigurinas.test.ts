@@ -34,4 +34,12 @@ describe('resaltado de las jugadas en la prosa', () => {
     expect(code).toContain('<em>Si <span class="nj nj-puntos">7</span><span class="jg jg-trazo-1">… g1=');
     expect(code).toContain('aria-label="Caballo blanco"');
   });
+
+  it('dibuja el peón con el icono de Lucide, blanco y negro', async () => {
+    const { code } = await markdown.render('Blancas: ♖g1, ♗e3, ♙h2. Negras: ♟h7.');
+
+    expect(code).toContain('aria-label="Peón blanco"');
+    expect(code).toContain('aria-label="Peón negro"');
+    expect(code).not.toMatch(/[♙♟]/);
+  });
 });
