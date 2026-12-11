@@ -81,4 +81,68 @@ export const resumenes: readonly Resumen[] = [
       },
     ],
   },
+  {
+    capitulo: 'las-columnas-abiertas',
+    secciones: [
+      {
+        titulo: 'Introducción. Consideraciones generales y definiciones',
+        puntos: [
+          'El objetivo ideal de toda operación en una columna es penetrar en la séptima u octava filas. El puesto avanzado es una maniobra subordinada a ese fin.',
+          'Una columna está abierta para una torre cuando no hay en ella un peón propio, o cuando ese peón está detrás de la torre.',
+          'Lo que importa no es que la columna esté libre de peones, sino que sirva de pista de acceso para atacar puntos vulnerables o piezas contrarias.',
+          'No hay diferencia fundamental entre atacar una pieza y atacar una casilla: en ambos casos se insiste con todo el material disponible hasta quebrar la defensa. El objetivo debe inmovilizarse en lo posible.',
+        ],
+      },
+      {
+        titulo: 'La creación de columnas abiertas por medios pacíficos y por medios agresivos. El asalto al bastión',
+        puntos: [
+          'Una columna se abre cuando desaparece de ella un peón propio.',
+          'Vía pacífica: el rival cambia una pieza propia bien situada y se recaptura con un peón.',
+          'Conviene colocar las piezas en puestos centrales, siempre que estén seguras: son las que el rival se ve obligado a cambiar. Rara vez se consigue que cambie una pieza situada en el margen.',
+          'Vía agresiva: se avanzan peones contra el peón que sirve de objetivo para forzar el cambio y abrir la columna contigua.',
+          'Un peón de enroque adelantado facilita la apertura. La jugada que lo adelantó puede ser mala sin haber sido una pérdida de tiempo, si el desarrollo ya estaba completo.',
+          'Una pieza propia que obstruye la columna es un estorbo pasajero. El verdadero obstáculo es el peón enemigo.',
+        ],
+      },
+      {
+        titulo: 'El objetivo ideal de las operaciones en una columna abierta. Algunos acontecimientos secundarios. Incursiones. Maniobras envolventes',
+        puntos: [
+          'El ideal es la penetración definitiva en campo enemigo, es decir, en la séptima u octava filas.',
+          'Alcanzar la séptima fila mediante una maniobra de rodeo por otra columna no es una explotación directa de la columna.',
+          'Si las líneas de invasión están mal protegidas, las incursiones en la séptima u octava filas suelen verse recompensadas con maniobras envolventes o conquistas decisivas.',
+        ],
+      },
+      {
+        titulo: 'Los posibles obstáculos en las operaciones sobre columnas. Los «muros de granito» y cómo demolerlos',
+        puntos: [
+          'El peón es un defensor nato y el elemento básico de la defensa. Un peón protegido es el que está defendido por otro peón.',
+          'Contra un obstáculo protegido es inútil acumular piezas pesadas: hay que socavar su protección con un avance de peones.',
+          'Un peón separado de los demás puede atacarse con muchas piezas, para ganar material y romper la resistencia en la columna.',
+          'Para imponerse hay que diezmar a los defensores: desviarlos, cambiarlos o atacar a uno de ellos.',
+          'Ataque progresivo: se concentran fuerzas sobre el punto hasta superar a las piezas defensoras.',
+          'Ataque revolucionario: se renuncia a la ganancia material y se sacrifica para eliminar el peón-obstáculo y abrir por la fuerza la vía de invasión.',
+          'Primero se emplea el ataque convergente, que obliga a las defensoras a entorpecerse. Después se busca una ruptura decisiva o una maniobra forzosa.',
+        ],
+      },
+      {
+        titulo: 'El avance «contenido» en una columna abierta, con idea de entregar la columna a cambio de otra. Explotación indirecta de una columna. La columna como trampolín de asalto',
+        puntos: [
+          'En la explotación directa se ataca a lo largo de la propia columna.',
+          'En la explotación indirecta la columna es un trampolín: la torre avanza por ella solo hasta cierto punto y se traslada a otra columna.',
+        ],
+      },
+      {
+        titulo: 'El puesto avanzado. El radio de acción. ¿Qué pieza debe ocupar el puesto avanzado en una columna central o lateral?',
+        puntos: [
+          'Un puesto avanzado es un puesto en una columna abierta, situado en campo enemigo y protegido por un peón, en el que puede instalarse una pieza, normalmente un caballo.',
+          'El puesto avanzado es una base para nuevos ataques y provoca un debilitamiento en la posición contraria, sobre todo en su columna.',
+          'Su fuerza viene de la retaguardia: la columna abierta y el peón protector. Si falta cualquiera de los dos, pierde eficacia.',
+          'Cuando la pieza del puesto avanzado se cambia, la pieza o el peón que retoma debe dar plena compensación.',
+          'En las columnas centrales (c, d, e y f) el puesto avanzado lo ocupa idealmente un caballo.',
+          'En las columnas de flanco (a, b, g y h) debe ocuparlo una pieza pesada, porque allí el caballo ve muy reducido su radio de acción.',
+          'Una columna solo está dominada cuando se puede desfilar tranquilamente por ella.',
+        ],
+      },
+    ],
+  },
 ];
