@@ -34,7 +34,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
   .esquema {
     --nodo-pad: 0.9rem 1rem;
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.75rem;
     margin-block: 1.75rem;
     font-family: var(--f-esquema);
@@ -83,20 +83,9 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     position: relative;
     margin-block-start: 1.25rem;
   }
-  /* Las dos cajas de arriba se conectan con esta de manera independiente: cada una baja su propio tallo, centrado bajo ella. */
-  .une::before {
-    left: calc((100% - 0.9rem) / 4);
-    height: 1.25rem;
-  }
-  .une::after {
-    content: '';
-    position: absolute;
-    bottom: 100%;
-    left: calc(100% - (100% - 0.9rem) / 4);
-    height: 1.25rem;
-    border-left: 1.5px solid var(--esquema-linea);
-  }
   .esquema > section:first-child > .ramas { align-items: stretch; }
+  /* «Penetración» recibe sus tallos de las dos cajas de arriba, no tiene uno propio. */
+  .une::before { display: none; }
   /* Los dos encabezados se unen por una línea, como en la edición impresa. */
   .esquema > section:first-child > .nodo:first-child { position: relative; }
   .esquema > section:first-child > .nodo:first-child::after {
@@ -110,114 +99,111 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
   @media (max-width: 46rem) {
     .esquema { grid-template-columns: 1fr; font-size: 1.1rem; gap: 2.5rem; }
     .esquema > section:first-child > .nodo:first-child::after { display: none; }
-
-    /* Columna central apilada: «Abandono» a la derecha, un riel a la izquierda baja hasta «Colocación», y de ahí en árbol. */
-    .esquema > section:first-child > .ramas {
-      grid-template-columns: 1.5rem minmax(0, 1fr);
-      gap: 1.25rem 0;
-    }
-    .esquema > section:first-child > .ramas::before {
-      position: static;
-      grid-column: 1;
-      grid-row: 1;
-      align-self: stretch;
-      width: 0;
-      height: auto;
-      margin: -1.25rem 0 -1.25rem 0.75rem;
-      border: 0;
-      border-left: 1.5px solid var(--esquema-linea);
-    }
-    .esquema > section:first-child > .ramas > .nodo {
-      grid-column: 2;
-      grid-row: 1;
-      position: relative;
-    }
-    .esquema > section:first-child > .ramas > .nodo::before {
-      content: '';
-      position: absolute;
-      bottom: 100%;
-      left: 50%;
-      height: 1.25rem;
-      border-left: 1.5px solid var(--esquema-linea);
-    }
-    .esquema > section:first-child > .ramas > div { grid-column: 1 / -1; grid-row: 2; }
-
-    /* Los dos hijos, apilados y sangrados: riel izquierdo con una muesca por caja, y a la derecha, un riel que baja desde la primera. */
-    .esquema > section:first-child > .ramas > div > .ramas {
-      grid-template-columns: minmax(0, 1fr) 1.5rem;
-      gap: 0;
-      padding-inline-start: 1.75rem;
-    }
-    .esquema > section:first-child > .ramas > div > .ramas::before { display: none; }
-    .esquema > section:first-child > .ramas > div > .ramas::after {
-      content: '';
-      grid-column: 2;
-      grid-row: 2 / 4;
-      margin: 0 0.75rem -1.25rem 0;
-      border: 1.5px solid var(--esquema-linea);
-      border-left: 0;
-      border-bottom: 0;
-    }
-    .esquema > section:first-child > .ramas > div > .ramas > .nodo { grid-column: 1; position: relative; }
-    .esquema > section:first-child > .ramas > div > .ramas > .nodo:first-child { grid-row: 1 / 3; }
-    .esquema > section:first-child > .ramas > div > .ramas > .nodo:last-child { grid-row: 3; margin-top: 1.25rem; }
-    .esquema > section:first-child > .ramas > div > .ramas > .nodo::before {
-      content: '';
-      position: absolute;
-      left: -1rem;
-      top: -1.25rem;
-      width: 1rem;
-      height: calc(50% + 1.25rem);
-      border: 1.5px solid var(--esquema-linea);
-      border-top: 0;
-      border-right: 0;
-    }
-    .esquema > section:first-child > .ramas > div > .ramas > .nodo:first-child::after {
-      content: '';
-      position: absolute;
-      left: -1rem;
-      top: 50%;
-      bottom: -1.25rem;
-      border-left: 1.5px solid var(--esquema-linea);
-    }
-    .esquema > section:first-child > .ramas > div > .ramas > .nodo:last-child::after {
-      content: '';
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      height: 1.25rem;
-      border-left: 1.5px solid var(--esquema-linea);
-    }
-    .esquema > section:first-child .une::before,
-    .esquema > section:first-child .une::after { display: none; }
   }
+
+  /* Columna central apilada: «Abandono» a la derecha, un riel a la izquierda baja hasta «Colocación», y de ahí en árbol. */
+  .esquema > section:first-child > .ramas {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 1.25rem 0;
+  }
+  .esquema > section:first-child > .ramas::before {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: stretch;
+    width: 0;
+    height: auto;
+    margin: -1.25rem 0 -1.25rem 0.75rem;
+    border: 0;
+    border-left: 1.5px solid var(--esquema-linea);
+  }
+  .esquema > section:first-child > .ramas > .nodo {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+  }
+  .esquema > section:first-child > .ramas > .nodo::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    height: 1.25rem;
+    border-left: 1.5px solid var(--esquema-linea);
+  }
+  .esquema > section:first-child > .ramas > div { grid-column: 1 / -1; grid-row: 2; }
+
+  /* Los dos hijos, apilados y sangrados: riel izquierdo con una muesca por caja, y a la derecha, un riel que baja desde la primera. */
+  .esquema > section:first-child > .ramas > div > .ramas {
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+    gap: 0;
+    padding-inline-start: 1.75rem;
+  }
+  .esquema > section:first-child > .ramas > div > .ramas::before { display: none; }
+  .esquema > section:first-child > .ramas > div > .ramas::after {
+    content: '';
+    grid-column: 2;
+    grid-row: 2 / 4;
+    margin: 0 0.75rem -1.25rem 0;
+    border: 1.5px solid var(--esquema-linea);
+    border-left: 0;
+    border-bottom: 0;
+  }
+  .esquema > section:first-child > .ramas > div > .ramas > .nodo { grid-column: 1; position: relative; }
+  .esquema > section:first-child > .ramas > div > .ramas > .nodo:first-child { grid-row: 1 / 3; }
+  .esquema > section:first-child > .ramas > div > .ramas > .nodo:last-child { grid-row: 3; margin-top: 1.25rem; }
+  .esquema > section:first-child > .ramas > div > .ramas > .nodo::before {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    top: -1.25rem;
+    width: 1rem;
+    height: calc(50% + 1.25rem);
+    border: 1.5px solid var(--esquema-linea);
+    border-top: 0;
+    border-right: 0;
+  }
+  .esquema > section:first-child > .ramas > div > .ramas > .nodo:first-child::after {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    top: 50%;
+    bottom: -1.25rem;
+    border-left: 1.5px solid var(--esquema-linea);
+  }
+  .esquema > section:first-child > .ramas > div > .ramas > .nodo:last-child::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 1.25rem;
+    border-left: 1.5px solid var(--esquema-linea);
+  }
+
   /* Columna lateral apilada: las dos cajas hijas sangradas, con un riel a la izquierda y una muesca por caja. */
-  @media (max-width: 46rem) {
-    .esquema > section:last-child > .ramas {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.25rem;
-      padding-inline-start: 1.75rem;
-    }
-    .esquema > section:last-child > .ramas::before { display: none; }
-    .esquema > section:last-child > .ramas > .nodo { position: relative; }
-    .esquema > section:last-child > .ramas > .nodo::before {
-      content: '';
-      position: absolute;
-      left: -1rem;
-      top: -1.25rem;
-      width: 1rem;
-      height: calc(50% + 1.25rem);
-      border: 1.5px solid var(--esquema-linea);
-      border-top: 0;
-      border-right: 0;
-    }
-    .esquema > section:last-child > .ramas > .nodo:first-child::after {
-      content: '';
-      position: absolute;
-      left: -1rem;
-      top: 50%;
-      bottom: -1.25rem;
-      border-left: 1.5px solid var(--esquema-linea);
-    }
+  .esquema > section:last-child > .ramas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-inline-start: 1.75rem;
+  }
+  .esquema > section:last-child > .ramas::before { display: none; }
+  .esquema > section:last-child > .ramas > .nodo { position: relative; }
+  .esquema > section:last-child > .ramas > .nodo::before {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    top: -1.25rem;
+    width: 1rem;
+    height: calc(50% + 1.25rem);
+    border: 1.5px solid var(--esquema-linea);
+    border-top: 0;
+    border-right: 0;
+  }
+  .esquema > section:last-child > .ramas > .nodo:first-child::after {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    top: 50%;
+    bottom: -1.25rem;
+    border-left: 1.5px solid var(--esquema-linea);
   }
 </style>
