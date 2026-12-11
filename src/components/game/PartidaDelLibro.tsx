@@ -5,6 +5,7 @@ import diagram from '../board/Diagram.module.css';
 import { alIrA, irA, ultimaPosicion, type IrA } from '../../lib/partidaEnlazada';
 import { Icon } from '../ui/Icon';
 import { Jugada } from './Jugada';
+import { pausaAlTocar } from '../../lib/pausaAlTocar';
 import { clampPly, replayGame, type GameMove } from './replayGame';
 import styles from './PartidaDelLibro.module.css';
 
@@ -206,6 +207,12 @@ export function PartidaDelLibro({ id, notas, lineaInicial = 0 }: {
     return () => clearTimeout(timer);
   }, [playing, ply, total]);
 
+  const botonPlay = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!playing) return;
+    return pausaAlTocar(() => setPlaying(false), (tocado) => !!botonPlay.current?.contains(tocado));
+  }, [playing]);
+
   const togglePlay = () => {
     if (playing) {
       setPlaying(false);
@@ -234,6 +241,7 @@ export function PartidaDelLibro({ id, notas, lineaInicial = 0 }: {
           <Board fen={fens[ply]!} {...(current ? { lastMove: [current.from, current.to] as const } : {})} />
           <div className={styles.controls} role="group" aria-label="Controles de la partida">
             <button
+              ref={botonPlay}
               type="button"
               className={`${styles.button} ${styles.primary}`}
               onClick={togglePlay}

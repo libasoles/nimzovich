@@ -65,6 +65,7 @@ const diagramas = Object.fromEntries(diagramasDelLibro(chapter.id));
 <script>
   import { iniciarGuia } from '../../lib/guiaLectura';
   import { alIrA, irA, pedidoDe } from '../../lib/partidaEnlazada';
+  import { pausaAlTocar } from '../../lib/pausaAlTocar';
 
   const texto = document.querySelector('#texto-capitulo');
   const error = document.querySelector('#error-lectura');
@@ -109,15 +110,24 @@ const diagramas = Object.fromEntries(diagramasDelLibro(chapter.id));
     });
   }
 
+  function pausar() {
+    ++intento; // un play() todavía pendiente se rechaza sin mostrar error
+    audio.pause();
+  }
+
   function alternar(boton: HTMLButtonElement) {
     if (boton === parrafo && !audio.paused) {
-      ++intento;
-      audio.pause();
+      pausar();
     } else {
       reproducir(boton);
     }
   }
 
+  // Los botones de escuchar quedan aparte: ellos pausan el suyo o pasan a otro párrafo.
+  pausaAlTocar(
+    () => { if (!audio.paused) pausar(); },
+    (tocado) => !!tocado.closest(selector),
+  );
   audio.addEventListener('play', mostrarEstado);
   audio.addEventListener('pause', mostrarEstado);
   audio.addEventListener('error', mostrarError);

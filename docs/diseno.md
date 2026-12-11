@@ -66,6 +66,7 @@ Todo lo visual de los tableros está en `src/components/board/boardTheme.css`.
 ## Interacción
 
 - **No bloquear la pantalla.** El lector siempre puede seguir leyendo, scrolleando y tocando la página. No uses modales (`showModal()`, `<dialog>` modal), fondos oscurecidos, capas a pantalla completa ni bloqueos del scroll.
+- **Pausa al tocar.** En pantallas táctiles (`pointer: coarse`), mientras suena un párrafo o se reproduce una partida, un toque en cualquier parte pausa; scrollear no. El toque no se consume: una jugada, un término o un enlace hacen además lo suyo, y el botón de escuchar de otro párrafo pasa a ese audio. Lo hace `src/lib/pausaAlTocar.ts`.
 - **Globos anclados al origen.** Lo que se abre a pedido (diagramas, notas, menús, ayudas) aparece junto al elemento que lo abrió, como `popover="manual"` en coordenadas del documento para que acompañe el scroll. Si no entra debajo del origen, va arriba, y nunca se sale del viewport en horizontal.
 - **Globos sin borde.** Los globos no llevan borde, solo fondo de papel, esquinas apenas redondeadas y una sombra suave. El borde grueso de 3px es de los tableros, no de los globos.
 - **Cierre.** Con Esc, con una cruz visible, tocando fuera o tocando de nuevo el origen. El origen lleva `aria-expanded` y `aria-controls`.
