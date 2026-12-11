@@ -24,7 +24,7 @@ export interface BoardProps {
   /** ✓ ✕ ? drawn over squares. */
   markers?: readonly Marker[];
   /** Numeración impresa en casillas, por ejemplo "c5:1 d5:2". */
-  squareNumbers?: string;
+  squareNumbers?: string | undefined;
   /** Squares tinted as highlights. */
   highlights?: readonly Key[];
   /** Overrides the label generated from the position. */
