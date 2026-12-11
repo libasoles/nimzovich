@@ -140,7 +140,10 @@ export default function rehypeJugadasDePartida() {
       enlazarProsa(bloques);
       for (let i = inicio; i < fin; i++) {
         const nodo = hijos[i]!;
-        if (nodo.name === 'PosicionDelTexto' && idDePartida(nodo) && hijos[i + 1]) marcarPosicion(hijos[i + 1]!, idDePartida(nodo)!);
+        if (nodo.name !== 'PosicionDelTexto' || !idDePartida(nodo)) continue;
+        // Entre el marcador y el párrafo el árbol real trae saltos de línea como nodos de texto.
+        const siguiente = hijos.slice(i + 1, fin).find((hijo) => hijo.type !== 'text' || (hijo.value ?? '').trim());
+        if (siguiente) marcarPosicion(siguiente, idDePartida(nodo)!);
       }
       inicio = fin + 1;
     };

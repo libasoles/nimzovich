@@ -86,7 +86,7 @@ describe('rehypeJugadasDePartida', () => {
 
   it('marca la descripción de una posición para que el tablero la muestre al oírla, antes de la primera jugada', () => {
     const prosa = p(t('Como último ejemplo, consideremos este esquema. Blancas: ♖g1, ♗e3, ♙h2. Negras: ♔h7, ♙h6. En esta posición, la maniobra 1. ♗d4 y 2. ♖g7+ sería directa.'));
-    procesar(h3('2. El esquema'), posicion('esquema-columna-g'), prosa);
+    procesar(h3('2. El esquema'), posicion('esquema-columna-g'), t('\n'), prosa);
 
     const marca = prosa.children!.find((hijo) => hijo.properties?.dataPartida === 'esquema-columna-g')!;
     expect(marca.properties).toMatchObject({ className: ['pos-texto'], dataLinea: 0, dataPly: 0 });
