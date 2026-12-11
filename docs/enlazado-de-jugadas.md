@@ -62,6 +62,12 @@ Ejemplo: «4… d6 y proseguir con …♘f6, …♗e7, …O-O, …♖e8 y …♗
 
 El libro enseña una idea, no una partida: no se inventan las respuestas del otro bando. La racha (mismo color, número creciente) parte de la línea hasta su primera jugada y juega solo las nombradas. En el id van como `b:SAN` / `w:SAN` (`jugadas:e4 e5 … Nxd4 b:d6 b:Nf6`) y `replayGame` deja jugar al bando indicado aunque no le toque. Sigue mientras la jugada sea posible en el tablero.
 
+### 5. Diagrama del libro con su línea
+
+Ejemplo (capítulo 2): «Volvamos al diagrama 15. Supongamos que las negras juegan el alfil hacia atrás. **1… ♗b6** … **2. ♕d2 0-0 3. 0-0-0 h6?**» y, a continuación, `<DiagramaDelLibro id="diagrama-16"/>`.
+
+Un `<DiagramaDelLibro>` cuyo ejemplo parte de una posición propia (`startFen`, en el ejemplo o en alguna línea) cuenta como partida del apartado: sus jugadas se enlazan igual que las de una `<PartidaDelLibro>`. Los diagramas que parten de la posición inicial quedan fuera a propósito: ya los cubren las partidas del texto (caso 3) y mezclarlos cambiaba enlaces que estaban bien. Las variantes (caso 2) no parten de estos diagramas, porque no empiezan en la posición inicial.
+
 ## Cómo diagnosticar una jugada que no es clickeable
 
 1. Leé el bloque en el `.mdx` y escribí la lista de jugadas con número, color, `numerada` y `pegada`. Casi siempre el problema es una de las dos banderas o la ausencia de una base.

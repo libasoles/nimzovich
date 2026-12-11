@@ -14,6 +14,8 @@ const partida = (id: string): Nodo => ({
   children: [],
 });
 
+const diagrama = (id: string): Nodo => ({ ...partida(id), name: 'DiagramaDelLibro' });
+
 function procesar(...children: Nodo[]): Nodo {
   const arbol = { type: 'root', children };
   rehypeFigurinas()(arbol as never);
@@ -27,6 +29,18 @@ const enlazadas = (nodo: Nodo): Record<string, unknown>[] => [
 ];
 
 describe('rehypeJugadasDePartida', () => {
+  it('enlaza las jugadas que desarrolla un diagrama del libro que sigue (capítulo 2, «Volvamos al diagrama 15»)', () => {
+    const intro = p(t('Volvamos al diagrama 15. Supongamos que las negras juegan el alfil hacia atrás.'));
+    const primera = p(strong('1... ♗b6'));
+    const linea = p(strong('2. ♕d2 0-0 3. 0-0-0 h6?'));
+    procesar(h3('2. La creación'), intro, primera, p(t('Una línea podría ser:')), linea, diagrama('diagrama-16'));
+
+    expect(enlazadas(primera).map(({ dataPartida, dataPly }) => [dataPartida, dataPly])).toEqual([['diagrama-16', 1]]);
+    expect(enlazadas(linea).map(({ dataPartida, dataPly }) => [dataPartida, dataPly])).toEqual([
+      ['diagrama-16', 2], ['diagrama-16', 3], ['diagrama-16', 4], ['diagrama-16', 5],
+    ]);
+  });
+
   it('enlaza cada jugada de una línea en negrita con su media jugada en la partida', () => {
     const linea = p(strong('7. d5 ♘e7 8. e5 ♘e4'));
     procesar(h3('Nimzovich – Aficionado'), linea, partida('nimzovich-aficionado'));

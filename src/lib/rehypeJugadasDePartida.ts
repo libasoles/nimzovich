@@ -34,9 +34,14 @@ interface Partida {
 }
 
 function idDePartida(nodo: Nodo): string | undefined {
-  if (nodo.type !== 'mdxJsxFlowElement' || nodo.name !== 'PartidaDelLibro') return undefined;
+  if (nodo.type !== 'mdxJsxFlowElement') return undefined;
+  // Un diagrama del libro con su línea («1... ♗b6 2. ♕d2 …» tras el diagrama 15) también es una partida del apartado, pero solo
+  // si parte de una posición propia: los que parten del inicio ya los cubren las partidas del texto, y mezclarlos las cambia.
+  if (nodo.name !== 'PartidaDelLibro' && nodo.name !== 'DiagramaDelLibro') return undefined;
   const id = nodo.attributes?.find((atributo) => atributo.name === 'id')?.value;
-  return typeof id === 'string' && ejemplos[id] ? id : undefined;
+  if (typeof id !== 'string' || !ejemplos[id]) return undefined;
+  const ejemplo = ejemplos[id]!;
+  return nodo.name === 'DiagramaDelLibro' && !(ejemplo.startFen || ejemplo.lines.some((linea) => linea.startFen)) ? undefined : id;
 }
 
 function partidaDe(id: string, posicion: number): Partida {
