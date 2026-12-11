@@ -1,4 +1,4 @@
-import { inicios, palabraEn } from './sincroniaLectura';
+import { inicios, iniciosConMarcas, palabraEn, type Marca } from './sincroniaLectura';
 
 type Palabra = { texto: string } & ({ nodo: Text; desde: number; hasta: number } | { icono: Element });
 
@@ -8,8 +8,8 @@ function palabrasDe(texto: Element): Palabra[] {
   const recorrido = document.createTreeWalker(texto, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
     acceptNode(nodo) {
       if (!(nodo instanceof Element)) return NodeFilter.FILTER_ACCEPT;
-      // Las jugadas enlazadas a una partida son botones, pero se leen.
-      if (nodo.matches('.nj, button:not(.jg-partida), .guia-lectura')) return NodeFilter.FILTER_REJECT;
+      // Se leen aunque sean botones las jugadas, los términos del glosario y las menciones a diagramas.
+      if (nodo.matches('.nj, .escuchar-parrafo, .guia-lectura')) return NodeFilter.FILTER_REJECT;
       if (nodo.matches('svg.pieza-icono[aria-label]')) return NodeFilter.FILTER_ACCEPT;
       return NodeFilter.FILTER_SKIP;
     },
@@ -49,7 +49,23 @@ export function iniciarGuia(
   if (!caja || !texto) return () => {};
   const palabras = palabrasDe(texto);
   if (palabras.length === 0) return () => {};
-  const starts = inicios(palabras.map((p) => p.texto));
+  const textos = palabras.map((p) => p.texto);
+  const estimados = inicios(textos);
+
+  // Los instantes de la voz van junto al MP3. Hasta que llegan, o si faltan, vale la estimación.
+  let marcas: Marca[] | undefined;
+  let medidos: number[] | null | undefined;
+  const pedido = new AbortController();
+  fetch(boton.dataset.audio!.replace(/\.mp3$/u, '.json'), { signal: pedido.signal })
+    .then((respuesta) => (respuesta.ok ? (respuesta.json() as Promise<Marca[]>) : undefined))
+    .then((datos) => { marcas = datos; })
+    .catch(() => {});
+
+  /** Segundo en el que empieza cada palabra; el último elemento es la duración. */
+  function tiempos(): number[] {
+    if (medidos === undefined && marcas) medidos = iniciosConMarcas(textos, marcas, audio.duration);
+    return medidos ?? estimados.map((fraccion) => fraccion * audio.duration);
+  }
 
   const punto = document.createElement('span');
   punto.className = 'guia-lectura';
@@ -60,7 +76,7 @@ export function iniciarGuia(
   let actual = -1;
   let cuadro = 0;
 
-  function mover(i: number, sinTransicion: boolean) {
+  function mover(i: number, intervalo: number, sinTransicion: boolean) {
     const palabra = palabras[i]!;
     let rect: DOMRect;
     if ('icono' in palabra) {
@@ -76,7 +92,6 @@ export function iniciarGuia(
     const x = rect.left - base.left + rect.width / 2 - lado / 2;
     const y = rect.bottom - base.top - lado / 2 + tamano * 0.12;
     // Tarda un poco más que la propia palabra: así el punto se arrastra y se funde con el siguiente movimiento.
-    const intervalo = (starts[i + 1]! - starts[i]!) * audio.duration;
     const segundos = Math.min(0.7, Math.max(0.15, intervalo * 1.15));
     punto.style.transitionDuration = sinTransicion ? '0s' : `${segundos}s`;
     punto.style.transform = `translate3d(${x}px, ${y}px, 0)`;
@@ -85,11 +100,12 @@ export function iniciarGuia(
   function seguir() {
     cuadro = 0;
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
-      const i = palabraEn(starts, audio.currentTime / audio.duration);
+      const starts = tiempos();
+      const i = palabraEn(starts, audio.currentTime);
       if (i >= 0 && i !== actual) {
         const primero = actual === -1;
         actual = i;
-        mover(i, primero);
+        mover(i, starts[i + 1]! - starts[i]!, primero);
         const palabra = palabras[i]!;
         const elemento = 'icono' in palabra ? palabra.icono : palabra.nodo.parentElement;
         if (elemento) alOir?.(elemento);
@@ -110,6 +126,7 @@ export function iniciarGuia(
   arrancar();
 
   return () => {
+    pedido.abort();
     cancelAnimationFrame(cuadro);
     audio.removeEventListener('play', arrancar);
     audio.removeEventListener('seeked', seguir);

@@ -1,4 +1,4 @@
-"""Genera los MP3 locales con las voces en línea de Microsoft Edge."""
+"""Genera los MP3 locales, y el instante de cada palabra, con las voces en línea de Microsoft Edge."""
 
 import argparse
 import asyncio
@@ -27,35 +27,59 @@ class Parrafos(HTMLParser):
             self.textos[atributos["data-lectura-id"]] = atributos["data-lectura-texto"]
 
 
+def escribir(destino, contenido):
+    with NamedTemporaryFile(dir=destino.parent, suffix=".tmp", delete=False) as archivo:
+        archivo.write(contenido)
+    temporal = Path(archivo.name)
+    temporal.chmod(0o644)
+    temporal.replace(destino)
+
+
 async def grabar(trabajos):
     limite = asyncio.Semaphore(8)
+    hechos = 0
 
-    async def grabar_uno(voz, texto, destino):
+    async def grabar_uno(voz, texto, destino, marcas=None):
+        nonlocal hechos
         async with limite:
-            if destino.is_file() and destino.stat().st_size > 0:
+            hay_audio = destino.is_file() and destino.stat().st_size > 0
+            if hay_audio and (marcas is None or marcas.is_file()):
                 return
             destino.parent.mkdir(parents=True, exist_ok=True)
             for intento in range(3):
-                with NamedTemporaryFile(dir=destino.parent, suffix=".tmp", delete=False) as archivo:
-                    temporal = Path(archivo.name)
                 try:
-                    await edge_tts.Communicate(texto, voz).save(str(temporal))
-                    temporal.replace(destino)
-                    print(destino.relative_to(ROOT), flush=True)
+                    audio, palabras = bytearray(), []
+                    habla = edge_tts.Communicate(texto, voz, boundary="WordBoundary")
+                    async for parte in habla.stream():
+                        if parte["type"] == "audio":
+                            audio += parte["data"]
+                        elif parte["type"] == "WordBoundary":
+                            # El instante llega en unidades de 100 ns; se guarda en milisegundos.
+                            palabras.append([round(parte["offset"] / 10_000), parte["text"]])
+                    if not audio or (marcas is not None and not palabras):
+                        raise RuntimeError("la síntesis llegó incompleta")
+                    # La voz no repite los bytes, pero sí la duración: si el MP3 que ya está mide lo mismo,
+                    # los instantes le sirven y no se reemplaza.
+                    if not hay_audio or destino.stat().st_size != len(audio):
+                        escribir(destino, bytes(audio))
+                        print(("reemplazado " if hay_audio else "nuevo ") + destino.name, flush=True)
+                    if marcas is not None:
+                        escribir(marcas, json.dumps(palabras, ensure_ascii=False, separators=(",", ":")).encode())
+                    hechos += 1
+                    if hechos % 200 == 0:
+                        print(f"{hechos} sintetizados", flush=True)
                     return
                 except Exception:
                     if intento == 2:
                         raise
-                finally:
-                    temporal.unlink(missing_ok=True)
                 await asyncio.sleep(2 ** intento)
 
     resultados = await asyncio.gather(
         *(grabar_uno(*trabajo) for trabajo in trabajos), return_exceptions=True
     )
     errores = [
-        f"{destino.name}: {resultado}"
-        for (_, _, destino), resultado in zip(trabajos, resultados)
+        f"{trabajo[2].name}: {resultado!r}"
+        for trabajo, resultado in zip(trabajos, resultados)
         if isinstance(resultado, Exception)
     ]
     if errores:
@@ -103,8 +127,9 @@ async def capitulos(voz):
     if not parrafos.textos:
         raise SystemExit("No se encontraron párrafos. Ejecutá pnpm build primero.")
     print(f"{len(parrafos.textos)} párrafos con {voz}", flush=True)
+    carpeta = PUBLIC / "lectura" / voz
     await grabar([
-        (voz, texto, PUBLIC / "lectura" / voz / f"{identificador}.mp3")
+        (voz, texto, carpeta / f"{identificador}.mp3", carpeta / f"{identificador}.json")
         for identificador, texto in parrafos.textos.items()
     ])
 

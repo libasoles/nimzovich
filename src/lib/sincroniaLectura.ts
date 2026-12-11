@@ -1,8 +1,12 @@
 /**
- * Estimación de cuándo se dice cada palabra de un párrafo, sin marcas de tiempo del TTS: la duración total del
- * audio se reparte entre las palabras según su peso (sílabas + pausa de la puntuación que las cierra).
- * Es una aproximación: el punto guía la lectura, no la cronometra.
+ * Cuándo se dice cada palabra de un párrafo. Lo normal es usar las marcas que dio la voz al sintetizar el audio.
+ * Si faltan, se estima: la duración total se reparte entre las palabras según su peso (sílabas + pausa de la
+ * puntuación que las cierra).
  */
+import { paraLocucion } from './locucion';
+
+/** Marca de la voz: milisegundo en el que empieza a oírse y palabra que se oye. */
+export type Marca = [ms: number, palabra: string];
 
 const FUERTES = 'aeoáéóàèò';
 const DEBILES = 'iuü';
@@ -74,6 +78,66 @@ export function inicios(palabras: string[]): number[] {
   }
   salida.push(1);
   return salida;
+}
+
+/** Cómo se compara una palabra escrita con una oída: sin tildes, mayúsculas ni signos. */
+const llana = (texto: string) => texto.normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+/**
+ * Segundo en el que empieza cada palabra escrita; el último elemento es la duración. Lo escrito y lo oído no
+ * van uno a uno («f3» se oye «efe tres», y hay sustituciones a mano), así que se emparejan por la subsecuencia
+ * común más larga de ambas locuciones. Las palabras sin pareja se reparten por peso entre las vecinas que sí la
+ * tienen. Devuelve null si no coincide ni la mitad: las marcas son de otro texto.
+ */
+export function iniciosConMarcas(palabras: string[], marcas: Marca[], duracion: number): number[] | null {
+  const escritas = palabras.flatMap((palabra, indice) =>
+    paraLocucion(palabra).split(' ').map(llana).filter(Boolean).map((token) => ({ token, indice })));
+  const oidas = marcas.map(([ms, palabra]) => ({ token: llana(palabra), segundo: ms / 1000 }));
+  const m = escritas.length;
+  const n = oidas.length;
+
+  // comunes[i * ancho + j]: largo de la subsecuencia común desde la escrita i y la oída j.
+  const ancho = n + 1;
+  const comunes = new Uint16Array((m + 1) * ancho);
+  for (let i = m - 1; i >= 0; i--) {
+    for (let j = n - 1; j >= 0; j--) {
+      comunes[i * ancho + j] = escritas[i]!.token === oidas[j]!.token
+        ? comunes[(i + 1) * ancho + j + 1]! + 1
+        : Math.max(comunes[(i + 1) * ancho + j]!, comunes[i * ancho + j + 1]!);
+    }
+  }
+  if (m === 0 || comunes[0]! < m / 2) return null;
+
+  const salida = new Array<number | undefined>(palabras.length);
+  for (let i = 0, j = 0; i < m && j < n; ) {
+    if (escritas[i]!.token === oidas[j]!.token) {
+      salida[escritas[i]!.indice] ??= oidas[j]!.segundo;
+      i++;
+      j++;
+    } else if (comunes[(i + 1) * ancho + j]! >= comunes[i * ancho + j + 1]!) {
+      i++;
+    } else {
+      j++;
+    }
+  }
+
+  for (let desde = 0; desde < palabras.length; desde++) {
+    if (salida[desde] !== undefined) continue;
+    let hasta = desde;
+    while (hasta < palabras.length && salida[hasta] === undefined) hasta++;
+    // El hueco empieza en la última palabra con marca, que ocupa su parte del tramo.
+    const ancla = Math.max(0, desde - 1);
+    const principio = desde > 0 ? salida[ancla]! : 0;
+    const final = salida[hasta] ?? duracion;
+    const pesos = palabras.slice(ancla, hasta).map(peso);
+    const total = pesos.reduce((a, b) => a + b, 0) || 1;
+    let acumulado = 0;
+    for (let k = ancla; k < hasta; k++) {
+      if (k >= desde) salida[k] = principio + (final - principio) * (acumulado / total);
+      acumulado += pesos[k - ancla]!;
+    }
+  }
+  return [...(salida as number[]), duracion];
 }
 
 /** Índice de la palabra que corresponde al instante, en las mismas unidades que `starts`. */

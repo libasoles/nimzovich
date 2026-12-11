@@ -25,8 +25,8 @@ uv run --no-project --with edge-tts scripts/generar-audios.py capitulos --voz es
 pnpm build
 ```
 
-La primera compilación deja el texto de locución en `data-lectura-texto` y su huella en `data-lectura-id`. Un cambio en la locución genera una huella nueva y el generador reutiliza los audios que siguen vigentes. Después de regenerar, verificá que cada párrafo elegible y cada lista numerada tengan su MP3 y su botón.
+La primera compilación deja el texto de locución en `data-lectura-texto` y su huella en `data-lectura-id`. Un cambio en la locución genera una huella nueva y el generador reutiliza los audios que siguen vigentes. Junto a cada `<huella>.mp3` guarda `<huella>.json`, con el milisegundo en que la voz empieza cada palabra. Si a un MP3 le falta el JSON, lo vuelve a sintetizar y solo reemplaza el audio si no dura lo mismo. Después de regenerar, verificá que cada párrafo elegible y cada lista numerada tengan su MP3, su JSON y su botón.
 
 ## Punto guía
 
-Mientras suena un párrafo o una lista, un punto gris (`.guia-lectura`) se desliza bajo la palabra que se oye, como en Grau. [guiaLectura.ts](../src/lib/guiaLectura.ts) lo mueve y [sincroniaLectura.ts](../src/lib/sincroniaLectura.ts) estima cuándo se dice cada palabra: reparte la duración del audio por sílabas, suma pausas por la puntuación y cuenta las jugadas por su locución. Los números de jugada (`.nj`) no cuentan porque no se leen. Es una guía, no un cronómetro.
+Mientras suena un párrafo o una lista, un punto gris (`.guia-lectura`) se desliza bajo la palabra que se oye, como en Grau. [guiaLectura.ts](../src/lib/guiaLectura.ts) lo mueve y [sincroniaLectura.ts](../src/lib/sincroniaLectura.ts) toma el instante de cada palabra del JSON del audio y lo empareja con lo escrito, porque una jugada se escribe «♘f3» y se oye «caballo efe tres». Si el JSON no está o no coincide, estima: reparte la duración por sílabas, suma pausas por la puntuación y cuenta las jugadas por su locución. Los números de jugada (`.nj`) no cuentan porque no se leen.

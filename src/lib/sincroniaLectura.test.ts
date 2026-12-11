@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inicios, palabraEn, peso, silabas } from './sincroniaLectura';
+import { inicios, iniciosConMarcas, palabraEn, peso, silabas, type Marca } from './sincroniaLectura';
 
 describe('silabas', () => {
   it.each([
@@ -55,5 +55,34 @@ describe('inicios y palabraEn', () => {
 
   it('sin palabras no hay índice', () => {
     expect(palabraEn(inicios([]), 0.5)).toBe(-1);
+  });
+});
+
+describe('iniciosConMarcas', () => {
+  const marcas = (...palabras: string[]): Marca[] => palabras.map((palabra, i) => [i * 1000, palabra]);
+
+  it('toma el instante de cada palabra', () => {
+    expect(iniciosConMarcas(['El', 'ajedrez', 'es', 'bello.'], marcas('El', 'ajedrez', 'es', 'bello'), 5))
+      .toEqual([0, 1, 2, 3, 5]);
+  });
+
+  it('una jugada empieza donde empieza su locución', () => {
+    expect(iniciosConMarcas(['caballo', 'f3', 'gana.'], marcas('caballo', 'efe', 'tres', 'gana'), 5))
+      .toEqual([0, 1, 3, 5]);
+  });
+
+  it('lo que la voz dice de más no corre las palabras siguientes', () => {
+    expect(iniciosConMarcas(['torre', 'a', 'c4', 'gana'], marcas('torre', 'a', 'y', 'luego', 'a', 'ce', 'cuatro', 'gana'), 9))
+      .toEqual([0, 1, 5, 7, 9]);
+  });
+
+  it('una palabra sin marca se reparte entre sus vecinas', () => {
+    const [primera, perdida, ultima] = iniciosConMarcas(['uno', 'xyz', 'tres'], marcas('uno', 'otra', 'tres'), 5)!;
+    expect(perdida).toBeGreaterThan(primera!);
+    expect(perdida).toBeLessThan(ultima!);
+  });
+
+  it('descarta marcas de otro texto', () => {
+    expect(iniciosConMarcas(['el', 'centro', 'manda'], marcas('nada', 'que', 'ver'), 5)).toBeNull();
   });
 });
