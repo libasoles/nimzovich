@@ -54,7 +54,7 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     -webkit-hyphens: auto;
   }
   .nodo strong { font-weight: 700; }
-  /* Cabecera de cada diagrama: violeta claro con texto blanco, para distinguirlos al apilarse en pantallas angostas. */
+  /* Cabecera de cada diagrama: pizarra con texto blanco, para distinguirlos al apilarse en pantallas angostas. */
   .nodo:has(strong) { background: var(--esquema-cabecera); border-color: var(--esquema-cabecera); color: #fff; }
   .ramas {
     position: relative;
@@ -83,32 +83,116 @@ import EsquemaAmpliable from './EsquemaAmpliable.astro';
     position: relative;
     margin-block-start: 1.25rem;
   }
-  /* Las dos cajas de arriba convergen en esta: sus tallos bajan hasta una barra y de ahí un tallo llega a la caja. */
+  /* Las dos cajas de arriba se conectan con esta de manera independiente: cada una baja su propio tallo, centrado bajo ella. */
   .une::before {
-    left: 25%;
-    bottom: calc(100% + 0.625rem);
-    width: 50%;
-    height: 0.625rem;
-    border: 1.5px solid var(--esquema-linea);
-    border-top: 0;
+    left: calc((100% - 0.9rem) / 4);
+    height: 1.25rem;
   }
   .une::after {
     content: '';
     position: absolute;
     bottom: 100%;
-    left: 50%;
-    height: 0.625rem;
+    left: calc(100% - (100% - 0.9rem) / 4);
+    height: 1.25rem;
     border-left: 1.5px solid var(--esquema-linea);
   }
   .esquema > section:first-child > .ramas { align-items: stretch; }
+  /* Los dos encabezados se unen por una línea, como en la edición impresa. */
+  .esquema > section:first-child > .nodo:first-child { position: relative; }
+  .esquema > section:first-child > .nodo:first-child::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    width: 1.75rem;
+    border-top: 1.5px solid var(--esquema-linea);
+  }
   @media (max-width: 46rem) {
     .esquema { grid-template-columns: 1fr; font-size: 1.1rem; gap: 2.5rem; }
+    .esquema > section:first-child > .nodo:first-child::after { display: none; }
+
+    /* Columna central apilada: «Abandono» a la derecha, un riel a la izquierda baja hasta «Colocación», y de ahí en árbol. */
+    .esquema > section:first-child > .ramas {
+      grid-template-columns: 1.5rem minmax(0, 1fr);
+      gap: 1.25rem 0;
+    }
+    .esquema > section:first-child > .ramas::before {
+      position: static;
+      grid-column: 1;
+      grid-row: 1;
+      align-self: stretch;
+      width: 0;
+      height: auto;
+      margin: -1.25rem 0 -1.25rem 0.75rem;
+      border: 0;
+      border-left: 1.5px solid var(--esquema-linea);
+    }
+    .esquema > section:first-child > .ramas > .nodo {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+    }
+    .esquema > section:first-child > .ramas > .nodo::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      height: 1.25rem;
+      border-left: 1.5px solid var(--esquema-linea);
+    }
+    .esquema > section:first-child > .ramas > div { grid-column: 1 / -1; grid-row: 2; }
+
+    /* Los dos hijos, apilados y sangrados: riel izquierdo con una muesca por caja, y a la derecha, un riel que baja desde la primera. */
+    .esquema > section:first-child > .ramas > div > .ramas {
+      grid-template-columns: minmax(0, 1fr) 1.5rem;
+      gap: 0;
+      padding-inline-start: 1.75rem;
+    }
+    .esquema > section:first-child > .ramas > div > .ramas::before { display: none; }
+    .esquema > section:first-child > .ramas > div > .ramas::after {
+      content: '';
+      grid-column: 2;
+      grid-row: 2 / 4;
+      margin: 0 0.75rem -1.25rem 0;
+      border: 1.5px solid var(--esquema-linea);
+      border-left: 0;
+      border-bottom: 0;
+    }
+    .esquema > section:first-child > .ramas > div > .ramas > .nodo { grid-column: 1; position: relative; }
+    .esquema > section:first-child > .ramas > div > .ramas > .nodo:first-child { grid-row: 1 / 3; }
+    .esquema > section:first-child > .ramas > div > .ramas > .nodo:last-child { grid-row: 3; margin-top: 1.25rem; }
+    .esquema > section:first-child > .ramas > div > .ramas > .nodo::before {
+      content: '';
+      position: absolute;
+      left: -1rem;
+      top: -1.25rem;
+      width: 1rem;
+      height: calc(50% + 1.25rem);
+      border: 1.5px solid var(--esquema-linea);
+      border-top: 0;
+      border-right: 0;
+    }
+    .esquema > section:first-child > .ramas > div > .ramas > .nodo:first-child::after {
+      content: '';
+      position: absolute;
+      left: -1rem;
+      top: 50%;
+      bottom: -1.25rem;
+      border-left: 1.5px solid var(--esquema-linea);
+    }
+    .esquema > section:first-child > .ramas > div > .ramas > .nodo:last-child::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      height: 1.25rem;
+      border-left: 1.5px solid var(--esquema-linea);
+    }
+    .esquema > section:first-child .une::before,
+    .esquema > section:first-child .une::after { display: none; }
   }
   @media (max-width: 32rem) {
-    .ramas { grid-template-columns: 1fr; }
-    .ramas::before { left: 50%; width: 0; border-right: 0; }
-    /* Con las cajas apiladas basta un tallo. */
-    .une::before { left: 50%; bottom: 100%; width: 0; height: 1.25rem; border: 0; border-left: 1.5px solid var(--esquema-linea); }
-    .une::after { display: none; }
+    .esquema > section:last-child > .ramas { grid-template-columns: 1fr; }
+    .esquema > section:last-child > .ramas::before { left: 50%; width: 0; border-right: 0; }
   }
 </style>
