@@ -11,7 +11,7 @@ export type Marca = [ms: number, palabra: string];
 const FUERTES = 'aeoáéóàèò';
 const DEBILES = 'iuü';
 const ACENTUADAS_DEBILES = 'íú';
-const COLUMNAS: Record<string, string> = { a: 'a', b: 'bé', c: 'ce', d: 'de', e: 'e', f: 'efe', g: 'ge', h: 'áche' };
+const COLUMNAS: Record<string, string> = { a: 'a', b: 'bé', c: 'cé', d: 'dé', e: 'e', f: 'efe', g: 'ge', h: 'áche' };
 const FILAS = ['uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'];
 const CASILLA = /^([a-h]?)([1-8]?)(x?)([a-h])([1-8])(\+{1,2}|#)?[!?]{0,2}([.,;:]?)$/u;
 

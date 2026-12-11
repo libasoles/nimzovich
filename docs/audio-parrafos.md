@@ -10,8 +10,8 @@
 
 ## Cómo se lee el ajedrez
 
-- Nombrá la pieza y la casilla. Las figuras y las iniciales españolas tienen la misma locución. Las columnas se dicen «a, bé, ce, de, e, efe, ge, áche», y las filas se escriben en letras para la síntesis.
-- **Entre jugadas seguidas va una pausa.** Una secuencia como `2… e5 3. c3 f6 4. c4? d5` se lee «e cinco, ce tres, efe seis, ce cuatro? de cinco»: cada jugada se separa de la siguiente con una coma, salvo que ya la cierre un signo como `?` o `!`. La pausa la agrega `paraLocucion` en [locucion.ts](../src/lib/locucion.ts); no la escribas en el capítulo.
+- Nombrá la pieza y la casilla. Las figuras y las iniciales españolas tienen la misma locución. Las columnas se dicen «a, bé, cé, dé, e, efe, ge, áche». «ce» y «de» llevan tilde porque la voz los deletrea («ce e», «de e») y no dice la letra, y las filas se escriben en letras para la síntesis.
+- **Entre jugadas seguidas va una pausa.** Una secuencia como `2… e5 3. c3 f6 4. c4? d5` se lee «e cinco, cé tres, efe seis, cé cuatro? dé cinco»: cada jugada se separa de la siguiente con una coma, salvo que ya la cierre un signo como `?` o `!`. La pausa la agrega `paraLocucion` en [locucion.ts](../src/lib/locucion.ts); no la escribas en el capítulo.
 - Las capturas usan «por». `+` se lee «jaque» y `++` o `#`, «jaque mate». `Dxb4+` se lee «dama por bé cuatro, jaque».
 - Los enroques se leen «enroque corto» o «enroque largo». Las coronaciones incluyen «corona» y el nombre de la pieza elegida.
 - Los ordinales que abren un punteo, como `1.º` o `1.º)`, se leen «Primero.». Dentro de una oración, «la 5ª línea» se lee «la quinta línea».
