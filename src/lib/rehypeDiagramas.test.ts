@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { diagramasDelLibro } from './diagramas';
-import { marcarMenciones } from './rehypeDiagramas';
+import rehypeDiagramas, { marcarMenciones } from './rehypeDiagramas';
 
 const existe = (numero: string) => ['2', '3', '4', '15', '15a', 'III', 'V'].includes(numero);
 
@@ -31,6 +31,26 @@ describe('marcarMenciones', () => {
   it('deja el texto si el diagrama no existe', () => {
     expect(html('en el diagrama 99')).toBe('en el diagrama 99');
     expect(html('el diagrama siguiente')).toBe('el diagrama siguiente');
+  });
+});
+
+describe('rehypeDiagramas: diagrama siguiente', () => {
+  it('apunta al primer Diagram que sigue y deja texto si no hay', () => {
+    const diagrama = (caption: string) => ({
+      type: 'mdxJsxFlowElement',
+      name: 'Diagram',
+      attributes: [{ name: 'caption', value: { type: 'mdxJsxAttributeValueExpression', value: JSON.stringify(caption) } }],
+    });
+    const parrafo = () => ({
+      type: 'element',
+      tagName: 'p',
+      children: [{ type: 'element', tagName: 'em', children: [{ type: 'text', value: 'Ver diagrama siguiente' }] }],
+    });
+    const arbol = { type: 'root', children: [parrafo(), diagrama('Diagrama 46. Algo'), parrafo()] };
+    rehypeDiagramas()(arbol as never, { path: 'el-peon-pasado.mdx' });
+    const boton = (arbol.children[0] as any).children[0].children[1];
+    expect(boton.properties.dataDiagrama).toBe('46');
+    expect((arbol.children[2] as any).children[0].children[1]).toMatchObject({ type: 'text', value: 'diagrama siguiente' });
   });
 });
 
