@@ -141,18 +141,23 @@
   display: contents;
 }
 .expandido .cabecera {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 1;
+  order: -1;
+  display: flex;
+  justify-content: flex-end;
+  padding-inline: 8px;
 }
 .expandido .cabecera > :not(.acciones) {
   display: none;
 }
 .expandido .acciones {
+  float: none;
   margin: 0;
-  background: color-mix(in srgb, var(--paper) 85%, transparent);
-  border-radius: 0 0 0 6px;
+}
+/* En móvil, expandido, alcanza con desfijar. */
+@media (max-width: 63.99rem) {
+  .expandido .acciones > :not(:first-child) {
+    display: none;
+  }
 }
 .expandido .pasos {
   align-items: center;
