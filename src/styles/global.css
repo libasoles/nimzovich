@@ -127,7 +127,8 @@ a:hover { text-decoration-color: currentColor; }
 .barra-lectura-etiqueta { display: none; font: 500 0.7rem/1.1 var(--f-display); text-align: start; letter-spacing: 0.01em; }
 .barra-lectura-seguir[aria-pressed='true'] .barra-lectura-etiqueta { display: block; }
 .barra-lectura-seguir svg { opacity: 0.4; transition: opacity 0.15s; }
-.barra-lectura-seguir[aria-pressed='true'] svg { opacity: 1; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--muted) 70%, transparent)); }
+.barra-lectura-seguir[aria-pressed='true'], .barra-lectura-seguir[aria-pressed='true']:not(:disabled):hover { color: var(--accent); }
+.barra-lectura-seguir[aria-pressed='true'] svg { opacity: 1; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 55%, transparent)); }
 .barra-lectura-icono:disabled { color: var(--muted); opacity: 0.5; }
 .barra-lectura-boton svg[stroke] { fill: none; }
 .barra-lectura-boton .icono-play, .barra-lectura-boton[data-pausado] .icono-pausa { display: none; }
