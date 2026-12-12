@@ -223,4 +223,16 @@ describe('rehypeZonasCitadas', () => {
     procesar(parrafo);
     expect(botones(parrafo).some((b) => b.properties?.dataFlechaBreve)).toBe(false);
   });
+
+  it('las frases registradas (capítulo 4, tras 1... d4 2. ♘(♗)xd4) iluminan su zona sobre la última jugada enlazada', () => {
+    const jugada = el('button', { className: ['jg-partida'], dataPartida: 'diagrama-48', dataLinea: 0, dataPly: 1 }, t('2. ♘(♗)xd4'));
+    const parrafo = p(jugada, t(' El alfil de “'), jg('b7'), t('” domina una diagonal que lleva hasta el rey enemigo, la torre dispone de toda la columna despejada, y el caballo tiene una nueva casilla central.'));
+    procesar(parrafo);
+    const zonas = botones(parrafo).filter((b) => (b.properties?.className as string[]).includes('zona-citada'));
+    expect(zonas.map((b) => b.properties?.dataZona)).toContain('diagonal');
+    const [diagonal, columna, casilla] = ['diagonal', 'columna', 'casilla'].map((z) => zonas.find((b) => b.properties?.dataZona === z && b.properties?.dataCasillas !== 'b7'));
+    expect(diagonal!.properties).toMatchObject({ dataCasillas: 'b7 c6 d5 e4 f3 g2 h1', dataPartida: 'diagrama-48', dataPly: 1 });
+    expect(columna!.properties?.dataCasillas).toBe('d1 d2 d3 d4 d5 d6 d7 d8');
+    expect(casilla!.properties?.dataCasillas).toBe('d5');
+  });
 });

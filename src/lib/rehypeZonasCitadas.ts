@@ -1,4 +1,5 @@
 import { ejemplos } from '../data/ejemplos';
+import { resaltesDelTexto } from '../data/resaltesDelTexto';
 import { idDeEjemploDeDiagrama, numerosMencionados } from './mencionesDeDiagramas';
 import type { Nodo } from './rehypeNotasDePartida';
 import { columna, diagonal, fila, ORDINALES, origenQueLlega } from './zonasDelTablero';
@@ -103,6 +104,17 @@ function linealizar(hijos: readonly Nodo[]): { lineal: string; segmentos: Segmen
 const quitarMarcas = (s: string) => s.replace(/[]/gu, '');
 const lista = (letras: readonly string[]) => (letras.length > 1 ? `${letras.slice(0, -1).join(', ')} y ${letras.at(-1)}` : letras[0]);
 
+/** El patrón de una frase registrada sobre el texto lineal: las casillas van entre marcas, las comillas son de cualquier tipo. */
+function patronDeFrase(frase: string): RegExp {
+  const trozos = frase.split(/(\s+|[a-h][1-8]|["“”«»])/u).filter(Boolean).map((trozo) => {
+    if (/^\s+$/u.test(trozo)) return String.raw`\s+`;
+    if (/^[a-h][1-8]$/.test(trozo)) return `${ABRE_CASILLA}${trozo}${CIERRA_CASILLA}`;
+    if (/^["“”«»]$/u.test(trozo)) return '[“”"«»]';
+    return trozo.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+  });
+  return new RegExp(trozos.join(''), 'iu');
+}
+
 function buscar(lineal: string, hayPosicion: (desde: number) => boolean): Mencion[] {
   const halladas: Mencion[] = [];
   const agregar = (m: RegExpMatchArray, tipo: Tipo, casillas: string[], etiqueta: string, previa = false, conPosicion = false) => {
@@ -116,6 +128,11 @@ function buscar(lineal: string, hayPosicion: (desde: number) => boolean): Mencio
     halladas.push({ desde, hasta, tipo, casillas, etiqueta, ...(previa ? { previa } : {}) });
   };
 
+  // Las frases que describen una zona sin nombrarla («domina una diagonal que lleva hasta el rey enemigo»): van primero.
+  for (const resalte of resaltesDelTexto) {
+    const m = patronDeFrase(resalte.frase).exec(lineal);
+    if (m) agregar(m, resalte.tipo, resalte.casillas, resalte.etiqueta, true);
+  }
   for (const patron of [DIAGONAL_CON_COMILLAS, DIAGONAL_SIN_COMILLAS, DIAGONAL_DE_A]) {
     for (const m of lineal.matchAll(patron)) {
       const [, desde, hasta] = m as unknown as [string, string, string];
