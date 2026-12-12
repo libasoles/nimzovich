@@ -42,4 +42,16 @@ describe('resaltado de las jugadas en la prosa', () => {
     expect(code).toContain('aria-label="Peón negro"');
     expect(code).not.toMatch(/[♙♟]/);
   });
+
+  it('toma la figura de coronación pegada a la casilla, sin «=», como parte de la jugada', async () => {
+    const { code } = await markdown.render('**2... ♔e5!! 3. f7 ♔e6!! 4. f8♕**, luego 24. f8♕+ y ...a1♛, 12. bxa8♕. Pero 1. e4♘ y a3♕.');
+
+    expect(code).toMatch(/<span class="jg jg-trazo-\d">f8<span class="jg-fig"><svg[^>]*aria-label="Dama blanca"[\s\S]*?<\/svg><\/span><\/span>/);
+    expect(code).toMatch(/f8<span class="jg-fig"><svg[^>]*aria-label="Dama blanca"[\s\S]*?<\/svg><\/span>\+<\/span>/);
+    expect(code).toMatch(/…a1<span class="jg-fig"><svg[^>]*aria-label="Dama negra"/);
+    expect(code).toMatch(/bxa8<span class="jg-fig"><svg[^>]*aria-label="Dama blanca"/);
+    // Fuera de la fila 1 u 8 la figura sigue suelta.
+    expect(code).not.toMatch(/e4<span class="jg-fig"/);
+    expect(code).not.toMatch(/a3<span class="jg-fig"/);
+  });
 });

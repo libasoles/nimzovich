@@ -31,6 +31,15 @@ const enlazadas = (nodo: Nodo): Record<string, unknown>[] => [
 ];
 
 describe('rehypeJugadasDePartida', () => {
+  it('enlaza la coronación escrita sin «=» (capítulo 4, «4. f8♕» en el peón protegido)', () => {
+    const linea = p(strong('2... ♔e5!! 3. f7 ♔e6!! 4. f8♕'));
+    procesar(h3('El peón protegido'), partida('esquema-peon-protegido'), linea);
+
+    expect(enlazadas(linea).map(({ dataPartida, dataPly }) => [dataPartida, dataPly])).toEqual([
+      ['esquema-peon-protegido', 3], ['esquema-peon-protegido', 4], ['esquema-peon-protegido', 5], ['esquema-peon-protegido', 6],
+    ]);
+  });
+
   it('enlaza las jugadas que desarrolla un diagrama del libro que sigue (capítulo 2, «Volvamos al diagrama 15»)', () => {
     const intro = p(t('Volvamos al diagrama 15. Supongamos que las negras juegan el alfil hacia atrás.'));
     const primera = p(strong('1... ♗b6'));
