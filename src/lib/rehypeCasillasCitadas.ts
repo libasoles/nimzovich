@@ -64,7 +64,17 @@ function boton(posicion: Posicion, casilla: string, etiqueta: string, hijos: Nod
   };
 }
 
-function marcar(padre: Nodo, resolver: Resolver) {
+/** Una pieza con su casilla en la lista de una posición descrita («♖b7»): `span.jg` con el ícono y la casilla como texto. */
+function piezaConCasilla(nodo: Nodo | undefined): { casilla: string; etiqueta: string } | undefined {
+  if (nodo?.type !== 'element' || nodo.tagName !== 'span' || !clases(nodo).includes('jg')) return undefined;
+  const [icono, ...resto] = nodo.children ?? [];
+  if (icono?.type !== 'element' || !clases(icono).includes('jg-fig') || !resto.every(esTexto)) return undefined;
+  const casilla = texto({ type: 'element', children: resto });
+  const etiqueta = String(icono.children?.[0]?.properties?.ariaLabel ?? '');
+  return CASILLA.test(casilla) && etiqueta ? { casilla, etiqueta } : undefined;
+}
+
+function marcar(padre: Nodo, resolver: Resolver, enPosicion: boolean) {
   const entrada = [...(padre.children ?? [])];
   const salida: Nodo[] = [];
   /** La mención anterior era plural: «torres en "f1" y "d2"» marca las dos casillas. */
@@ -76,6 +86,14 @@ function marcar(padre: Nodo, resolver: Resolver) {
     const previa = salida[salida.length - 1];
     const siguiente = entrada[i + 1];
     let marcada = false;
+    // La lista de una posición descrita («Blancas: ♔h2, ♖b7, ♘f6»): cada pieza con su casilla es una mención.
+    const enLista = enPosicion ? piezaConCasilla(nodo) : undefined;
+    const posicionDePieza = enLista ? resolver(undefined, enLista.casilla) : undefined;
+    if (enLista && posicionDePieza) {
+      salida.push(boton(posicionDePieza, enLista.casilla, enLista.etiqueta, [nodo], CON_ALCANCE.test(enLista.etiqueta)));
+      plural = false;
+      continue;
+    }
     if (esCasilla(nodo) && esTexto(previa) && esTexto(siguiente) && new RegExp(CIERRA, 'u').test(siguiente.value[0] ?? '')) {
       const cabeza = CABEZA.exec(previa.value);
       const casilla = texto(nodo);
@@ -111,15 +129,16 @@ function marcar(padre: Nodo, resolver: Resolver) {
   padre.children = salida.filter((hijo) => !(esTexto(hijo) && hijo.value === ''));
 }
 
-function recorrer(nodo: Nodo, resolver: Resolver | undefined) {
+function recorrer(nodo: Nodo, resolver: Resolver | undefined, enPosicion = false) {
   if (nodo.tagName === 'button' || nodo.tagName === 'a') return;
   if (nodo.type === 'element' && clases(nodo).includes('pos-texto') && nodo.properties?.dataPartida !== undefined) {
     const posicion = { partida: nodo.properties.dataPartida, linea: nodo.properties.dataLinea, ply: nodo.properties.dataPly };
     resolver = () => posicion;
+    enPosicion = true;
   }
-  if (resolver) marcar(nodo, resolver);
+  if (resolver) marcar(nodo, resolver, enPosicion);
   for (const hijo of nodo.children ?? []) {
-    if (hijo.type === 'element') recorrer(hijo, resolver);
+    if (hijo.type === 'element') recorrer(hijo, resolver, enPosicion);
   }
 }
 

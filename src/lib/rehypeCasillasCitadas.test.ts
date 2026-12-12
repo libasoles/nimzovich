@@ -65,6 +65,29 @@ describe('rehypeCasillasCitadas', () => {
     ]);
   });
 
+  it('marca cada pieza de la lista «Blancas: ♔h2, ♖b7, ♘f6. Negras: …» con su casilla (capítulo 3)', () => {
+    const pieza = (nombre: string, casilla: string) =>
+      el('span', { className: ['jg', 'jg-trazo-1'] }, el('span', { className: ['jg-fig'] }, el('svg', { ariaLabel: nombre })), t(casilla));
+    const parrafo = p(pos(
+      t('Blancas: '), pieza('Rey blanco', 'h2'), t(', '), pieza('Torre blanca', 'b7'), t(', '), pieza('Caballo blanco', 'f6'),
+      t('. Negras: '), pieza('Rey negro', 'f8'), t(', '), pieza('Peón negro', 'c2'), t('. '),
+    ));
+    const antes = plano(parrafo);
+    procesar(parrafo);
+    expect(plano(parrafo)).toBe(antes);
+    expect(botones(parrafo).map((b) => [b.properties?.dataCasilla, b.properties?.dataAlcance, b.properties?.dataPartida])).toEqual([
+      ['h2', undefined, 'esquema-x'], ['b7', 'true', 'esquema-x'], ['f6', 'true', 'esquema-x'], ['f8', undefined, 'esquema-x'], ['c2', undefined, 'esquema-x'],
+    ]);
+    expect(botones(parrafo)[1]!.properties?.ariaLabel).toBe('Torre blanca: ver la casilla en el tablero');
+  });
+
+  it('fuera de una posición descrita, una pieza con casilla («♖b7» en una jugada) no se marca', () => {
+    const jugada = el('span', { className: ['jg'] }, el('span', { className: ['jg-fig'] }, el('svg', { ariaLabel: 'Torre blanca' })), t('b7'));
+    const parrafo = p(t('1. '), jugada);
+    procesar(parrafo);
+    expect(botones(parrafo)).toHaveLength(0);
+  });
+
   it('no marca sin posición registrada (fuera de una descripción de posición)', () => {
     const parrafo = p(t('Con un alfil en “'), jg('g3'), t('” las blancas…'));
     procesar(parrafo);
