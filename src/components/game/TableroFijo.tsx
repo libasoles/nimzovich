@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Key } from 'chessground/types';
 import { ejemplos, type Ejemplo } from '../../data/ejemplos';
 import { fenDePosicion, idDePosicion, jugadasDeProsa, TITULO_DE_PROSA, varianteDeProsa } from '../../lib/partidaDeProsa';
-import { alcanceDe, rutaDeCaballo } from '../../lib/zonasDelTablero';
+import { alcanceDe, rutaDeCaballo } from '../../../packages/rehype-libro-ajedrez/src/index';
 import { alIrA, alResaltar, irA, ultimaFijada, type IrA } from '../../lib/partidaEnlazada';
 import { Board } from '../board/Board';
 import { Icon } from '../ui/Icon';

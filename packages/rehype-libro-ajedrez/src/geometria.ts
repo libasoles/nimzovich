@@ -1,7 +1,6 @@
 /**
  * Conjuntos de casillas que la prosa nombra: una columna («columna "d"»), una fila («la séptima fila»), una diagonal
- * («diagonal "a1-h8"») o lo que alcanza una pieza desde su casilla. Son funciones puras; las usan rehypeZonasCitadas
- * (en el build) y el tablero fijo (al pulsar).
+ * («diagonal "a1-h8"») o lo que alcanza una pieza desde su casilla. Son funciones puras, sin idioma ni libro: las usan los plugins (en el build) y el tablero (al pulsar).
  */
 
 const COLUMNAS = 'abcdefgh';
@@ -28,9 +27,6 @@ export function diagonal(desde: string, hasta: string): string[] {
   if (dc === 0 || Math.abs(dc) !== Math.abs(df)) return [];
   return Array.from({ length: Math.abs(dc) + 1 }, (_, i) => casillaEn(columnaDe(desde) + Math.sign(dc) * i, filaDe(desde) + Math.sign(df) * i)!);
 }
-
-/** Orden de las filas nombradas con ordinal, de la primera a la octava. */
-export const ORDINALES = ['primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava'] as const;
 
 const DIAGONALES = [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const;
 const RECTAS = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;

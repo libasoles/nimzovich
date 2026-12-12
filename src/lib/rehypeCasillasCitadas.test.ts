@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import rehypeCasillasCitadas from './rehypeCasillasCitadas';
+import { opcionesCasillasCitadas, rehypeCasillasCitadas } from './libroAjedrez';
 import type { Nodo } from './rehypeNotasDePartida';
 
 const t = (value: string): Nodo => ({ type: 'text', value });
@@ -20,7 +20,7 @@ const marcadas = (nodo: Nodo) =>
 
 function procesar(...children: Nodo[]): Nodo {
   const raiz = { type: 'root', children };
-  rehypeCasillasCitadas()(raiz);
+  rehypeCasillasCitadas(opcionesCasillasCitadas)(raiz);
   return raiz;
 }
 
@@ -142,7 +142,7 @@ describe('rehypeCasillasCitadas', () => {
       ['/x/src/content/capitulos/la-septima-y-octava-filas.mdx', 1],
     ] as const) {
       const nodo = parrafo();
-      rehypeCasillasCitadas()({ type: 'root', children: [nodo] }, { path: archivo });
+      rehypeCasillasCitadas(opcionesCasillasCitadas)({ type: 'root', children: [nodo] }, { path: archivo });
       expect(marcadas(nodo)).toHaveLength(esperadas);
     }
   });

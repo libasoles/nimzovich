@@ -1,15 +1,9 @@
 import { ejemplos, type Ejemplo } from '../data/ejemplos';
 import { replayGame } from '../components/game/replayGame';
 
-export interface Nodo {
-  type: string;
-  value?: string;
-  tagName?: string;
-  name?: string | null;
-  properties?: Record<string, unknown>;
-  attributes?: { type: string; name?: string; value?: unknown }[];
-  children?: Nodo[];
-}
+import type { Nodo } from '../../packages/rehype-libro-ajedrez/src/index';
+
+export type { Nodo };
 
 /** Última jugada de una línea en negrita: «26... ♖b2!» → { numero: 26, color: 'black', san: 'Rb2' }. */
 export interface Ancla {

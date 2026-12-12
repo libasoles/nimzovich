@@ -1,11 +1,11 @@
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { describe, expect, it } from 'vitest';
 import remarkChessParagraphs from './remarkChessParagraphs';
-import rehypeFigurinas from './rehypeFigurinas';
+import { opcionesFigurinas, rehypeFigurinas } from './libroAjedrez';
 
 const markdown = await createMarkdownProcessor({
   remarkPlugins: [remarkChessParagraphs],
-  rehypePlugins: [rehypeFigurinas],
+  rehypePlugins: [[rehypeFigurinas, opcionesFigurinas]],
 });
 
 describe('resaltado de las jugadas en la prosa', () => {

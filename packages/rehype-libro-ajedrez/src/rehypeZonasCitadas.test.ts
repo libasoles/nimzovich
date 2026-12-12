@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import rehypeZonasCitadas from './rehypeZonasCitadas';
-import type { Nodo } from './rehypeNotasDePartida';
+import { columna, diagonal } from './geometria';
+import rehypeZonasCitadas, { type ResalteDelTexto } from './rehypeZonasCitadas';
+import type { Nodo } from './nodo';
 
 const t = (value: string): Nodo => ({ type: 'text', value });
 const el = (tagName: string, properties: Record<string, unknown>, ...children: Nodo[]): Nodo => ({ type: 'element', tagName, properties, children });
@@ -15,9 +16,17 @@ const zonas = (nodo: Nodo) =>
     .filter((b) => (b.properties?.className as string[]).includes('zona-citada'))
     .map((b) => [plano(b), b.properties?.dataZona, b.properties?.dataCasillas]);
 
+// Un diagrama de prueba (el 48 del libro de Nimzovich) y tres frases que describen una zona sin nombrarla.
+const FEN_DEL_DIAGRAMA = '3r3k/1b6/5n2/3p4/8/1N6/5B2/6K1 b - - 0 1';
+const resaltes = [
+  { frase: 'domina una diagonal que lleva hasta el rey enemigo', tipo: 'diagonal', casillas: diagonal('b7', 'h1'), etiqueta: 'la diagonal b7-h1' },
+  { frase: 'dispone de toda la columna despejada', tipo: 'columna', casillas: columna('d'), etiqueta: 'la columna d' },
+  { frase: 'una nueva casilla central', tipo: 'casilla', casillas: ['d5'], etiqueta: 'la casilla d5' },
+] satisfies ResalteDelTexto[];
+
 function procesar(...children: Nodo[]): Nodo {
   const raiz = { type: 'root', children };
-  rehypeZonasCitadas()(raiz);
+  rehypeZonasCitadas({ fenDeDiagrama: (numero) => (numero === '48' ? FEN_DEL_DIAGRAMA : undefined), resaltes })(raiz);
   return raiz;
 }
 

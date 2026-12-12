@@ -2,15 +2,13 @@ import { defineConfig } from 'astro/config';
 import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
-import rehypeFigurinas from './src/lib/rehypeFigurinas.ts';
+import { opcionesCasillasCitadas, opcionesFigurinas, opcionesZonasCitadas, rehypeCasillasCitadas, rehypeFigurinas, rehypeZonasCitadas } from './src/lib/libroAjedrez.ts';
 import rehypeDiagramas from './src/lib/rehypeDiagramas.ts';
 import rehypeLectura from './src/lib/rehypeLectura.ts';
 import rehypeAnclas from './src/lib/rehypeAnclas.ts';
 import rehypeGlosario from './src/lib/rehypeGlosario.ts';
 import rehypeNotasDePartida from './src/lib/rehypeNotasDePartida.ts';
 import rehypeJugadasDePartida from './src/lib/rehypeJugadasDePartida.ts';
-import rehypeCasillasCitadas from './src/lib/rehypeCasillasCitadas.ts';
-import rehypeZonasCitadas from './src/lib/rehypeZonasCitadas.ts';
 import rehypeResaltado from './src/lib/rehypeResaltado.ts';
 import remarkChessParagraphs from './src/lib/remarkChessParagraphs.ts';
 import { pwa } from './src/pwa/integracion.ts';
@@ -24,7 +22,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkChessParagraphs],
-      rehypePlugins: [rehypeNotasDePartida, rehypeLectura, rehypeResaltado, rehypeFigurinas, rehypeJugadasDePartida, rehypeCasillasCitadas, rehypeZonasCitadas, rehypeDiagramas, rehypeGlosario, rehypeHeadingIds, rehypeAnclas],
+      rehypePlugins: [rehypeNotasDePartida, rehypeLectura, rehypeResaltado, [rehypeFigurinas, opcionesFigurinas], rehypeJugadasDePartida, [rehypeCasillasCitadas, opcionesCasillasCitadas], [rehypeZonasCitadas, opcionesZonasCitadas], rehypeDiagramas, rehypeGlosario, rehypeHeadingIds, rehypeAnclas],
     }),
   },
   integrations: [react(), mdx(), pwa()],

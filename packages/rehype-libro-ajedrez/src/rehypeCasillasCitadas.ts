@@ -1,6 +1,23 @@
-import { ejemplos } from '../data/ejemplos';
-import { idDeEjemploDeDiagrama, numerosMencionados } from './mencionesDeDiagramas';
-import type { Nodo } from './rehypeNotasDePartida';
+import { configEspanol, type ConfigLibro } from './config';
+import { crearMenciones } from './menciones';
+import type { Nodo } from './nodo';
+
+/** Las posiciones que el libro registra: el plugin las consulta para saber dónde está una pieza que la prosa añade. */
+export interface PosicionesRegistradas {
+  /** El id de la posición registrada del diagrama N del libro, si la hay. */
+  idDeDiagrama(numero: string): string | undefined;
+  /** El FEN inicial de cada línea de una posición registrada, en el orden de sus líneas (vacío si no existe; `undefined` si una línea no lo tiene). */
+  fensDe(id: string): (string | undefined)[];
+}
+
+export interface OpcionesCasillasCitadas {
+  config?: ConfigLibro;
+  posiciones: PosicionesRegistradas;
+  /** El nombre del componente MDX que registra una posición en el apartado (no dibuja nada). */
+  marcador?: string;
+  /** Los archivos que quedan fuera de alcance (por su ruta). */
+  excluir?: RegExp;
+}
 
 /**
  * Casillas citadas con una pieza en una posición que la prosa describe («añadiendo una torre blanca en "d1", retirando el
@@ -14,16 +31,29 @@ import type { Nodo } from './rehypeNotasDePartida';
  * botón) no se toca. El texto no cambia: solo se agrupan los nodos de la mención bajo el botón.
  */
 
-const PIEZA = '(?:alfil(?:es)?|caballos?|torres?|damas?|reyes|rey|peón|peones|pieza)';
-const COLOR = '(?:\\s+(?:blancos?|blancas?|negros?|negras?))?';
-const ABRE = '[“"«]';
-const CIERRA = '[”"»]';
-const CABEZA = new RegExp(`(?<![\\p{L}])(${PIEZA}${COLOR}\\s+(?:en|de)\\s+${ABRE})$`, 'iu');
-const PLURAL = /^(?:alfiles|caballos|torres|damas|reyes|peones)\b/iu;
-/** Lo que queda entre dos casillas de una enumeración, sin la comilla de cierre de la primera. */
-const ENLACE = new RegExp(`^\\s+y\\s+${ABRE}$`, 'u');
+/** Los patrones de una configuración: todo lo que depende del idioma y de la tipografía del libro. */
+function crearPatrones({ vocabulario: v, tipografia: t }: ConfigLibro) {
+  const PIEZA = `(?:${v.piezas})`;
+  const COLOR = `(?:\\s+(?:${v.colores}))?`;
+  const ABRE = `[${t.apertura}]`;
+  const CIERRA = `[${t.cierre}]`;
+  const CABEZA = new RegExp(`(?<![\\p{L}])(${PIEZA}${COLOR}\\s+(?:${v.ubicacion})\\s+${ABRE})$`, 'iu');
+  const PLURAL = new RegExp(`^(?:${v.piezasEnPlural})\\b`, 'iu');
+  /** Lo que queda entre dos casillas de una enumeración, sin la comilla de cierre de la primera. */
+  const ENLACE = new RegExp(`^${v.enlaceDeCasillas}${ABRE}$`, 'u');
+  const CON_ALCANCE = new RegExp(`^(?:${v.conAlcance})`, 'iu');
+  const PIEZA_NOMBRADA = new RegExp(`^(${Object.keys(v.tipos).join('|')})(?:es|s)?(?:\\s+(${v.raizBlanco}|${v.raizNegro}))?`, 'iu');
+  return { CABEZA, PLURAL, ENLACE, CIERRA, CON_ALCANCE, PIEZA_NOMBRADA };
+}
+type Patrones = ReturnType<typeof crearPatrones>;
+
 const CASILLA = /^[a-h][1-8]$/u;
 const TITULO = /^h[2-6]$/;
+
+interface Contexto {
+  config: ConfigLibro;
+  p: Patrones;
+}
 
 interface Posicion {
   partida: unknown;
@@ -43,10 +73,7 @@ const esTexto = (nodo: Nodo | undefined): nodo is Nodo & { value: string } => no
 const esCasilla = (nodo: Nodo | undefined): nodo is Nodo =>
   nodo?.type === 'element' && nodo.tagName === 'span' && clases(nodo).includes('jg') && CASILLA.test(texto(nodo));
 
-/** Las piezas cuyo alcance se muestra al tocar la mención: las que dominan una línea o un salto, no el rey ni el peón. */
-const CON_ALCANCE = /^(?:alfil|caballo|torre|dama)/iu;
-
-function boton(posicion: Posicion, casilla: string, etiqueta: string, hijos: Nodo[], conAlcance: boolean): Nodo {
+function boton({ config }: Contexto, posicion: Posicion, casilla: string, etiqueta: string, hijos: Nodo[], conAlcance: boolean): Nodo {
   return {
     type: 'element',
     tagName: 'button',
@@ -58,7 +85,7 @@ function boton(posicion: Posicion, casilla: string, etiqueta: string, hijos: Nod
       dataPly: posicion.ply,
       dataCasilla: casilla,
       ...(conAlcance ? { dataAlcance: 'true' } : {}),
-      ariaLabel: `${etiqueta}: ver la casilla en el tablero`,
+      ariaLabel: config.textos.verCasilla(etiqueta),
     },
     children: hijos,
   };
@@ -74,7 +101,8 @@ function piezaConCasilla(nodo: Nodo | undefined): { casilla: string; etiqueta: s
   return CASILLA.test(casilla) && etiqueta ? { casilla, etiqueta } : undefined;
 }
 
-function marcar(padre: Nodo, resolver: Resolver, enPosicion: boolean) {
+function marcar(contexto: Contexto, padre: Nodo, resolver: Resolver, enPosicion: boolean) {
+  const { p } = contexto;
   const entrada = [...(padre.children ?? [])];
   const salida: Nodo[] = [];
   /** La mención anterior era plural: «torres en "f1" y "d2"» marca las dos casillas. */
@@ -90,21 +118,21 @@ function marcar(padre: Nodo, resolver: Resolver, enPosicion: boolean) {
     const enLista = enPosicion ? piezaConCasilla(nodo) : undefined;
     const posicionDePieza = enLista ? resolver(undefined, enLista.casilla) : undefined;
     if (enLista && posicionDePieza) {
-      salida.push(boton(posicionDePieza, enLista.casilla, enLista.etiqueta, [nodo], CON_ALCANCE.test(enLista.etiqueta)));
+      salida.push(boton(contexto, posicionDePieza, enLista.casilla, enLista.etiqueta, [nodo], p.CON_ALCANCE.test(enLista.etiqueta)));
       plural = false;
       continue;
     }
-    if (esCasilla(nodo) && esTexto(previa) && esTexto(siguiente) && new RegExp(CIERRA, 'u').test(siguiente.value[0] ?? '')) {
-      const cabeza = CABEZA.exec(previa.value);
+    if (esCasilla(nodo) && esTexto(previa) && esTexto(siguiente) && new RegExp(p.CIERRA, 'u').test(siguiente.value[0] ?? '')) {
+      const cabeza = p.CABEZA.exec(previa.value);
       const casilla = texto(nodo);
       let desde = -1;
       let etiqueta = '';
       if (cabeza) {
         pieza = cabeza[1]!;
         desde = cabeza.index;
-        etiqueta = `${cabeza[1]!.slice(0, -1)}“${casilla}”`;
-        plural = PLURAL.test(cabeza[1]!);
-      } else if (plural && ENLACE.test(previa.value)) {
+        etiqueta = contexto.config.textos.casillaDePieza(cabeza[1]!, casilla);
+        plural = p.PLURAL.test(cabeza[1]!);
+      } else if (plural && p.ENLACE.test(previa.value)) {
         desde = previa.value.length - 1;
         etiqueta = `“${casilla}”`;
       }
@@ -115,41 +143,39 @@ function marcar(padre: Nodo, resolver: Resolver, enPosicion: boolean) {
         salida.pop();
         if (antes) salida.push({ type: 'text', value: antes });
         // La comilla de cierre va dentro del botón; el resto del texto sigue después.
-        salida.push(boton(posicion, casilla, etiqueta, [{ type: 'text', value: cabecera }, nodo, { type: 'text', value: siguiente.value[0]! }], CON_ALCANCE.test(pieza ?? '')));
+        salida.push(boton(contexto, posicion, casilla, etiqueta, [{ type: 'text', value: cabecera }, nodo, { type: 'text', value: siguiente.value[0]! }], p.CON_ALCANCE.test(pieza ?? '')));
         entrada[i + 1] = { type: 'text', value: siguiente.value.slice(1) };
         marcada = true;
       }
     }
     if (marcada) continue;
     // Solo el texto que une casillas («" y "») mantiene viva la enumeración.
-    if (!(plural && esTexto(nodo) && ENLACE.test(nodo.value))) plural = false;
+    if (!(plural && esTexto(nodo) && p.ENLACE.test(nodo.value))) plural = false;
     salida.push(nodo);
   }
 
   padre.children = salida.filter((hijo) => !(esTexto(hijo) && hijo.value === ''));
 }
 
-function recorrer(nodo: Nodo, resolver: Resolver | undefined, enPosicion = false) {
+function recorrer(contexto: Contexto, nodo: Nodo, resolver: Resolver | undefined, enPosicion = false) {
   if (nodo.tagName === 'button' || nodo.tagName === 'a') return;
   if (nodo.type === 'element' && clases(nodo).includes('pos-texto') && nodo.properties?.dataPartida !== undefined) {
     const posicion = { partida: nodo.properties.dataPartida, linea: nodo.properties.dataLinea, ply: nodo.properties.dataPly };
     resolver = () => posicion;
     enPosicion = true;
   }
-  if (resolver) marcar(nodo, resolver, enPosicion);
+  if (resolver) marcar(contexto, nodo, resolver, enPosicion);
   for (const hijo of nodo.children ?? []) {
-    if (hijo.type === 'element') recorrer(hijo, resolver, enPosicion);
+    if (hijo.type === 'element') recorrer(contexto, hijo, resolver, enPosicion);
   }
 }
 
-const TIPOS: Record<string, string> = { alfil: 'b', caballo: 'n', torre: 'r', dama: 'q', rey: 'k', peón: 'p' };
-
 /** La pieza que nombra una mención («una torre blanca en "»): letra de FEN en minúscula y, si el texto da el color, cuál. */
-function piezaDe(mencion: string | undefined): { tipo: string; color?: 'w' | 'b' } | undefined {
-  const m = /^(alfil|caballo|torre|dama|rey|peón)(?:es|s)?(?:\s+(blanc|negr))?/iu.exec(mencion ?? '');
+function piezaDe({ config, p }: Contexto, mencion: string | undefined): { tipo: string; color?: 'w' | 'b' } | undefined {
+  const m = p.PIEZA_NOMBRADA.exec(mencion ?? '');
   const raiz = m?.[1]?.toLowerCase();
   if (!raiz) return undefined;
-  return { tipo: TIPOS[raiz]!, ...(m![2] ? { color: m![2].toLowerCase() === 'blanc' ? ('w' as const) : ('b' as const) } : {}) };
+  return { tipo: config.vocabulario.tipos[raiz]!, ...(m![2] ? { color: m![2].toLowerCase() === config.vocabulario.raizBlanco ? ('w' as const) : ('b' as const) } : {}) };
 }
 
 /** Lo que hay en una casilla de un FEN: la letra de la pieza (mayúscula si es blanca) o undefined. */
@@ -171,13 +197,8 @@ interface Candidata {
   fen: string;
 }
 
-function candidatasDe(id: string, lugar: number): Candidata[] {
-  const ejemplo = ejemplos[id];
-  if (!ejemplo) return [];
-  return ejemplo.lines.flatMap((linea, indice) => {
-    const fen = linea.startFen ?? ejemplo.startFen;
-    return fen ? [{ lugar, partida: id, linea: indice, fen }] : [];
-  });
+function candidatasDe(posiciones: PosicionesRegistradas, id: string, lugar: number): Candidata[] {
+  return posiciones.fensDe(id).flatMap((fen, linea) => (fen ? [{ lugar, partida: id, linea, fen }] : []));
 }
 
 /**
@@ -187,9 +208,9 @@ function candidatasDe(id: string, lugar: number): Candidata[] {
  * que otra posición del apartado no la tenga: la mención añade la pieza. Sin coincidencia clara no hay posición y la
  * mención queda como texto.
  */
-function resolverPorContenido(candidatas: readonly Candidata[], lugar: number): Resolver {
+function resolverPorContenido(contexto: Contexto, candidatas: readonly Candidata[], lugar: number): Resolver {
   return (mencion, casilla) => {
-    const pieza = piezaDe(mencion);
+    const pieza = piezaDe(contexto, mencion);
     if (!pieza) return undefined;
     const tiene = (c: Candidata) => {
       const letra = enCasilla(c.fen, casilla);
@@ -203,31 +224,32 @@ function resolverPorContenido(candidatas: readonly Candidata[], lugar: number): 
   };
 }
 
-/** Alcance: del capítulo 3 en adelante. La introducción y los capítulos 1 y 2 (en `src/content/capitulos`) quedan fuera. */
-export const FUERA_DE_ALCANCE = /[\\/](?:introduccion|el-centro-y-el-desarrollo|las-columnas-abiertas)\.mdx?$/;
-
-export default function rehypeCasillasCitadas() {
+export default function rehypeCasillasCitadas(opciones: OpcionesCasillasCitadas) {
+  const config = opciones.config ?? configEspanol;
+  const contexto: Contexto = { config, p: crearPatrones(config) };
+  const { numerosMencionados } = crearMenciones(config);
+  const { posiciones, marcador = 'PosicionDelTexto', excluir } = opciones;
   return (arbol: Nodo, archivo?: { path?: string }) => {
-    if (archivo?.path && FUERA_DE_ALCANCE.test(archivo.path)) return;
+    if (excluir && archivo?.path && excluir.test(archivo.path)) return;
     const bloques = arbol.children ?? [];
     let inicio = 0;
     const cerrar = (fin: number) => {
       const marcadores: Candidata[] = [];
       for (let i = inicio; i < fin; i++) {
         const nodo = bloques[i]!;
-        const id = nodo.name === 'PosicionDelTexto' ? nodo.attributes?.find((a) => a.name === 'id')?.value : undefined;
-        if (typeof id === 'string') marcadores.push(...candidatasDe(id, i));
+        const id = nodo.name === marcador ? nodo.attributes?.find((a) => a.name === 'id')?.value : undefined;
+        if (typeof id === 'string') marcadores.push(...candidatasDe(posiciones, id, i));
       }
       for (let i = inicio; i < fin; i++) {
         const nodo = bloques[i]!;
         if (nodo.type !== 'element') continue;
         // Con las posiciones del apartado van las de los diagramas que el propio bloque menciona.
         const mencionadas = numerosMencionados(texto(nodo)).flatMap((numero) => {
-          const id = idDeEjemploDeDiagrama(numero);
-          return id ? candidatasDe(id, i) : [];
+          const id = posiciones.idDeDiagrama(numero);
+          return id ? candidatasDe(posiciones, id, i) : [];
         });
         const todas = [...marcadores, ...mencionadas];
-        recorrer(nodo, todas.length > 1 ? resolverPorContenido(todas, i) : undefined);
+        recorrer(contexto, nodo, todas.length > 1 ? resolverPorContenido(contexto, todas, i) : undefined);
       }
       inicio = fin + 1;
     };

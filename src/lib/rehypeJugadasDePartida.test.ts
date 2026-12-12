@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ejemplos } from '../data/ejemplos';
-import rehypeFigurinas from './rehypeFigurinas';
+import { opcionesFigurinas, rehypeFigurinas } from './libroAjedrez';
 import rehypeJugadasDePartida from './rehypeJugadasDePartida';
 import type { Nodo } from './rehypeNotasDePartida';
 
@@ -21,7 +21,7 @@ const diagrama = (id: string): Nodo => ({ ...partida(id), name: 'DiagramaDelLibr
 
 function procesar(...children: Nodo[]): Nodo {
   const arbol = { type: 'root', children };
-  rehypeFigurinas()(arbol as never);
+  rehypeFigurinas(opcionesFigurinas)(arbol as never);
   rehypeJugadasDePartida()(arbol);
   return arbol;
 }

@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { replayGame } from '../components/game/replayGame';
-import { alcanceDe, columna, diagonal, fila, rutaDeCaballo } from './zonasDelTablero';
+import { alcanceDe, columna, diagonal, fila, rutaDeCaballo } from './geometria';
 
-describe('zonasDelTablero', () => {
+describe('geometria', () => {
   it('columna y fila dan las ocho casillas', () => {
     expect(columna('d')).toEqual(['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8']);
     expect(fila(7)).toEqual(['a7', 'b7', 'c7', 'd7', 'e7', 'f7', 'g7', 'h7']);
@@ -57,11 +56,11 @@ describe('zonasDelTablero', () => {
       expect(rutaDeCaballo('4k3/8/n7/8/8/3N4/8/4K3 w - - 0 1', 'c5')).toEqual([['d3', 'c5']]);
       expect(rutaDeCaballo('4k3/8/n7/8/8/3N4/8/4K3 b - - 0 1', 'c5')).toEqual([['a6', 'c5']]);
     });
-    it('en la partida del libro (Leonhardt – Nimzovich, tras 12…g6) el caballo de c3 llega a c5 en dos saltos', () => {
-      const partida = replayGame('e4 e5 Nf3 d6 d4 Nf6 Nc3 exd4 Nxd4 Be7 Be2 O-O O-O Nc6 Nxc6 bxc6 b3 d5 e5 Ne8 f4 f5 Be3 g6'.split(' '));
-      const ruta = rutaDeCaballo(partida.fens[24]!, 'c5')!;
+    it('un caballo de c3 llega a c5 en dos saltos, pasando por a4 o por e4', () => {
+      const ruta = rutaDeCaballo('4k3/8/8/8/8/2N5/8/4K3 w - - 0 1', 'c5')!;
       expect(ruta).toHaveLength(2);
       expect(ruta[0]![0]).toBe('c3');
+      expect(['a4', 'e4']).toContain(ruta[0]![1]);
       expect(ruta[1]![1]).toBe('c5');
     });
   });

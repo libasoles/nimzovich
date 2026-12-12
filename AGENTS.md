@@ -24,6 +24,8 @@ Si una jugada de la prosa no es clickeable o se enlaza a la posición equivocada
 
 Toda casilla que nombra la prosa se puede tocar para verla en el tablero («d3», «f2-f4-f5», «…g7-g5», «♘d1-e3», «el peón "f"»). Después de `pnpm build`, y antes de dar por terminado un capítulo nuevo o un cambio en el procesado del texto, corré `pnpm audit:resaltado`. Tiene que decir que todas las casillas sueltas están resaltadas. Si lista algo, falta una regla: corregí `rehypeZonasCitadas` y no el texto del libro. Agregá un test y actualizá [Diseño](docs/diseno.md#capítulos) («Zonas citadas»). No esperes a que el lector lo note. Si delegás contenido, incluí esta regla en el encargo.
 
+`rehypeFigurinas`, `rehypeCasillasCitadas`, `rehypeZonasCitadas` y la geometría del tablero viven en `packages/rehype-libro-ajedrez` (ver su README): no tienen palabras ni signos propios de este libro, que están en `ConfigLibro` (`configEspanol`). Lo propio del libro (íconos, posiciones de `ejemplos.ts`, `resaltesDelTexto.ts`) se les pasa desde `src/lib/libroAjedrez.ts`. Una regla de idioma nueva va a la configuración, no dentro del plugin.
+
 ## Glosario y diccionario
 
 Los conceptos de ajedrez y de Nimzovich van en `src/data/glosario.ts`; las palabras cultas, poco usadas o propias de la traducción («en cuña»), en `src/data/diccionario.ts`. El texto del capítulo no se toca: el subrayado y el globo salen de `formas`. Al agregar un capítulo, revisá si trae conceptos o palabras nuevas y sumalos. Detalle en [Diseño](docs/diseno.md#capítulos).

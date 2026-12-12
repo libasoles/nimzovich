@@ -1,8 +1,23 @@
-import { ejemplos } from '../data/ejemplos';
-import { resaltesDelTexto } from '../data/resaltesDelTexto';
-import { idDeEjemploDeDiagrama, numerosMencionados } from './mencionesDeDiagramas';
-import type { Nodo } from './rehypeNotasDePartida';
-import { columna, diagonal, fila, ORDINALES, origenQueLlega } from './zonasDelTablero';
+import { configEspanol, type ConfigLibro } from './config';
+import { columna, diagonal, fila, origenQueLlega } from './geometria';
+import { crearMenciones } from './menciones';
+import type { Nodo } from './nodo';
+
+/** Una frase del libro que describe una zona sin nombrarla con una casilla o una columna («domina una diagonal que lleva hasta el rey enemigo»). */
+export interface ResalteDelTexto {
+  frase: string;
+  tipo: 'diagonal' | 'columna' | 'fila' | 'casilla';
+  casillas: string[];
+  etiqueta: string;
+}
+
+export interface OpcionesZonasCitadas {
+  config?: ConfigLibro;
+  /** El FEN inicial del diagrama N del libro, si está registrado: con él se calculan las flechas de «bloqueado con ♘d4 o ♗d4». */
+  fenDeDiagrama?: (numero: string) => string | undefined;
+  /** Frases que describen una zona (ver `ResalteDelTexto`). */
+  resaltes?: readonly ResalteDelTexto[];
+}
 
 /**
  * Zonas del tablero que la prosa nombra: una columna («la columna "d"», «las columnas "c" y "d"»), una fila («la séptima
@@ -24,33 +39,47 @@ const CIERRA_CASILLA = '';
 const OTRO_ELEMENTO = '￼';
 // El número de una jugada («17.»): la casilla que le sigue es una jugada de la partida, no una casilla suelta.
 const NUMERO_DE_JUGADA = '\uE010';
-const CASILLA = `${ABRE_CASILLA}([a-h][1-8])${CIERRA_CASILLA}`;
-const ABRE = '[“"«]';
-const CIERRA = '[”"»]';
-const GUION = '[-–]';
-const ENLACE = String.raw`(?:,\s*y\s+|,\s*|\s+y\s+|\s+e\s+|\s+o\s+|\s+u\s+)`;
-const COLOR = String.raw`(?:(?:blancas?|negras?)\s+)?`;
-const LETRA = `${ABRE}([a-h])${CIERRA}`;
-const ORDINAL = `(?:${ORDINALES.map((o) => o.replace('é', '[eé]')).join('|')})`;
+/** Los patrones de una configuración: todo lo que depende del idioma y de la tipografía del libro. */
+function crearPatrones(config: ConfigLibro) {
+  const { vocabulario: v, tipografia: t } = config;
+  const CASILLA = `${ABRE_CASILLA}([a-h][1-8])${CIERRA_CASILLA}`;
+  const ABRE = `[${t.apertura}]`;
+  const CIERRA = `[${t.cierre}]`;
+  const GUION = `[${t.guiones}]`;
+  const ENLACE = v.enlace;
+  const COLOR = String.raw`(?:(?:${v.colores})\s+)?`;
+  const LETRA = `${ABRE}([a-h])${CIERRA}`;
+  const ORDINAL = `(?:${v.ordinales.map((o) => o.replace('é', '[eé]')).join('|')})`;
 
-const DIAGONAL_CON_COMILLAS = new RegExp(String.raw`(?:diagonal(?:es)?\s+${COLOR})?${ABRE}${CASILLA}${GUION}${CASILLA}${CIERRA}`, 'giu');
-const DIAGONAL_SIN_COMILLAS = new RegExp(String.raw`diagonal(?:es)?\s+${COLOR}${CASILLA}${GUION}${CASILLA}`, 'giu');
-const DIAGONAL_DE_A = new RegExp(String.raw`(?<=diagonal(?:es)?\s*\()de\s+${ABRE}${CASILLA}${CIERRA}\s+a\s+${ABRE}${CASILLA}${CIERRA}`, 'giu');
-const COLUMNAS = new RegExp(String.raw`(?<![\p{L}])columnas?\s+${LETRA}(?:${ENLACE}${LETRA})*`, 'giu');
-// «el peón "f"», «los peones "g" y "h"»: la columna donde está el peón (solo con una posición a la vista: ver `buscar`).
-const PEONES = new RegExp(String.raw`(?<![\p{L}])pe[oó]n(?:es)?\s+${LETRA}(?:${ENLACE}${LETRA})*`, 'giu');
-// «f2-f4-f5», «g4-g5», «g3-e4»: el avance de un peón o la ruta de una pieza, sin comillas ni figura (solo con una posición a la vista).
-const AVANCE = new RegExp(String.raw`(?<![-–])${CASILLA}(?:${GUION}${CASILLA})+(?![-–])`, 'gu');
-// Una casilla del libro sin comillas («tanto el avance d3 como d4», «con a4 y b3»), salvo las jugadas numeradas de una partida sin enlazar («17. c7 c5») (cada una de esas jugadas se ilumina en el tablero de su partida, no aquí).
-const SIN_COMILLAS = new RegExp(String.raw`(?<!${NUMERO_DE_JUGADA}\s*(?:${OTRO_ELEMENTO}|${CASILLA})\s*)(?<!${NUMERO_DE_JUGADA}\s*)${CASILLA}`, 'gu');
-const FILAS = new RegExp(String.raw`(?<![\p{L}])${ORDINAL}(?:${ENLACE}${ORDINAL})*\s+filas?(?![\p{L}])`, 'giu');
-// Una casilla de destino que sigue a «caballo» («un caballo desde «c5»», «el caballo hasta «e6»»): hasta dos palabras en medio y la preposición pegada a la casilla, sin puntuación. «caballo de «d7»» o «caballo en «e6»» dicen dónde está, no adónde llega.
-const CABALLO_ANTES = /(?<![\p{L}])caballos?\s+(?:\p{L}+\s+){0,2}(?:desde|hasta|hacia)\s+(?:la\s+casilla\s+)?$/iu;
-// «puede ser bloqueado con ♘d4 o ♗d4»: las piezas con su casilla que siguen a «bloquear con/por», unidas por «o», «y» o comas.
-const BLOQUEO_ANTES = /(?<![\p{L}])bloque\p{L}*\s+(?:con|por)\s+$/iu;
-const UNION_DE_PIEZAS = /^\s*(?:,\s*y|,|y|e|o|u)\s*$/iu;
-const TIPO_DE_PIEZA: Record<string, string> = { alfil: 'b', caballo: 'n', torre: 'r', dama: 'q' };
-const SUELTA = new RegExp(String.raw`${ABRE}${CASILLA}${CIERRA}`, 'gu');
+  const DIAGONAL_CON_COMILLAS = new RegExp(String.raw`(?:${v.diagonal}\s+${COLOR})?${ABRE}${CASILLA}${GUION}${CASILLA}${CIERRA}`, 'giu');
+  const DIAGONAL_SIN_COMILLAS = new RegExp(String.raw`${v.diagonal}\s+${COLOR}${CASILLA}${GUION}${CASILLA}`, 'giu');
+  const DIAGONAL_DE_A = new RegExp(String.raw`(?<=${v.diagonal}\s*\()${v.de}\s+${ABRE}${CASILLA}${CIERRA}\s+${v.a}\s+${ABRE}${CASILLA}${CIERRA}`, 'giu');
+  const COLUMNAS = new RegExp(String.raw`(?<![\p{L}])${v.columna}\s+${LETRA}(?:${ENLACE}${LETRA})*`, 'giu');
+  // «el peón "f"», «los peones "g" y "h"»: la columna donde está el peón (solo con una posición a la vista: ver `buscar`).
+  const PEONES = new RegExp(String.raw`(?<![\p{L}])${v.peon}\s+${LETRA}(?:${ENLACE}${LETRA})*`, 'giu');
+  // «f2-f4-f5», «g4-g5», «g3-e4»: el avance de un peón o la ruta de una pieza, sin comillas ni figura (solo con una posición a la vista).
+  const AVANCE = new RegExp(String.raw`(?<!${GUION})${CASILLA}(?:${GUION}${CASILLA})+(?!${GUION})`, 'gu');
+  // Una casilla del libro sin comillas («tanto el avance d3 como d4», «con a4 y b3»), salvo las jugadas numeradas de una partida sin enlazar («17. c7 c5») (cada una de esas jugadas se ilumina en el tablero de su partida, no aquí).
+  const SIN_COMILLAS = new RegExp(String.raw`(?<!${NUMERO_DE_JUGADA}\s*(?:${OTRO_ELEMENTO}|${CASILLA})\s*)(?<!${NUMERO_DE_JUGADA}\s*)${CASILLA}`, 'gu');
+  const FILAS = new RegExp(String.raw`(?<![\p{L}])${ORDINAL}(?:${ENLACE}${ORDINAL})*\s+${v.fila}(?![\p{L}])`, 'giu');
+  // Una casilla de destino que sigue a «caballo» («un caballo desde «c5»», «el caballo hasta «e6»»): hasta dos palabras en medio y la preposición pegada a la casilla, sin puntuación. «caballo de «d7»» o «caballo en «e6»» dicen dónde está, no adónde llega.
+  const CABALLO_ANTES = new RegExp(String.raw`(?<![\p{L}])${v.caballo}\s+(?:\p{L}+\s+){0,2}(?:${v.destino})\s+(?:${v.casilla}\s+)?$`, 'iu');
+  // «puede ser bloqueado con ♘d4 o ♗d4»: las piezas con su casilla que siguen a «bloquear con/por», unidas por «o», «y» o comas.
+  const BLOQUEO_ANTES = new RegExp(String.raw`(?<![\p{L}])${v.proponer}\s+$`, 'iu');
+  const UNION_DE_PIEZAS = new RegExp(String.raw`^\s*${v.unionDePiezas}\s*$`, 'iu');
+  const SUELTA = new RegExp(String.raw`${ABRE}${CASILLA}${CIERRA}`, 'gu');
+  return { ORDINAL, DIAGONAL_CON_COMILLAS, DIAGONAL_SIN_COMILLAS, DIAGONAL_DE_A, COLUMNAS, PEONES, AVANCE, SIN_COMILLAS, FILAS, CABALLO_ANTES, BLOQUEO_ANTES, UNION_DE_PIEZAS, SUELTA, CASILLA, LETRA };
+}
+type Patrones = ReturnType<typeof crearPatrones>;
+
+/** Lo que las funciones del plugin necesitan de la configuración y de las opciones. */
+interface Contexto {
+  config: ConfigLibro;
+  p: Patrones;
+  numerosMencionados: (texto: string) => string[];
+  fenDeDiagrama: ((numero: string) => string | undefined) | undefined;
+  resaltes: readonly ResalteDelTexto[];
+}
 
 type Tipo = 'diagonal' | 'columna' | 'fila' | 'casilla';
 
@@ -102,20 +131,23 @@ function linealizar(hijos: readonly Nodo[]): { lineal: string; segmentos: Segmen
 }
 
 const quitarMarcas = (s: string) => s.replace(/[]/gu, '');
-const lista = (letras: readonly string[]) => (letras.length > 1 ? `${letras.slice(0, -1).join(', ')} y ${letras.at(-1)}` : letras[0]);
 
 /** El patrón de una frase registrada sobre el texto lineal: las casillas van entre marcas, las comillas son de cualquier tipo. */
-function patronDeFrase(frase: string): RegExp {
-  const trozos = frase.split(/(\s+|[a-h][1-8]|["“”«»])/u).filter(Boolean).map((trozo) => {
+function patronDeFrase(frase: string, { apertura, cierre }: ConfigLibro['tipografia']): RegExp {
+  const comillas = `[${apertura}${cierre}]`;
+  const trozos = frase.split(new RegExp(`(\\s+|[a-h][1-8]|${comillas})`, 'u')).filter(Boolean).map((trozo) => {
     if (/^\s+$/u.test(trozo)) return String.raw`\s+`;
     if (/^[a-h][1-8]$/.test(trozo)) return `${ABRE_CASILLA}${trozo}${CIERRA_CASILLA}`;
-    if (/^["“”«»]$/u.test(trozo)) return '[“”"«»]';
+    if (new RegExp(`^${comillas}$`, 'u').test(trozo)) return comillas;
     return trozo.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
   });
   return new RegExp(trozos.join(''), 'iu');
 }
 
-function buscar(lineal: string, hayPosicion: (desde: number) => boolean): Mencion[] {
+function buscar({ config, p, resaltes }: Contexto, lineal: string, hayPosicion: (desde: number) => boolean): Mencion[] {
+  const { textos } = config;
+  const { ordinales } = config.vocabulario;
+  const sinAcentos = (palabra: string) => palabra.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const halladas: Mencion[] = [];
   const agregar = (m: RegExpMatchArray, tipo: Tipo, casillas: string[], etiqueta: string, previa = false, conPosicion = false) => {
     if (!casillas.length) return;
@@ -129,44 +161,44 @@ function buscar(lineal: string, hayPosicion: (desde: number) => boolean): Mencio
   };
 
   // Las frases que describen una zona sin nombrarla («domina una diagonal que lleva hasta el rey enemigo»): van primero.
-  for (const resalte of resaltesDelTexto) {
-    const m = patronDeFrase(resalte.frase).exec(lineal);
+  for (const resalte of resaltes) {
+    const m = patronDeFrase(resalte.frase, config.tipografia).exec(lineal);
     if (m) agregar(m, resalte.tipo, resalte.casillas, resalte.etiqueta, true);
   }
-  for (const patron of [DIAGONAL_CON_COMILLAS, DIAGONAL_SIN_COMILLAS, DIAGONAL_DE_A]) {
+  for (const patron of [p.DIAGONAL_CON_COMILLAS, p.DIAGONAL_SIN_COMILLAS, p.DIAGONAL_DE_A]) {
     for (const m of lineal.matchAll(patron)) {
       const [, desde, hasta] = m as unknown as [string, string, string];
-      agregar(m, 'diagonal', diagonal(desde, hasta), `la diagonal ${desde}-${hasta}`);
+      agregar(m, 'diagonal', diagonal(desde, hasta), textos.laDiagonal(desde, hasta));
     }
   }
-  for (const m of lineal.matchAll(COLUMNAS)) {
-    const letras = [...m[0].matchAll(new RegExp(LETRA, 'gu'))].map((l) => l[1]!.toLowerCase());
-    agregar(m, 'columna', letras.flatMap(columna), letras.length > 1 ? `las columnas ${lista(letras)}` : `la columna ${letras[0]}`);
+  for (const m of lineal.matchAll(p.COLUMNAS)) {
+    const letras = [...m[0].matchAll(new RegExp(p.LETRA, 'gu'))].map((l) => l[1]!.toLowerCase());
+    agregar(m, 'columna', letras.flatMap(columna), letras.length > 1 ? textos.lasColumnas(letras) : textos.laColumna(letras[0]!));
   }
-  for (const m of lineal.matchAll(PEONES)) {
-    const letras = [...m[0].matchAll(new RegExp(LETRA, 'gu'))].map((l) => l[1]!.toLowerCase());
-    agregar(m, 'columna', letras.flatMap(columna), letras.length > 1 ? `los peones ${lista(letras)}` : `el peón ${letras[0]}`, true, true);
+  for (const m of lineal.matchAll(p.PEONES)) {
+    const letras = [...m[0].matchAll(new RegExp(p.LETRA, 'gu'))].map((l) => l[1]!.toLowerCase());
+    agregar(m, 'columna', letras.flatMap(columna), letras.length > 1 ? textos.losPeones(letras) : textos.elPeon(letras[0]!), true, true);
   }
-  for (const m of lineal.matchAll(AVANCE)) {
-    const casillas = [...m[0].matchAll(new RegExp(CASILLA, 'gu'))].map((c) => c[1]!);
+  for (const m of lineal.matchAll(p.AVANCE)) {
+    const casillas = [...m[0].matchAll(new RegExp(p.CASILLA, 'gu'))].map((c) => c[1]!);
     const enColumna = new Set(casillas.map((c) => c[0])).size === 1;
-    agregar(m, 'casilla', [...new Set(casillas)], `${enColumna ? 'el avance' : 'la ruta'} ${casillas.join('-')}`, true);
+    agregar(m, 'casilla', [...new Set(casillas)], enColumna ? textos.elAvance(casillas) : textos.laRuta(casillas), true);
   }
-  for (const m of lineal.matchAll(FILAS)) {
-    const numeros = [...m[0].matchAll(new RegExp(ORDINAL, 'giu'))].map((o) => ORDINALES.findIndex((n) => n.normalize('NFD').replace(/\p{M}/gu, '') === o[0].toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')) + 1);
-    agregar(m, 'fila', numeros.flatMap(fila), numeros.length > 1 ? `las filas ${lista(numeros.map(String))}` : `la fila ${numeros[0]}`);
+  for (const m of lineal.matchAll(p.FILAS)) {
+    const numeros = [...m[0].matchAll(new RegExp(p.ORDINAL, 'giu'))].map((o) => ordinales.findIndex((n) => sinAcentos(n) === sinAcentos(o[0])) + 1);
+    agregar(m, 'fila', numeros.flatMap(fila), numeros.length > 1 ? textos.lasFilas(numeros) : textos.laFila(numeros[0]!));
   }
-  for (const m of lineal.matchAll(SUELTA)) {
+  for (const m of lineal.matchAll(p.SUELTA)) {
     const casilla = m[1]!;
-    agregar(m, 'casilla', [casilla], `la casilla ${casilla}`);
+    agregar(m, 'casilla', [casilla], textos.laCasilla(casilla));
     // «un caballo desde "c5"», «un caballo en la casilla "c5"»: el caballo es lo último que se nombra antes de la casilla.
-    if (CABALLO_ANTES.test(lineal.slice(0, m.index))) halladas.find((h) => h.desde === m.index)!.caballo = true;
+    if (p.CABALLO_ANTES.test(lineal.slice(0, m.index))) halladas.find((h) => h.desde === m.index)!.caballo = true;
   }
-  for (const m of lineal.matchAll(SIN_COMILLAS)) agregar(m, 'casilla', [m.at(-1)!], `la casilla ${m.at(-1)}`, true);
+  for (const m of lineal.matchAll(p.SIN_COMILLAS)) agregar(m, 'casilla', [m.at(-1)!], textos.laCasilla(m.at(-1)!), true);
   return halladas.sort((a, b) => a.desde - b.desde);
 }
 
-function boton(mencion: Mencion, posicion: Posicion | undefined, diagrama: string | undefined, hijos: Nodo[], previa?: Posicion): Nodo {
+function boton({ config }: Contexto, mencion: Mencion, posicion: Posicion | undefined, diagrama: string | undefined, hijos: Nodo[], previa?: Posicion): Nodo {
   // Una mención sin comillas se ilumina donde quedó la última jugada enlazada del párrafo, si no la fija una posición descrita.
   if ((mencion.previa || mencion.caballo) && !posicion) posicion = previa;
   return {
@@ -179,7 +211,7 @@ function boton(mencion: Mencion, posicion: Posicion | undefined, diagrama: strin
       dataCasillas: mencion.casillas.join(' '),
       ...(mencion.caballo ? { dataCaballo: 'true' } : {}),
       ...(mencion.breves?.length ? { dataFlechaBreve: mencion.breves.join(' ') } : {}),
-      ariaLabel: `${quitarMarcas(hijos.map(texto).join(''))}: ver ${mencion.etiqueta} en el tablero`,
+      ariaLabel: config.textos.verZona(quitarMarcas(hijos.map(texto).join('')), mencion.etiqueta),
       ...(posicion ? { dataPartida: posicion.partida, dataLinea: posicion.linea, dataPly: posicion.ply } : diagrama ? { dataDiagrama: diagrama } : {}),
     },
     children: hijos,
@@ -187,19 +219,18 @@ function boton(mencion: Mencion, posicion: Posicion | undefined, diagrama: strin
 }
 
 /** La pieza de una casilla con ícono («♘d4») como letra de FEN, si es de las que se pueden mostrar con una flecha. */
-function tipoDePieza(nodo: Nodo): string | undefined {
+function tipoDePieza({ config }: Contexto, nodo: Nodo): string | undefined {
   const etiqueta = String(nodo.children?.[0]?.children?.[0]?.properties?.ariaLabel ?? '');
-  return TIPO_DE_PIEZA[etiqueta.split(' ')[0]?.toLowerCase() ?? ''];
+  return config.vocabulario.tipos[etiqueta.split(' ')[0]?.toLowerCase() ?? ''];
 }
 
 /**
  * «Puede ser bloqueado con ♘d4 o ♗d4»: sobre el diagrama que el párrafo menciona, cada pieza propuesta llega a su casilla
  * desde una sola casilla del diagrama. Todas las menciones de la serie llevan todas las flechas.
  */
-function proponerJugadas(menciones: Mencion[], segmentos: readonly Segmento[], lineal: string, diagrama: string | undefined) {
-  const id = diagrama ? idDeEjemploDeDiagrama(diagrama) : undefined;
-  const ejemplo = id ? ejemplos[id] : undefined;
-  const fen = ejemplo ? ejemplo.lines[0]?.startFen ?? ejemplo.startFen : undefined;
+function proponerJugadas(contexto: Contexto, menciones: Mencion[], segmentos: readonly Segmento[], lineal: string, diagrama: string | undefined) {
+  const { p } = contexto;
+  const fen = diagrama ? contexto.fenDeDiagrama?.(diagrama) : undefined;
   if (!fen) return;
   let serie: Mencion[] = [];
   const cerrarSerie = () => {
@@ -210,9 +241,9 @@ function proponerJugadas(menciones: Mencion[], segmentos: readonly Segmento[], l
   let fin = -1;
   for (const mencion of menciones) {
     const nodo = segmentos.find((s) => s.desde === mencion.desde && s.hasta === mencion.hasta)?.nodo;
-    const tipo = nodo && mencion.tipo === 'casilla' && mencion.casillas.length === 1 ? tipoDePieza(nodo) : undefined;
-    const enSerie = serie.length > 0 && UNION_DE_PIEZAS.test(lineal.slice(fin, mencion.desde));
-    if (!tipo || !(enSerie || BLOQUEO_ANTES.test(lineal.slice(0, mencion.desde)))) {
+    const tipo = nodo && mencion.tipo === 'casilla' && mencion.casillas.length === 1 ? tipoDePieza(contexto, nodo) : undefined;
+    const enSerie = serie.length > 0 && p.UNION_DE_PIEZAS.test(lineal.slice(fin, mencion.desde));
+    if (!tipo || !(enSerie || p.BLOQUEO_ANTES.test(lineal.slice(0, mencion.desde)))) {
       cerrarSerie();
       continue;
     }
@@ -229,7 +260,7 @@ function proponerJugadas(menciones: Mencion[], segmentos: readonly Segmento[], l
   cerrarSerie();
 }
 
-function marcar(padre: Nodo, posicion: Posicion | undefined, diagrama: string | undefined, anterior?: Posicion) {
+function marcar(contexto: Contexto, padre: Nodo, posicion: Posicion | undefined, diagrama: string | undefined, anterior?: Posicion) {
   const hijos = padre.children ?? [];
   const { lineal, segmentos } = linealizar(hijos);
   // La posición de la última jugada enlazada («1. e4 e5») que precede a la mención en este párrafo.
@@ -244,14 +275,14 @@ function marcar(padre: Nodo, posicion: Posicion | undefined, diagrama: string | 
     // Una mención de caballo («atacado por un caballo desde "c5"») en la nota de una jugada: la de su encabezado, el párrafo anterior.
     return anterior;
   };
-  const menciones = buscar(lineal, (desde) => !!(posicion || diagrama || previaEn(desde)));
+  const menciones = buscar(contexto, lineal, (desde) => !!(posicion || diagrama || previaEn(desde)));
   if (!menciones.length) return;
-  proponerJugadas(menciones, segmentos, lineal, diagrama);
+  proponerJugadas(contexto, menciones, segmentos, lineal, diagrama);
 
   const salida: Nodo[] = [];
   let actual: { mencion: Mencion; hijos: Nodo[] } | undefined;
   const cerrar = () => {
-    if (actual) salida.push(boton(actual.mencion, posicion, diagrama, actual.hijos, actual.mencion.previa || actual.mencion.caballo ? previaEn(actual.mencion.desde) : undefined));
+    if (actual) salida.push(boton(contexto, actual.mencion, posicion, diagrama, actual.hijos, actual.mencion.previa || actual.mencion.caballo ? previaEn(actual.mencion.desde) : undefined));
     actual = undefined;
   };
 
@@ -294,24 +325,32 @@ function ultimaJugada(nodo: Nodo): Posicion | undefined {
 
 const OMITIR = new Set(['a', 'button', 'code', 'pre', 'script', 'style', 'svg', 'figcaption', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
 
-function recorrer(nodo: Nodo, posicion: Posicion | undefined, diagrama: string | undefined, anterior?: Posicion) {
+function recorrer(contexto: Contexto, nodo: Nodo, posicion: Posicion | undefined, diagrama: string | undefined, anterior?: Posicion) {
   if (nodo.tagName && OMITIR.has(nodo.tagName)) return;
   if (nodo.type === 'element' && clases(nodo).includes('pos-texto') && nodo.properties?.dataPartida !== undefined) {
     posicion = { partida: nodo.properties.dataPartida, linea: nodo.properties.dataLinea, ply: nodo.properties.dataPly };
   }
-  if (nodo.type === 'element') marcar(nodo, posicion, diagrama, anterior);
+  if (nodo.type === 'element') marcar(contexto, nodo, posicion, diagrama, anterior);
   for (const hijo of nodo.children ?? []) {
-    if (hijo.type === 'element') recorrer(hijo, posicion, diagrama, anterior);
+    if (hijo.type === 'element') recorrer(contexto, hijo, posicion, diagrama, anterior);
   }
 }
 
-export default function rehypeZonasCitadas() {
+export default function rehypeZonasCitadas(opciones: OpcionesZonasCitadas = {}) {
+  const config = opciones.config ?? configEspanol;
+  const contexto: Contexto = {
+    config,
+    p: crearPatrones(config),
+    numerosMencionados: crearMenciones(config).numerosMencionados,
+    fenDeDiagrama: opciones.fenDeDiagrama,
+    resaltes: opciones.resaltes ?? [],
+  };
   return (arbol: Nodo) => {
     // La última jugada enlazada del elemento anterior (el encabezado «12. ♗e3 g6!» de la nota que sigue).
     let anterior: Posicion | undefined;
     for (const hijo of arbol.children ?? []) {
       if (hijo.type !== 'element') continue;
-      recorrer(hijo, undefined, numerosMencionados(texto(hijo))[0], anterior);
+      recorrer(contexto, hijo, undefined, contexto.numerosMencionados(texto(hijo))[0], anterior);
       anterior = ultimaJugada(hijo);
     }
   };
