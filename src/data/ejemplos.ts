@@ -2452,7 +2452,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   'doblado-gottschall': {
     title: 'Diagrama 154a. von Gottschall – Nimzovich, Hannover 1926',
     pdfPage: 171,
-    startFen: 'r7/1p3kp1/2p1pp2/2P4p/p2R1P2/P3B1PP/1P3K2/8 b - - 0 28',
+    startFen: 'r7/1p3kp1/2b1pp2/2P4p/p2R1P2/P3B1PP/1P3K2/8 b - - 0 28',
     lines: [
       {
         title: 'Línea del libro',
@@ -2496,7 +2496,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   'doblado-van-vliet': {
     title: 'Diagrama 158. Van Vliet – Nimzovich, Ostende 1907',
     pdfPage: 176,
-    startFen: 'r4rk1/3q1pp1/2b2n1p/ppp1pP2/3pP1P1/PP1B3Q/1BPN3P/4RRK1 b - - 0 21',
+    startFen: 'r4rk1/3q1pp1/2b2n1p/ppb1pP2/3pP1P1/PP1B3Q/1BPN3P/4RRK1 b - - 0 21',
     lines: [
       {
         title: 'Línea del libro',
@@ -2631,7 +2631,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   'distancia-michel-130': {
     title: 'Diagrama 130. Nimzovich – Michel, Semmering 1926. Las blancas optan por un avance general de peones y dejan a uno de ellos en casa, de niñera. ¿De qué modo?',
     pdfPage: 147,
-    startFen: 'r2q1rk1/1p1b3p/p2bppp1/2p5/P1P5/2N1P2q/1B1P1PPP/R4RK1 w - - 0 17',
+    startFen: 'r2q1rk1/1p1b3p/p2bppp1/2p5/P1P5/2N1P2Q/1B1P1PPP/R4RK1 w - - 0 17',
     lines: [
       {
         title: 'Línea del libro',

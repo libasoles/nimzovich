@@ -74,7 +74,7 @@ describe('diagramasDelLibro', () => {
     expect(diagramas.get('1')?.esquema).toBe('frontera');
     expect(diagramas.get('2')?.esquema).toBe('centro');
     expect(diagramas.get('5')?.fen).toBeTruthy();
-    expect(diagramas.get('14')?.fen).toBe('8/1p4pp/5p2/8/8/3P3R/1R5P/3q1R2 w - - 0 1');
+    expect(diagramas.get('14')?.fen).toBe('8/1p4pp/5p2/8/8/3P3R/1R5P/3Q1R2 w - - 0 1');
     expect(diagramas.get('18')?.caption).toMatch(/^Diagrama 18\. Izquierda/);
     expect(diagramas.get('V')?.caption).toMatch(/^Diagrama V\. Posición después/);
     expect(diagramas.get('III')?.fen).toBe('r2qk2r/p1pbbppp/2pp1n2/8/3NP3/8/PPP2PPP/RNBQ1RK1 w kq - 0 10');
