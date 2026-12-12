@@ -109,6 +109,16 @@ describe('rehypeZonasCitadas', () => {
     expect(segunda!.properties).not.toHaveProperty('dataPartida');
   });
 
+  it('sin posición propia, lleva el diagrama que el párrafo menciona (capítulo 5, diagrama 30)', () => {
+    const parrafo = p(t('En el diagrama 30 tenemos otro ejemplo. Aquí sería difícil atacar la casilla “'), jg('g7'), t('”.'));
+    procesar(parrafo);
+    expect(botones(parrafo)[0]!.properties).toMatchObject({ dataDiagrama: '30' });
+    expect(botones(parrafo)[0]!.properties).not.toHaveProperty('dataPartida');
+    const sin = p(t('la columna “d”'));
+    procesar(sin);
+    expect(botones(sin)[0]!.properties).not.toHaveProperty('dataDiagrama');
+  });
+
   it('da un nombre accesible', () => {
     const parrafo = p(t('la séptima fila'));
     procesar(parrafo);

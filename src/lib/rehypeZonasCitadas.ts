@@ -1,3 +1,4 @@
+import { numerosMencionados } from './mencionesDeDiagramas';
 import type { Nodo } from './rehypeNotasDePartida';
 import { columna, diagonal, fila, ORDINALES } from './zonasDelTablero';
 
@@ -9,7 +10,8 @@ import { columna, diagonal, fila, ORDINALES } from './zonasDelTablero';
  *
  * Corre después de rehypeCasillasCitadas: las casillas que ya son una mención «pieza en "casilla"», o el destino de una
  * jugada enlazada, son botones y no se tocan. Una zona dentro de una posición descrita (`span.pos-texto`) lleva su posición;
- * las demás se iluminan sobre lo que muestre el tablero fijo (o sobre un tablero vacío si está cerrado). El texto no cambia:
+ * las demás, si el párrafo menciona un diagrama («En el diagrama 30 tenemos otro ejemplo…»), se iluminan sobre ese diagrama
+ * (`data-diagrama`: el primero que nombra el párrafo) y, si no, sobre lo que muestre el tablero fijo (o sobre un tablero vacío si está cerrado). El texto no cambia:
  * solo se agrupan los nodos de la mención bajo el botón.
  */
 
@@ -111,7 +113,7 @@ function buscar(lineal: string): Mencion[] {
   return halladas.sort((a, b) => a.desde - b.desde);
 }
 
-function boton(mencion: Mencion, posicion: Posicion | undefined, hijos: Nodo[]): Nodo {
+function boton(mencion: Mencion, posicion: Posicion | undefined, diagrama: string | undefined, hijos: Nodo[]): Nodo {
   return {
     type: 'element',
     tagName: 'button',
@@ -121,13 +123,13 @@ function boton(mencion: Mencion, posicion: Posicion | undefined, hijos: Nodo[]):
       dataZona: mencion.tipo,
       dataCasillas: mencion.casillas.join(' '),
       ariaLabel: `${quitarMarcas(hijos.map(texto).join(''))}: ver ${mencion.etiqueta} en el tablero`,
-      ...(posicion ? { dataPartida: posicion.partida, dataLinea: posicion.linea, dataPly: posicion.ply } : {}),
+      ...(posicion ? { dataPartida: posicion.partida, dataLinea: posicion.linea, dataPly: posicion.ply } : diagrama ? { dataDiagrama: diagrama } : {}),
     },
     children: hijos,
   };
 }
 
-function marcar(padre: Nodo, posicion: Posicion | undefined) {
+function marcar(padre: Nodo, posicion: Posicion | undefined, diagrama: string | undefined) {
   const hijos = padre.children ?? [];
   const { lineal, segmentos } = linealizar(hijos);
   const menciones = buscar(lineal);
@@ -136,7 +138,7 @@ function marcar(padre: Nodo, posicion: Posicion | undefined) {
   const salida: Nodo[] = [];
   let actual: { mencion: Mencion; hijos: Nodo[] } | undefined;
   const cerrar = () => {
-    if (actual) salida.push(boton(actual.mencion, posicion, actual.hijos));
+    if (actual) salida.push(boton(actual.mencion, posicion, diagrama, actual.hijos));
     actual = undefined;
   };
 
@@ -168,21 +170,21 @@ function marcar(padre: Nodo, posicion: Posicion | undefined) {
 
 const OMITIR = new Set(['a', 'button', 'code', 'pre', 'script', 'style', 'svg', 'figcaption', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
 
-function recorrer(nodo: Nodo, posicion: Posicion | undefined) {
+function recorrer(nodo: Nodo, posicion: Posicion | undefined, diagrama: string | undefined) {
   if (nodo.tagName && OMITIR.has(nodo.tagName)) return;
   if (nodo.type === 'element' && clases(nodo).includes('pos-texto') && nodo.properties?.dataPartida !== undefined) {
     posicion = { partida: nodo.properties.dataPartida, linea: nodo.properties.dataLinea, ply: nodo.properties.dataPly };
   }
-  if (nodo.type === 'element') marcar(nodo, posicion);
+  if (nodo.type === 'element') marcar(nodo, posicion, diagrama);
   for (const hijo of nodo.children ?? []) {
-    if (hijo.type === 'element') recorrer(hijo, posicion);
+    if (hijo.type === 'element') recorrer(hijo, posicion, diagrama);
   }
 }
 
 export default function rehypeZonasCitadas() {
   return (arbol: Nodo) => {
     for (const hijo of arbol.children ?? []) {
-      if (hijo.type === 'element') recorrer(hijo, undefined);
+      if (hijo.type === 'element') recorrer(hijo, undefined, numerosMencionados(texto(hijo))[0]);
     }
   };
 }

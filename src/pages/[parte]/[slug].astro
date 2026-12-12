@@ -191,8 +191,11 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
 
   /** Una columna, fila, diagonal o casilla citada: con posición propia (dentro de una descrita) el tablero fijo va a ella; si no, ilumina lo que muestra. */
   function tocarZona(zona: HTMLButtonElement) {
+    const casillas = (zona.dataset.casillas ?? '').split(' ');
+    const diagrama = posiciones[zona.dataset.diagrama ?? ''];
     const pedido = pedidoDe(zona, 'toque');
     if (pedido) irA(pedido);
+    else if (diagrama) irA({ ...diagrama, fijar: 'toque', casillas });
     else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: true });
     // Con `nearest` la página solo se mueve si el tablero fijo tapa la mención (respeta el scroll-padding al pie).
     requestAnimationFrame(() => zona.scrollIntoView({ block: 'nearest', behavior: suave() }));
