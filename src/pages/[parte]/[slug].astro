@@ -38,12 +38,12 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
   <div class="barra-lectura" id="barra-lectura" role="toolbar" aria-label="Lectura en voz alta" hidden>
     <div class="wrap barra-lectura-inner">
       <div class="barra-lectura-grupo">
-        <button type="button" id="barra-pausa" class="barra-lectura-boton" aria-label="Pausar" title="Pausar">
-          <svg class="icono-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>
-          <svg class="icono-pausa" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg>
+        <button type="button" id="barra-pausa" class="barra-lectura-boton barra-lectura-icono" aria-label="Pausar" title="Pausar">
+          <svg class="icono-play" viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>
+          <svg class="icono-pausa" viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg>
         </button>
-        <button type="button" id="barra-stop" class="barra-lectura-boton" aria-label="Detener" title="Detener">
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4h8v8H4z" /></svg>
+        <button type="button" id="barra-stop" class="barra-lectura-boton barra-lectura-icono" aria-label="Detener" title="Detener">
+          <svg viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><path d="M4 4h8v8H4z" /></svg>
         </button>
       </div>
       <button type="button" id="barra-cerrar" class="barra-lectura-boton" aria-label="Cerrar la barra de lectura" title="Cerrar">

@@ -105,10 +105,14 @@ a:hover { text-decoration-color: currentColor; }
   border-bottom: 1px solid var(--line);
 }
 .barra-lectura[hidden] { display: none; }
-.barra-lectura-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-block: 0.35rem; }
+.barra-lectura-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-block: 0.2rem; }
 .barra-lectura-grupo { display: flex; gap: 0.5rem; }
 .barra-lectura-boton { display: grid; place-items: center; width: 2.5rem; height: 2.25rem; padding: 0; }
 .barra-lectura-boton svg { fill: currentColor; }
+/* Pausa y detener: solo el icono, sin recuadro y más grande. La cruz conserva el suyo. */
+.barra-lectura-icono { width: 2.75rem; height: 2.75rem; border: 0; background: transparent; color: var(--violet); }
+.barra-lectura-icono:not(:disabled):hover { background: transparent; color: var(--accent); }
+.barra-lectura-icono:disabled { color: var(--muted); opacity: 0.5; }
 .barra-lectura-boton svg[stroke] { fill: none; }
 .barra-lectura-boton .icono-play, .barra-lectura-boton[data-pausado] .icono-pausa { display: none; }
 .barra-lectura-boton[data-pausado] .icono-play { display: block; }
