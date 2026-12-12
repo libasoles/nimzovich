@@ -73,9 +73,9 @@ const clases = (nodo: Nodo): string[] => {
   return Array.isArray(valor) ? valor.map(String) : typeof valor === 'string' ? valor.split(' ') : [];
 };
 const texto = (nodo: Nodo): string => (nodo.type === 'text' ? nodo.value ?? '' : (nodo.children ?? []).map(texto).join(''));
-// Una casilla con la figura de una pieza («♖a2») es una jugada de pieza, no una casilla suelta.
+// Una casilla con la figura de una pieza («♖a2») es una jugada de pieza, no una casilla suelta. La jugada de peón de las negras («…g7») sí: los puntos quedan dentro del botón y no cuentan en el texto lineal.
 const esCasilla = (nodo: Nodo): boolean =>
-  nodo.type === 'element' && nodo.tagName === 'span' && clases(nodo).includes('jg') && /^[a-h][1-8]$/u.test(texto(nodo))
+  nodo.type === 'element' && nodo.tagName === 'span' && clases(nodo).includes('jg') && /^(?:…|\.{3})?[a-h][1-8]$/u.test(texto(nodo))
   && !(nodo.children ?? []).some((hijo) => clases(hijo).includes('jg-fig'));
 
 /** Los hijos como un solo texto: lo escrito, las casillas entre marcas y una marca por cada otro elemento. */
@@ -83,7 +83,7 @@ function linealizar(hijos: readonly Nodo[]): { lineal: string; segmentos: Segmen
   let lineal = '';
   const segmentos: Segmento[] = [];
   for (const nodo of hijos) {
-    const trozo = nodo.type === 'text' ? nodo.value ?? '' : esCasilla(nodo) ? `${ABRE_CASILLA}${texto(nodo)}${CIERRA_CASILLA}` : clases(nodo).includes('nj') ? NUMERO_DE_JUGADA : OTRO_ELEMENTO;
+    const trozo = nodo.type === 'text' ? nodo.value ?? '' : esCasilla(nodo) ? `${ABRE_CASILLA}${texto(nodo).replace(/^(?:…|\.{3})/u, '')}${CIERRA_CASILLA}` : clases(nodo).includes('nj') ? NUMERO_DE_JUGADA : OTRO_ELEMENTO;
     segmentos.push({ nodo, desde: lineal.length, hasta: lineal.length + trozo.length });
     lineal += trozo;
   }

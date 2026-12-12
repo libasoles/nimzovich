@@ -71,6 +71,13 @@ describe('rehypeZonasCitadas', () => {
     expect(botones(parrafo).filter((b) => b.properties?.dataZona).map((b) => [b.properties?.dataPartida, b.properties?.dataPly])).toEqual([['jugadas:e4 e5', 2], ['jugadas:e4 e5', 2]]);
   });
 
+  it('«…g7-g5» (jugada de las negras con puntos suspensivos) ilumina la ruta g7-g5 (capítulo 4)', () => {
+    const negra = (casilla: string) => el('span', { className: ['jg', 'jg-trazo-1'] }, t('…'), t(casilla));
+    const parrafo = p(t('ante lo cual las negras responden '), negra('g7'), t('-'), jg('g5'), t(', y la mayoría blanca es inocua; luego '), negra('f5'), t('.'));
+    procesar(parrafo);
+    expect(zonas(parrafo)).toEqual([['…g7-g5', 'casilla', 'g7 g5'], ['…f5', 'casilla', 'f5']]);
+  });
+
   it('las jugadas de una partida sin enlazar («17. c7 c5») no son casillas sueltas', () => {
     const parrafo = p(el('span', { className: ['nj'] }, t('17.')), t(' '), jg('c7'), t(' '), jg('c5'), t(' '), el('span', { className: ['nj'] }, t('18.')), t(' '), jg('d4'));
     procesar(parrafo);
