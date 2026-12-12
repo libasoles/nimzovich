@@ -55,6 +55,16 @@ describe('rehypeCasillasCitadas', () => {
     });
   });
 
+  it('marca con alcance las menciones de alfil, torre, dama y caballo, y no las de rey ni peón', () => {
+    const parrafo = p(pos(
+      t('un alfil en “'), jg('g3'), t('”, el rey de “'), jg('e1'), t('”, el peón de “'), jg('h2'), t('” y torres en “'), jg('f1'), t('” y “'), jg('d2'), t('”'),
+    ));
+    procesar(parrafo);
+    expect(botones(parrafo).map((b) => [b.properties?.dataCasilla, b.properties?.dataAlcance])).toEqual([
+      ['g3', 'true'], ['e1', undefined], ['h2', undefined], ['f1', 'true'], ['d2', 'true'],
+    ]);
+  });
+
   it('no marca sin posición registrada (fuera de una descripción de posición)', () => {
     const parrafo = p(t('Con un alfil en “'), jg('g3'), t('” las blancas…'));
     procesar(parrafo);

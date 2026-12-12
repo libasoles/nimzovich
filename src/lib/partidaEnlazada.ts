@@ -14,8 +14,29 @@ export interface IrA {
   mencion?: boolean;
   /** Título para una posición que no es un ejemplo de ejemplos.ts (el pie del diagrama). */
   titulo?: string;
-  /** Casilla citada con una pieza en la prosa («alfil en "g3"»): el tablero fijo la hace pulsar una vez. */
-  casilla?: string;
+  /** Casillas que la prosa cita («alfil en "g3"», «columna "d"», «séptima fila»): el tablero fijo las hace pulsar una vez. */
+  casillas?: string[];
+  /** La casilla citada tiene un alfil, torre, dama o caballo: además pulsan, más suave, las casillas que domina. */
+  alcance?: boolean;
+}
+
+/** Pedido de iluminar casillas sobre lo que el tablero fijo muestre ahora (la zona citada no trae una posición propia). */
+export interface Resaltar {
+  casillas: string[];
+  /** Si el tablero fijo está cerrado: abrirlo (con un tablero vacío) o dejar pasar el pedido. */
+  abrir: boolean;
+}
+
+const EVENTO_RESALTAR = 'tablero:resaltar';
+
+export function resaltarCasillas(pedido: Resaltar): void {
+  document.dispatchEvent(new CustomEvent<Resaltar>(EVENTO_RESALTAR, { detail: pedido }));
+}
+
+export function alResaltar(escuchar: (pedido: Resaltar) => void): () => void {
+  const manejar = (evento: Event) => escuchar((evento as CustomEvent<Resaltar>).detail);
+  document.addEventListener(EVENTO_RESALTAR, manejar);
+  return () => document.removeEventListener(EVENTO_RESALTAR, manejar);
 }
 
 const EVENTO = 'partida:ir';
@@ -54,7 +75,15 @@ export function alIrA(escuchar: (pedido: IrA) => void): () => void {
 /** Lee el destino de un button.jg-partida. */
 export function pedidoDe(boton: Element, fijar: IrA['fijar']): IrA | undefined {
   if (!(boton instanceof HTMLElement)) return undefined;
-  const { partida, linea, ply } = boton.dataset;
+  const { partida, linea, ply, casilla, casillas, alcance } = boton.dataset;
   if (!partida || linea === undefined || ply === undefined) return undefined;
-  return { partida, linea: Number(linea), ply: Number(ply), ...(fijar ? { fijar } : {}), ...(boton.dataset.casilla ? { casilla: boton.dataset.casilla } : {}) };
+  const citadas = casillas ?? casilla;
+  return {
+    partida,
+    linea: Number(linea),
+    ply: Number(ply),
+    ...(fijar ? { fijar } : {}),
+    ...(citadas ? { casillas: citadas.split(' ') } : {}),
+    ...(alcance ? { alcance: true } : {}),
+  };
 }

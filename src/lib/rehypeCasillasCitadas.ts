@@ -43,7 +43,10 @@ const esTexto = (nodo: Nodo | undefined): nodo is Nodo & { value: string } => no
 const esCasilla = (nodo: Nodo | undefined): nodo is Nodo =>
   nodo?.type === 'element' && nodo.tagName === 'span' && clases(nodo).includes('jg') && CASILLA.test(texto(nodo));
 
-function boton(posicion: Posicion, casilla: string, etiqueta: string, hijos: Nodo[]): Nodo {
+/** Las piezas cuyo alcance se muestra al tocar la mención: las que dominan una línea o un salto, no el rey ni el peón. */
+const CON_ALCANCE = /^(?:alfil|caballo|torre|dama)/iu;
+
+function boton(posicion: Posicion, casilla: string, etiqueta: string, hijos: Nodo[], conAlcance: boolean): Nodo {
   return {
     type: 'element',
     tagName: 'button',
@@ -54,6 +57,7 @@ function boton(posicion: Posicion, casilla: string, etiqueta: string, hijos: Nod
       dataLinea: posicion.linea,
       dataPly: posicion.ply,
       dataCasilla: casilla,
+      ...(conAlcance ? { dataAlcance: 'true' } : {}),
       ariaLabel: `${etiqueta}: ver la casilla en el tablero`,
     },
     children: hijos,
@@ -93,7 +97,7 @@ function marcar(padre: Nodo, resolver: Resolver) {
         salida.pop();
         if (antes) salida.push({ type: 'text', value: antes });
         // La comilla de cierre va dentro del botón; el resto del texto sigue después.
-        salida.push(boton(posicion, casilla, etiqueta, [{ type: 'text', value: cabecera }, nodo, { type: 'text', value: siguiente.value[0]! }]));
+        salida.push(boton(posicion, casilla, etiqueta, [{ type: 'text', value: cabecera }, nodo, { type: 'text', value: siguiente.value[0]! }], CON_ALCANCE.test(pieza ?? '')));
         entrada[i + 1] = { type: 'text', value: siguiente.value.slice(1) };
         marcada = true;
       }

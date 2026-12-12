@@ -45,6 +45,12 @@ function conReyesOcultos(setup: Setup): { pos: Chess; ocultos: Square[] } {
   const directa = Chess.fromSetup(setup);
   if (directa.isOk) return { pos: directa.value, ocultos: [] };
   const ocultos: Square[] = [];
+  // Un tablero sin piezas (donde el tablero fijo ilumina una zona citada): dos reyes lejanos, ocultos.
+  if (setup.board.occupied.isEmpty()) {
+    setup.board.set(0, { role: 'king', color: 'white' });
+    setup.board.set(63, { role: 'king', color: 'black' });
+    return { pos: Chess.fromSetup(setup).unwrap(), ocultos: [0, 63] };
+  }
   for (const color of ['white', 'black'] as const) {
     if (!setup.board.pieces(color, 'king').isEmpty()) continue;
     const rival = setup.board[color === 'white' ? 'black' : 'white'];

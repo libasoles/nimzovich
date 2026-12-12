@@ -1,0 +1,125 @@
+import { describe, expect, it } from 'vitest';
+import rehypeZonasCitadas from './rehypeZonasCitadas';
+import type { Nodo } from './rehypeNotasDePartida';
+
+const t = (value: string): Nodo => ({ type: 'text', value });
+const el = (tagName: string, properties: Record<string, unknown>, ...children: Nodo[]): Nodo => ({ type: 'element', tagName, properties, children });
+const jg = (casilla: string) => el('span', { className: ['jg', 'jg-trazo-1'] }, t(casilla));
+const p = (...children: Nodo[]) => el('p', {}, ...children);
+const pos = (...children: Nodo[]) => el('span', { className: ['pos-texto'], dataPartida: 'esquema-x', dataLinea: 0, dataPly: 0 }, ...children);
+
+const plano = (nodo: Nodo): string => (nodo.type === 'text' ? nodo.value ?? '' : (nodo.children ?? []).map(plano).join(''));
+const botones = (nodo: Nodo): Nodo[] => [...(nodo.tagName === 'button' ? [nodo] : []), ...(nodo.children ?? []).flatMap(botones)];
+const zonas = (nodo: Nodo) =>
+  botones(nodo)
+    .filter((b) => (b.properties?.className as string[]).includes('zona-citada'))
+    .map((b) => [plano(b), b.properties?.dataZona, b.properties?.dataCasillas]);
+
+function procesar(...children: Nodo[]): Nodo {
+  const raiz = { type: 'root', children };
+  rehypeZonasCitadas()(raiz);
+  return raiz;
+}
+
+describe('rehypeZonasCitadas', () => {
+  it('marca una columna con letra entre comillas y deja el texto igual', () => {
+    const parrafo = p(t('Las blancas abren la columna “d” y juegan en el centro.'));
+    const antes = plano(parrafo);
+    procesar(parrafo);
+    expect(plano(parrafo)).toBe(antes);
+    expect(zonas(parrafo)).toEqual([['columna “d”', 'columna', 'd1 d2 d3 d4 d5 d6 d7 d8']]);
+  });
+
+  it('marca varias columnas enumeradas y no confunde «columna a» con una letra sin comillas', () => {
+    const parrafo = p(t('Son centrales las columnas “c”, “d”, “e” y “f”; entregar la columna a cambio de otra.'));
+    procesar(parrafo);
+    const [texto, tipo, casillas] = zonas(parrafo)[0]!;
+    expect(texto).toBe('columnas “c”, “d”, “e” y “f”');
+    expect(tipo).toBe('columna');
+    expect((casillas as string).split(' ')).toHaveLength(32);
+    expect(zonas(parrafo)).toHaveLength(1);
+  });
+
+  it('una columna seguida de otra cosa solo toma la letra', () => {
+    const parrafo = p(t('la columna “d” y la gran diagonal'));
+    procesar(parrafo);
+    expect(zonas(parrafo).map(([texto]) => texto)).toEqual(['columna “d”']);
+  });
+
+  it('marca filas con ordinal, sola o en pareja', () => {
+    const parrafo = p(t('La séptima fila es clave; en la séptima y octava filas, también; la Segunda fila no.'));
+    procesar(parrafo);
+    expect(zonas(parrafo)).toEqual([
+      ['séptima fila', 'fila', 'a7 b7 c7 d7 e7 f7 g7 h7'],
+      ['séptima y octava filas', 'fila', 'a7 b7 c7 d7 e7 f7 g7 h7 a8 b8 c8 d8 e8 f8 g8 h8'],
+      ['Segunda fila', 'fila', 'a2 b2 c2 d2 e2 f2 g2 h2'],
+    ]);
+  });
+
+  it('«séptima u octava filas» y «sexta fila» también valen; «una fila» y «filas defensivas» no', () => {
+    const parrafo = p(t('en la séptima u octava filas y en la sexta fila; una fila hacia atrás; las filas defensivas'));
+    procesar(parrafo);
+    expect(zonas(parrafo).map(([texto]) => texto)).toEqual(['séptima u octava filas', 'sexta fila']);
+  });
+
+  it('marca una diagonal entre comillas con sus casillas, aunque el nombre vaya antes', () => {
+    const parrafo = p(t('con la diagonal “'), jg('a1'), t('-'), jg('h8'), t('” abierta'));
+    const antes = plano(parrafo);
+    procesar(parrafo);
+    expect(plano(parrafo)).toBe(antes);
+    expect(zonas(parrafo)).toEqual([['diagonal “a1-h8”', 'diagonal', 'a1 b2 c3 d4 e5 f6 g7 h8']]);
+  });
+
+  it('marca «diagonal (de “g2” a “d5”)» y las dos diagonales de una lista', () => {
+    const una = p(t('Esta diagonal (de “'), jg('g2'), t('” a “'), jg('d5'), t('”) es necesaria'));
+    procesar(una);
+    expect(zonas(una)).toEqual([['de “g2” a “d5”', 'diagonal', 'g2 f3 e4 d5']]);
+    const dos = p(t('las diagonales (“'), jg('b1'), t('-'), jg('h7'), t('” y “'), jg('h4'), t('-'), jg('d8'), t('”)'));
+    procesar(dos);
+    expect(zonas(dos).map(([texto]) => texto)).toEqual(['“b1-h7”', '“h4-d8”']);
+  });
+
+  it('un par de casillas que no son una diagonal (un avance de peón) no se marca', () => {
+    const parrafo = p(t('el avance “'), jg('f2'), t('-'), jg('f4'), t('” y la maniobra '), jg('c3'), t('-'), jg('d5'));
+    procesar(parrafo);
+    expect(zonas(parrafo)).toEqual([]);
+  });
+
+  it('marca una casilla suelta entre comillas', () => {
+    const parrafo = p(t('el ataque sobre la casilla “'), jg('c7'), t('” y el punto “'), jg('e5'), t('”.'));
+    const antes = plano(parrafo);
+    procesar(parrafo);
+    expect(plano(parrafo)).toBe(antes);
+    expect(zonas(parrafo)).toEqual([['“c7”', 'casilla', 'c7'], ['“e5”', 'casilla', 'e5']]);
+  });
+
+  it('una casilla sin comillas (una jugada) o ya dentro de un botón no se toca', () => {
+    const enlazada = el('button', { className: ['jg', 'jg-partida'] }, jg('e4'));
+    const citada = el('button', { className: ['casilla-citada'] }, t('torre en “'), jg('d1'), t('”'));
+    const parrafo = p(t('1. '), jg('e4'), t(' y '), enlazada, t(' y '), citada);
+    procesar(parrafo);
+    expect(zonas(parrafo)).toEqual([]);
+  });
+
+  it('dentro de una posición descrita lleva la posición; fuera, no', () => {
+    const dentro = p(pos(t('la torre domina la columna “d”')), t(' y la columna “e”'));
+    procesar(dentro);
+    const [primera, segunda] = botones(dentro);
+    expect(primera!.properties).toMatchObject({ dataPartida: 'esquema-x', dataLinea: 0, dataPly: 0 });
+    expect(segunda!.properties).not.toHaveProperty('dataPartida');
+  });
+
+  it('da un nombre accesible', () => {
+    const parrafo = p(t('la séptima fila'));
+    procesar(parrafo);
+    expect(botones(parrafo)[0]!.properties?.ariaLabel).toBe('séptima fila: ver la fila 7 en el tablero');
+  });
+
+  it('no entra en títulos ni en enlaces', () => {
+    const titulo = el('h2', {}, t('La columna “d”'));
+    const enlace = el('a', { href: '#' }, t('la séptima fila'));
+    procesar(titulo, p(enlace));
+    expect(zonas(titulo)).toEqual([]);
+    expect(botones(enlace)).toHaveLength(0);
+  });
+});

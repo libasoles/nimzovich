@@ -98,16 +98,23 @@
 }
 
 /*
- * Casilla citada en la prosa («alfil en "g3"»): pulsa una vez con el color de la última jugada y se apaga sola.
- * Dos nombres de animación iguales para que un nuevo pedido la reinicie. Con movimiento reducido queda fija ese rato.
+ * Casillas citadas en la prosa («alfil en "g3"», «columna "d"», «séptima fila», «diagonal "a1-h8"»): pulsan una vez con el
+ * color de la última jugada y se apagan solas. Las que domina la pieza citada (`alcance-*`) pulsan más suave. Dos nombres
+ * de animación iguales para que un nuevo pedido la reinicie. Con movimiento reducido quedan fijas ese rato.
  */
-.grau-board cg-board square.pulso-a { background: var(--sq-last); animation: casilla-pulso-a 1.2s ease-out both; }
-.grau-board cg-board square.pulso-b { background: var(--sq-last); animation: casilla-pulso-b 1.2s ease-out both; }
-@keyframes casilla-pulso-a { 0% { opacity: 0; } 22% { opacity: 1; } 55% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes casilla-pulso-b { 0% { opacity: 0; } 22% { opacity: 1; } 55% { opacity: 1; } 100% { opacity: 0; } }
+.grau-board cg-board square.pulso-a { background: var(--sq-last); animation: casilla-pulso-a 1.5s ease-out both; }
+.grau-board cg-board square.pulso-b { background: var(--sq-last); animation: casilla-pulso-b 1.5s ease-out both; }
+.grau-board cg-board square.alcance-a { background: var(--sq-last); animation: casilla-alcance-a 1.5s ease-out both; }
+.grau-board cg-board square.alcance-b { background: var(--sq-last); animation: casilla-alcance-b 1.5s ease-out both; }
+@keyframes casilla-pulso-a { 0% { opacity: 0; } 20% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes casilla-pulso-b { 0% { opacity: 0; } 20% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes casilla-alcance-a { 0% { opacity: 0; } 20% { opacity: 0.55; } 60% { opacity: 0.55; } 100% { opacity: 0; } }
+@keyframes casilla-alcance-b { 0% { opacity: 0; } 20% { opacity: 0.55; } 60% { opacity: 0.55; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .grau-board cg-board square.pulso-a,
   .grau-board cg-board square.pulso-b { animation: none; }
+  .grau-board cg-board square.alcance-a,
+  .grau-board cg-board square.alcance-b { animation: none; opacity: 0.55; }
 }
 
 /* Selección: el mismo fondo durazno de las casillas resaltadas y de la última jugada, sin reborde. */

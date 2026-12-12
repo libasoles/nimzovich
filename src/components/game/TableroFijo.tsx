@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Key } from 'chessground/types';
 import { ejemplos, type Ejemplo } from '../../data/ejemplos';
-import { fenDePosicion, jugadasDeProsa, TITULO_DE_PROSA } from '../../lib/partidaDeProsa';
-import { alIrA, irA, ultimaFijada, type IrA } from '../../lib/partidaEnlazada';
+import { fenDePosicion, idDePosicion, jugadasDeProsa, TITULO_DE_PROSA } from '../../lib/partidaDeProsa';
+import { alcanceDe } from '../../lib/zonasDelTablero';
+import { alIrA, alResaltar, irA, ultimaFijada, type IrA } from '../../lib/partidaEnlazada';
 import { Board } from '../board/Board';
 import { Icon } from '../ui/Icon';
 import { Figurinas } from './Figurinas';
@@ -19,6 +20,8 @@ import styles from './TableroFijo.module.css';
 const MENCIONES = 'mencion-de-diagrama';
 /** Tamaño elegido del tablero (compacto o expandido), global al sitio: se abre en el último que se usó. */
 const CLAVE_EXPANDIDO = 'nimzovich:tablero-fijo-expandido';
+/** Donde se ilumina una zona citada cuando no hay otra posición que mostrar. */
+const TABLERO_VACIO = '8/8/8/8/8/8/8/8 w - - 0 1';
 
 function leerExpandido(): boolean {
   try {
@@ -47,15 +50,27 @@ export function TableroFijo() {
   const [libre, setLibre] = useState<Libre>();
   // Tocar otra jugada de la prosa (o avanzar el audio) vuelve al libro.
   useEffect(() => setLibre(undefined), [pedido]);
-  /** La casilla citada que pulsa una vez (~1,2 s) al tocar u oír «alfil en "g3"»; `n` reinicia la animación. */
-  const [pulso, setPulso] = useState<{ casilla: Key; n: number }>();
+  /** Las casillas que la prosa cita y pulsan una vez (~1,5 s) al tocarlas u oírlas; `n` reinicia la animación. */
+  const [pulso, setPulso] = useState<{ casillas: Key[]; alcance: boolean; n: number }>();
   const pulsos = useRef(0);
+  const pedidoActual = useRef(pedido);
+  pedidoActual.current = pedido;
+  // Un pedido con casillas citadas las hace pulsar; cualquier otro apaga el pulso.
   useEffect(() => {
-    if (!pedido?.casilla) return setPulso(undefined);
-    setPulso({ casilla: pedido.casilla as Key, n: ++pulsos.current });
-    const fin = setTimeout(() => setPulso(undefined), 1300);
-    return () => clearTimeout(fin);
+    setPulso(pedido?.casillas ? { casillas: pedido.casillas as Key[], alcance: !!pedido.alcance, n: ++pulsos.current } : undefined);
   }, [pedido]);
+  useEffect(() => {
+    if (!pulso) return;
+    const fin = setTimeout(() => setPulso(undefined), 1600);
+    return () => clearTimeout(fin);
+  }, [pulso?.n]);
+
+  // Una columna, fila, diagonal o casilla citada sin posición propia: pulsa sobre lo que el tablero muestra ahora o, si
+  // está cerrado y el pedido lo permite, sobre un tablero vacío.
+  useEffect(() => alResaltar(({ casillas, abrir }) => {
+    if (pedidoActual.current) setPulso({ casillas: casillas as Key[], alcance: false, n: ++pulsos.current });
+    else if (abrir) setPedido({ partida: idDePosicion(TABLERO_VACIO), linea: 0, ply: 0, fijar: 'toque', titulo: 'Tablero vacío', casillas });
+  }), []);
 
   useEffect(() => alIrA((nuevo) => {
     // «Véase diagrama N», leído en voz alta: el tablero pasa a ese diagrama y se abre si estaba cerrado, salvo que el
@@ -123,6 +138,8 @@ export function TableroFijo() {
 
   const { fens, moves } = partida;
   const total = moves.length;
+  /** El tablero vacío donde se ilumina una zona citada: no es una «posición inicial». */
+  const vacio = pedido.partida === idDePosicion(TABLERO_VACIO);
   const ply = clampPly(pedido.ply, total);
   const actual = moves[ply - 1];
 
@@ -158,7 +175,7 @@ export function TableroFijo() {
     <section ref={panel} className={`${styles.panel} ${expandido ? styles.expandido : ''}`} aria-label={`Tablero fijo: ${libre ? 'Juego libre' : ejemplo.title}`}>
       <div className={styles.contenido}>
         <div className={styles.tablero}>
-          <Board fen={posicion} onMove={probar} arrows={libre ? undefined : flechas} pulso={libre ? undefined : pulso} {...(ultima ? { lastMove: [ultima.from, ultima.to] as const } : {})} />
+          <Board fen={posicion} onMove={probar} arrows={libre ? undefined : flechas} pulso={pulso ? { casillas: pulso.casillas, alcance: pulso.alcance ? alcanceDe(posicion, pulso.casillas[0]!) as Key[] : [], n: pulso.n } : undefined} {...(ultima ? { lastMove: [ultima.from, ultima.to] as const } : {})} />
         </div>
         <div className={styles.lateral}>
           <div className={styles.cabecera}>
@@ -188,7 +205,7 @@ export function TableroFijo() {
                   <span className={styles.numero}>{ultima.moveNumber}{ultima.color === 'black' ? '…' : '.'}</span>
                   <span className={styles.san}><Jugada move={ultima} showNumber={false} /></span>
                 </>
-              ) : 'Posición inicial'}
+              ) : vacio ? null : 'Posición inicial'}
             </p>
           </div>
           {/* Las flechas, siempre al pie de la columna, a la altura del borde inferior del tablero. */}
@@ -201,7 +218,7 @@ export function TableroFijo() {
                     <span className={styles.numero}>{ultima.moveNumber}{ultima.color === 'black' ? '…' : '.'}</span>
                     <span className={styles.san}><Jugada move={ultima} showNumber={false} /></span>
                   </>
-                ) : 'Posición inicial'}
+                ) : vacio ? null : 'Posición inicial'}
               </p>
             )}
             <button type="button" className={styles.paso} onClick={siguiente} disabled={libre ? libre.indice === libre.jugadas.length : ply === total} aria-label="Jugada siguiente"><Icon name="chevronRight" size={24} /></button>

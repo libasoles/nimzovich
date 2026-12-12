@@ -100,4 +100,10 @@ describe('jugarDesde', () => {
     expect(game.moves.map(({ san, moveNumber }) => [san, moveNumber])).toEqual([['Bd4', 1], ['Rg7+', 2]]);
     for (const fen of game.fens) expect(fen.split(' ')[0]!.match(/K/g)).toBeNull();
   });
+
+  it('arma el tablero vacío del tablero fijo (zona citada sin posición propia)', () => {
+    const { fens, moves } = replayGame([], '8/8/8/8/8/8/8/8 w - - 0 1');
+    expect(moves).toEqual([]);
+    expect(fens[0]!.split(' ')[0]).toBe('8/8/8/8/8/8/8/8');
+  });
 });

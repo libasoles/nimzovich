@@ -70,7 +70,7 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
 
 <script>
   import { iniciarGuia } from '../../lib/guiaLectura';
-  import { alIrA, irA, pedidoDe } from '../../lib/partidaEnlazada';
+  import { alIrA, irA, pedidoDe, resaltarCasillas } from '../../lib/partidaEnlazada';
   import { pausaAlTocar } from '../../lib/pausaAlTocar';
 
   const texto = document.querySelector('#texto-capitulo');
@@ -168,6 +168,8 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
     if (jugada) tocarJugada(jugada);
     const casilla = evento.target.closest<HTMLButtonElement>('button.casilla-citada');
     if (casilla) tocarJugada(casilla);
+    const zona = evento.target.closest<HTMLButtonElement>('button.zona-citada');
+    if (zona) tocarZona(zona);
   });
 
   // Jugadas de la prosa enlazadas a una partida (rehypeJugadasDePartida): llevan el tablero a esa jugada y lo
@@ -187,10 +189,21 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
     requestAnimationFrame(() => jugada.scrollIntoView({ block: 'start', behavior: suave() }));
   }
 
+  /** Una columna, fila, diagonal o casilla citada: con posición propia (dentro de una descrita) el tablero fijo va a ella; si no, ilumina lo que muestra. */
+  function tocarZona(zona: HTMLButtonElement) {
+    const pedido = pedidoDe(zona, 'toque');
+    if (pedido) irA(pedido);
+    else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: true });
+    // Con `nearest` la página solo se mueve si el tablero fijo tapa la mención (respeta el scroll-padding al pie).
+    requestAnimationFrame(() => zona.scrollIntoView({ block: 'nearest', behavior: suave() }));
+  }
+
   /** La mención «diagrama N» que se está oyendo: el tablero fijo, si está abierto, se lleva a ese diagrama una sola vez. */
   let diagramaOido: Element | undefined;
   /** La casilla citada que se está oyendo: pulsa una sola vez. */
   let casillaOida: Element | undefined;
+  /** La zona citada (columna, fila, diagonal, casilla) que se está oyendo: se ilumina una sola vez. */
+  let zonaOida: Element | undefined;
 
   function oirJugada(elemento: Element) {
     const mencion = elemento.closest<HTMLElement>('button.ref-diagrama');
@@ -202,6 +215,17 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
       return;
     }
     diagramaOido = undefined;
+    // La voz nombra una columna, fila, diagonal o casilla: se ilumina sobre el tablero fijo si ya está abierto.
+    const zona = elemento.closest<HTMLButtonElement>('button.zona-citada');
+    if (zona) {
+      if (zona === zonaOida) return;
+      zonaOida = zona;
+      const pedido = pedidoDe(zona, 'audio');
+      if (pedido) irA(pedido);
+      else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: false });
+      return;
+    }
+    zonaOida = undefined;
     // La voz nombra la casilla de «alfil en "g3"»: el tablero fijo va a esa posición y la casilla pulsa.
     const citada = elemento.closest<HTMLElement>('.casilla-citada .jg');
     if (citada) {
