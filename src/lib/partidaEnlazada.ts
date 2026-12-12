@@ -19,7 +19,7 @@ export interface IrA {
   /** La casilla citada tiene un alfil, torre, dama o caballo: además pulsan, más suave, las casillas que domina. */
   alcance?: boolean;
   /** Una jugada que el texto nombra como hipótesis: el tablero la dibuja como flecha sobre la posición, sin jugarla. */
-  flecha?: [string, string];
+  flecha?: [string, string][];
 }
 
 /** Pedido de iluminar casillas sobre lo que el tablero fijo muestre ahora (la zona citada no trae una posición propia). */
@@ -87,6 +87,6 @@ export function pedidoDe(boton: Element, fijar: IrA['fijar']): IrA | undefined {
     ...(fijar ? { fijar } : {}),
     ...(citadas ? { casillas: citadas.split(' ') } : {}),
     ...(alcance ? { alcance: true } : {}),
-    ...(flecha?.length === 4 ? { flecha: [flecha.slice(0, 2), flecha.slice(2)] as [string, string] } : {}),
+    ...(flecha ? { flecha: flecha.split(' ').filter((f) => f.length === 4).map((f) => [f.slice(0, 2), f.slice(2)] as [string, string]) } : {}),
   };
 }

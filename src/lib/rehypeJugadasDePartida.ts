@@ -18,11 +18,29 @@ const texto = (nodo: Nodo): string => (nodo.type === 'text' ? nodo.value ?? '' :
 function sanDeJugada(jugada: Nodo): string {
   const partes = (jugada.children ?? []).map((hijo) => {
     if (hijo.type === 'text') return hijo.value ?? '';
-    const icono = tiene(hijo, 'jg-fig') ? hijo.children?.find((n) => n.tagName === 'svg') : undefined;
-    const etiqueta = String(icono?.properties?.ariaLabel ?? '').split(' ')[0]!;
-    return PIEZAS[etiqueta] ?? texto(hijo);
+    // La alternativa de «♘(♗)xd4» no es parte de la jugada: es la otra lectura (ver `alternativaDe`).
+    if (tiene(hijo, 'jg-alt')) return '';
+    return piezaDe(hijo) ?? texto(hijo);
   });
   return sanDelLibro(partes.join('').replace(/^(?:…|\.{3})\s*/, '').replace(/\s+/g, ''));
+}
+
+/** La letra de la pieza de un `span.jg-fig` (el icono que dejó rehypeFigurinas), o `undefined` si no es una figura. */
+function piezaDe(nodo: Nodo): string | undefined {
+  const icono = tiene(nodo, 'jg-fig') ? nodo.children?.find((n) => n.tagName === 'svg') : undefined;
+  return PIEZAS[String(icono?.properties?.ariaLabel ?? '').split(' ')[0]!];
+}
+
+/**
+ * «♘(♗)xd4»: la jugada que el libro deja a elección de dos piezas. `sanDeJugada` devuelve la primera («Nxd4»); esta, la otra
+ * («Bxd4»). Es `undefined` si la jugada no es ambigua.
+ */
+function alternativaDe(jugada: Nodo): string | undefined {
+  const alt = (jugada.children ?? []).find((hijo) => tiene(hijo, 'jg-alt'));
+  const pieza = alt?.children?.map(piezaDe).find((letra) => letra !== undefined);
+  if (pieza === undefined) return undefined;
+  const destino = (jugada.children ?? []).filter((hijo) => hijo.type === 'text').map(texto).join('').replace(/^(?:…|\.{3})\s*/, '').replace(/\s+/g, '');
+  return sanDelLibro(pieza + destino);
 }
 
 interface Partida {
@@ -90,8 +108,16 @@ interface Enlace {
  * `numerada` dice si el número va impreso justo antes de la jugada; `pegada`, si entre la jugada anterior (o su número)
  * y esta no hay más que espacios o comas.
  */
-function jugadasDe(bloque: Nodo): { nodo: Nodo; numero: number; color: 'white' | 'black'; san: string; numerada: boolean; pegada: boolean; citadas: string[] }[] {
-  const salida: ReturnType<typeof jugadasDe> = [];
+function jugadasDe(bloque: Nodo) {
+  return jugadasConAmbiguas(bloque).filter((jugada) => jugada.alternativa === undefined);
+}
+
+/**
+ * Como `jugadasDe`, pero con las jugadas que el libro deja a elección de dos piezas («2. ♘(♗)xd4», `alternativa`). Esas no
+ * continúan ninguna secuencia ni abren variantes: no se las juega, se las dibuja (ver `enlazarAmbiguas`).
+ */
+function jugadasConAmbiguas(bloque: Nodo): { nodo: Nodo; numero: number; color: 'white' | 'black'; san: string; alternativa?: string; numerada: boolean; pegada: boolean; citadas: string[] }[] {
+  const salida: ReturnType<typeof jugadasConAmbiguas> = [];
   let numero = 0;
   let color: 'white' | 'black' = 'white';
   let numerada = false;
@@ -117,7 +143,8 @@ function jugadasDe(bloque: Nodo): { nodo: Nodo; numero: number; color: 'white' |
       if (/^[a-h][1-8]$/.test(texto(nodo)) && /[“"«‘']$/.test(ultimoTexto)) citadas.push(texto(nodo));
       ultimoTexto = '';
       if (/^\s*(?:…|\.{3})/.test(texto(nodo))) color = 'black';
-      if (numero) salida.push({ nodo, numero, color, san: sanDeJugada(nodo), numerada, pegada, citadas: [...citadas] });
+      const alternativa = alternativaDe(nodo);
+      if (numero) salida.push({ nodo, numero, color, san: sanDeJugada(nodo), ...(alternativa ? { alternativa } : {}), numerada, pegada, citadas: [...citadas] });
       numerada = false;
       pegada = true;
       if (color === 'black' && numero) numero += 1;
@@ -376,6 +403,44 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
   enlazarRachas(rachas, partidas);
   enlazarSueltas(bloque, anclas);
   hipoteticas(variantes, jugadas);
+  enlazarAmbiguas(jugadasConAmbiguas(bloque), partidas);
+}
+
+/**
+ * «1... d4 2. ♘(♗)xd4»: el libro no elige entre dos piezas para la misma jugada. El botón no juega ninguna: lleva a la posición
+ * que deja la jugada anterior, ya enlazada a una partida del apartado, y el tablero dibuja una flecha por cada pieza que
+ * puede hacerla (`data-flecha`, varias separadas por espacio).
+ */
+function enlazarAmbiguas(jugadas: readonly ReturnType<typeof jugadasConAmbiguas>[number][], partidas: readonly Partida[]) {
+  jugadas.forEach((jugada, i) => {
+    const previa = jugadas[i - 1];
+    if (jugada.alternativa === undefined || !previa || previa.nodo.tagName !== 'button' || !continua(previa, jugada)) return;
+    const { dataPartida, dataLinea, dataPly } = previa.nodo.properties ?? {};
+    const partida = partidas.find((candidata) => candidata.id === dataPartida);
+    const linea = Number(dataLinea);
+    const ply = Number(dataPly);
+    if (!partida || !partida.lineas[linea]) return;
+    const base = partida.lineas[linea]!.slice(0, ply).map((move) => move.san);
+    const flechas: string[] = [];
+    for (const san of [jugada.san, jugada.alternativa]) {
+      try {
+        const move = replayGame([...base, san], partida.fens?.[linea]).moves.at(-1);
+        if (move) flechas.push(`${move.from}${move.to}`);
+      } catch {
+        return;
+      }
+    }
+    jugada.nodo.tagName = 'button';
+    jugada.nodo.properties = {
+      ...jugada.nodo.properties,
+      type: 'button',
+      className: [...clases(jugada.nodo).filter((clase) => clase !== 'jg-partida'), 'jg-partida'],
+      dataPartida: partida.id,
+      dataLinea: linea,
+      dataPly: ply,
+      dataFlecha: flechas.join(' '),
+    };
+  });
 }
 
 /**

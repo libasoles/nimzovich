@@ -69,6 +69,30 @@ describe('rehypeJugadasDePartida', () => {
     });
   });
 
+  describe('jugada a elección de dos piezas: una flecha por pieza', () => {
+    const subtitulo = h3('2a. Primera razón:');
+    const prosa = () => p(t('Volvamos de nuevo al diagrama 48. Tan poderoso es aquí el deseo del peón de avanzar, que el peón "d" parece dispuesto a avanzar por su cuenta, aunque le cueste su propia vida. Así, por ejemplo, 1... d4 2. ♘(♗)xd4 y, de pronto, todas las fuerzas negras cobran nueva vida.'));
+
+    it('«1... d4» se juega desde el diagrama 48 y «2. ♘(♗)xd4» muestra en esa posición las flechas del caballo y del alfil (capítulo 4)', () => {
+      const parrafo = prosa();
+      procesar(subtitulo, parrafo);
+
+      const [juega, ambigua, ...otras] = enlazadas(parrafo);
+      expect(otras).toEqual([]);
+      expect(juega).toMatchObject({ dataPartida: 'diagrama-48', dataLinea: 0, dataPly: 1 });
+      expect(juega!.dataFlecha).toBeUndefined();
+      expect(ambigua).toMatchObject({ dataPartida: 'diagrama-48', dataLinea: 0, dataPly: 1, dataFlecha: 'b3d4 f2d4' });
+    });
+
+    it('el texto del libro queda como está (las figuras son iconos)', () => {
+      const parrafo = prosa();
+      procesar(subtitulo, parrafo);
+
+      const plano = (nodo: Nodo): string => nodo.type === 'text' ? nodo.value ?? '' : nodo.tagName === 'svg' ? '' : (nodo.children ?? []).map(plano).join('');
+      expect(plano(parrafo)).toContain('1... d4 2. ()xd4 y,');
+    });
+  });
+
   describe('posición que agrega una pieza a un esquema (capítulo 3, apartado 3)', () => {
     it('lleva «1. ♖d7 … 1... ♖c6» y «1. ♘h7+ …» a la posición con la torre negra en c8, no a la del esquema sin ella', () => {
       const base = p(t('Blancas: ♔h2, ♖b7, ♘f6. Negras: ♔f8, ♙c2, ♙d2, ♙e2. La solución es:'));

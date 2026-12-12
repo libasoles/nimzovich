@@ -592,6 +592,14 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: '46. ♕d7+', moves: ['Qe5', 'Qd1+', 'Kf2', 'Qd5', 'Qf4+', 'Kg6', 'Ke1', 'Qf5', 'Qg3+', 'Kh5', 'Qg7', 'Qe4', 'Qf7+', 'Kg4', 'Qd7+', 'Kh4'] },
     ],
   },
+  // Capítulo 4. Diagrama 48 (juegan negras): «Así, por ejemplo, 1... d4 2. ♘(♗)xd4 …». La segunda jugada la puede hacer el caballo o el
+  // alfil: no se juega, el botón la muestra con una flecha por pieza (ver `enlazarAmbiguas`). El diagrama también se dibuja en el capítulo.
+  'diagrama-48': {
+    title: 'Diagrama 48. El problema del bloqueo',
+    pdfPage: 59,
+    startFen: '3r3k/1b6/5n2/3p4/8/1N6/5B2/6K1 b - - 0 1',
+    lines: [{ title: '1... d4', moves: ['d4'] }],
+  },
   'te-kolste-nimzovich': {
     title: 'Diagrama 49. té Kolsté – Nimzovich Baden-Baden 1925 Las negras sacrifican un candidato y una pieza trasera se activa. ¿Cómo se consigue?',
     pdfPage: 60,

@@ -151,7 +151,8 @@ export function TableroFijo() {
 
   const delLibro = linea!.flechas?.[ply]?.map(({ from, to, color }) => [from, to, color] as [Key, Key, ('celeste' | 'verde')?]) ?? [];
   // La jugada hipotética del texto («3... ♔g8 impediría …») es una flecha sobre la posición, y solo mientras se la mira.
-  const hipotesis: [Key, Key, ('celeste' | 'verde')?][] = pedido.flecha ? [[pedido.flecha[0] as Key, pedido.flecha[1] as Key]] : [];
+  // Si el libro deja la jugada a elección de dos piezas («♘(♗)xd4»), hay una flecha por cada una.
+  const hipotesis: [Key, Key, ('celeste' | 'verde')?][] = pedido.flecha?.map(([desde, hasta]) => [desde as Key, hasta as Key]) ?? [];
   const flechas = [...delLibro, ...hipotesis];
   const posicion = libre ? libre.fens[libre.indice]! : fens[ply]!;
   const ultima: GameMove | undefined = libre ? libre.jugadas[libre.indice - 1] : actual;

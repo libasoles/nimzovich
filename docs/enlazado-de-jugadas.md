@@ -133,6 +133,17 @@ También es hipótesis una jugada de las negras con «…» y sin número que si
 
 El botón de una hipótesis no se subraya cuando el tablero llega a esa posición por otro camino (`[slug].astro`): solo cuando es el que se tocó. Efecto en el libro: 71 jugadas (anotaciones como «Era mejor 18… ♖d8», «Se amenazaba 9. ♖a3» y «también habría ganado 3. ♕xh7»). Tests: «jugadas hipotéticas: una flecha, sin jugarlas».
 
+### 11. Jugada a elección de dos piezas: una flecha por pieza
+
+Ejemplo (capítulo 4, el peón pasado): «Así, por ejemplo, **1... d4 2. ♘(♗)xd4** y, de pronto, todas las fuerzas negras cobran nueva vida» (diagrama 48, PDF 59). El libro no elige entre el caballo y el alfil.
+
+- `rehypeFigurinas` reconoce `♘(♗)xd4` como **una** jugada (`span.jg.jg-ambigua`): la primera pieza, la alternativa entre paréntesis (`span.jg-alt`) y el destino. El texto no cambia, y el número («2.») queda marcado como tal.
+- `jugadasDe` no la incluye: no continúa secuencias ni abre variantes (sin esto, «1... d4 2. ♘xd4» jugaba la captura y el tablero elegía una pieza por el lector). `jugadasConAmbiguas` la devuelve con `alternativa` («Bxd4»).
+- `enlazarAmbiguas` la enlaza si la jugada anterior es un botón que continúa a esta, de una partida registrada del apartado: lleva a la posición que deja esa jugada (aquí `diagrama-48`, ply 1) y agrega `data-flecha="b3d4 f2d4"`, una flecha por pieza. `data-flecha` admite varias flechas separadas por espacio; `TableroFijo` las dibuja (celestes) solo mientras se mira esa posición.
+- La jugada anterior («1... d4») se juega: `diagrama-48` (`ejemplos.ts`, posición propia, línea `['d4']`) se marca con `<PosicionDelTexto/>` **después** del párrafo, como el diagrama 27 (caso 8), para no pisar la mención «Volvamos de nuevo al diagrama 48».
+
+Tests: «jugada a elección de dos piezas: una flecha por pieza».
+
 ## Cómo diagnosticar una jugada que no es clickeable
 
 1. Leé el bloque en el `.mdx` y escribí la lista de jugadas con número, color, `numerada` y `pegada`. Casi siempre el problema es una de las dos banderas o la ausencia de una base.

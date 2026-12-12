@@ -24,7 +24,9 @@ const CORONACION = `[DTAC${BLANCAS.slice(1, -1)}${NEGRAS.slice(1, -1)}]`;
 // El libro también corona sin «=»: «f8♕». Entonces solo vale una figura Unicode pegada a una casilla de la fila 8 o 1.
 const FIGURA_DE_CORONACION = `[${BLANCAS.slice(1, -1)}${NEGRAS.slice(1, -1)}]`;
 const JUGADA = String.raw`(?<jugada>(?:[O0][-–][O0](?:[-–][O0])?|${PIEZA}?(?:[a-h][1-8]?|[1-8])?x?(?:[a-h][18]${FIGURA_DE_CORONACION}|[a-h][1-8](?:=${CORONACION})?))(?:\+{1,2}|#)?[!?]{0,2})(?![\p{L}\p{N}_])`;
-const NOTACION = new RegExp(String.raw`(?:${NUMERO}|(?<puntosSueltos>${PUNTOS}\s*)|${INICIO})${JUGADA}|[${FIGURAS}]`, 'gu');
+// El libro escribe «2. ♘(♗)xd4» cuando una jugada puede hacerla una pieza o la otra: es una sola jugada con dos lecturas.
+const JUGADA_AMBIGUA = String.raw`(?<ambigua>(?<primera>${PIEZA})\((?<segunda>${PIEZA})\)(?<destino>x?[a-h][1-8](?:\+{1,2}|#)?[!?]{0,2}))(?![\p{L}\p{N}_])`;
+const NOTACION = new RegExp(String.raw`(?:${NUMERO}|(?<puntosSueltos>${PUNTOS}\s*)|${INICIO})(?:${JUGADA_AMBIGUA}|${JUGADA})|[${FIGURAS}]`, 'gu');
 const FIGURA_EN_JUGADA = new RegExp(`(^${PIEZA}|(?<==)${CORONACION}|(?<=[a-h][18])${FIGURA_DE_CORONACION})`, 'u');
 
 function icono(pieza: Pieza): HastNode {
@@ -61,11 +63,11 @@ function marcarJugadas(value: string, trazo: () => string): HastNode[] {
   let desde = 0;
   for (const coincidencia of value.matchAll(NOTACION)) {
     const [original] = coincidencia;
-    const { numero, punto, espacio, puntosNegras, puntosSueltos, jugada } = coincidencia.groups!;
+    const { numero, punto, espacio, puntosNegras, puntosSueltos, jugada, ambigua, primera, segunda, destino } = coincidencia.groups!;
     if (coincidencia.index > desde) nodos.push(texto(value.slice(desde, coincidencia.index)));
     desde = coincidencia.index + original.length;
 
-    if (!jugada) {
+    if (!jugada && !ambigua) {
       nodos.push(iconoDeSigno(original));
       continue;
     }
@@ -75,7 +77,18 @@ function marcarJugadas(value: string, trazo: () => string): HastNode[] {
       nodos.push(span(clases, [texto(numero + (punto ?? ''))]));
       if (espacio) nodos.push(texto(espacio));
     }
-    const partes = jugada.split(FIGURA_EN_JUGADA).flatMap((parte, indice) => {
+    if (ambigua) {
+      // Las dos piezas van en la misma jugada; la segunda, entre paréntesis, es la alternativa (`jg-alt`).
+      const prefijo = puntosNegras ?? puntosSueltos;
+      nodos.push(span(['jg', 'jg-ambigua', trazo()], [
+        ...(prefijo ? [texto(prefijo)] : []),
+        span(['jg-fig'], [iconoDeSigno(primera!)]),
+        span(['jg-alt'], [texto('('), span(['jg-fig'], [iconoDeSigno(segunda!)]), texto(')')]),
+        texto(destino!),
+      ]));
+      continue;
+    }
+    const partes = jugada!.split(FIGURA_EN_JUGADA).flatMap((parte, indice) => {
       if (!parte) return [];
       return [indice % 2 ? span(['jg-fig'], [iconoDeSigno(parte)]) : texto(parte)];
     });
