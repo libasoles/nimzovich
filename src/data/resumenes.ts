@@ -85,62 +85,74 @@ export const resumenes: readonly Resumen[] = [
     capitulo: 'las-columnas-abiertas',
     secciones: [
       {
-        titulo: 'Introducción. Consideraciones generales y definiciones',
+        titulo: 'Qué es una columna abierta',
         puntos: [
-          'El objetivo ideal de toda operación en una columna es penetrar en la séptima u octava filas. El puesto avanzado es una maniobra subordinada a ese fin.',
-          'Una columna está abierta para una torre cuando no hay en ella un peón propio, o cuando ese peón está detrás de la torre.',
-          'Lo que importa no es que la columna esté libre de peones, sino que sirva de pista de acceso para atacar puntos vulnerables o piezas contrarias.',
-          'No hay diferencia fundamental entre atacar una pieza y atacar una casilla: en ambos casos se insiste con todo el material disponible hasta quebrar la defensa. El objetivo debe inmovilizarse en lo posible.',
+          'Una columna está abierta para una torre si el camino hacia el campo rival está libre de peones propios. La torre puede usarla para atacar un peón o una casilla débil.',
         ],
       },
       {
-        titulo: 'La creación de columnas abiertas por medios pacíficos y por medios agresivos. El asalto al bastión',
+        titulo: 'Cómo abrir una columna',
         puntos: [
-          'Una columna se abre cuando desaparece de ella un peón propio.',
-          'Vía pacífica: el rival cambia una pieza propia bien situada y se recaptura con un peón.',
-          'Conviene colocar las piezas en puestos centrales, siempre que estén seguras: son las que el rival se ve obligado a cambiar. Rara vez se consigue que cambie una pieza situada en el margen.',
-          'Vía agresiva: se avanzan peones contra el peón que sirve de objetivo para forzar el cambio y abrir la columna contigua.',
-          'Un peón de enroque adelantado facilita la apertura. La jugada que lo adelantó puede ser mala sin haber sido una pérdida de tiempo, si el desarrollo ya estaba completo.',
-          'Una pieza propia que obstruye la columna es un estorbo pasajero. El verdadero obstáculo es el peón enemigo.',
+          'Por vía pacífica se abre al retomar con un peón después de que el rival cambie una pieza centralizada.',
+          'Por vía agresiva se avanza un peón para forzar un cambio y abrir la columna contigua a la del peón rival. Un peón de enroque adelantado ofrece un objetivo para esta maniobra.',
         ],
       },
       {
-        titulo: 'El objetivo ideal de las operaciones en una columna abierta. Algunos acontecimientos secundarios. Incursiones. Maniobras envolventes',
+        titulo: 'El objetivo de la invasión',
         puntos: [
-          'El ideal es la penetración definitiva en campo enemigo, es decir, en la séptima u octava filas.',
-          'Alcanzar la séptima fila mediante una maniobra de rodeo por otra columna no es una explotación directa de la columna.',
-          'Si las líneas de invasión están mal protegidas, las incursiones en la séptima u octava filas suelen verse recompensadas con maniobras envolventes o conquistas decisivas.',
+          'El objetivo es penetrar en la séptima u octava filas. Si el acceso está mal defendido, la incursión puede dar lugar a una maniobra envolvente.',
         ],
       },
       {
-        titulo: 'Los posibles obstáculos en las operaciones sobre columnas. Los «muros de granito» y cómo demolerlos',
+        titulo: 'Cómo quitar el peón que estorba',
         puntos: [
-          'El peón es un defensor nato y el elemento básico de la defensa. Un peón protegido es el que está defendido por otro peón.',
-          'Contra un obstáculo protegido es inútil acumular piezas pesadas: hay que socavar su protección con un avance de peones.',
-          'Un peón separado de los demás puede atacarse con muchas piezas, para ganar material y romper la resistencia en la columna.',
-          'Para imponerse hay que diezmar a los defensores: desviarlos, cambiarlos o atacar a uno de ellos.',
-          'Ataque progresivo: se concentran fuerzas sobre el punto hasta superar a las piezas defensoras.',
-          'Ataque revolucionario: se renuncia a la ganancia material y se sacrifica para eliminar el peón-obstáculo y abrir por la fuerza la vía de invasión.',
-          'Primero se emplea el ataque convergente, que obliga a las defensoras a entorpecerse. Después se busca una ruptura decisiva o una maniobra forzosa.',
+          'Si lo protege otro peón, se socava su apoyo con un avance de peones.',
+          'En el ataque progresivo se acumulan piezas contra un peón sin apoyo de otro peón. Se puede superar la defensa desviando, cambiando o atacando a un defensor.',
+          'La presión inicial puede estorbar a los defensores y preparar un ataque revolucionario, que sacrifica material para quitar el peón y abrir paso a la invasión.',
         ],
       },
       {
-        titulo: 'El avance «contenido» en una columna abierta, con idea de entregar la columna a cambio de otra. Explotación indirecta de una columna. La columna como trampolín de asalto',
+        titulo: 'Explotación directa e indirecta',
         puntos: [
-          'En la explotación directa se ataca a lo largo de la propia columna.',
-          'En la explotación indirecta la columna es un trampolín: la torre avanza por ella solo hasta cierto punto y se traslada a otra columna.',
+          'La torre puede atacar por la misma columna o usarla como trampolín para trasladarse a otra. Dominar una columna significa poder circular libremente por ella.',
         ],
       },
       {
-        titulo: 'El puesto avanzado. El radio de acción. ¿Qué pieza debe ocupar el puesto avanzado en una columna central o lateral?',
+        titulo: 'El puesto avanzado',
         puntos: [
-          'Un puesto avanzado es un puesto en una columna abierta, situado en campo enemigo y protegido por un peón, en el que puede instalarse una pieza, normalmente un caballo.',
-          'El puesto avanzado es una base para nuevos ataques y provoca un debilitamiento en la posición contraria, sobre todo en su columna.',
-          'Su fuerza viene de la retaguardia: la columna abierta y el peón protector. Si falta cualquiera de los dos, pierde eficacia.',
-          'Cuando la pieza del puesto avanzado se cambia, la pieza o el peón que retoma debe dar plena compensación.',
-          'En las columnas centrales (c, d, e y f) el puesto avanzado lo ocupa idealmente un caballo.',
-          'En las columnas de flanco (a, b, g y h) debe ocuparlo una pieza pesada, porque allí el caballo ve muy reducido su radio de acción.',
-          'Una columna solo está dominada cuando se puede desfilar tranquilamente por ella.',
+          'Es una casilla en campo enemigo, en una columna abierta y protegida por un peón propio. Sirve de base de ataque y puede inducir al rival a debilitarse para desalojar la pieza.',
+          'En el centro conviene un caballo. En el flanco, una pieza pesada, porque el caballo tiene allí menos alcance.',
+          'Si el rival cambia la pieza del puesto avanzado, la recaptura debe aportar una ventaja equivalente.',
+        ],
+      },
+    ],
+  },
+  {
+    capitulo: 'la-septima-y-octava-filas',
+    secciones: [
+      {
+        titulo: 'Cuándo invadir y qué atacar',
+        puntos: [
+          'La invasión por una columna abierta suele concretarse en el final, aunque puede prepararse desde el medio juego. Sirve tanto para dar mate como para ganar un final.',
+          'Al entrar en séptima, elegí de entrada un objetivo concreto, sea un peón o una casilla, y concentrá el juego en él.',
+        ],
+      },
+      {
+        titulo: 'Ataque progresivo, ataque revolucionario y resonancia acústica',
+        puntos: [
+          'En el ataque progresivo se acumulan fuerzas sobre el objetivo o se desplaza a un defensor. Si el peón atacado avanza, mantené la torre en séptima y atacalo por detrás.',
+          'En el ataque revolucionario se sacrifica material para eliminar un peón y extender el ataque hasta una casilla vecina.',
+          'La «resonancia acústica» consiste en conquistar el objetivo con una serie de jaques forzosos. Así se gana tiempo y se impide la reacción del rival.',
+        ],
+      },
+      {
+        titulo: 'Los cinco casos especiales de la séptima fila',
+        puntos: [
+          'Séptima absoluta con peón pasado. La torre confina al rey rival en la última fila, lo que suele permitir que el peón pasado decida la partida.',
+          'Perpetuo con torres dobladas. Una torre da jaques y la otra vigila la fuga del rey. Mantené a la torre vigilante en su puesto.',
+          'Perpetuo de torre y caballo. El caballo repite los jaques mientras la torre corta la escapatoria del rey.',
+          'Incursión en séptima. Las torres desalojan al rey del rincón con jaques. La torre que queda en el rincón de la séptima necesita protección para impedir el regreso del rey.',
+          'Maniobra envolvente en séptima y octava. Las torres desalojan al rey del rincón y abren paso a la octava. El rey procura mantener atacada a una de las torres y volver al rincón. Las torres pueden ganar material en la octava, romper ese contacto para dar mate o repetir la amenaza de mate para ganar tiempos.',
         ],
       },
     ],
