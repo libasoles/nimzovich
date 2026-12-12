@@ -53,14 +53,35 @@ describe('rehypeZonasCitadas', () => {
     expect(zonas(parrafo)).toEqual([['f2-f4-f5', 'casilla', 'f2 f4 f5'], ['g4-g5', 'casilla', 'g4 g5']]);
   });
 
-  it('un avance entre columnas distintas, una jugada de pieza o un párrafo sin posición no se marcan', () => {
+  it('una ruta entre columnas distintas («f7-d7») también se marca; una jugada de pieza no', () => {
     const fig = el('span', { className: ['jg'] }, el('span', { className: ['jg-fig'] }), t('a2'));
     const con = p(t('En el diagrama 47: '), jg('f7'), t('-'), jg('d7'), t(' y '), fig, t('-'), jg('a5'));
     procesar(con);
-    expect(zonas(con)).toEqual([]);
+    expect(zonas(con)).toEqual([['f7-d7', 'casilla', 'f7 d7']]);
     const sin = p(t('Entonces '), jg('f2'), t('-'), jg('f4'), t('.'));
     procesar(sin);
-    expect(zonas(sin)).toEqual([]);
+    expect(zonas(sin)).toEqual([['f2-f4', 'casilla', 'f2 f4']]);
+  });
+
+  it('«tanto el avance d3 como d4» tras una jugada enlazada ilumina cada casilla sobre esa posición (capítulo 1)', () => {
+    const e5 = el('button', { className: ['jg', 'jg-partida'], dataPartida: 'jugadas:e4 e5', dataLinea: 0, dataPly: 2 }, t('e5'));
+    const parrafo = p(t('Por ejemplo, después de '), el('span', { className: ['nj'] }, t('1.')), t(' '), e5, t(', tanto el avance '), jg('d3'), t(' como '), jg('d4'), t(', ahora o más adelante.'));
+    procesar(parrafo);
+    expect(zonas(parrafo)).toEqual([['d3', 'casilla', 'd3'], ['d4', 'casilla', 'd4']]);
+    expect(botones(parrafo).filter((b) => b.properties?.dataZona).map((b) => [b.properties?.dataPartida, b.properties?.dataPly])).toEqual([['jugadas:e4 e5', 2], ['jugadas:e4 e5', 2]]);
+  });
+
+  it('las jugadas de una partida sin enlazar («17. c7 c5») no son casillas sueltas', () => {
+    const parrafo = p(el('span', { className: ['nj'] }, t('17.')), t(' '), jg('c7'), t(' '), jg('c5'), t(' '), el('span', { className: ['nj'] }, t('18.')), t(' '), jg('d4'));
+    procesar(parrafo);
+    expect(zonas(parrafo)).toEqual([]);
+  });
+
+  it('la casilla que sigue al número de una jugada no es una casilla suelta', () => {
+    const e5 = el('button', { className: ['jg', 'jg-partida'], dataPartida: 'jugadas:e4 e5', dataLinea: 0, dataPly: 2 }, t('e5'));
+    const parrafo = p(e5, t(' '), el('span', { className: ['nj'] }, t('2.')), t(' '), jg('c3'), t(' y luego '), jg('d4'));
+    procesar(parrafo);
+    expect(zonas(parrafo)).toEqual([['d4', 'casilla', 'd4']]);
   });
 
   it('un peón con letra sin posición a la vista queda como texto', () => {
@@ -108,10 +129,10 @@ describe('rehypeZonasCitadas', () => {
     expect(zonas(dos).map(([texto]) => texto)).toEqual(['“b1-h7”', '“h4-d8”']);
   });
 
-  it('un par de casillas que no son una diagonal (un avance de peón) no se marca', () => {
+  it('un par de casillas que no son una diagonal (un avance de peón o una maniobra) se marca como avance o ruta, no como diagonal', () => {
     const parrafo = p(t('el avance “'), jg('f2'), t('-'), jg('f4'), t('” y la maniobra '), jg('c3'), t('-'), jg('d5'));
     procesar(parrafo);
-    expect(zonas(parrafo)).toEqual([]);
+    expect(zonas(parrafo).map(([, tipo]) => tipo)).toEqual(['casilla', 'casilla']);
   });
 
   it('marca una casilla suelta entre comillas', () => {
@@ -122,10 +143,10 @@ describe('rehypeZonasCitadas', () => {
     expect(zonas(parrafo)).toEqual([['“c7”', 'casilla', 'c7'], ['“e5”', 'casilla', 'e5']]);
   });
 
-  it('una casilla sin comillas (una jugada) o ya dentro de un botón no se toca', () => {
+  it('una jugada numerada o una casilla ya dentro de un botón no se toca', () => {
     const enlazada = el('button', { className: ['jg', 'jg-partida'] }, jg('e4'));
     const citada = el('button', { className: ['casilla-citada'] }, t('torre en “'), jg('d1'), t('”'));
-    const parrafo = p(t('1. '), jg('e4'), t(' y '), enlazada, t(' y '), citada);
+    const parrafo = p(el('span', { className: ['nj'] }, t('1.')), t(' '), jg('e4'), t(' y '), enlazada, t(' y '), citada);
     procesar(parrafo);
     expect(zonas(parrafo)).toEqual([]);
   });
