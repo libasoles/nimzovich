@@ -144,6 +144,16 @@ Ejemplo (capítulo 4, el peón pasado): «Así, por ejemplo, **1... d4 2. ♘(�
 
 Tests: «jugada a elección de dos piezas: una flecha por pieza».
 
+### 12. Alternativas a la última jugada negra: una flecha por jugada
+
+Ejemplo (capítulo 4, Leonhardt – Nimzovich): «**9. b3 d5**» y, en el párrafo siguiente, «También sería jugable ...♖e8 y ...♗f8, con intención de restringir al peón "e" blanco.» (`enlazarAlternativas`).
+
+- Solo si el párrafo viene justo después de un renglón con jugadas enlazadas cuya última es negra, **abre** con «(también) sería / era / habría sido jugable / posible / preferible / mejor», y todas sus jugadas sin número son de las negras («…»). Sin esa frase no se enlaza: «Amenaza ...♖a7, seguido de ...♖xa6» (capítulo 3) y «Y después de ...♘c6 y ...♕f6» (capítulo 5) siguen la jugada anterior, no la reemplazan. Una versión sin la frase enlazó cinco pasajes ajenos.
+- Cada botón lleva a la posición **previa** a esa última jugada (aquí tras 9. b3, ply 17) y agrega `data-flecha` con una flecha por alternativa (`f8e8 e7f8`); ninguna se juega. La flecha de una jugada puede suponer las anteriores del párrafo (la del alfil sale de e7 a f8, libre tras ...♖e8): se calcula con `b:` tras ellas. Si alguna no es legal, no se enlaza ninguna.
+- La base puede ser una partida del apartado o una secuencia de la prosa (`jugadas:…`).
+
+Tests: «alternativas a la última jugada negra del renglón anterior».
+
 ## Cómo diagnosticar una jugada que no es clickeable
 
 1. Leé el bloque en el `.mdx` y escribí la lista de jugadas con número, color, `numerada` y `pegada`. Casi siempre el problema es una de las dos banderas o la ausencia de una base.

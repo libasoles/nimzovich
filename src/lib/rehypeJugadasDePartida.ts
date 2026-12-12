@@ -199,7 +199,7 @@ export default function rehypeJugadasDePartida() {
       for (let i = inicio; i < fin; i++) {
         if (idDePartida(hijos[i]!)) continue;
         const vigentes = partidas.filter((partida) => !partida.mencionado || partida.posicion <= i);
-        if (vigentes.length) enlazar(hijos[i]!, i, vigentes, propias, anclasDe(hijos, i, vigentes), ultimoBoton(bloques));
+        if (vigentes.length) enlazar(hijos[i]!, i, vigentes, propias, anclasDe(hijos, i, vigentes), ultimoBoton(bloques), !!ultimoBoton(bloques.filter((hijo) => hijo.type !== 'text' || (hijo.value ?? '').trim()).slice(-1)));
         bloques.push(hijos[i]!);
       }
       enlazarProsa(bloques);
@@ -280,7 +280,7 @@ function ultimoBoton(bloques: readonly Nodo[]): Record<string, unknown> | undefi
   return undefined;
 }
 
-function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], propias: ReadonlySet<number>, anclas: readonly Partida[], previo?: Record<string, unknown>) {
+function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], propias: ReadonlySet<number>, anclas: readonly Partida[], previo?: Record<string, unknown>, inmediato = false) {
   let anterior: Enlace | undefined;
   const jugadas = jugadasDe(bloque);
   const variantes: Variante[] = [];
@@ -404,6 +404,52 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
   enlazarSueltas(bloque, anclas);
   hipoteticas(variantes, jugadas);
   enlazarAmbiguas(jugadasConAmbiguas(bloque), partidas);
+  if (inmediato) enlazarAlternativas(bloque, previo, partidas);
+}
+
+/**
+ * «**9. b3 d5**» y, en el párrafo que sigue, «También sería jugable ...♖e8 y ...♗f8»: jugadas de las negras, sin número, que el
+ * libro propone en lugar de la última jugada negra del renglón anterior. No se juegan: cada botón lleva a la posición
+ * previa a esa jugada (la de la partida) y el tablero dibuja una flecha por alternativa (`data-flecha`, caso 11). La segunda
+ * flecha puede suponer la primera jugada («...♖e8» libera f8 para «...♗f8»): se calcula tras ella. Solo si el párrafo abre ofreciéndolas como alternativa y todas las jugadas
+ * sueltas del bloque son de las negras y se pueden dibujar; si no, no se enlaza ninguna.
+ */
+function enlazarAlternativas(bloque: Nodo, previo: Record<string, unknown> | undefined, partidas: readonly Partida[]) {
+  const id = String(previo?.dataPartida);
+  const ply = Number(previo?.dataPly);
+  const nLinea = Number(previo?.dataLinea);
+  // La partida del apartado o una secuencia de la prosa («1. e4 e5 … 9. b3 d5»), que parte de la posición inicial.
+  const partida = partidas.find((candidata) => candidata.id === id);
+  const sansDeProsa = jugadasDeProsa(id);
+  const linea = partida?.lineas[nLinea]?.map((move) => move.san) ?? sansDeProsa;
+  const fen = partida?.fens?.[nLinea];
+  // La última jugada del renglón es de las negras: la media jugada `ply` es par si la línea parte del inicio con blancas.
+  const colorDeLaUltima = partida ? partida.lineas[nLinea]![ply - 1]?.color : ply % 2 === 0 ? 'black' : 'white';
+  if (!linea || !(ply >= 1) || colorDeLaUltima !== 'black') return;
+  // Solo si el párrafo abre ofreciendo la jugada como alternativa («También sería jugable …»): «Amenaza ...♖a7» o «Y después
+  // de ...♘c6» siguen la jugada anterior, no la reemplazan.
+  if (!/^\s*(?:también\s+|igualmente\s+)?(?:sería|era|habría sido|hubiera sido|hubiese sido)\s+(?:jugable|posible|preferible|mejor)\b/i.test(texto(bloque))) return;
+  const sueltas = jugadasSueltas(bloque);
+  if (!sueltas.length || !sueltas.every((suelta) => suelta.negras && suelta.nodo.tagName !== 'button')) return;
+  if (jugadasDe(bloque).length) return;
+  const base = linea.slice(0, ply - 1);
+  const flechas: string[] = [];
+  const previas: string[] = [];
+  for (const suelta of sueltas) {
+    let move: GameMove | undefined;
+    try {
+      move = replayGame([...base, ...previas, `b:${suelta.san}`], fen).moves.at(-1);
+    } catch {
+      return;
+    }
+    if (!move) return;
+    flechas.push(`${move.from}${move.to}`);
+    previas.push(`b:${suelta.san}`);
+  }
+  sueltas.forEach((suelta) => {
+    volverBoton(suelta.nodo, id, nLinea, ply - 1);
+    suelta.nodo.properties = { ...suelta.nodo.properties, dataFlecha: flechas.join(' ') };
+  });
 }
 
 /**

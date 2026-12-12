@@ -93,6 +93,26 @@ describe('rehypeJugadasDePartida', () => {
     });
   });
 
+  describe('alternativas a la última jugada negra del renglón anterior: una flecha por jugada', () => {
+    it('«También sería jugable ...♖e8 y ...♗f8» tras «9. b3 d5» lleva a la posición tras 9. b3 con las flechas f8-e8 y e7-f8 (capítulo 4, Leonhardt – Nimzovich)', () => {
+      const linea = p(strong('9. b3 d5'));
+      const prosa = p(t('También sería jugable ...♖e8 y ...♗f8, con intención de restringir al peón "e" blanco.'));
+      procesar(h3('Partida n.º 12 · Leonhardt – Nimzovich'), p(strong('1. e4 e5 2. ♘f3 d6 3. d4 ♘f6 4. ♘c3 exd4')), p(strong('5. ♘xd4 ♗e7 6. ♗e2 O-O 7. O-O ♘c6 8. ♘xc6 bxc6')), linea, prosa, partida('leonhardt-nimzovich'));
+
+      const botones = enlazadas(prosa);
+      expect(botones).toHaveLength(2);
+      for (const boton of botones) expect(boton).toMatchObject({ dataPartida: 'leonhardt-nimzovich', dataLinea: 0, dataPly: 17, dataFlecha: 'f8e8 e7f8' });
+    });
+
+    it('«Amenaza ...♖a7» o «Y después de ...♘c6» siguen la jugada anterior: no son alternativas y no llevan flechas', () => {
+      for (const frase of ['Amenaza ...♖a7, seguido de ...♖xa6.', 'Y después de ...♘c6 y ...♕f6, las negras consolidaron su posición.']) {
+        const prosa = p(t(frase));
+        procesar(h3('Partida'), p(strong('1. e4 e5 2. ♘f3 d6 3. d4 ♘f6 4. ♘c3 exd4')), prosa);
+        expect(enlazadas(prosa).filter((boton) => boton.dataFlecha)).toEqual([]);
+      }
+    });
+  });
+
   describe('posición que agrega una pieza a un esquema (capítulo 3, apartado 3)', () => {
     it('lleva «1. ♖d7 … 1... ♖c6» y «1. ♘h7+ …» a la posición con la torre negra en c8, no a la del esquema sin ella', () => {
       const base = p(t('Blancas: ♔h2, ♖b7, ♘f6. Negras: ♔f8, ♙c2, ♙d2, ♙e2. La solución es:'));
