@@ -97,6 +97,16 @@ describe('rehypeJugadasDePartida', () => {
     ]);
   });
 
+  it('lleva «1. ♕g4 g6 2. ♕h5 h5 3. ♕xf6» al esquema del diagrama 30 sin el peón de «g4», no a la línea del diagrama 30a (capítulo 3)', () => {
+    const prosa = p(t('En el diagrama 30 tenemos otro ejemplo. Aquí sería difícil atacar la casilla "g7", cosa que sería más fácil de no existir el peón blanco de "g4". Por ejemplo: 1. ♕g4 g6 2. ♕h5 h5 3. ♕xf6, etc. Con el peón en "g4", sin embargo, las cosas no son tan fáciles.'));
+    procesar(h3('2. El ataque'), partida('conquista-de-h7'), posicion('esquema-diagrama-30-sin-g4'), prosa, partida('tomar-el-caballo-con-jaque'));
+
+    expect(enlazadas(prosa).map(({ dataPartida, dataPly }) => [dataPartida, dataPly])).toEqual([
+      // «2. ♕h5» no se enlaza: el impreso trae un error (la línea jugable es 2. ♕h4 h5), pero el resto sí.
+      ['esquema-diagrama-30-sin-g4', 1], ['esquema-diagrama-30-sin-g4', 2], ['esquema-diagrama-30-sin-g4', 4], ['esquema-diagrama-30-sin-g4', 5],
+    ]);
+  });
+
   it('marca la descripción de una posición para que el tablero la muestre al oírla, antes de la primera jugada', () => {
     const prosa = p(t('Como último ejemplo, consideremos este esquema. Blancas: ♖g1, ♗e3, ♙h2. Negras: ♔h7, ♙h6. En esta posición, la maniobra 1. ♗d4 y 2. ♖g7+ sería directa.'));
     procesar(h3('2. El esquema'), posicion('esquema-columna-g'), t('\n'), prosa);

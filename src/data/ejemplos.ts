@@ -254,6 +254,15 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: '1. ♘f6+ ♔h8', moves: ['Nf6+', 'Kh8', 'Qxh6+', 'gxh6', 'Rh7#'] },
     ],
   },
+  // «Sería más fácil de no existir el peón blanco de "g4"»: el diagrama 30 (rr4k1/2R3pp/5p2/7Q/6P1/pq1P4/6PK/2R5) sin ese peón.
+  // El impreso da 1. ♕g4 g6 2. ♕h5 h5 3. ♕xf6, que no se puede jugar: con la dama en "h5" el peón negro no llega a "h5". La
+  // única continuación que lleva la dama a "f6" es 2. ♕h4 h5 3. ♕xf6.
+  'esquema-diagrama-30-sin-g4': {
+    title: 'Posición esquemática',
+    pdfPage: 36,
+    startFen: 'rr4k1/2R3pp/5p2/7Q/8/pq1P4/6PK/2R5 w - - 0 1',
+    lines: [{ title: '1. ♕g4', moves: ['Qg4', 'g6', 'Qh4', 'h5', 'Qxf6'] }],
+  },
   'conquista-de-h7': {
     title: 'Diagrama 30. Conquista del objetivo ("h7")',
     pdfPage: 36,
