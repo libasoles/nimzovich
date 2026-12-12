@@ -6,6 +6,9 @@ import { chapterHref, sitePath } from '../lib/sitePath';
 
 const orden = new Map(indice.map(({ id, order }) => [id, order]));
 const kickers: Record<string, string> = { 'los-elementos': 'Primera parte', 'el-juego-de-posicion': 'Segunda parte' };
+// El Apéndice está oculto por ahora: sus datos siguen en `indice.ts` y sus capítulos en `content`.
+const MOSTRAR_APENDICE = false;
+const partesVisibles = partes.filter((parte) => MOSTRAR_APENDICE || parte.id !== 'apendice');
 const disponibles = new Set((await getCollection('capitulos')).map((chapter) => chapter.id));
 ---
 <Base title="Mi sistema · Aarón Nimzovich">
@@ -20,7 +23,7 @@ const disponibles = new Set((await getCollection('capitulos')).map((chapter) => 
     <section id="indice" class="wrap" aria-labelledby="titulo-indice">
       <h2 id="titulo-indice" class="index-title">Índice</h2>
       <div class="parts">
-        {partes.map((parte) => (
+        {partesVisibles.map((parte) => (
           <section id={parte.id} aria-labelledby={`titulo-${parte.id}`}>
             <h3 id={`titulo-${parte.id}`}>
               {kickers[parte.id] && <span class="part-kicker">{kickers[parte.id]}</span>}
