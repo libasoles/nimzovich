@@ -35,7 +35,7 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
   ? [[numero, { partida: d.partida?.id ?? idDePosicion(d.fen), linea: 0, ply: d.partida?.ply ?? 0, titulo: d.caption }]]
   : []));
 ---
-<Base title={`${chapter.data.title} · Mi sistema`} fontScale>
+<Base title={`${chapter.data.title} · Mi sistema`} fontScale capitulo={{ id: chapter.id, secciones }}>
   <BarraLectura />
   <main id="contenido" class="wrap chapter">
     {conIndice && (

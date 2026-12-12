@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import { partes } from '../../lib/indice';
+import { chapterHref, sitePath } from '../../lib/sitePath';
+
+interface Props {
+  /** Capítulo que se está leyendo: despliega sus secciones bajo su título. */
+  capitulo: { id: string; secciones: { slug: string; text: string; depth: number }[] };
+}
+const { capitulo } = Astro.props;
+// El Apéndice sigue oculto, como en la portada.
+const visibles = partes.filter((parte) => parte.id !== 'apendice');
+const disponibles = new Set((await getCollection('capitulos')).map((c) => c.id));
+---
+<button type="button" class="topbar-index topbar-index-boton" id="boton-indice" aria-expanded="false" aria-controls="menu-indice" aria-label="Índice">
+  <span>Índice</span>
+  <svg class="icono-abrir" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+  <svg class="icono-cerrar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+</button>
+<nav class="menu-indice" id="menu-indice" aria-label="Índice" hidden>
+  <div class="wrap">
+    <a class="menu-indice-portada" href={sitePath('/#indice')}>Índice general</a>
+    {visibles.map((parte) => (
+      <section>
+        <p class="menu-indice-parte">{parte.title}</p>
+        <ol class="menu-indice-capitulos">
+          {parte.chapters.map((c) => (
+            <li>
+              {c.id === capitulo.id ? (
+                <>
+                  <a class="menu-indice-actual" href="#" aria-current="page" title={c.title}>{c.title}</a>
+                  {capitulo.secciones.length > 0 && (
+                    <ol class="menu-indice-secciones">
+                      {capitulo.secciones.map((s) => (
+                        <li class={`nivel-${s.depth}`}><a href={`#${encodeURIComponent(s.slug)}`} title={s.text}>{s.text}</a></li>
+                      ))}
+                    </ol>
+                  )}
+                </>
+              ) : disponibles.has(c.id) ? (
+                <a href={chapterHref(parte.id, c.id)} title={c.title}>{c.title}</a>
+              ) : (
+                <span title={c.title}>{c.title}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</nav>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('#boton-indice');
+  const menu = document.querySelector<HTMLElement>('#menu-indice');
+  if (boton && menu) {
+    const abrir = (si: boolean) => {
+      menu.hidden = !si;
+      boton.setAttribute('aria-expanded', String(si));
+    };
+    boton.addEventListener('click', () => abrir(menu.hidden));
+    // No es modal: se cierra con Esc, tocando fuera, o al ir a un destino.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        abrir(false);
+        boton.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.hidden || !(e.target instanceof Node)) return;
+      if (boton.contains(e.target)) return;
+      if (!menu.contains(e.target) || (e.target instanceof Element && e.target.closest('a[href]'))) abrir(false);
+    });
+  }
+</script>

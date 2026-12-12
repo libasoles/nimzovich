@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { FontScale } from '../components/layout/FontScale';
+import MenuIndice from '../components/layout/MenuIndice.astro';
 import { sitePath } from '../lib/sitePath';
 
 interface Props {
@@ -9,8 +10,10 @@ interface Props {
   fontScale?: boolean;
   /** Resumen para buscadores y vistas previas. */
   description?: string;
+  /** Capítulo abierto: el menú «Índice» lista sus secciones bajo su título. */
+  capitulo?: { id: string; secciones: { slug: string; text: string; depth: number }[] };
 }
-const { title, fontScale = false, description = 'Mi sistema, de Nimzovich. Traducción de Antonio Gude.' } = Astro.props;
+const { title, fontScale = false, description = 'Mi sistema, de Nimzovich. Traducción de Antonio Gude.', capitulo } = Astro.props;
 const imagen = Astro.site ? new URL(sitePath('/og.png'), Astro.site).href : sitePath('/og.png');
 ---
 <!doctype html>
@@ -77,7 +80,7 @@ const imagen = Astro.site ? new URL(sitePath('/og.png'), Astro.site).href : site
         <a class="wordmark" href={sitePath('/')}>mi sistema<small>Nimzovich</small></a>
         <div class="topbar-tools">
           {fontScale && <FontScale client:load />}
-          <a class="topbar-index" href={sitePath('/#indice')}>Índice</a>
+          {capitulo ? <MenuIndice capitulo={capitulo} /> : <a class="topbar-index" href={sitePath('/#indice')}>Índice</a>}
         </div>
       </div>
     </header>
