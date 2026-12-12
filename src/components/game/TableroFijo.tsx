@@ -59,6 +59,13 @@ export function TableroFijo() {
     const fin = setTimeout(() => setCaballo(undefined), 4500);
     return () => clearTimeout(fin);
   }, [caballo?.n]);
+  /** Las jugadas que la prosa propone («bloqueado con ♘d4 o ♗d4»): flechas unos segundos sobre la posición que se ve. */
+  const [breves, setBreves] = useState<{ flechas: [string, string][]; n: number }>();
+  useEffect(() => {
+    if (!breves) return;
+    const fin = setTimeout(() => setBreves(undefined), 4500);
+    return () => clearTimeout(fin);
+  }, [breves?.n]);
   const pulsos = useRef(0);
   const pedidoActual = useRef(pedido);
   pedidoActual.current = pedido;
@@ -66,6 +73,7 @@ export function TableroFijo() {
   useEffect(() => {
     setPulso(pedido?.casillas ? { casillas: pedido.casillas as Key[], alcance: !!pedido.alcance, n: ++pulsos.current } : undefined);
     setCaballo(pedido?.caballo && pedido.casillas?.[0] ? { casilla: pedido.casillas[0] as Key, n: ++pulsos.current } : undefined);
+    setBreves(pedido?.breves ? { flechas: pedido.breves, n: ++pulsos.current } : undefined);
   }, [pedido]);
   useEffect(() => {
     if (!pulso) return;
@@ -75,10 +83,11 @@ export function TableroFijo() {
 
   // Una columna, fila, diagonal o casilla citada sin posición propia: pulsa sobre lo que el tablero muestra ahora o, si
   // está cerrado y el pedido lo permite, sobre un tablero vacío.
-  useEffect(() => alResaltar(({ casillas, abrir, caballo: conCaballo }) => {
+  useEffect(() => alResaltar(({ casillas, abrir, caballo: conCaballo, breves: jugadas }) => {
     if (pedidoActual.current) {
       setPulso({ casillas: casillas as Key[], alcance: false, n: ++pulsos.current });
       setCaballo(conCaballo ? { casilla: casillas[0] as Key, n: ++pulsos.current } : undefined);
+      setBreves(jugadas ? { flechas: jugadas, n: ++pulsos.current } : undefined);
     } else if (abrir) setPedido({ partida: idDePosicion(TABLERO_VACIO), linea: 0, ply: 0, fijar: 'toque', titulo: 'Tablero vacío', casillas, ...(conCaballo ? { caballo: true } : {}) });
   }), []);
 
@@ -166,7 +175,8 @@ export function TableroFijo() {
   const posicion = libre ? libre.fens[libre.indice]! : fens[ply]!;
   // El camino del caballo a la casilla citada: flechas temporales, calculadas sobre la posición que se ve.
   const delCaballo: [Key, Key][] = caballo ? (rutaDeCaballo(posicion, caballo.casilla) ?? []).map(([desde, hasta]) => [desde as Key, hasta as Key]) : [];
-  const flechas = [...delLibro, ...hipotesis, ...delCaballo];
+  const delTexto: [Key, Key][] = breves ? breves.flechas.map(([desde, hasta]) => [desde as Key, hasta as Key]) : [];
+  const flechas = [...delLibro, ...hipotesis, ...delCaballo, ...delTexto];
   const ultima: GameMove | undefined = libre ? libre.jugadas[libre.indice - 1] : actual;
   function probar(from: Key, to: Key) {
     const hecha = jugarDesde(posicion, from, to);

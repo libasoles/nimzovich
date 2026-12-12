@@ -109,3 +109,23 @@ export function rutaDeCaballo(fen: string, destino: string): [string, string][] 
   }
   return mejor?.ruta;
 }
+
+/**
+ * La casilla de la que una pieza del tipo `tipo` (letra de FEN en minúscula: b, r, q, n) llega a `destino` en la posición,
+ * de cualquier color. Solo si es una sola: con dos candidatas la flecha engañaría.
+ */
+export function origenQueLlega(fen: string, tipo: string, destino: string): string | undefined {
+  const origenes: string[] = [];
+  fen.split(' ')[0]!.split('/').forEach((filaFen, fila) => {
+    let columna = 0;
+    for (const c of filaFen) {
+      if (/\d/.test(c)) columna += Number(c);
+      else {
+        const origen = casillaEn(columna, 7 - fila)!;
+        columna++;
+        if (c.toLowerCase() === tipo && origen !== destino && alcanceDe(fen, origen).includes(destino)) origenes.push(origen);
+      }
+    }
+  });
+  return origenes.length === 1 ? origenes[0] : undefined;
+}

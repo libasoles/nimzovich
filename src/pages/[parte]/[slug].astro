@@ -90,7 +90,7 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
 
 <script>
   import { iniciarGuia } from '../../lib/guiaLectura';
-  import { alIrA, irA, pedidoDe, resaltarCasillas } from '../../lib/partidaEnlazada';
+  import { alIrA, brevesDe, irA, pedidoDe, resaltarCasillas } from '../../lib/partidaEnlazada';
   import { pausaAlTocar } from '../../lib/pausaAlTocar';
 
   const texto = document.querySelector('#texto-capitulo');
@@ -326,8 +326,8 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
     const diagrama = posiciones[zona.dataset.diagrama ?? ''];
     const pedido = pedidoDe(zona, 'toque');
     if (pedido) irA(pedido);
-    else if (diagrama) irA({ ...diagrama, fijar: 'toque', casillas, ...(zona.dataset.caballo ? { caballo: true } : {}) });
-    else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: true, ...(zona.dataset.caballo ? { caballo: true } : {}) });
+    else if (diagrama) irA({ ...diagrama, fijar: 'toque', casillas, ...(zona.dataset.caballo ? { caballo: true } : {}), ...(brevesDe(zona) ? { breves: brevesDe(zona) } : {}) });
+    else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: true, ...(zona.dataset.caballo ? { caballo: true } : {}), ...(brevesDe(zona) ? { breves: brevesDe(zona) } : {}) });
     // Con `nearest` la página solo se mueve si el tablero fijo tapa la mención (respeta el scroll-padding al pie).
     requestAnimationFrame(() => zona.scrollIntoView({ block: 'nearest', behavior: suave() }));
   }
@@ -357,7 +357,7 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
       zonaOida = zona;
       const pedido = pedidoDe(zona, 'audio');
       if (pedido) irA(pedido);
-      else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: false, ...(zona.dataset.caballo ? { caballo: true } : {}) });
+      else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: false, ...(zona.dataset.caballo ? { caballo: true } : {}), ...(brevesDe(zona) ? { breves: brevesDe(zona) } : {}) });
       return;
     }
     zonaOida = undefined;

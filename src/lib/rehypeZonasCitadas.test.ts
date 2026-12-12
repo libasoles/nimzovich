@@ -209,4 +209,18 @@ describe('rehypeZonasCitadas', () => {
     expect(g4!.properties?.dataPartida).toBeUndefined();
     expect(raiz.children).toHaveLength(2);
   });
+  it('«puede ser bloqueado con ♘d4 o ♗d4» lleva las flechas de cada pieza del diagrama 48, en las dos menciones', () => {
+    const pieza = (casilla: string, nombre: string) => el('span', { className: ['jg'] }, el('span', { className: ['jg-fig'] }, el('svg', { ariaLabel: nombre })), t(casilla));
+    const parrafo = p(t('En el diagrama 48 las negras tienen un peón pasado que puede ser bloqueado con '), pieza('d4', 'Caballo blanco'), t(' o '), pieza('d4', 'Alfil blanco'), t('.'));
+    procesar(parrafo);
+    const zonas = botones(parrafo).filter((b) => (b.properties?.className as string[]).includes('zona-citada'));
+    expect(zonas.map((b) => b.properties?.dataFlechaBreve)).toEqual(['b3d4 f2d4', 'b3d4 f2d4']);
+  });
+
+  it('una pieza con casilla que no sigue a «bloquear con» no lleva flechas', () => {
+    const pieza = (casilla: string, nombre: string) => el('span', { className: ['jg'] }, el('span', { className: ['jg-fig'] }, el('svg', { ariaLabel: nombre })), t(casilla));
+    const parrafo = p(t('En el diagrama 48 el blanco juega '), pieza('d4', 'Caballo blanco'), t('.'));
+    procesar(parrafo);
+    expect(botones(parrafo).some((b) => b.properties?.dataFlechaBreve)).toBe(false);
+  });
 });

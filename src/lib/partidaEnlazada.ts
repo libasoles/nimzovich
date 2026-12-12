@@ -22,6 +22,8 @@ export interface IrA {
   flecha?: [string, string, ('celeste' | 'verde')?][];
   /** La casilla citada es adonde llegaría un caballo («atacado por un caballo desde "c5"»): el tablero dibuja su camino un momento. */
   caballo?: boolean;
+  /** Jugadas que la prosa propone («bloqueado con ♘d4 o ♗d4»): el tablero dibuja una flecha por jugada unos segundos. */
+  breves?: [string, string][];
 }
 
 /** Pedido de iluminar casillas sobre lo que el tablero fijo muestre ahora (la zona citada no trae una posición propia). */
@@ -30,6 +32,13 @@ export interface Resaltar {
   /** Si el tablero fijo está cerrado: abrirlo (con un tablero vacío) o dejar pasar el pedido. */
   abrir: boolean;
   caballo?: boolean;
+  breves?: [string, string][];
+}
+
+/** Las flechas breves de una mención (`data-flecha-breve="b3d4 f2d4"`), de casilla a casilla. */
+export function brevesDe(boton: HTMLElement): [string, string][] | undefined {
+  const flechas = (boton.dataset.flechaBreve ?? '').split(' ').filter((f) => /^[a-h][1-8][a-h][1-8]$/.test(f));
+  return flechas.length ? flechas.map((f) => [f.slice(0, 2), f.slice(2, 4)] as [string, string]) : undefined;
 }
 
 const EVENTO_RESALTAR = 'tablero:resaltar';
@@ -81,6 +90,7 @@ export function alIrA(escuchar: (pedido: IrA) => void): () => void {
 export function pedidoDe(boton: Element, fijar: IrA['fijar']): IrA | undefined {
   if (!(boton instanceof HTMLElement)) return undefined;
   const { partida, linea, ply, casilla, casillas, alcance, flecha, caballo } = boton.dataset;
+  const breves = brevesDe(boton);
   if (!partida || linea === undefined || ply === undefined) return undefined;
   const citadas = casillas ?? casilla;
   return {
@@ -91,6 +101,7 @@ export function pedidoDe(boton: Element, fijar: IrA['fijar']): IrA | undefined {
     ...(citadas ? { casillas: citadas.split(' ') } : {}),
     ...(alcance ? { alcance: true } : {}),
     ...(caballo ? { caballo: true } : {}),
+    ...(breves ? { breves } : {}),
     ...(flecha ? { flecha: flecha.split(' ').filter((f) => /^[a-h][1-8][a-h][1-8](?::verde)?$/.test(f)).map((f) => [f.slice(0, 2), f.slice(2, 4), ...(f.endsWith(':verde') ? ['verde' as const] : [])] as [string, string, 'verde'?]) } : {}),
   };
 }

@@ -1,6 +1,7 @@
-import { numerosMencionados } from './mencionesDeDiagramas';
+import { ejemplos } from '../data/ejemplos';
+import { idDeEjemploDeDiagrama, numerosMencionados } from './mencionesDeDiagramas';
 import type { Nodo } from './rehypeNotasDePartida';
-import { columna, diagonal, fila, ORDINALES } from './zonasDelTablero';
+import { columna, diagonal, fila, ORDINALES, origenQueLlega } from './zonasDelTablero';
 
 /**
  * Zonas del tablero que la prosa nombra: una columna («la columna "d"», «las columnas "c" y "d"»), una fila («la séptima
@@ -44,6 +45,10 @@ const SIN_COMILLAS = new RegExp(String.raw`(?<!${NUMERO_DE_JUGADA}\s*(?:${OTRO_E
 const FILAS = new RegExp(String.raw`(?<![\p{L}])${ORDINAL}(?:${ENLACE}${ORDINAL})*\s+filas?(?![\p{L}])`, 'giu');
 // Una casilla de destino que sigue a «caballo» («un caballo desde «c5»», «el caballo hasta «e6»»): hasta dos palabras en medio y la preposición pegada a la casilla, sin puntuación. «caballo de «d7»» o «caballo en «e6»» dicen dónde está, no adónde llega.
 const CABALLO_ANTES = /(?<![\p{L}])caballos?\s+(?:\p{L}+\s+){0,2}(?:desde|hasta|hacia)\s+(?:la\s+casilla\s+)?$/iu;
+// «puede ser bloqueado con ♘d4 o ♗d4»: las piezas con su casilla que siguen a «bloquear con/por», unidas por «o», «y» o comas.
+const BLOQUEO_ANTES = /(?<![\p{L}])bloque\p{L}*\s+(?:con|por)\s+$/iu;
+const UNION_DE_PIEZAS = /^\s*(?:,\s*y|,|y|e|o|u)\s*$/iu;
+const TIPO_DE_PIEZA: Record<string, string> = { alfil: 'b', caballo: 'n', torre: 'r', dama: 'q' };
 const SUELTA = new RegExp(String.raw`${ABRE}${CASILLA}${CIERRA}`, 'gu');
 
 type Tipo = 'diagonal' | 'columna' | 'fila' | 'casilla';
@@ -58,6 +63,8 @@ interface Mencion {
   previa?: boolean;
   /** Una casilla suelta que sigue a «caballo» («atacado por un caballo desde "c5"»): el tablero dibuja cómo llegaría un caballo. */
   caballo?: boolean;
+  /** Las jugadas que la mención propone («bloqueado con ♘d4 o ♗d4»), de casilla a casilla: el tablero las dibuja unos segundos. */
+  breves?: string[];
 }
 
 interface Segmento {
@@ -154,11 +161,55 @@ function boton(mencion: Mencion, posicion: Posicion | undefined, diagrama: strin
       dataZona: mencion.tipo,
       dataCasillas: mencion.casillas.join(' '),
       ...(mencion.caballo ? { dataCaballo: 'true' } : {}),
+      ...(mencion.breves?.length ? { dataFlechaBreve: mencion.breves.join(' ') } : {}),
       ariaLabel: `${quitarMarcas(hijos.map(texto).join(''))}: ver ${mencion.etiqueta} en el tablero`,
       ...(posicion ? { dataPartida: posicion.partida, dataLinea: posicion.linea, dataPly: posicion.ply } : diagrama ? { dataDiagrama: diagrama } : {}),
     },
     children: hijos,
   };
+}
+
+/** La pieza de una casilla con ícono («♘d4») como letra de FEN, si es de las que se pueden mostrar con una flecha. */
+function tipoDePieza(nodo: Nodo): string | undefined {
+  const etiqueta = String(nodo.children?.[0]?.children?.[0]?.properties?.ariaLabel ?? '');
+  return TIPO_DE_PIEZA[etiqueta.split(' ')[0]?.toLowerCase() ?? ''];
+}
+
+/**
+ * «Puede ser bloqueado con ♘d4 o ♗d4»: sobre el diagrama que el párrafo menciona, cada pieza propuesta llega a su casilla
+ * desde una sola casilla del diagrama. Todas las menciones de la serie llevan todas las flechas.
+ */
+function proponerJugadas(menciones: Mencion[], segmentos: readonly Segmento[], lineal: string, diagrama: string | undefined) {
+  const id = diagrama ? idDeEjemploDeDiagrama(diagrama) : undefined;
+  const ejemplo = id ? ejemplos[id] : undefined;
+  const fen = ejemplo ? ejemplo.lines[0]?.startFen ?? ejemplo.startFen : undefined;
+  if (!fen) return;
+  let serie: Mencion[] = [];
+  const cerrarSerie = () => {
+    const flechas = serie.flatMap((m) => m.breves ?? []);
+    serie.forEach((m) => (m.breves = flechas));
+    serie = [];
+  };
+  let fin = -1;
+  for (const mencion of menciones) {
+    const nodo = segmentos.find((s) => s.desde === mencion.desde && s.hasta === mencion.hasta)?.nodo;
+    const tipo = nodo && mencion.tipo === 'casilla' && mencion.casillas.length === 1 ? tipoDePieza(nodo) : undefined;
+    const enSerie = serie.length > 0 && UNION_DE_PIEZAS.test(lineal.slice(fin, mencion.desde));
+    if (!tipo || !(enSerie || BLOQUEO_ANTES.test(lineal.slice(0, mencion.desde)))) {
+      cerrarSerie();
+      continue;
+    }
+    const destino = mencion.casillas[0]!;
+    const origen = origenQueLlega(fen, tipo, destino);
+    if (!origen) {
+      cerrarSerie();
+      continue;
+    }
+    mencion.breves = [`${origen}${destino}`];
+    serie.push(mencion);
+    fin = mencion.hasta;
+  }
+  cerrarSerie();
 }
 
 function marcar(padre: Nodo, posicion: Posicion | undefined, diagrama: string | undefined, anterior?: Posicion) {
@@ -178,6 +229,7 @@ function marcar(padre: Nodo, posicion: Posicion | undefined, diagrama: string | 
   };
   const menciones = buscar(lineal, (desde) => !!(posicion || diagrama || previaEn(desde)));
   if (!menciones.length) return;
+  proponerJugadas(menciones, segmentos, lineal, diagrama);
 
   const salida: Nodo[] = [];
   let actual: { mencion: Mencion; hijos: Nodo[] } | undefined;
