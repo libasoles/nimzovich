@@ -779,6 +779,8 @@ function enlazarProsa(bloques: readonly Nodo[]) {
     const id = idDeProsa(jugadas.map((jugada) => jugada.san));
     jugadas.forEach((jugada, ply) => volverBoton(jugada.nodo, id, 0, ply + 1));
   }
+  // «…f5» sin número en el mismo bloque, tras la última jugada de una secuencia: una hipótesis sobre su posición final.
+  for (const secuencia of secuencias) enlazarHipotesisAlFinal(secuencia, bloques[bloqueDe.get(secuencia[0]!)!]!);
   // Las repeticiones sueltas de una jugada de una secuencia, más adelante en el apartado.
   const enSecuencia = new Set(secuencias.flat());
   const miembros = new Set(rachas.flatMap((racha) => racha.jugadas.slice(1)));
@@ -830,4 +832,37 @@ function enlazarProsa(bloques: readonly Nodo[]) {
     }
   }
   enlazarRachas(rachas, []);
+}
+
+/**
+ * Una jugada de las negras con «…» y sin número («En el curso de la partida, si las negras juegan ...f5») que sigue, en el mismo
+ * bloque y sin otra jugada de por medio, a la última jugada blanca de una secuencia de la prosa (la posición «tras 3. ♕xd4»).
+ * No se juega: el botón lleva a la posición final de la secuencia y el tablero dibuja la jugada como una flecha (caso 10).
+ */
+function enlazarHipotesisAlFinal(secuencia: readonly Jugada[], bloque: Nodo) {
+  const ultima = secuencia.at(-1)!;
+  if (ultima.color !== 'white') return;
+  const orden: Nodo[] = [];
+  const recorrer = (nodo: Nodo) => {
+    if (nodo.type === 'text') return;
+    if (nodo.tagName === 'svg') return;
+    if (tiene(nodo, 'nj') || tiene(nodo, 'jg')) {
+      orden.push(nodo);
+      return;
+    }
+    nodo.children?.forEach(recorrer);
+  };
+  recorrer(bloque);
+  const siguiente = orden[orden.indexOf(ultima.nodo) + 1];
+  if (!siguiente || siguiente.tagName === 'button' || !tiene(siguiente, 'jg') || !/^\s*(?:…|\.{3})/.test(texto(siguiente))) return;
+  const sans = secuencia.map((jugada) => jugada.san);
+  let move: GameMove | undefined;
+  try {
+    move = replayGame([...sans, sanDeJugada(siguiente)]).moves.at(-1);
+  } catch {
+    return;
+  }
+  if (!move || move.color !== 'black') return;
+  volverBoton(siguiente, idDeProsa(sans), 0, sans.length);
+  siguiente.properties = { ...siguiente.properties, dataFlecha: `${move.from}${move.to}` };
 }

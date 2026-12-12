@@ -129,6 +129,8 @@ Ejemplo (capítulo 3, apartado 4): «…pues de no ser así, **3... ♔g8** impe
 
 Cuándo es una hipótesis (`hipoteticas`): la **única** variante del bloque (caso 2 o 9), con **una sola jugada**, y el bloque no deja otras jugadas numeradas sin enlazar. Con dos o más jugadas encadenadas («Si 9. exd5, entonces 9… ♘b6») el libro cuenta una línea y se juega como antes; lo mismo si el bloque trae varias variantes o jugadas que no se pueden enlazar («si 1. ♖d7 (amenazando 2. ♖1c7), sigue 1... ♖c8»). Las casillas citadas («"f8" o "c8"») no cuentan como jugadas.
 
+También es hipótesis una jugada de las negras con «…» y sin número que sigue, en el mismo bloque y sin otra jugada de por medio, a la última jugada blanca de una secuencia de la prosa (`enlazarHipotesisAlFinal`). Caso del libro (capítulo 4, apartado 1): «(por ejemplo: 1. e4 e5 2. d4 exd4 3. ♕xd4) … si las negras juegan **...f5**, eliminando el peón blanco central». Lleva a la posición tras 3. ♕xd4 con la flecha f7-f5. Test: «si las negras juegan ...f5».
+
 El botón de una hipótesis no se subraya cuando el tablero llega a esa posición por otro camino (`[slug].astro`): solo cuando es el que se tocó. Efecto en el libro: 71 jugadas (anotaciones como «Era mejor 18… ♖d8», «Se amenazaba 9. ♖a3» y «también habría ganado 3. ♕xh7»). Tests: «jugadas hipotéticas: una flecha, sin jugarlas».
 
 ## Cómo diagnosticar una jugada que no es clickeable

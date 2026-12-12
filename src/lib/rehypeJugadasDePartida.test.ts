@@ -43,6 +43,16 @@ describe('rehypeJugadasDePartida', () => {
       expect([hipotesis!.dataPartida, hipotesis!.dataLinea, hipotesis!.dataPly, hipotesis!.dataFlecha]).toEqual(['esquema-cuarto-caso', 0, 5, 'f8g8']);
     });
 
+    it('«si las negras juegan ...f5» tras «1. e4 e5 2. d4 exd4 3. ♕xd4» es una flecha sobre la posición final (capítulo 4)', () => {
+      const prosa = p(t('Al comienzo de la partida, tras el primer cambio de peones en el centro (por ejemplo: 1. e4 e5 2. d4 exd4 3. ♕xd4), se perfilan las mayorías. En el curso de la partida, si las negras juegan ...f5, eliminando el peón blanco central, la mayoría se pondrá en evidencia.'));
+      procesar(h3('1. A modo de orientación'), prosa);
+
+      const botones = enlazadas(prosa);
+      expect(botones).toHaveLength(6);
+      expect(botones.at(-1)).toMatchObject({ dataPly: 5, dataLinea: 0, dataFlecha: 'f7f5' });
+      expect(botones.at(-1)!.dataPartida).toBe(botones[0]!.dataPartida);
+    });
+
     it('una línea de varias jugadas («Si 9. exd5, entonces 9… ♘b6») sigue jugándose, sin flecha', () => {
       const prosa = p(t('Si 4. ♖h7+ ♔g8 5. ♖ag7+ ♔f8, la torre queda protegida.'));
       procesar(h3('4. La incursión en séptima'), posicion('esquema-cuarto-caso'), prosa);
