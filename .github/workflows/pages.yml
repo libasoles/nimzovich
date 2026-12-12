@@ -16,6 +16,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Los paquetes compartidos están en el repo privado libasoles/chess-book-tools (dependencias git por SSH):
+      # la deploy key de solo lectura se carga antes de que la acción instale.
+      - name: Acceso de lectura a chess-book-tools
+        env:
+          CHESS_BOOK_TOOLS_DEPLOY_KEY: ${{ secrets.CHESS_BOOK_TOOLS_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$CHESS_BOOK_TOOLS_DEPLOY_KEY" > ~/.ssh/chess_book_tools
+          chmod 600 ~/.ssh/chess_book_tools
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          printf 'Host github.com\n  IdentityFile ~/.ssh/chess_book_tools\n  IdentitiesOnly yes\n' >> ~/.ssh/config
       - uses: withastro/action@v6
         with:
           node-version: '22.23.4'
