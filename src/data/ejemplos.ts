@@ -24,6 +24,8 @@ export interface Ejemplo {
   lines: readonly Linea[];
 }
 
+const avanceDelPeonC = ['c5', 'Kc7', 'Kd5', 'Kd7', 'c6+', 'Kc7', 'Kc5', 'Kc8', 'Kd6', 'Kd8', 'c7+', 'Kc8', 'Kc6'];
+
 export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   'desarrollo-sin-peones': {
     title: 'Desarrollo sin avance de peones',
@@ -3256,5 +3258,15 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     pdfPage: 75,
     startFen: '8/8/5k2/7p/4KP1P/8/8/8 w - - 0 1',
     lines: [{ title: 'Línea del libro', moves: ['f5', 'Kf7', 'Ke5', 'Ke7', 'f6+', 'Kf7', 'Kf5', 'Kf8', 'Kg6'] }],
+  },
+  'esquema-diagrama-63-izquierda': {
+    title: 'Diagrama 63, figura izquierda',
+    pdfPage: 75,
+    startFen: '8/p7/2k5/8/2PK4/8/P7/8 w - - 0 1',
+    lines: [
+      { title: '7… a5 y 9. ♔d6', moves: [...avanceDelPeonC, 'a5', 'a3', 'a4', 'Kd6'] },
+      { title: '7… a5 y 9. ♔b6', moves: [...avanceDelPeonC, 'a5', 'a3', 'a4', 'Kb6'] },
+      { title: '7… a6', moves: [...avanceDelPeonC, 'a6', 'a4', 'a5', 'Kd6'] },
+    ],
   },
 };
