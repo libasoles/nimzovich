@@ -246,7 +246,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   'ataque-revolucionario': {
     title: 'Diagrama 29. Ataque revolucionario sobre "h7"',
     pdfPage: 35,
-    startFen: 'r1r2bk1/2R3p1/7p/8/pp2N3/4Q3/6PK/8 w - - 0 1',
+    startFen: 'rr3bk1/2R3p1/7p/8/pp2N3/4Q3/6PK/8 w - - 0 1',
     lines: [
       { title: '1. ♘g3', moves: ['Ng3', 'a3', 'Nf5', 'a2', 'Qe5', 'a1=Q'] },
       { title: '1. ♘f6+ gxf6', moves: ['Nf6+', 'gxf6', 'Qe6+', 'Kh8', 'Qd7'] },
