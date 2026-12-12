@@ -123,6 +123,14 @@ Ahora la variante parte del diagrama que **el propio bloque menciona** («En el 
 
 Test: «lleva las variantes «si 1. ♖d7 …» al diagrama 30 que el bloque menciona» y «no parte del diagrama mencionado si el bloque modifica su posición». Nuevos enlaces en todo el libro: capítulo 3 (diagrama 30 y diagrama 31, «1. ♕h4 … 1… e3+»), capítulo 4 (diagrama 69, «1. ♔g3»).
 
+### 10. Jugada hipotética: una flecha, sin jugarla
+
+Ejemplo (capítulo 3, apartado 4): «…pues de no ser así, **3... ♔g8** impediría la captura del alfil.» El libro nombra una jugada que no se juega. El botón no lleva a una variante donde la jugada ya está hecha: lleva a la posición **justo antes** de ella (la de la línea del libro, por ejemplo `esquema-cuarto-caso` en la media jugada 5) y agrega `data-flecha="f8g8"`. El tablero fijo dibuja esa flecha (celeste) sobre la posición, sin mover la pieza. Al avanzar o retroceder con las flechas del tablero, o al tocar otra jugada, la flecha desaparece.
+
+Cuándo es una hipótesis (`hipoteticas`): la **única** variante del bloque (caso 2 o 9), con **una sola jugada**, y el bloque no deja otras jugadas numeradas sin enlazar. Con dos o más jugadas encadenadas («Si 9. exd5, entonces 9… ♘b6») el libro cuenta una línea y se juega como antes; lo mismo si el bloque trae varias variantes o jugadas que no se pueden enlazar («si 1. ♖d7 (amenazando 2. ♖1c7), sigue 1... ♖c8»). Las casillas citadas («"f8" o "c8"») no cuentan como jugadas.
+
+El botón de una hipótesis no se subraya cuando el tablero llega a esa posición por otro camino (`[slug].astro`): solo cuando es el que se tocó. Efecto en el libro: 71 jugadas (anotaciones como «Era mejor 18… ♖d8», «Se amenazaba 9. ♖a3» y «también habría ganado 3. ♕xh7»). Tests: «jugadas hipotéticas: una flecha, sin jugarlas».
+
 ## Cómo diagnosticar una jugada que no es clickeable
 
 1. Leé el bloque en el `.mdx` y escribí la lista de jugadas con número, color, `numerada` y `pegada`. Casi siempre el problema es una de las dos banderas o la ausencia de una base.

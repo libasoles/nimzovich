@@ -149,7 +149,10 @@ export function TableroFijo() {
   }
   const ir = (destino: number) => irA({ partida: pedido.partida, linea: pedido.linea, ply: clampPly(destino, total), ...(pedido.titulo ? { titulo: pedido.titulo } : {}), ...(pedido.mencion ? { mencion: true, fijar: 'audio' as const } : {}) });
 
-  const flechas = linea!.flechas?.[ply]?.map(({ from, to, color }) => [from, to, color] as [Key, Key, ('celeste' | 'verde')?]);
+  const delLibro = linea!.flechas?.[ply]?.map(({ from, to, color }) => [from, to, color] as [Key, Key, ('celeste' | 'verde')?]) ?? [];
+  // La jugada hipotética del texto («3... ♔g8 impediría …») es una flecha sobre la posición, y solo mientras se la mira.
+  const hipotesis: [Key, Key, ('celeste' | 'verde')?][] = pedido.flecha ? [[pedido.flecha[0] as Key, pedido.flecha[1] as Key]] : [];
+  const flechas = [...delLibro, ...hipotesis];
   const posicion = libre ? libre.fens[libre.indice]! : fens[ply]!;
   const ultima: GameMove | undefined = libre ? libre.jugadas[libre.indice - 1] : actual;
   function probar(from: Key, to: Key) {
@@ -175,7 +178,7 @@ export function TableroFijo() {
     <section ref={panel} className={`${styles.panel} ${expandido ? styles.expandido : ''}`} aria-label={`Tablero fijo: ${libre ? 'Juego libre' : ejemplo.title}`}>
       <div className={styles.contenido}>
         <div className={styles.tablero}>
-          <Board fen={posicion} onMove={probar} arrows={libre ? undefined : flechas} pulso={pulso ? { casillas: pulso.casillas, alcance: pulso.alcance ? alcanceDe(posicion, pulso.casillas[0]!) as Key[] : [], n: pulso.n } : undefined} {...(ultima ? { lastMove: [ultima.from, ultima.to] as const } : {})} />
+          <Board fen={posicion} onMove={probar} arrows={libre || !flechas.length ? undefined : flechas} pulso={pulso ? { casillas: pulso.casillas, alcance: pulso.alcance ? alcanceDe(posicion, pulso.casillas[0]!) as Key[] : [], n: pulso.n } : undefined} {...(ultima ? { lastMove: [ultima.from, ultima.to] as const } : {})} />
         </div>
         <div className={styles.lateral}>
           <div className={styles.cabecera}>

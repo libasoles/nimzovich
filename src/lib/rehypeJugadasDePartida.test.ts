@@ -32,6 +32,33 @@ const enlazadas = (nodo: Nodo): Record<string, unknown>[] => [
 ];
 
 describe('rehypeJugadasDePartida', () => {
+  describe('jugadas hipotéticas: una flecha, sin jugarlas', () => {
+    it('«3... ♔g8 impediría la captura del alfil» lleva a la posición tras 3. ♖f7+ con la flecha f8-g8 (capítulo 3, cuarto caso)', () => {
+      const linea = p(strong('1. ♖h7+ ♔g8 2. ♖ag7+ ♔f8 3. ♖f7+'));
+      const prosa = p(t('Las blancas ganan el alfil. Una condición necesaria es que la torre de "h7" quede protegida, pues de no ser así, 3... ♔g8 impediría la captura del alfil. En este cuarto caso, debe tomarse buena nota de la capacidad de las torres (y desviarlo a "f8" o "c8").'));
+      procesar(h3('4. La incursión en séptima'), posicion('esquema-cuarto-caso'), linea, prosa);
+
+      const [hipotesis, ...otras] = enlazadas(prosa);
+      expect(otras).toEqual([]);
+      expect([hipotesis!.dataPartida, hipotesis!.dataLinea, hipotesis!.dataPly, hipotesis!.dataFlecha]).toEqual(['esquema-cuarto-caso', 0, 5, 'f8g8']);
+    });
+
+    it('una línea de varias jugadas («Si 9. exd5, entonces 9… ♘b6») sigue jugándose, sin flecha', () => {
+      const prosa = p(t('Si 4. ♖h7+ ♔g8 5. ♖ag7+ ♔f8, la torre queda protegida.'));
+      procesar(h3('4. La incursión en séptima'), posicion('esquema-cuarto-caso'), prosa);
+
+      expect(enlazadas(prosa).every((boton) => boton.dataFlecha === undefined)).toBe(true);
+    });
+
+    it('«también habría ganado 3. ♕xh7» tras 2... ♔f8 es una flecha sobre la posición de 2... ♔f8 (capítulo 3, diagrama 30)', () => {
+      const comentario = p(t('Si 2... ♔f8, también habría ganado 3. ♕xh7, puesto que las negras no pueden defender la séptima fila.'));
+      procesar(h3('2. El ataque'), partida('conquista-de-h7'), posicion('esquema-diagrama-30-sin-g4'), p(strong('1. ♖xg7+')), p(strong('1... ♔xg7 2. ♖c7+ ♔h8 3. ♕xh7++')), comentario);
+
+      const hipotesis = enlazadas(comentario).find((boton) => boton.dataFlecha);
+      expect(hipotesis).toMatchObject({ dataPartida: 'conquista-de-h7', dataLinea: 1, dataPly: 4, dataFlecha: 'h5h7' });
+    });
+  });
+
   describe('posición que agrega una pieza a un esquema (capítulo 3, apartado 3)', () => {
     it('lleva «1. ♖d7 … 1... ♖c6» y «1. ♘h7+ …» a la posición con la torre negra en c8, no a la del esquema sin ella', () => {
       const base = p(t('Blancas: ♔h2, ♖b7, ♘f6. Negras: ♔f8, ♙c2, ♙d2, ♙e2. La solución es:'));
@@ -150,9 +177,8 @@ describe('rehypeJugadasDePartida', () => {
     const resto = p(strong('1... ♔xg7 2. ♖c7+ ♔h8 3. ♕xh7++'));
     const comentario = p(t('La captura en "g7" amplió el radio de acción sobre la séptima fila, hasta "h7". Si 2... ♔f8, también habría ganado 3. ♕xh7, puesto que las negras no pueden defender por ningún medio la séptima fila. Más preciso, no obstante, sería utilizar la dama con ganancia de tiempo. Así, después de 2... ♔f8, 3. ♕h6+ ♔e8 4. ♕e3+ ♔f8 5. ♕e7+ (penetrando en séptima, con "resonancia acústica") 5... ♔g8 6. ♕g7++. Esta última maniobra merece un comentario.'));
     procesar(h3('2. El ataque'), partida('conquista-de-h7'), posicion('esquema-diagrama-30-sin-g4'), prosa, primera, p(t('El objetivo es "h7".')), resto, comentario, partida('tomar-el-caballo-con-jaque'));
-    const fen = ejemplos['conquista-de-h7']!.startFen!;
     expect(enlazadas(comentario).map((b) => [b.dataPartida, b.dataLinea, b.dataPly])).toEqual([
-      ['conquista-de-h7', 1, 4], [`variante:${fen}|Rxg7 Kxg7 Rc7 Kf8 Qxh7`, 0, 5],
+      ['conquista-de-h7', 1, 4], ['conquista-de-h7', 1, 4],
       ['conquista-de-h7', 1, 4], ['conquista-de-h7', 1, 5], ['conquista-de-h7', 1, 6], ['conquista-de-h7', 1, 7],
       ['conquista-de-h7', 1, 8], ['conquista-de-h7', 1, 9], ['conquista-de-h7', 1, 10], ['conquista-de-h7', 1, 11],
     ]);

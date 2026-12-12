@@ -67,6 +67,15 @@ function partidaDe(id: string, posicion: number): Partida {
 interface Variante {
   sans: string[];
   fen?: string;
+  /** Si la variante es una sola jugada: el botón y la posición justo antes de ella (ver `hipoteticas`). */
+  unica?: { nodo: Nodo; base: Enlace2; fen?: string };
+}
+
+/** Una posición de partida: su id, la línea y la media jugada (0 es la de partida). */
+interface Enlace2 {
+  id: string;
+  linea: number;
+  ply: number;
 }
 
 interface Enlace {
@@ -366,6 +375,29 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
   }
   enlazarRachas(rachas, partidas);
   enlazarSueltas(bloque, anclas);
+  hipoteticas(variantes, jugadas);
+}
+
+/**
+ * Una jugada que el bloque nombra sola, como hipótesis («pues de no ser así, 3... ♔g8 impediría la captura del alfil»), no
+ * se juega: el botón lleva a la posición justo antes de ella y el tablero la dibuja como una flecha (`data-flecha`).
+ * Es una hipótesis la única variante del bloque, de una sola jugada y sin otras jugadas sueltas; con dos o más («Si 9. exd5, entonces 9… ♘b6»)
+ * el libro cuenta una línea y se juega.
+ */
+function hipoteticas(variantes: readonly Variante[], jugadas: readonly Jugada[]) {
+  const [unica] = variantes;
+  if (variantes.length !== 1 || !unica?.unica) return;
+  const { nodo, base, fen } = unica.unica;
+  // Si el bloque deja otras jugadas sin enlazar («si 1. ♖d7 (amenazando 2. ♖1c7), sigue 1... ♖c8»), cuenta una línea, no una hipótesis.
+  if (jugadas.some((jugada) => jugada.nodo !== nodo && jugada.numerada && jugada.nodo.tagName !== 'button')) return;
+  let move: GameMove | undefined;
+  try {
+    move = replayGame(unica.sans, fen).moves.at(-1);
+  } catch {
+    return;
+  }
+  if (!move) return;
+  nodo.properties = { ...nodo.properties, dataPartida: base.id, dataLinea: base.linea, dataPly: base.ply, dataFlecha: `${move.from}${move.to}` };
 }
 
 /**
@@ -488,7 +520,11 @@ function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: En
       const linea = [...prefijo, ...tramo.slice(0, largo).map((jugada) => jugada.san)];
       const id = idDeProsa(linea);
       tramo.slice(0, largo).forEach((jugada, n) => volverBoton(jugada.nodo, id, 0, previas + n + 1));
-      variantes.push({ sans: linea });
+      const esLaLinea = base === delJuego;
+      variantes.push({
+        sans: linea,
+        ...(largo === 1 ? { unica: { nodo: tramo[0]!.nodo, base: esLaLinea ? { id: anterior.partida.id, linea: anterior.linea, ply: previas } : { id: idDeProsa(prefijo), linea: 0, ply: previas } } } : {}),
+      });
       return true;
     }
     return false;
@@ -499,7 +535,7 @@ function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: En
   if (anterior && fenBase) {
     const largo = previas - desfase(fenBase);
     const sans = anterior.partida.lineas[anterior.linea]!.map((move) => sanDelLibro(move.san));
-    if (largo >= 0 && sans.length >= largo && sans[largo] !== primera.san && aplicar(tramo, sans.slice(0, largo), fenBase, previas, variantes)) return true;
+    if (largo >= 0 && sans.length >= largo && sans[largo] !== primera.san && aplicar(tramo, sans.slice(0, largo), fenBase, previas, variantes, { id: anterior.partida.id, linea: anterior.linea })) return true;
   }
   return enlazarVarianteDesdeDiagrama(tramo, previas, variantes, mencionadas);
 }
@@ -524,7 +560,10 @@ function enlazarVarianteDesdeDiagrama(tramo: readonly Jugada[], previas: number,
   // Una variante nueva, desde la posición del diagrama.
   for (const fen of fens) {
     if (previas !== desfase(fen)) continue;
-    if (aplicar(tramo, [], fen, previas, variantes)) return true;
+    {
+      const propia = mencionadas.find((partida) => partida.fens?.includes(fen));
+      if (aplicar(tramo, [], fen, previas, variantes, propia ? { id: propia.id, linea: propia.fens!.indexOf(fen) } : undefined)) return true;
+    }
   }
   return false;
 }
@@ -535,14 +574,18 @@ function desfase(fen: string): number {
   return (Number(jugada ?? 1) - 1) * 2 + (turno === 'b' ? 1 : 0);
 }
 
-function aplicar(tramo: readonly Jugada[], prefijo: readonly string[], fen: string, previas: number, variantes: Variante[]): boolean {
+function aplicar(tramo: readonly Jugada[], prefijo: readonly string[], fen: string, previas: number, variantes: Variante[], real?: { id: string; linea: number }): boolean {
   const todas = [...prefijo, ...tramo.map((jugada) => jugada.san)];
   const largo = legales(todas, fen) - prefijo.length;
   if (largo <= 0) return false;
   const linea = todas.slice(0, prefijo.length + largo);
   const id = idDeVariante(fen, linea);
   tramo.slice(0, largo).forEach((jugada, n) => volverBoton(jugada.nodo, id, 0, previas - desfase(fen) + n + 1));
-  variantes.push({ fen, sans: linea });
+  variantes.push({
+    fen,
+    sans: linea,
+    ...(largo === 1 ? { unica: { nodo: tramo[0]!.nodo, fen, base: { ...(real ?? { id: idDeVariante(fen, prefijo), linea: 0 }), ply: prefijo.length } } } : {}),
+  });
   return true;
 }
 

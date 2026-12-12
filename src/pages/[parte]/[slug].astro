@@ -252,9 +252,10 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
   // Subraya en la prosa la jugada que muestra el tablero: la tocada u oída, o si el tablero se movió por su
   // cuenta, la jugada equivalente más cercana a la anterior.
   alIrA(({ partida, linea, ply }) => {
+    // Una jugada hipotética (data-flecha) comparte posición con las demás: solo se subraya si es la que se tocó.
     const candidatas = Array.from(texto?.querySelectorAll<HTMLButtonElement>(
       `button.jg-partida[data-partida="${CSS.escape(partida)}"][data-linea="${linea}"][data-ply="${ply}"]`,
-    ) ?? []);
+    ) ?? []).filter((boton) => !boton.dataset.flecha || boton === origen);
     const cerca = (boton: HTMLButtonElement) => Math.abs(boton.getBoundingClientRect().top - (jugadaActual ?? origen)!.getBoundingClientRect().top);
     const nueva = origen && candidatas.includes(origen) ? origen
       : jugadaActual || origen ? candidatas.sort((a, b) => cerca(a) - cerca(b))[0] : undefined;

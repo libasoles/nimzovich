@@ -18,6 +18,8 @@ export interface IrA {
   casillas?: string[];
   /** La casilla citada tiene un alfil, torre, dama o caballo: además pulsan, más suave, las casillas que domina. */
   alcance?: boolean;
+  /** Una jugada que el texto nombra como hipótesis: el tablero la dibuja como flecha sobre la posición, sin jugarla. */
+  flecha?: [string, string];
 }
 
 /** Pedido de iluminar casillas sobre lo que el tablero fijo muestre ahora (la zona citada no trae una posición propia). */
@@ -75,7 +77,7 @@ export function alIrA(escuchar: (pedido: IrA) => void): () => void {
 /** Lee el destino de un button.jg-partida. */
 export function pedidoDe(boton: Element, fijar: IrA['fijar']): IrA | undefined {
   if (!(boton instanceof HTMLElement)) return undefined;
-  const { partida, linea, ply, casilla, casillas, alcance } = boton.dataset;
+  const { partida, linea, ply, casilla, casillas, alcance, flecha } = boton.dataset;
   if (!partida || linea === undefined || ply === undefined) return undefined;
   const citadas = casillas ?? casilla;
   return {
@@ -85,5 +87,6 @@ export function pedidoDe(boton: Element, fijar: IrA['fijar']): IrA | undefined {
     ...(fijar ? { fijar } : {}),
     ...(citadas ? { casillas: citadas.split(' ') } : {}),
     ...(alcance ? { alcance: true } : {}),
+    ...(flecha?.length === 4 ? { flecha: [flecha.slice(0, 2), flecha.slice(2)] as [string, string] } : {}),
   };
 }
