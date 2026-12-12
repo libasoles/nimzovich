@@ -10,9 +10,12 @@ examples:
   - bernstein-perlis
   - rosselli-rubinstein
   - nimzovich-druwa
+  - esquema-cambio-simple
+  - esquema-dama-condenada
 ---
 
 import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+import PosicionDelTexto from '../../components/game/PosicionDelTexto.astro';
 
 {/* PDF 83 · impresa 81 */}
 
@@ -23,6 +26,8 @@ Para demostrarle al estudiante el peligro que acecha en el trueque indiscriminad
 En el capítulo 1 hemos analizado "el cambio, con la consiguiente ganancia de tiempo". El cambio se efectuaba, por otra parte, para no tener que retirarnos o para no vernos obligados a optar por penosas jugadas defensivas (liquidación con el subsiguiente desarrollo). Ambos casos debían considerarse, en última instancia, como combinaciones para ganar tiempo(s), aunque en realidad la cuestión del tiempo juega una parte esencial en toda operación de cambio. Un caso evidente es el cambio de una pieza recién desarrollada por otra que ya ha jugado varias veces. En el medio juego el tema de los tiempos se manifiesta cuando al cambiar se consigue:
 
 ## 1. Conquista de una columna, sin pérdida de tiempo
+
+<PosicionDelTexto id="esquema-cambio-simple" />
 
 Un ejemplo muy simple. En la posición ♖e1, ♗e4 (blancas) – ♔g8, ♘c6, ♗b3, ♙f7, ♙g7, ♙h7 (negras), las blancas quieren llegar a la octava fila, con el consiguiente mate. Si, con tal objeto, juegan 1. ♗f3 ó 1. ♖a1, las negras tendrían tiempo de tomar medidas contra el mate, con 1... ♔f8 o con 1... g6. El procedimiento correcto es hacer **1. ♗xc6**, con cuyo cambio las negras no tienen tiempo de proteger la última fila, y este método apremiante debe considerarse también en un sentido psicológico.
 
@@ -73,6 +78,8 @@ Las blancas ganan.
 Cuando cada bando tiene una pieza mayor atacada, tenemos una variedad especial de este tercer caso, que llamamos:
 
 ### 3a. "Vender la propia vida lo más cara posible"
+
+<PosicionDelTexto id="esquema-dama-condenada" />
 
 En la posición ♔h2, ♕b2, ♙a2, ♙e5, ♙h3 (blancas) – ♔b8, ♕d6, ♘b7, ♙a4 (negras), el segundo jugador realiza el siguiente avance:
 

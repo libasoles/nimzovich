@@ -3269,4 +3269,24 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: '7… a6', moves: [...avanceDelPeonC, 'a6', 'a4', 'a5', 'Kd6'] },
     ],
   },
+  // El cambio (capítulo 5). Posiciones que la prosa describe con palabras.
+  'esquema-cambio-simple': {
+    title: 'Posición esquemática',
+    pdfPage: 83,
+    // «♖e1, ♗e4 (blancas) – ♔g8, ♘c6, ♗b3, ♙f7, ♙g7, ♙h7 (negras)»: las blancas no nombran rey. Las respuestas negras
+    // («1… ♔f8 o 1… g6») valen tras cualquiera de las dos jugadas y el texto no las empareja: no se enlazan. Tampoco 1. ♖a1:
+    // el rey blanco oculto cae en «a1» (la esquina menos atacada) y la torre no puede ir.
+    startFen: '6k1/5ppp/2n5/8/4B3/1b6/8/4R3 w - - 0 1',
+    lines: [
+      { title: '1. ♗xc6', moves: ['Bxc6'] },
+      { title: '1. ♗f3', moves: ['Bf3'] },
+    ],
+  },
+  'esquema-dama-condenada': {
+    title: 'Posición esquemática',
+    pdfPage: 84,
+    // «♔h2, ♕b2, ♙a2, ♙e5, ♙h3 (blancas) – ♔b8, ♕d6, ♘b7, ♙a4 (negras)», con las negras en juego.
+    startFen: '1k6/1n6/3q4/4P3/p7/7P/PQ5K/8 b - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['a3', 'Qxb7+'] }],
+  },
 };
