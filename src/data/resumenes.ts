@@ -157,4 +157,61 @@ export const resumenes: readonly Resumen[] = [
       },
     ],
   },
+  {
+    capitulo: 'el-peon-pasado',
+    secciones: [
+      {
+        titulo: 'Cómo se crea un peón pasado',
+        puntos: [
+          'Un peón es pasado si ningún peón enemigo puede frenarlo en su camino a la coronación, ya sea en su propia columna o desde una vecina. Una pieza enemiga puede bloquearlo y el peón sigue siendo pasado.',
+          'Una mayoría sana puede crear un peón pasado. El candidato es el peón que tiene libre su propia columna. Avanzalo primero y usá los demás para apoyarlo.',
+        ],
+      },
+      {
+        titulo: 'Por qué bloquear el peón pasado',
+        puntos: [
+          'Ocupá con una pieza la casilla inmediatamente delante del peón. Si solo vigilás esa casilla, el peón puede avanzar y hasta sacrificarse para abrir líneas o liberar casillas para las piezas que lo apoyan.',
+          'El propio peón pasado protege al bloqueador de los ataques frontales por la columna. La casilla de bloqueo puede convertirse en un punto débil para el rival.',
+          'Al inmovilizar el peón, también podés restringir a las piezas enemigas que quedan detrás de él.',
+        ],
+      },
+      {
+        titulo: 'Qué hace fuerte al bloqueador',
+        puntos: [
+          'Un buen bloqueador detiene el peón y crea amenazas desde su puesto. Su elasticidad le permite salir si puede conseguir algo concreto, retomar a tiempo el bloqueo en otra casilla o dejar que una pieza de apoyo lo releve.',
+          'Reforzá la casilla de bloqueo antes de que el rival acumule atacantes. La sobreprotección facilita el relevo y el bloqueo temprano le da al bloqueador más margen para maniobrar.',
+        ],
+      },
+      {
+        titulo: 'Cómo luchar contra el bloqueador',
+        puntos: [
+          'Si al capturar al bloqueador obligás a una pieza menos eficaz a retomar en su casilla, el relevo puede devolverle movilidad al peón.',
+          'Para desalojar al bloqueador, concentrá fuerzas sobre él. Cambiá o desviá a sus defensores. En el medio juego también podés mantenerlos ocupados con otras amenazas.',
+        ],
+      },
+      {
+        titulo: 'El ataque frontal del rey y el rodeo',
+        puntos: [
+          'En el final, el rey puede atacar un peón aislado desde la casilla que tiene justo delante. En el duelo entre reyes, Nimzovich propone presionar de frente, forzar la retirada del rey rival y rodearlo para ganar terreno.',
+          'Para apoyar a su propio peón, el rey atacante procura situarse por delante de él. El defensor busca impedírselo bloqueando el peón o recurriendo a la casilla de reserva, un paso más atrás en la misma columna.',
+        ],
+      },
+      {
+        titulo: 'Los peones pasados privilegiados',
+        puntos: [
+          'Dos peones pasados unidos se cubren mutuamente las casillas de avance cuando están en la misma fila. Avanzá uno cuando el rival carezca de un bloqueo firme y adelantá al compañero en cuanto puedas reunirlos. El rey puede cubrir la brecha entre ambos.',
+          'El peón pasado protegido por otro peón puede atar al rey rival. Si este captura al peón de apoyo, el pasado puede escapar hacia la coronación.',
+          'El peón pasado alejado puede desviar al rey rival. Antes de entregarlo, calculá el recorrido de tu rey por el otro flanco y adelantá el peón que lo acompañará si hace falta. El zugzwang puede forzar al rival a mover un peón que estorba ese recorrido.',
+        ],
+      },
+      {
+        titulo: 'Cuándo avanzar un peón pasado',
+        puntos: [
+          'Avanzalo si gana opciones reales de coronar o si pasa a controlar casillas esenciales. Antes de moverlo, comprobá qué bloqueo puede establecer el rival.',
+          'El avance también puede liberar una casilla para una pieza propia, en especial para que el rey se acerque a un peón enemigo.',
+          'Si el peón sirve de cebo para desviar al rey rival, elegí el momento y la casilla del sacrificio para obligarlo a perder el mayor tiempo posible.',
+        ],
+      },
+    ],
+  },
 ];
