@@ -163,7 +163,7 @@ export default function rehypeJugadasDePartida() {
       for (let i = inicio; i < fin; i++) {
         if (idDePartida(hijos[i]!)) continue;
         const vigentes = partidas.filter((partida) => !partida.mencionado || partida.posicion <= i);
-        if (vigentes.length) enlazar(hijos[i]!, i, vigentes, propias, anclasDe(hijos, i, vigentes));
+        if (vigentes.length) enlazar(hijos[i]!, i, vigentes, propias, anclasDe(hijos, i, vigentes), ultimoBoton(bloques));
         bloques.push(hijos[i]!);
       }
       enlazarProsa(bloques);
@@ -231,7 +231,20 @@ function abreSecuenciaPropia(bloque: Nodo, partidas: readonly Partida[]): boolea
   return false;
 }
 
-function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], propias: ReadonlySet<number>, anclas: readonly Partida[]) {
+/** El último botón de jugada del bloque más reciente que tiene alguno (el renglón «1. ♖xg7+», con prosa de por medio). */
+function ultimoBoton(bloques: readonly Nodo[]): Record<string, unknown> | undefined {
+  const botones = (nodo: Nodo): Record<string, unknown>[] => [
+    ...(nodo.tagName === 'button' && nodo.properties?.dataPartida !== undefined ? [nodo.properties] : []),
+    ...(nodo.children ?? []).flatMap(botones),
+  ];
+  for (const bloque of [...bloques].reverse()) {
+    const ultimo = botones(bloque).at(-1);
+    if (ultimo) return ultimo;
+  }
+  return undefined;
+}
+
+function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], propias: ReadonlySet<number>, anclas: readonly Partida[], previo?: Record<string, unknown>) {
   let anterior: Enlace | undefined;
   const jugadas = jugadasDe(bloque);
   const variantes: Variante[] = [];
@@ -265,7 +278,12 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
         // (amenazando 2. ♖1c7), sigue 1... ♖c8» en el texto del diagrama 30, con el diagrama 27 (1... ♖c8) en el apartado.
         if (indice === 0 && !partida.desdeInicio && jugada.color === 'black'
           && jugadas.slice(0, i).some((previa) => previa.color === 'white' && previa.numero === jugada.numero && previa.numerada)) return;
-        if (!vecinas.includes(partida)) {
+        // La jugada que continúa, media jugada tras media jugada, el último enlace del bloque anterior («1. ♖xg7+», «El objetivo
+        // es "h7"», «1... ♔xg7 2. ♖c7+ …») sigue esa partida aunque no sea vecina.
+        const continuaAlPrevio = anterior
+          ? anterior.partida === partida && anterior.linea === linea && anterior.ply === indice
+          : previo?.dataPartida === partida.id && previo.dataLinea === linea && previo.dataPly === indice;
+        if (!vecinas.includes(partida) && !continuaAlPrevio) {
           const camino = moves.slice(0, indice).map((move) => sanDelLibro(move.san)).join(' ');
           const largas = vecinas.flatMap((vecina) => vecina.lineas.map((l) => l.map((move) => sanDelLibro(move.san)))).filter((sans) => sans.length >= indice);
           if (largas.length && !largas.some((sans) => sans.slice(0, indice).join(' ') === camino)) {
@@ -340,6 +358,7 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
     }
     // Se sigue en la línea de la jugada anterior; si no, la partida más cercana y su primera línea.
     const elegido = candidatos.find((c) => anterior && c.partida === anterior.partida && c.linea === anterior.linea)
+      ?? candidatos.find((c) => !anterior && i === 0 && previo?.dataPartida === c.partida.id && previo.dataLinea === c.linea && previo.dataPly === c.ply - 1)
       ?? candidatos.sort((a, b) => Math.abs(a.partida.posicion - posicion) - Math.abs(b.partida.posicion - posicion) || a.linea - b.linea)[0]!;
     anterior = elegido;
     volverBoton(jugada.nodo, elegido.partida.id, elegido.linea, elegido.ply);

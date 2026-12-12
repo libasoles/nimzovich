@@ -31,6 +31,7 @@ Ejemplo: **`7. d5 ♘e7`** bajo la partida. Se enlaza si **número + color + SAN
 
 - Si hay varias líneas o partidas posibles: se sigue la línea de la jugada anterior; si no, la partida más cercana (por posición en el árbol) y su primera línea.
 - Si la jugada que sigue continúa la secuencia, se prefiere la línea que también juega esa siguiente («3… Dxd5, sigue 4. Cc3, y si 3… Cxd5, 4. e4» elige la línea correcta por la segunda jugada).
+- **Continuación del bloque anterior:** una jugada que sigue, media jugada tras media jugada, al último enlace del bloque anterior (o de la jugada anterior del mismo bloque) sigue esa partida aunque no sea vecina. Caso del libro (capítulo 3, diagrama 30): «**1. ♖xg7+**», «El objetivo es "h7".», «**1… ♔xg7 2. ♖c7+ ♔h8 3. ♕xh7++**»: con el esquema del diagrama 30 sin «g4» como vecina, la regla siguiente descartaba la partida del diagrama 30 y la secuencia quedaba sin enlazar.
 - Un bloque habla de sus vecinas. Una jugada que solo juega una partida *no vecina* se le lleva únicamente si llega por el mismo camino que la vecina. Si la vecina llega a esa posición por otro camino («4… ♘e4» tras 1. e4 e5 2. f4), es una variante de la vecina, no una jugada de la otra partida. (Error que hubo: «4… Ce4» saltaba a otra partida del apartado.)
 
 ### 2. Variante: jugada numerada que la partida no juega

@@ -116,6 +116,19 @@ describe('rehypeJugadasDePartida', () => {
     ]);
   });
 
+  it('enlaza «1... ♔xg7 2. ♖c7+ ♔h8 3. ♕xh7++» a la partida del diagrama 30 aunque «El objetivo es "h7"» lo separe de «1. ♖xg7+» (capítulo 3)', () => {
+    const prosa = p(t('En el diagrama 30 tenemos otro ejemplo. Por ejemplo: 1. ♕g4 g6 2. ♕h5 h5 3. ♕xf6, etc. El procedimiento correcto es:'));
+    const primera = p(strong('1. ♖xg7+'));
+    const objetivo = p(t('El objetivo es "h7".'));
+    const resto = p(strong('1... ♔xg7 2. ♖c7+ ♔h8 3. ♕xh7++'));
+    procesar(h3('2. El ataque'), partida('conquista-de-h7'), posicion('esquema-diagrama-30-sin-g4'), prosa, primera, objetivo, resto, partida('tomar-el-caballo-con-jaque'));
+
+    expect(enlazadas(primera).map((b) => [b.dataPartida, b.dataLinea, b.dataPly])).toEqual([['conquista-de-h7', 0, 1]]);
+    expect(enlazadas(resto).map((b) => [b.dataPartida, b.dataLinea, b.dataPly])).toEqual([
+      ['conquista-de-h7', 0, 2], ['conquista-de-h7', 0, 3], ['conquista-de-h7', 0, 4], ['conquista-de-h7', 0, 5],
+    ]);
+  });
+
   it('no parte del diagrama mencionado si el bloque modifica su posición (capítulo 6, diagrama 153)', () => {
     const prosa = p(t('Supongamos que, en el diagrama 153, el caballo negro se encuentra en "c5" en lugar de "f6". Si, sin embargo, 1. a3, entonces 1... a4! 2. b4 ♘b3!'));
     procesar(h3('1. El peón doblado'), partida('conquista-de-h7'), prosa);
