@@ -85,8 +85,8 @@ function partidaDe(id: string, posicion: number): Partida {
 interface Variante {
   sans: string[];
   fen?: string;
-  /** Si la variante es una sola jugada: el botón y la posición justo antes de ella (ver `hipoteticas`). */
-  unica?: { nodo: Nodo; base: Enlace2; fen?: string };
+  /** Si la variante es de una o dos jugadas: sus botones y la posición justo antes de la primera (ver `hipoteticas`, `cortasEntreParentesis`). */
+  corta?: { nodos: Nodo[]; base: Enlace2; fen?: string };
 }
 
 /** Una posición de partida: su id, la línea y la media jugada (0 es la de partida). */
@@ -403,6 +403,7 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
   enlazarRachas(rachas, partidas);
   enlazarSueltas(bloque, anclas);
   hipoteticas(variantes, jugadas);
+  cortasEntreParentesis(variantes, bloque);
   enlazarAmbiguas(jugadasConAmbiguas(bloque), partidas);
   if (inmediato) enlazarAlternativas(bloque, previo, partidas);
 }
@@ -497,8 +498,8 @@ function enlazarAmbiguas(jugadas: readonly ReturnType<typeof jugadasConAmbiguas>
  */
 function hipoteticas(variantes: readonly Variante[], jugadas: readonly Jugada[]) {
   const [unica] = variantes;
-  if (variantes.length !== 1 || !unica?.unica) return;
-  const { nodo, base, fen } = unica.unica;
+  if (variantes.length !== 1 || unica?.corta?.nodos.length !== 1) return;
+  const { nodos: [nodo], base, fen } = unica.corta;
   // Si el bloque deja otras jugadas sin enlazar («si 1. ♖d7 (amenazando 2. ♖1c7), sigue 1... ♖c8»), cuenta una línea, no una hipótesis.
   if (jugadas.some((jugada) => jugada.nodo !== nodo && jugada.numerada && jugada.nodo.tagName !== 'button')) return;
   let move: GameMove | undefined;
@@ -508,7 +509,56 @@ function hipoteticas(variantes: readonly Variante[], jugadas: readonly Jugada[])
     return;
   }
   if (!move) return;
-  nodo.properties = { ...nodo.properties, dataPartida: base.id, dataLinea: base.linea, dataPly: base.ply, dataFlecha: `${move.from}${move.to}` };
+  nodo!.properties = { ...nodo!.properties, dataPartida: base.id, dataLinea: base.linea, dataPly: base.ply, dataFlecha: `${move.from}${move.to}` };
+}
+
+/** Hasta cuántas jugadas puede tener una variante entre paréntesis para mostrarse con flechas en vez de jugarse. */
+const MAXIMO_CON_FLECHAS = 2;
+
+/** Si el nodo está dentro de un paréntesis abierto en el bloque («(en caso de 33. ♖xg2?, seguiría 33... ♕c6)»). */
+function entreParentesis(bloque: Nodo, objetivo: Nodo): boolean {
+  let profundidad = 0;
+  let hallado: number | undefined;
+  const visitar = (nodo: Nodo) => {
+    if (hallado !== undefined) return;
+    if (nodo === objetivo) {
+      hallado = profundidad;
+      return;
+    }
+    if (nodo.type === 'text') {
+      for (const letra of nodo.value ?? '') profundidad += letra === '(' ? 1 : letra === ')' ? -1 : 0;
+      return;
+    }
+    if (nodo.tagName === 'svg') return;
+    nodo.children?.forEach(visitar);
+  };
+  visitar(bloque);
+  return (hallado ?? 0) > 0;
+}
+
+/**
+ * Una variante de una o dos jugadas entre paréntesis («(en caso de 33. ♖xg2?, seguiría 33... ♕c6)») no se juega: todos
+ * sus botones llevan a la posición justo antes de la primera, y el tablero dibuja una flecha por jugada (celeste las blancas,
+ * verde las negras; `data-flecha`, varias separadas por espacio, con «:verde»). Si una pieza vuelve a moverse o la segunda
+ * jugada no sale de donde estaba la pieza en esa posición, la flecha engañaría: se deja jugada.
+ */
+function cortasEntreParentesis(variantes: readonly Variante[], bloque: Nodo) {
+  for (const variante of variantes) {
+    const { corta } = variante;
+    if (!corta || corta.nodos.length < 2 || !entreParentesis(bloque, corta.nodos[0]!)) continue;
+    let moves: GameMove[];
+    try {
+      moves = replayGame(variante.sans, corta.fen).moves.slice(-corta.nodos.length);
+    } catch {
+      continue;
+    }
+    const [primera, segunda] = moves;
+    if (moves.length !== corta.nodos.length || (segunda && (segunda.from === primera!.to || segunda.to === primera!.from))) continue;
+    const flechas = moves.map((move) => `${move.from}${move.to}${move.color === 'black' ? ':verde' : ''}`).join(' ');
+    corta.nodos.forEach((nodo) => {
+      nodo.properties = { ...nodo.properties, dataPartida: corta.base.id, dataLinea: corta.base.linea, dataPly: corta.base.ply, dataFlecha: flechas };
+    });
+  }
 }
 
 /**
@@ -634,7 +684,7 @@ function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: En
       const esLaLinea = base === delJuego;
       variantes.push({
         sans: linea,
-        ...(largo === 1 ? { unica: { nodo: tramo[0]!.nodo, base: esLaLinea ? { id: anterior.partida.id, linea: anterior.linea, ply: previas } : { id: idDeProsa(prefijo), linea: 0, ply: previas } } } : {}),
+        ...(largo <= MAXIMO_CON_FLECHAS ? { corta: { nodos: tramo.slice(0, largo).map((jugada) => jugada.nodo), base: esLaLinea ? { id: anterior.partida.id, linea: anterior.linea, ply: previas } : { id: idDeProsa(prefijo), linea: 0, ply: previas } } } : {}),
       });
       return true;
     }
@@ -695,7 +745,7 @@ function aplicar(tramo: readonly Jugada[], prefijo: readonly string[], fen: stri
   variantes.push({
     fen,
     sans: linea,
-    ...(largo === 1 ? { unica: { nodo: tramo[0]!.nodo, fen, base: { ...(real ?? { id: idDeVariante(fen, prefijo), linea: 0 }), ply: prefijo.length } } } : {}),
+    ...(largo <= MAXIMO_CON_FLECHAS ? { corta: { nodos: tramo.slice(0, largo).map((jugada) => jugada.nodo), fen, base: { ...(real ?? { id: idDeVariante(fen, prefijo), linea: 0 }), ply: prefijo.length } } } : {}),
   });
   return true;
 }

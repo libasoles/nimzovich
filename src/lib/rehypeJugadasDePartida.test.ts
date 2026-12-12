@@ -93,6 +93,20 @@ describe('rehypeJugadasDePartida', () => {
     });
   });
 
+  describe('variantes de una o dos jugadas entre paréntesis: flechas, sin jugarlas', () => {
+    it('«(en caso de 33. ♖xg2?, seguiría 33... ♕c6)» lleva a la posición previa con una flecha por jugada; la línea principal se sigue jugando (capítulo 4)', () => {
+      const prosa = p(t('¡El alfil, sin embargo, sigue vivo! Después de la variante 33. ♔xg2 (en caso de 33. ♖xg2?, seguiría 33... ♕c6) 33... ♕c6+ 34. ♔f1 fxg3 35. ♗xg8 gxh2, habría sido debidamente vengado.'));
+      procesar(h3('Partida n.º 12'), partida('leonhardt-nimzovich-invasion'), prosa);
+
+      const botones = enlazadas(prosa);
+      const conFlechas = botones.filter((boton) => boton.dataFlecha);
+      expect(conFlechas).toHaveLength(2);
+      expect(conFlechas.map((boton) => boton.dataFlecha)).toEqual(['g3g2 d7c6:verde', 'g3g2 d7c6:verde']);
+      expect(conFlechas[0]).toMatchObject({ dataPly: expect.any(Number) });
+      expect(botones.length).toBeGreaterThan(4);
+    });
+  });
+
   describe('alternativas a la última jugada negra del renglón anterior: una flecha por jugada', () => {
     it('«También sería jugable ...♖e8 y ...♗f8» tras «9. b3 d5» lleva a la posición tras 9. b3 con las flechas f8-e8 y e7-f8 (capítulo 4, Leonhardt – Nimzovich)', () => {
       const linea = p(strong('9. b3 d5'));

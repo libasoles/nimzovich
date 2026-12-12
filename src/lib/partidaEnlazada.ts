@@ -19,7 +19,7 @@ export interface IrA {
   /** La casilla citada tiene un alfil, torre, dama o caballo: además pulsan, más suave, las casillas que domina. */
   alcance?: boolean;
   /** Una jugada que el texto nombra como hipótesis: el tablero la dibuja como flecha sobre la posición, sin jugarla. */
-  flecha?: [string, string][];
+  flecha?: [string, string, ('celeste' | 'verde')?][];
   /** La casilla citada es adonde llegaría un caballo («atacado por un caballo desde "c5"»): el tablero dibuja su camino un momento. */
   caballo?: boolean;
 }
@@ -91,6 +91,6 @@ export function pedidoDe(boton: Element, fijar: IrA['fijar']): IrA | undefined {
     ...(citadas ? { casillas: citadas.split(' ') } : {}),
     ...(alcance ? { alcance: true } : {}),
     ...(caballo ? { caballo: true } : {}),
-    ...(flecha ? { flecha: flecha.split(' ').filter((f) => f.length === 4).map((f) => [f.slice(0, 2), f.slice(2)] as [string, string]) } : {}),
+    ...(flecha ? { flecha: flecha.split(' ').filter((f) => /^[a-h][1-8][a-h][1-8](?::verde)?$/.test(f)).map((f) => [f.slice(0, 2), f.slice(2, 4), ...(f.endsWith(':verde') ? ['verde' as const] : [])] as [string, string, 'verde'?]) } : {}),
   };
 }

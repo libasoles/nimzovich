@@ -154,6 +154,17 @@ Ejemplo (capítulo 4, Leonhardt – Nimzovich): «**9. b3 d5**» y, en el párra
 
 Tests: «alternativas a la última jugada negra del renglón anterior».
 
+### 13. Variante corta entre paréntesis: flechas, sin jugarla
+
+Ejemplo (capítulo 4, Leonhardt – Nimzovich): «Después de la variante 33. ♔xg2 (**en caso de 33. ♖xg2?, seguiría 33... ♕c6**) 33... ♕c6+ 34. ♔f1 …» (`cortasEntreParentesis`).
+
+- Una variante de **una o dos jugadas** (`MAXIMO_CON_FLECHAS`; decisión del usuario, «hasta nuevo aviso»: 2) que empieza dentro de un paréntesis no se juega. Todos sus botones llevan a la posición justo antes de la primera y el tablero dibuja una flecha por jugada: celeste las blancas, verde las negras (`data-flecha="g3g2 d7c6:verde"`). Al tocar otra cosa, desaparecen.
+- Se deja jugada si la segunda jugada parte de donde llegó la primera o llega adonde salió: una flecha sobre la posición previa engañaría.
+- Fuera de paréntesis, una variante de dos jugadas («Si 9. exd5, entonces 9… ♘b6») sigue jugándose; con una sola, es una hipótesis (caso 10). La línea principal que sigue al paréntesis («33... ♕c6+ 34. ♔f1 …») no cambia.
+- Efecto en el libro (a la hora de escribir esto): 14 variantes en `el-centro-y-el-desarrollo`, `el-peon-pasado`, `el-peon-doblado-y-la-restriccion`, `el-centro-a-distancia` y `la-revolucion-ajedrecistica`. Si el límite sube, revisar uno por uno.
+
+Test: «variantes de una o dos jugadas entre paréntesis».
+
 ## Cómo diagnosticar una jugada que no es clickeable
 
 1. Leé el bloque en el `.mdx` y escribí la lista de jugadas con número, color, `numerada` y `pegada`. Casi siempre el problema es una de las dos banderas o la ausencia de una base.
