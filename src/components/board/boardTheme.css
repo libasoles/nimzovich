@@ -127,13 +127,20 @@
   background: var(--sq-highlight);
 }
 
-/* Destinos posibles de una pieza propia. */
+/* Destinos posibles de una pieza propia: un punto, sin marcar las piezas que podría capturar. */
 .grau-board cg-board square.move-dest {
   background: radial-gradient(circle, var(--ink, #0f0f0e) 0 20%, transparent 22%);
 }
-.grau-board cg-board square.move-dest.oc {
-  background: transparent;
-  box-shadow: inset 0 0 0 3px var(--ink, #0f0f0e);
+/* Si además es el origen de la última jugada, el punto va sobre la trama (que tiene más especificidad y lo taparía). */
+.grau-board cg-board square.move-dest.last-move.last-from {
+  background:
+    radial-gradient(circle, var(--ink, #0f0f0e) 0 20%, transparent 22%) 0 0 / 100% 100%,
+    radial-gradient(circle, var(--dot) 0 27%, transparent 31%) 0 0 / calc(100% / 8) calc(100% / 8),
+    radial-gradient(circle, var(--dot) 0 27%, transparent 31%) 50% 50% / calc(100% / 8) calc(100% / 8);
+}
+/* Sobre una casilla de la última jugada, el punto va sobre su color. */
+.grau-board cg-board square.move-dest.last-move:not(.last-from) {
+  background: radial-gradient(circle, var(--ink, #0f0f0e) 0 20%, transparent 22%), var(--sq-last);
 }
 
 /* Coordenadas dentro de las casillas: rango arriba a la izquierda, columna abajo a la derecha. */
