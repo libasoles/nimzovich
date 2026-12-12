@@ -1,0 +1,560 @@
+---
+title: Las maniobras contra una debilidad enemiga. El ataque combinado en ambos flancos. ¿Existe alguna afinidad entre las dos estrategias?
+part: el-juego-de-posicion
+order: 5
+pdfPages: [205, 214]
+printedPages: [203, 212]
+status: completo
+examples:
+  - maniobras-rubinstein
+  - maniobras-kalashnikov
+  - maniobras-kalinsky
+  - maniobras-gottschall
+  - maniobras-holzhausen
+  - maniobras-teichmann-fragmento
+  - maniobras-lasker-salve
+  - maniobras-consultantes
+  - maniobras-vestergaard
+  - maniobras-seifert
+  - maniobras-teichmann
+  - maniobras-lasker-burn
+---
+
+import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+import PosicionDelTexto from '../../components/game/PosicionDelTexto.astro';
+import { Diagram } from '../../components/board/Diagram';
+
+## 1 Los componentes lógicos que justifican las maniobras contra una debilidad
+
+Como introducción al análisis que sigue, me gustaría exponer una idea de la operación a considerar. Me imagino el curso de una acción de maniobras más o menos de este modo: una debilidad enemiga puede ser atacada al menos de dos formas. Cada una de estas tentativas de ataque se responde con una defensa adecuada. A fin de que, pese a todo, podamos conquistar, en última instancia, la debilidad enemiga, tenemos que explotar la mayor libertad de movimientos de nuestras piezas debido a ciertas condiciones del terreno, acosándola de distintas formas (maniobras), y obligando así a las piezas contrarias a adoptar posiciones defensivas incómodas. Eventualmente, intervendrá alguna obstrucción en la defensa, y la debilidad resultará insostenible.
+
+Como vemos por este bosquejo, sería erróneo etiquetar tal tipo de maniobras como un mero ejercicio sin sentido, moviendo efectivos de un lado a otro. Por el contrario, toda jugada debe ser previamente planificada hasta la conquista definitiva de la debilidad atacada. Los caminos que conducen a esa conquista son de naturaleza compleja.
+
+## 2 El terreno. El concepto de pivote en torno al cual giran las maniobras
+
+Si queremos que nuestro plan tenga éxito, el terreno sobre el que toma parte la acción de las maniobras debe trazarse y prepararse a conciencia. Una característica de tal acción es que los diferentes movimientos de tropas siempre atraviesan por una casilla muy definida (o línea de demarcación).
+
+<Diagram client:visible fen="r2q2k1/5ppp/3p4/b1pN4/2Q1P3/5P2/PP4PP/3R3K w - - 0 1" caption={'Diagrama 185. Las blancas maniobran contra el peón de "d6", utilizando la casilla "d4" como pivote en torno al cual giran todas las operaciones'} />
+
+
+Veamos, como ejemplo, el diagrama 185. En este caso, la casilla "d5" es el punto que las blancas desean ocupar, convirtiéndola en base de sus maniobras. En consecuencia, el punto "d5" podría describirse como un puesto fortificado en las líneas de comunicación y, por tanto, es correcto y adecuado considerarlo el pivote en torno al cual gira toda la acción de las maniobras. Gracias, precisamente, al puesto fortificado de "d5", puede llevarse a buen término toda la operación. Todas las piezas, incluida la torre de "d1", apuntan allí en un momento u otro. La ley que rige la acción de estas maniobras requiere, por otra parte, que "d5" sea ocupada por distintas piezas, es decir, que éstas se turnen en su ocupación, creando siempre nuevas amenazas y contribuyendo así a sembrar la confusión en las líneas enemigas. La relación entre las piezas blancas y el pivote "d5" se corresponde también con el "contacto" entre las piezas superprotectoras y un punto de importancia estratégica, como ya se comentó en el capítulo precedente. En este caso, las piezas tratan de establecer contacto con "d5", lo que habla a las claras de la fuerza de ese punto. Obsérvese igualmente el tema por el que las piezas alternan su situación en el mismo, por ejemplo, la secuencia de jugadas blancas ♘e3-♕d5-♘c4. Esta operación presta buenos servicios al plan general de las maniobras.
+
+Incluiremos a continuación algunos ejemplos típicos de esta clase de maniobras.
+
+### (a) Una debilidad de peón, bombardeada desde la séptima fila
+
+<PartidaDelLibro client:visible id="maniobras-rubinstein" />
+
+**1... b6**
+
+Merecía preferencia 1... d4. Por ejemplo: 2. cxd4 ♘xd4 3. ♗g5 ♘e2+ 4. ♔f2! (si no, 4... ♖f7) 4... ♖f8+ 5. ♖f6 ♖xf6+ 6. ♗xf6 ♖e6.
+
+**2. ♗f2 ♖f8 3. ♖e1 ♖ef7 4. ♖hxe6 ♖xf2 5. ♖e8+ ♔b7 6. ♖xf8 ♖xf8 7. ♖e7**
+
+Ahora se inician unas magníficas maniobras contra el peón de "h7".
+
+**7... ♖h8 8. ♔f2 ♔c6 9. g4 ♔d6 10. ♖f7 a5 11. g5 a4 12. h4 b5 13. ♔g3 c5**
+
+Las negras amenazan crear un peón pasado con ...b4, de modo que Rubinstein ataca la debilidad de "h7" desde el otro lado.
+
+**14. ♖f6+! ♔c7 15. ♖h6 b4 16. cxb4 cxb4 17. axb4 ♖a8 18. ♖xh7+!**
+
+La debilidad ha sucumbido.
+
+**18... ♔b6 19. ♖f7 a3 20. ♖f1 a2 21. ♖a1 ♔b5 22. g6 ♔xb4 23. h5**
+
+Y las negras se rindieron.
+
+El siguiente caso es bastante más complicado.
+
+### (b) Dos peones débiles
+
+<PartidaDelLibro client:visible id="maniobras-kalashnikov" />
+
+En esta posición son débiles los peones de "c3" y "h3". El punto pivotante, "f4", sobre el que gira la acción contra "h3", parece estar amenazado, pero es rescatado a tiempo, prestándole atención al peón de "c3" en el sector opuesto del tablero. La partida continuó así:
+
+**36... ♔e7**
+
+Si las blancas se limitasen a no hacer nada, las negras lograrían ventaja con un ataque directo, ...♔f7-g6, seguido de ...f5. Las blancas tendrían entonces que defenderse con f3, concediendo así a su rival la oportunidad que esperaba de situar su alfil en "g3", momento en que las amenazas a toda la línea defensiva blanca no podrían ser neutralizadas. Pero las blancas no se quedaron quietas e hicieron cuanto estaba en sus manos por dificultar la ejecución del plan enemigo.
+
+**37. ♘g2!**
+
+De esta forma esperan proceder a un cambio general, que conduciría a unas claras tablas. La idea es 38. ♗xf4 ♘xf4 39. ♘xf4 ♗xf4, y no hay nada. El punto pivotante, "f4", no podría ahora sostenerse, de no ser por la opción de maniobrar en el flanco opuesto. Siguió:
+
+**37... ♖a1+ 38. ♖c1 ♖a2! 39. ♘e1!**
+
+La expedición de relevo, emprendida por las negras en sus jugadas 37 y 38, ha tenido éxito, pues ahora, con la torre de "a2", el cambio que se proponían realizar las blancas resultaría desventajoso para sus intereses. Por ejemplo: 39. ♗xf4 ♗xf4! 40. ♖d1 ♗d2 41. ♘e2 ♘f4!, y tras 42. ♘gxf4 gxf4 43. ♔g2 ♖c2, a las negras se les despierta un apetito voraz.
+
+**39... ♔f7**
+
+¡Las negras han ganado un tiempo!
+
+**40. ♖c2 ♖a3! 41. ♘g2 ♖a1+ 42. ♖c1 ♖a2! 43. ♘e1 ♔g6 44. ♖c2 ♖a3 45. f3**
+
+No podía evitarse este debilitamiento de modo permanente, pues de otra forma, las negras juegan ...f5, y si gxf5, ...♔xf5, seguido de ...g4, creando un peón pasado.
+
+**45... f5**
+
+¡El plan se cumple! El final es pacífico.
+
+**46. ♔f2 ♔f6**
+
+Abriendo paso al caballo.
+
+**47. ♗c1 ♖a1 48. ♔e3 ♘g6 49. ♘d3 ♗g3**
+
+Véase nota a la jugada 36 de las negras.
+
+**50. ♘e2 ♘gf4 51. ♘g1 ♘xd3 52. ♔xd3 ♗f4! 53. ♘e2 ♗xc1 54. ♘xc1 ♘f4+ 55. ♔e3 ♘xh3**
+
+Tras heroica defensa, la fortaleza ("h3") es abatida.
+
+**56. ♘e2 f4+**
+
+Las blancas se rindieron, pues ...♖f1 ganaría otro peón.
+
+### (c) El rey como debilidad
+
+<PartidaDelLibro client:visible id="maniobras-kalinsky" />
+
+Para que el terreno sea operativo (diagrama 188), hay dos posibilidades de acción. Como pivote tenemos una línea de demarcación. En esta "picante" posición siguió:
+
+**1. ♗b3**
+
+La contestación a 1. ♗c2 f2 2. ♖d1, sería 2... ♔e6, y las blancas no pueden ganar.
+
+**1... d4 2. ♗d5 ♖g4**
+
+A 2... f2, 3. ♗xe4.
+
+**3. ♖hh5 f2**
+
+Ahora las blancas doblan sus torres en la columna "f" con ganancia de tiempo.
+
+**4. ♖f6+ ♔e7 5. ♖hf5 ♖g1+ 6. ♔a2 d3**
+
+La posición a que se ha llegado la utilizaremos como piedra de toque en la corrección de nuestra tesis. Ya explicamos en su momento que una acción de maniobras sólo es posible si se cumplen determinadas condiciones. Son éstas: (a) la presencia de un pivote; (b) diversidad de amenazas susceptibles de dirigirse contra la debilidad. El test nos resulta favorable. Aunque esta vez la debilidad es ideal, y no un peón concreto, las circunstancias (que favorecen una acción maniobrera) son idénticas a las que ya hemos señalado como típicas. La variedad de amenazas no deja nada que desear, pues las blancas no sólo planean obligar al rey, por todos los medios, a situarse en el borde del tablero, sino también emprender una cacería real, que lleve a Su Majestad hasta el centro del tablero. El pivote requerido es la columna "f" (línea de demarcación que el rey no podrá atravesar). El juego siguió así:
+
+**7. ♖e6+ ♔d7 8. ♖f7+ ♔d8 9. ♖ef6 d2**
+
+La posición de mate ahora alcanzada no puede explotarse, pues a 10. ♖h7 continúa 10... f1♕, y puesto que no es posible 10. ♖h6, debe seguirse maniobrando.
+
+**10. ♖f8+ ♔e7 11. ♖6f7+ ♔d6 12. ♗b3 ♗b6?**
+
+Quizá hubiera sido mejor 12... a6, ya que le da al rey una ruta de escape.
+
+**13. ♖f6+!!**
+
+Ahora el rey negro tiene que afrontar una elección dramática. Puede regresar a la banda, donde su posición sería insostenible, o bien debe salir a campo abierto, donde le espera otra forma de fatalidad. Siguió:
+
+**13... ♔e5**
+
+13... ♔e7 14. ♖8f7+ ♔d8 15. ♖h6, ganando.
+
+**14. ♖e6+! ♔d4 15. ♖xf2! d1♕ 16. ♗xd1 ♖xd1 17. ♖e2!**
+
+Ganando el peón y la partida.
+
+## 3 Juego combinado en ambos flancos para poner de relieve debilidades que por el momento permanecen ocultas
+
+<PartidaDelLibro client:visible id="maniobras-gottschall" />
+
+Un análisis lógico de la posición revela lo siguiente. El peón blanco de "c5" debe considerarse, en vista de la insegura posición del alfil de "f2", un peón débil. Por otra parte, no puedo estar de acuerdo en calificar la masa de peones "g3" y "h3" como una debilidad, en razón de que en el ala de rey falta espacio ("terreno"). Las negras optaron por una maniobra que a primera vista parece ininteligible.
+
+**39... ♔e5 40. ♖b4 ♔d5**
+
+La explicación de esta combinación, que regala un tiempo, se basa en lo siguiente: con estas jugadas se alcanza una posición en la que las blancas están en Zugzwang, si la torre regresa a "b6", y no disponen de otra jugada, pues 41. ♖d4+ falla por 41... ♔xc5 42. ♖xa4+? ♖xf2+, etc., mientras que 41. h4, como veremos, aporta precisamente el "terreno" que antes tanto se echaba a faltar.
+
+**41. h4**
+
+Si 41. ♖b6 h4 42. gxh4 gxh4 43. ♗xh4, sigue la intermedia 43... ♔xc5, amenazando la torre.
+
+**41... gxh4 42. gxh4 ♖h3! 43. ♖d4+ ♔e6 44. ♖d8 ♗d5**
+
+El negro comenzó a maniobrar sistemáticamente contra el peón de "h4", con la casilla "g4" como pivote, y en realidad, a través de esa casilla logró penetrar en campo rival.
+
+El significado de la estrategia aquí empleada aparece en el siguiente esquema, aplicable a todos los casos análogos. Maniobramos primero contra la debilidad evidente, el peón de "c5". Mediante el Zugzwang (con una pequeña mezcla de amenazas), conseguimos inducir a nuestro rival a realizar un desplazamiento (avance del peón a "h4"). Esto desembocó en una debilidad, que antes del avance estaba sólo latente, pero que luego se hizo manifiesta y fácilmente atacable. Recapitulando: el juego en dos flancos se basa por regla general en la siguiente idea. Actuamos en un flanco, en el que hay debilidades evidentes, y luego forzamos a que nuestro rival se manifieste en el otro flanco, cuando sonará la señal de salida para maniobrar contra dos debilidades, como en la partida anterior Kalashnikov – Nimzovich, página 204.
+
+Ésta es la regla. Una interesante excepción a la regla: puedo llamar la atención del lector sobre un caso en el que podemos actuar aunque la exposición de la debilidad en el otro flanco ya se haya puesto de manifiesto.
+
+Sigue un ejemplo de esa exposición. von Holzhausen – Nimzovich, Hannover 1926.
+
+<PartidaDelLibro client:visible id="maniobras-holzhausen" />
+
+En esta posición las negras se apresuraron a poner de manifiesto la debilidad y jugaron:
+
+**32... ♖h6**
+
+Cierto que la verdadera lucha debía celebrarse en el flanco de dama (...b5), pero yo sabía que después de haber abierto la posición con ...b5, el hecho de que los peones del flanco de rey estuviesen avanzados me ayudaría en mis propósitos.
+
+**33. h3 ♖g6 34. ♖e2 a6 35. ♖f4 b5 36. b3 ♖g5 37. g4 ♖ge5 38. ♔c3 a5!**
+
+La debilidad "h3", junto con la posibilidad de desbloquear el peón de "e4", podía hacer decisivas las exigencias de terreno y creación de pivote de las negras. En este sentido hay que interpretar las últimas jugadas.
+
+**39. ♖ef2 a4**
+
+Amenaza 40... axb3, seguido de ...bxc4 e invasión de las torres por el flanco de dama.
+
+**40. bxa4 bxc4! 41. ♖f8 ♖5e7 42. ♖xe8 ♖xe8 43. ♘xc4 ♘xc4 44. ♔xc4 ♖a8.**
+
+El ansiado terreno se ha ganado: se trata de las columnas "a", "b" y "d". El pivote será el punto "d4".
+
+**45. ♖f7**
+
+Si 45. ♔b3?, ♔d5!
+
+**45... ♖xa4+ 46. ♔b3**
+
+Era mejor 46. ♔c3.
+
+**46... ♖b4+ 47. ♔c3 ♖b7 48. ♖f5 ♖a7 49. ♔c4 ♖a4+ 50. ♔b3 ♖d4**
+
+¡El punto pivotante!
+
+**51. ♖e5 ♔d6 52. ♖e8 ♖d3+ 53. ♔c4 ♖xh3**
+
+El adecuado uso del terreno no ha dejado de dar sus frutos, pues la debilidad ha caído.
+
+**54. ♖xe4 ♖a3 55. ♖e2 ♖a4+ 56. ♔b5 ♖xg4 57. a4 ♖b4+**
+
+Las negras ganaron en la jugada 71.
+
+<Diagram client:visible fen="7r/5pk1/1q1p2p1/2n1p1br/1pQ1P3/5PP1/1PP3KN/3RRN2 b - - 0 31" caption="Diagrama 191. Teichmann – Nimzovich, San Sebastián 1911" />
+
+<PosicionDelTexto id="maniobras-teichmann-fragmento" />
+
+En el diagrama 191 se utiliza una elegante amenaza de mate como instrumento para ejecutar, con ganancia de tiempo, un ataque debilitador al flanco de dama enemigo.
+
+**31... ♘e6**
+
+Amenazando 32... ♖xh2+! 33. ♘xh2 ♖xh2+ 34. ♔xh2 ♕f2+ 35. ♔h3 ♗f4!, ganando.
+
+**32. ♖e2**
+
+Para la amenaza, pero ahora las negras ganan un tiempo.
+
+**32... ♘d4 33. ♖ee1**
+
+Si 33. ♖f2, 33... ♗e3!
+
+**33... ♕b7!**
+
+Ahora sólo puede impedirse 34... ♖c8 con un sacrificio.
+
+**34. ♖xd4**
+
+34. c3 bxc3 35. bxc3 ♕b2+, ganando.
+
+**34... exd4,**
+
+Y las negras ganaron tras una dura lucha (véase partida completa al final del capítulo, página 208).
+
+## 4 Cómo maniobrar en circunstancias difíciles
+
+Para concluir el capítulo, comentaremos una partida inspirada por el verdadero espíritu de esta forma de maniobrar.
+
+<PartidaDelLibro client:visible id="maniobras-lasker-salve" />
+
+La restringida posición del rey negro es aquí una notoria debilidad, junto con el peón de "d6". Pero su propia debilidad de "e4" fuerza a las blancas a una cierta reserva. El terreno que lleva hasta el peón de "d6" tiene poca elasticidad. Este peón sólo puede ser atacado por la torre de "d1" y en diagonal. Algo más variadas parecen las perspectivas de avance en el flanco de rey, ya que dama y torre pueden, en cualquier momento, intercambiar posiciones en las columnas "g" y "h". Con todo, lograr que estas posibilidades –que no son precisamente impresionantes– se concreten en una operación efectiva, requiere el más alto grado de maestría. Lasker la exhibió, y a partir de la posición del diagrama 192, el juego prosiguió así:
+
+**27... ♕e8 28. ♕f2!**
+
+Si 28. ♘f4, sería posible 28... ♘h6.
+
+**28... ♖f8 29. ♕d2**
+
+De paso que "toca" la casilla "d5", impide ...♘h6.
+
+**29... ♕b8 30. ♔h1 ♖fe8 31. ♖g4! ♖g8**
+
+Si 31... ♘h6, 32. ♘xf6, con ventaja blanca.
+
+**32. ♖d1!**
+
+Puesto que ha desaparecido la presión sobre "e4".
+
+**32... ♕b4**
+
+De esta forma, la dama negra elige un mal camino. Era sin duda mejor 32... ♕e8, pero es cierto que resultaría difícil prever que el círculo de influencia de la dama al entrar en campo enemigo iba a ser tan grande.
+
+**33. ♕f2 ♕c3 34. ♕h4**
+
+Ahora, la dama blanca retoma su vieja posición, pero muy revitalizada.
+
+**34... ♘h6 35. ♖f4 ♘f7 36. ♔h2 ♖ge8 37. ♕g3 ♖g8 38. ♖h4**
+
+A 38. ♖g4 ♘h6 39. ♖h4, la continuación podría ser 39... d5 40. exd5 cxd5 41. ♖xd5 ♗c6.
+
+**38... g5 39. fxg6 ♖xg6 40. ♕f2 f5 41. ♘f4 ♖f6 42. ♘e2 ♕b2 43. ♖d2 ♕a1 44. ♘g3 ♔g8**
+
+Las blancas amenazaban 45. exf5 ♗xf5 46. ♘xf5 ♖xf5 47. ♖xh7+.
+
+**45. exf5 ♗xf5 46. ♘d4! cxd4 47. ♘xf5 ♔f8 48. ♕xd4 ♕xd4 49. ♘xd4 ♘e5 50. ♖h5 ♖ef7 51. c5 dxc5 52. ♖xe5 cxd4 53. ♖xd4 ♖f2 54. ♖d8+ ♔g7 55. ♖a5,**
+
+y las blancas ganaron.
+
+La forma en que Lasker condujo esta partida es impresionante. Es digno de admirar cómo se las arregla para, pese a la pequeña cantidad de amenazas de que dispone, dominar todo el tablero, eliminando casi su propia debilidad. El estudiante puede aprender de esta partida que la presencia de una variedad de objetivos de ataque (debilidades enemigas) puede compensar hasta cierto punto la carencia de líneas de juego con amenazas concretas. Siguen algunas partidas ilustrativas y remates que cierran el capítulo.
+
+## Partidas ilustrativas
+
+### Partida n.º 44 · Teichmann – Nimzovich · San Sebastián 1911
+
+<PosicionDelTexto id="maniobras-teichmann" />
+
+Esta partida, con la Variante Hanham, ilustra el juego combinado en ambos flancos. La audacia con que las negras parecen ignorar su propia debilidad de "d6" es sorprendente.
+
+**1. e4 e5 2. ♘f3 d6 3. d4 ♘f6 4. ♘c3 ♘bd7 5. ♗c4 ♗e7 6. O-O O-O 7. ♕e2 c6 8. ♗g5**
+
+Era preferible 8. a4.
+
+**8... h6 9. ♗h4 ♘h5 10. ♗g3 ♘xg3**
+
+También era de considerar 10... ♗f6.
+
+**11. hxg3 b5 12. ♗d3 a6!**
+
+La masa de peones negros es ahora de una constitución tal (me refiero a su estructura interna) que no puede sino inspirar respeto. Observe el avance en dos tiempos de ...c6-c5 y, a veces, ...d6-d5.
+
+**13. a4**
+
+Las blancas tratan de cortar de raíz la fuerza latente de los peones negros.
+
+**13... ♗b7 14. ♖ad1 ♕c7 15. axb5 axb5 16. g4 ♖fe8 17. d5 b4 18. dxc6 ♗xc6 19. ♘b1 ♘c5 20. ♘bd2 ♕c8**
+
+La tentativa de las blancas de plantear una batalla abierta puede considerarse fracasada, pues el peón de "d6" es fácilmente defendible, mientras que los dos alfiles en conjunción con la columna "a" y la amenazadora diagonal "c8-h3", ejercen una significativa influencia que desequilibra la balanza.
+
+**21. ♗c4**
+
+Una ingeniosa defensa del peón de "g4" (21... ♕xg4?? 22. ♗xf7+).
+
+**21... g6 22. g3 ♔g7 23. ♘h2 ♗g5!**
+
+La debilidad de "d6" sólo tiene aquí una importancia muy relativa.
+
+**24. f3**
+
+24. f4? exf4 25. gxf4 ♗f6, ganando un peón.
+
+**24... ♕c7**
+
+Amenaza 25... ♘a4, y si 25. ♖b1, entonces 25... ♗xd2, seguido de 26... ♗xe4, y el alfil de "c4" está colgando.
+
+**25. ♖fe1 ♖h8 26. ♘df1 h5**
+
+Las siguientes jugadas conducen a la ocupación de las columnas y diagonales más importantes.
+
+**27. gxh5 ♖xh5 28. ♗d5 ♖ah8 29. ♗xc6 ♕xc6 30. ♕c4 ♕b6 31. ♔g2**
+
+Lentamente ha ido germinando una debilidad, a saber, la base blanca. Con el caballo negro en "d4", la invasión de la segunda fila resultará decisiva.
+
+**31... ♘e6**
+
+Con la mirada puesta en "d4", pero también planteando una fuerte amenaza en el flanco de rey: 32... ♖xh2+ 33. ♘xh2 ♖xh2+ 34. ♔xh2 ♕f2+ 35. ♔h3 ♗f4!, ganando (36. ♖g1 ♘g5+ 37. ♔g4 ♕xf3+, o bien 37. ♔h4 ♕h2+).
+
+**32. ♖e2!**
+
+De no ser por la amenaza mencionada en la nota anterior, las blancas tendrían una adecuada defensa en 32. ♕d5 ♘d4 33. f4.
+
+**32... ♘d4**
+
+Esta jugada se produce ahora ganando un tiempo.
+
+**33. ♖ee1**
+
+O bien 33. ♖f2? ♗e3!
+
+**33... ♕b7!**
+
+El movimiento 34... ♖c8 es imparable. Es éste un buen ejemplo de cómo puede prestarse atención simultánea a varias debilidades.
+
+**34. ♖xd4**
+
+Después de 34. c3 bxc3 35. bxc3 ♕b2+, la debilidad de la segunda fila se haría sentir.
+
+**34... exd4 35. ♘g4**
+
+O bien 35. ♕xd4+ ♗f6 36. ♕xd6 ♖d8.
+
+**35... ♕b6 36. f4 ♗e7 37. ♖d1 f5 38. ♘f2 fxe4 39. ♕xd4+ ♕xd4 40. ♖xd4 d5 41. g4 ♗c5 42. ♖d1 ♖h4 43. ♖xd5 ♗xf2 44. ♔xf2 ♖xg4**
+
+A fin de mantener su ventaja, las negras tienen que tratar de combinar el ataque en el flanco de rey con juego en el centro. Véanse sus jugadas 40 y 41.
+
+**45. ♔e3 ♖c8**
+
+Ahora también juegan en el ala de dama.
+
+**46. ♔xe4 ♖c4+ 47. ♔d3 ♖cxf4**
+
+El resto es fácil.
+
+**48. ♘e3 ♖g3 49. ♖e5 ♔f6 50. ♖e8 ♔f7 51. ♖e5 ♖f6 52. c4 b3 53. ♔e4 ♖e6 54. ♖xe6 ♔xe6 55. ♘d5 g5**
+
+Las blancas se rindieron.
+
+### Partida n.º 45 · Lasker – Burn · San Petersburgo 1909
+
+<PosicionDelTexto id="maniobras-lasker-burn" />
+
+Una partida de lo más complicado desde el punto de vista estratégico. Lasker maniobra en un flanco y acaba penetrando en el otro. El por qué y el cómo de este procedimiento se verán en los comentarios.
+
+**1. e4 e5 2. ♘f3 ♘c6 3. ♗b5 a6 4. ♗a4 ♘f6 5. O-O ♗e7 6. ♖e1 b5 7. ♗b3 d6 8. c3 ♘a5 9. ♗c2 c5 10. d4 ♕c7 11. ♘bd2 ♘c6 12. ♘f1 O-O?**
+
+Las negras debían haber tratado de obligar a las blancas a declarar sus intenciones en el centro, con 12... cxd4 13. cxd4 ♗g4.
+
+**13. ♘e3 ♗g4 14. ♘xg4**
+
+La réplica a 14. ♘d5 hubiera sido 14... ♕a7 15. ♘xe7+ ♘xe7! Con la textual, Lasker busca la ventaja del par de alfiles.
+
+**14... ♘xg4 15. h3 ♘f6 16. ♗e3 ♘d7 17. ♕e2 ♗f6 18. ♖ad1 ♘e7 19. ♗b1 ♘b6 20. a3 ♘g6 21. g3 ♖fe8**
+
+Las negras han actuado conforme a sus planes, preparándose para efectuar el avance ...d5. Lasker se ve ahora obligado a jugar d5, bloqueando su propio alfil de casillas blancas. La partida entra, pues, en una nueva fase.
+
+**22. d5 ♘d7 23. ♔g2 ♕d8**
+
+En lugar de esto, las negras debían haber jugado 23... c4, seguido de ...♘c5. El caballo habría quedado bien situado y, lo que es más importante, ejercería un efecto preventivo, ya que las blancas se disponían a jugar f4.
+
+**24. h4 ♗e7 25. h5 ♘gf8 26. ♖h1 h6 27. ♖dg1 ♘h7**
+
+El punto "g5" parece bien fortificado.
+
+**28. ♔f1 ♔h8 29. ♖h2 ♖g8 30. ♘e1**
+
+Si 30. ♘h4, las negras simplemente cambiarían (30... ♗xh4 31. ♖xh4), y la partida se volvería entonces un tanto rígida. Con buen criterio, Lasker evita esta jugada y trata de preservar la escasa fuerza dinámica latente en su posición.
+
+**30... ♖b8 31. ♘c2 a5 32. ♗d2 ♗f6 33. f3 ♘b6 34. ♖f2**
+
+Las blancas tratan de llevar el caballo a "e3" y quieren disponer de la jugada f4, caso de que las negras hagan ...♗g5 (Lasker).
+
+**34... ♘c8 35. ♔g2 ♕d7 36. ♔h1 ♘e7 37. ♖h2 ♖b7 38. ♖f1 ♖e8 39. ♘e3 ♘g8 40. f4 ♗d8 41. ♕f3**
+
+Lasker ha conseguido realizar el avance f4 en circunstancias favorables. Las piezas negras deben mantenerse a la espera, ante la amenaza de invasión ♘f5, y no están muy bien situadas en caso de un ataque en el flanco de dama. Podríamos decir que Lasker ha dejado el flanco de rey bajo asedio para desplazar las piezas contrarias del contacto con su flanco de dama, a fin de atacar precisamente en este sector en las mejores condiciones posibles. Aún deben crearse debilidades concretas, y además sus alfiles han de conseguir espacio para maniobrar. El juego puede seguir con c4, ...b4, ♗c2 y luego ♕d1 y ♗a4.
+
+**41... c4 42. a4 ♗b6 43. axb5 ♕xb5**
+
+El error decisivo. El camino correcto, como indicó Lasker en el libro del torneo, era 43... ♗xe3 44. ♗xe3 ♕xb5, seguido de ...a4 y ...♖a8, y la posición negra es defendible.
+
+**44. ♘f5 ♕d7 45. ♕g4 f6**
+
+El caballo de "f5" no puede ser expulsado. Las negras tienen ahora evidentes debilidades en ambos flancos, y Lasker las explotará sin mayores dificultades.
+
+**46. ♗c2 ♗c5 47. ♖a1 ♖eb8 48. ♗c1 ♕c7 49. ♗a4 ♕b6 50. ♖g2 ♖f7 51. ♕e2 ♕a6 52. ♗c6**
+
+Amenazando 53. b4.
+
+**52... ♘e7**
+
+Por fin las negras consiguen expulsar al intruso, pero mientras tanto las blancas han ido ganando terreno en el flanco de dama.
+
+**53. ♘xe7 ♖xe7 54. ♖a4 exf4**
+
+Desesperación. Siguió:
+
+**55. gxf4 f5 56. e5 ♘f6 57. ♖xc4 ♘g4 58. ♖xc5 ♕xe2 59. ♖xe2 dxc5 60. d6 ♖a7 61. e6 ♖a6 62. e7 ♘f6 63. d7 ♘xd7 64. ♗xd7**
+
+Las negras se rindieron.
+
+Esta valiosa partida se caracteriza también por la acción conjunta de los alfiles en su esfuerzo por buscar diagonales despejadas.
+
+### Partida n.º 46 · E. Andersson, R. Enström, O. Oeberg – Nimzovich · Partida en consulta · Upsala 1921
+
+<PosicionDelTexto id="maniobras-consultantes" />
+
+Esta partida ilustra, de forma instructiva, la conexión entre el juego en el centro por una parte, y las diversiones de flanco por otra. El éxito de un ataque de flanco y su dependencia del "estado de salud" del centro quedan aquí muy claramente manifiestos. Fue una de cuatro partidas simultáneas en consulta.
+
+**1. e4 e6 2. d4 d5 3. ♘c3**
+
+Lo correcto es 3. e5.
+
+**3... ♗b4 4. ♗d3 ♘c6 5. ♘e2 ♘ge7 6. O-O O-O 7. e5 ♘f5! 8. ♗e3 f6**
+
+En este momento las negras han salvado todas sus dificultades de apertura.
+
+**9. ♗xf5 exf5 10. f4 ♗e6**
+
+En cumplimiento de la ley que establece que un peón pasado debe bloquearse.
+
+**11. ♘g3 ♗xc3! 12. bxc3 ♘a5!**
+
+Sólo con reticencia, y tras mucho deliberar, me decidí por esta diversión en el flanco de dama. Parece arriesgada, pues la situación en el centro en modo alguno es segura (y como sabemos, uno de mis principios afirma que un ataque de flanco sólo está justificado si el centro es seguro). Con todo, en el caso presente las blancas no pueden obligar a su rival a jugar ...fxe5, y si las blancas hacen exf6, aunque obtienen, cierto, (tras ...♖xf6) la casilla "e5", las negras movilizan sus reservas y mitigan su peligro.
+
+**13. ♕d3 ♕d7 14. ♖f3 g6 15. ♘e2 ♖f7! 16. h4 h5 17. ♔h2! ♖af8!**
+
+Las reservas (véase nota anterior).
+
+**18. ♖g3 ♔h7 19. ♘g1!**
+
+Apuntando a "g5" o "e5". Como puede comprobarse, los jugadores en consulta son conocedores del arte de las maniobras, y como oponentes deben tomarse muy en serio.
+
+**19... ♖g7 20. ♘f3 ♕a4**
+
+Las negras prosiguen, por último, su ataque, del que su jugada 11 fue el preludio. Una lentitud que debe acreditárseles.
+
+**21. exf6 ♖xf6 22. ♘g5+ ♔g8 23. ♗g1 ♘c4 24. ♖e1 ♗d7!!**
+
+Esta sencilla retirada estratégica revela mi plan defensivo. Como establece mi sistema, el ideal a que apunta toda operación en una columna es la penetración en séptima y octava filas. Sin embargo, aquí los puntos de invasión ("e7" y "e8") están protegidos, y la torre de "g3" no puede cooperar, puesto que está privada de la casilla "e3".
+
+**25. ♘f3 ♗b5 26. ♕d1 ♕xa2 27. ♕e2**
+
+<Diagram client:visible fen="6k1/ppp3r1/5rp1/1b1p1p1p/2nP1P1P/2P2NR1/q1P1Q1PK/4R1B1 b - - 0 27" caption="Diagrama 193." />
+
+**27... ♘d6!!**
+
+Con esta retirada se inicia una maniobra concebida para neutralizar el fuerte control de la columna "e" que las blancas ejercen. Menos efectivo habría sido 27... ♕a3 (con idea de regresar a casa con el botín) 28. ♘e5 ♕d6 29. ♘xc4 ♗xc4 30. ♕f2 ♖e6 31. ♖e5!, y las blancas siguen teniendo posibilidades de tablas, mientras que la textual gana.
+
+**28. ♕e5 ♘e8!**
+
+Con este salto atrás se amenaza el reagrupamiento ...♖d6 y ...♘f6, intercambiándose sus puestos torre y caballo. Si las blancas lo impiden con 29. ♘g5 (29... ♖d6?? 30. ♕xe8+ y mate), indudablemente serán fuertes en la columna "e", pero el rasgo distintivo de la posición –la dama como cabeza de puente– impedirá a las blancas explotar de forma plena la columna. Por ejemplo: 29. ♘g5 ♗c6 30. ♖ge3 ♕xc2, o bien 30. ♖e2 ♕c4 (¡bloqueo!) 31. ♖ge3 a5 y ganan, ya que no es posible 32. ♘e6?, debido a 32... ♖e7, y las blancas no disponen de otra jugada efectiva en la columna "e". La partida continuó así:
+
+**29. ♘d2 ♖d6 30. c4 ♗d7 31. ♖c3 ♘f6**
+
+La difícil maniobra de reagrupamiento (bajo el fuego enemigo) ha sido ejecutada.
+
+**32. cxd5??**
+
+Un grave error, pero incluso después de 32. ♕e2 ♖e6 33. ♕d1 ♖ge7, la posición sería desesperada para las blancas.
+
+**32... ♘g4+**
+
+Las blancas se rindieron.
+
+Para terminar, dos finales de partida.
+
+### Vestergaard – Nimzovich · Vejle (Dinamarca), 22-11-1922 · simultánea contra 25 oponentes
+
+<PartidaDelLibro client:visible id="maniobras-vestergaard" />
+
+Las negras han hecho amago de atacar en el flanco de dama, pero después se han decantado por el flanco de rey como campo de operaciones. Las blancas han adoptado una dura posición defensiva. Era mi turno, y tras larga reflexión, me decidí por:
+
+**1... b5!!**
+
+¡Entre los espectadores se produjo un fuerte murmullo de asombro! En el flanco de dama las negras no tienen efectivos de ataque.
+
+**2. cxb5 ♖h2 3. ♘xh2 ♖xh2 4. ♗f1 ♗xb5!**
+
+Ahora se ve la luz del día. El avance en el flanco de dama era una diversión contra el flanco de rey.
+
+**5. ♗xb5 ♘h3+ 6. ♔f1 ♕xe3 7. ♕e1 ♕g1+ 8. ♔e2 ♕xg2+**
+
+Y continúa mate en dos.
+
+El siguiente ejemplo también es característico de una cooperación sorpresiva entre dos diversiones separadas. La posición está tomada de un torneo menor.
+
+<PartidaDelLibro client:visible id="maniobras-seifert" />
+
+**1... h4 2. ♘xg3 hxg3 3. ♖d2**
+
+Ahora siguió un fuerte golpe en el flanco opuesto.
+
+**3... a5**
+
+Mi adversario paró el intento trabando la posición.
+
+**4. b5**
+
+Pero después de...
+
+**4... ♗xh3 5. gxh3 ♕xh3+ 6. ♔g1 d5!!,**
+
+(la clave), tuvo que rendirse, pues el efecto del jaque en "c5" es catastrófico.
+
+La alternativa correcta habría sido jugar 4. ♗f1 axb4 5. ♖b2 c5, con una posición tablífera.

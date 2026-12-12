@@ -3735,4 +3735,74 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       },
     ],
   },
+  // Segunda parte, capítulo 5.
+  "maniobras-rubinstein": {
+    title: "Diagrama 186. Rubinstein – Selesniev",
+    pdfPage: 206,
+    startFen: "2kr4/ppp1r2p/4n2R/3p4/8/P1P1B3/2P3PP/5RK1 b - - 0 1",
+    lines: [{ title: "Línea del libro", moves: ["b6", "Bf2", "Rf8", "Re1", "Ref7", "Rhxe6", "Rxf2", "Re8+", "Kb7", "Rxf8", "Rxf8", "Re7", "Rh8", "Kf2", "Kc6", "g4", "Kd6", "Rf7", "a5", "g5", "a4", "h4", "b5", "Kg3", "c5", "Rf6+", "Kc7", "Rh6", "b4", "cxb4", "cxb4", "axb4", "Ra8", "Rxh7+", "Kb6", "Rf7", "a3", "Rf1", "a2", "Ra1", "Kb5", "g6", "Kxb4", "h5"] }],
+  },
+  "maniobras-kalashnikov": {
+    title: "Diagrama 187. Kalashnikov – Nimzovich (1914)",
+    pdfPage: 206,
+    startFen: "8/3k4/2pbnp2/1p1p2p1/1P1P1nPp/r1P1B2P/2R2P2/4NKN1 b - - 0 36",
+    lines: [{ title: "Línea del libro", moves: ["Ke7", "Ng2", "Ra1+", "Rc1", "Ra2", "Ne1", "Kf7", "Rc2", "Ra3", "Ng2", "Ra1+", "Rc1", "Ra2", "Ne1", "Kg6", "Rc2", "Ra3", "f3", "f5", "Kf2", "Kf6", "Bc1", "Ra1", "Ke3", "Ng6", "Nd3", "Bg3", "Ne2", "Ngf4", "Ng1", "Nxd3", "Kxd3", "Bf4", "Ne2", "Bxc1", "Nxc1", "Nf4+", "Ke3", "Nxh3", "Ne2", "f4+"] }],
+  },
+  "maniobras-kalinsky": {
+    title: "Diagrama 188. Nimzovich – Kalinsky (1914)",
+    pdfPage: 207,
+    startFen: "8/pp6/3k2r1/3p1R2/4p3/P3bp2/1P6/1K1B3R w - - 0 1",
+    lines: [{ title: "Línea del libro", moves: ["Bb3", "d4", "Bd5", "Rg4", "Rhh5", "f2", "Rf6+", "Ke7", "Rhf5", "Rg1+", "Ka2", "d3", "Re6+", "Kd7", "Rf7+", "Kd8", "Ref6", "d2", "Rf8+", "Ke7", "R6f7+", "Kd6", "Bb3", "Bb6", "Rf6+", "Ke5", "Re6+", "Kd4", "Rxf2", "d1Q", "Bxd1", "Rxd1", "Re2"] }],
+  },
+  "maniobras-gottschall": {
+    title: "Diagrama 189. von Gottschall – Nimzovich, Hannover 1926. Ataque combinado en ambos flancos. Las debilidades blancas son \"c5\" y, como se pondrá de manifiesto más tarde, \"h3\"",
+    pdfPage: 208,
+    startFen: "8/1p6/1Rb1k3/2P3pp/p3p3/P4rPP/1P2KB2/8 b - - 0 39",
+    lines: [{ title: "Línea del libro", moves: ["Ke5", "Rb4", "Kd5", "h4", "gxh4", "gxh4", "Rh3", "Rd4+", "Ke6", "Rd8", "Bd5"] }],
+  },
+  "maniobras-holzhausen": {
+    title: "Diagrama 190. von Holzhausen – Nimzovich, Hannover 1926",
+    pdfPage: 208,
+    startFen: "4r3/pp4pp/2knr3/2p5/2P1p3/4N3/PPK3PP/4RR2 b - - 0 32",
+    lines: [{ title: "Línea del libro", moves: ["Rh6", "h3", "Rg6", "Re2", "a6", "Rf4", "b5", "b3", "Rg5", "g4", "Rge5", "Kc3", "a5", "Ref2", "a4", "bxa4", "bxc4", "Rf8", "R5e7", "Rxe8", "Rxe8", "Nxc4", "Nxc4", "Kxc4", "Ra8", "Rf7", "Rxa4+", "Kb3", "Rb4+", "Kc3", "Rb7", "Rf5", "Ra7", "Kc4", "Ra4+", "Kb3", "Rd4", "Re5", "Kd6", "Re8", "Rd3+", "Kc4", "Rxh3", "Rxe4", "Ra3", "Re2", "Ra4+", "Kb5", "Rxg4", "a4", "Rb4+"] }],
+  },
+  "maniobras-teichmann-fragmento": {
+    title: "Teichmann – Nimzovich, San Sebastián 1911",
+    pdfPage: 209,
+    startFen: "7r/5pk1/1q1p2p1/2n1p1br/1pQ1P3/5PP1/1PP3KN/3RRN2 b - - 0 31",
+    lines: [{ title: "Línea del libro", moves: ["Ne6", "Re2", "Nd4", "Ree1", "Qb7", "Rxd4", "exd4"] }],
+  },
+  "maniobras-lasker-salve": {
+    title: "Diagrama 192. Lasker – Salve (1909)",
+    pdfPage: 209,
+    startFen: "3q2rk/p2brnpp/2pp1p2/2p2P1N/2P1P2R/1P3NQP/P5P1/4R1K1 b - - 0 27",
+    lines: [{ title: "Línea del libro", moves: ["Qe8", "Qf2", "Rf8", "Qd2", "Qb8", "Kh1", "Rfe8", "Rg4", "Rg8", "Rd1", "Qb4", "Qf2", "Qc3", "Qh4", "Nh6", "Rf4", "Nf7", "Kh2", "Rge8", "Qg3", "Rg8", "Rh4", "g5", "fxg6", "Rxg6", "Qf2", "f5", "Nf4", "Rf6", "Ne2", "Qb2", "Rd2", "Qa1", "Ng3", "Kg8", "exf5", "Bxf5", "Nd4", "cxd4", "Nxf5", "Kf8", "Qxd4", "Qxd4", "Nxd4", "Ne5", "Rh5", "Ref7", "c5", "dxc5", "Rxe5", "cxd4", "Rxd4", "Rf2", "Rd8+", "Kg7", "Ra5"] }],
+  },
+  "maniobras-consultantes": {
+    title: "Diagrama 193.",
+    pdfPage: 213,
+    lines: [{ title: "Línea del libro", moves: ["e4", "e6", "d4", "d5", "Nc3", "Bb4", "Bd3", "Nc6", "Ne2", "Nge7", "O-O", "O-O", "e5", "Nf5", "Be3", "f6", "Bxf5", "exf5", "f4", "Be6", "Ng3", "Bxc3", "bxc3", "Na5", "Qd3", "Qd7", "Rf3", "g6", "Ne2", "Rf7", "h4", "h5", "Kh2", "Raf8", "Rg3", "Kh7", "Ng1", "Rg7", "Nf3", "Qa4", "exf6", "Rxf6", "Ng5+", "Kg8", "Bg1", "Nc4", "Re1", "Bd7", "Nf3", "Bb5", "Qd1", "Qxa2", "Qe2", "Nd6", "Qe5", "Ne8", "Nd2", "Rd6", "c4", "Bd7", "Rc3", "Nf6", "cxd5", "Ng4+"] }],
+  },
+  "maniobras-vestergaard": {
+    title: "Diagrama 194.",
+    pdfPage: 213,
+    startFen: "7r/2pb1k2/1p1p1p1r/2nPp1q1/p1P1Pnp1/P3R1N1/1P2BKP1/R2Q1N2 b - - 0 1",
+    lines: [{ title: "Línea del libro", moves: ["b5", "cxb5", "Rh2", "Nxh2", "Rxh2", "Bf1", "Bxb5", "Bxb5", "Nh3+", "Kf1", "Qxe3", "Qe1", "Qg1+", "Ke2", "Qxg2+"] }],
+  },
+  "maniobras-seifert": {
+    title: "Diagrama 195. Seifert – Nimzovich, Leipzig, noviembre 1926",
+    pdfPage: 214,
+    startFen: "r3k3/pppqb3/3pb3/4p2p/PPP1Pp2/3B1PrP/5RP1/R2Q1N1K b - - 0 1",
+    lines: [{ title: "Línea del libro", moves: ["h4", "Nxg3", "hxg3", "Rd2", "a5", "b5", "Bxh3", "gxh3", "Qxh3+", "Kg1", "d5"] }],
+  },
+  "maniobras-teichmann": {
+    title: "teichmann",
+    pdfPage: 210,
+    lines: [{ title: "Línea del libro", moves: ["e4", "e5", "Nf3", "d6", "d4", "Nf6", "Nc3", "Nbd7", "Bc4", "Be7", "O-O", "O-O", "Qe2", "c6", "Bg5", "h6", "Bh4", "Nh5", "Bg3", "Nxg3", "hxg3", "b5", "Bd3", "a6", "a4", "Bb7", "Rad1", "Qc7", "axb5", "axb5", "g4", "Rfe8", "d5", "b4", "dxc6", "Bxc6", "Nb1", "Nc5", "Nbd2", "Qc8", "Bc4", "g6", "g3", "Kg7", "Nh2", "Bg5", "f3", "Qc7", "Rfe1", "Rh8", "Ndf1", "h5", "gxh5", "Rxh5", "Bd5", "Rah8", "Bxc6", "Qxc6", "Qc4", "Qb6", "Kg2", "Ne6", "Re2", "Nd4", "Ree1", "Qb7", "Rxd4", "exd4", "Ng4", "Qb6", "f4", "Be7", "Rd1", "f5", "Nf2", "fxe4", "Qxd4+", "Qxd4", "Rxd4", "d5", "g4", "Bc5", "Rd1", "Rh4", "Rxd5", "Bxf2", "Kxf2", "Rxg4", "Ke3", "Rc8", "Kxe4", "Rc4+", "Kd3", "Rcxf4", "Ne3", "Rg3", "Re5", "Kf6", "Re8", "Kf7", "Re5", "Rf6", "c4", "b3", "Ke4", "Re6", "Rxe6", "Kxe6", "Nd5", "g5"] }],
+  },
+  "maniobras-lasker-burn": {
+    title: "lasker-burn",
+    pdfPage: 211,
+    lines: [{ title: "Línea del libro", moves: ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6", "Ba4", "Nf6", "O-O", "Be7", "Re1", "b5", "Bb3", "d6", "c3", "Na5", "Bc2", "c5", "d4", "Qc7", "Nbd2", "Nc6", "Nf1", "O-O", "Ne3", "Bg4", "Nxg4", "Nxg4", "h3", "Nf6", "Be3", "Nd7", "Qe2", "Bf6", "Rad1", "Ne7", "Bb1", "Nb6", "a3", "Ng6", "g3", "Rfe8", "d5", "Nd7", "Kg2", "Qd8", "h4", "Be7", "h5", "Ngf8", "Rh1", "h6", "Rdg1", "Nh7", "Kf1", "Kh8", "Rh2", "Rg8", "Ne1", "Rb8", "Nc2", "a5", "Bd2", "Bf6", "f3", "Nb6", "Rf2", "Nc8", "Kg2", "Qd7", "Kh1", "Ne7", "Rh2", "Rb7", "Rf1", "Re8", "Ne3", "Ng8", "f4", "Bd8", "Qf3", "c4", "a4", "Bb6", "axb5", "Qxb5", "Nf5", "Qd7", "Qg4", "f6", "Bc2", "Bc5", "Ra1", "Reb8", "Bc1", "Qc7", "Ba4", "Qb6", "Rg2", "Rf7", "Qe2", "Qa6", "Bc6", "Ne7", "Nxe7", "Rxe7", "Ra4", "exf4", "gxf4", "f5", "e5", "Nf6", "Rxc4", "Ng4", "Rxc5", "Qxe2", "Rxe2", "dxc5", "d6", "Ra7", "e6", "Ra6", "e7", "Nf6", "d7", "Nxd7", "Bxd7"] }],
+  },
 };

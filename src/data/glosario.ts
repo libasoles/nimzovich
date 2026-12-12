@@ -180,6 +180,13 @@ export const glosario: Concepto[] = [
     capitulo: 'las-columnas-abiertas',
   },
   {
+    id: 'pivote-de-maniobras',
+    termino: 'Pivote de maniobras',
+    definicion: 'Casilla o línea que las piezas utilizan repetidamente para dirigir amenazas contra una debilidad enemiga.',
+    formas: '(?:punto )?pivotante|pivote(?:s)?',
+    capitulo: 'las-maniobras-contra-una-debilidad',
+  },
+  {
     id: 'maniobra-envolvente',
     termino: 'Maniobra envolvente',
     definicion: 'Rodeo para alcanzar un objetivo por detrás o desde una dirección más favorable. Con dos torres en séptima, puede consistir en desalojar al rey de su rincón con jaques para penetrar en la octava fila.',
