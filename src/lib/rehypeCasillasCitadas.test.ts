@@ -113,4 +113,46 @@ describe('rehypeCasillasCitadas', () => {
       expect(marcadas(nodo)).toHaveLength(esperadas);
     }
   });
+
+  describe('por contenido, sin span.pos-texto (capítulo 3, diagrama 27)', () => {
+    const marcador = (id: string): Nodo => ({ type: 'mdxJsxFlowElement', name: 'PosicionDelTexto', attributes: [{ type: 'mdxJsxAttribute', name: 'id', value: id }], children: [] });
+    const h2 = el('h2', {}, t('2. El ataque'));
+    const posiciones = () => [marcador('diagrama-27'), marcador('esquema-diagrama-27-alfil-f1'), marcador('esquema-diagrama-27-alfil-g3')];
+    const destinos = (nodo: Nodo) => botones(nodo).map((b) => [b.properties?.dataCasilla, b.properties?.dataPartida, b.properties?.dataPly]);
+
+    it('lleva «alfil en "g3"», «caballo en "g6"» y «alfil en "f1"» a la posición que tiene esa pieza', () => {
+      const parrafo = p(
+        t('En consecuencia, supongamos que las blancas tuviesen un alfil en "'), jg('g3'), t('" y las negras un caballo en "'), jg('g6'),
+        t('", entonces se habría logrado el propósito. O bien un alfil en "'), jg('f1'), t('" (en lugar de "'), jg('g3'), t('"), en cuyo caso…'),
+      );
+      const antes = plano(parrafo);
+      procesar(h2, parrafo, ...posiciones());
+      expect(plano(parrafo)).toBe(antes);
+      expect(destinos(parrafo)).toEqual([
+        ['g3', 'esquema-diagrama-27-alfil-g3', 0],
+        ['g6', 'esquema-diagrama-27-alfil-g3', 0],
+        ['f1', 'esquema-diagrama-27-alfil-f1', 0],
+      ]);
+    });
+
+    it('exige el color cuando el texto lo nombra', () => {
+      const negro = p(t('un alfil negro en "'), jg('g3'), t('"'));
+      const blanco = p(t('un alfil blanco en "'), jg('g3'), t('"'));
+      procesar(h2, negro, blanco, ...posiciones());
+      expect(destinos(negro)).toEqual([]);
+      expect(destinos(blanco)).toHaveLength(1);
+    });
+
+    it('deja como texto la pieza que ya está en todas las posiciones o en ninguna', () => {
+      const parrafo = p(t('el rey en "'), jg('g8'), t('" y la torre en "'), jg('h5'), t('"'));
+      procesar(h2, parrafo, ...posiciones());
+      expect(destinos(parrafo)).toEqual([]);
+    });
+
+    it('no usa las posiciones de otro apartado', () => {
+      const parrafo = p(t('un alfil en "'), jg('g3'), t('"'));
+      procesar(h2, parrafo, el('h2', {}, t('3. Otro')), ...posiciones());
+      expect(destinos(parrafo)).toEqual([]);
+    });
+  });
 });
