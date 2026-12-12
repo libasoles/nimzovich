@@ -31,6 +31,8 @@ export interface BoardProps {
   highlights?: readonly Key[];
   /** Overrides the label generated from the position. */
   label?: string;
+  /** Describes a position for screen readers; the default is Spanish (`describePosition`). */
+  describir?: (fen: string) => string;
   /** Casillas que pulsan una vez (la prosa las cita) y, más suave, las que `alcance` suma; `n` cambia con cada pedido para reiniciar la animación. */
   pulso?: { casillas: readonly Key[]; alcance: readonly Key[]; n: number } | undefined;
   /** Last move played, tinted on the board. */
@@ -105,7 +107,7 @@ const NONE: readonly never[] = [];
 /** Piece slide duration; also applies to read-only boards (e.g. game replay). */
 export const ANIMATION_MS = 350;
 
-export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumbers = '', markers = NONE, arrows = NONE, highlights = NONE, label, lastMove, pulso, onMove, freeMovement = false }: BoardProps) {
+export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumbers = '', markers = NONE, arrows = NONE, highlights = NONE, label, describir = describePosition, lastMove, pulso, onMove, freeMovement = false }: BoardProps) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
 
@@ -199,7 +201,7 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumb
   const dividerPosition = fileBoundary === undefined ? undefined : (orientation === 'white' ? fileBoundary : 8 - fileBoundary) * 12.5;
 
   const numbers = Array.from(squareNumbers.matchAll(/(?:^|\s)([a-h])([1-8]):(\d+)(?=\s|$)/g));
-  const positionLabel = describePosition(fen);
+  const positionLabel = describir(fen);
   const numbersLabel = numbers.map(([, file, rank, number]) => `${file}${rank} (${number})`).join(', ');
 
   return (

@@ -1,6 +1,6 @@
 import { ejemplos } from '../../data/ejemplos';
-import { replayGame } from '../game/replayGame';
 import { Diagram } from './Diagram';
+import { replayGame } from '../../../packages/widgets-libro-ajedrez/src/nucleo';
 
 export function DiagramaDelLibro({ id }: { id: string }) {
   const ejemplo = ejemplos[id];

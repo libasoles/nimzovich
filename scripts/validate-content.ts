@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 import { ejemplos } from '../src/data/ejemplos';
 import { chapterSchema } from '../src/lib/content';
 import { indice } from '../src/lib/indice';
-import { replayGame } from '../src/components/game/replayGame';
+import { replayGame } from '../packages/widgets-libro-ajedrez/src/nucleo';
 
 const directory = 'src/content/capitulos';
 const files = readdirSync(directory).filter((file) => file.endsWith('.mdx'));

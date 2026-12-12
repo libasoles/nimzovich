@@ -26,6 +26,8 @@ Toda casilla que nombra la prosa se puede tocar para verla en el tablero («d3»
 
 `rehypeFigurinas`, `rehypeCasillasCitadas`, `rehypeZonasCitadas` y la geometría del tablero viven en `packages/rehype-libro-ajedrez` (ver su README): no tienen palabras ni signos propios de este libro, que están en `ConfigLibro` (`configEspanol`). Lo propio del libro (íconos, posiciones de `ejemplos.ts`, `resaltesDelTexto.ts`) se les pasa desde `src/lib/libroAjedrez.ts`. Una regla de idioma nueva va a la configuración, no dentro del plugin.
 
+Los componentes genéricos (`Board`, `replayGame`, `PiezaIcono`, `Figurinas`, `Jugada`, `Icon`) viven en `packages/widgets-libro-ajedrez` (ver su README), con su tema en `boardTheme.css`. Lo que no toca React ni CSS (`replayGame`, `piezasLucide`) se importa desde `…/src/nucleo`, para que lo puedan usar `scripts/` y los plugins de rehype; el resto, desde `…/src/index`. `Diagram`, `Esquema`, `VisorDeDiagramas`, `TableroFijo` y `PartidaDelLibro` siguen en el proyecto hasta que reciban sus datos por props.
+
 ## Glosario y diccionario
 
 Los conceptos de ajedrez y de Nimzovich van en `src/data/glosario.ts`; las palabras cultas, poco usadas o propias de la traducción («en cuña»), en `src/data/diccionario.ts`. El texto del capítulo no se toca: el subrayado y el globo salen de `formas`. Al agregar un capítulo, revisá si trae conceptos o palabras nuevas y sumalos. Detalle en [Diseño](docs/diseno.md#capítulos).

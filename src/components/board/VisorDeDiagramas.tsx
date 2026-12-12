@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { DiagramaDelIndice } from '../../lib/diagramas';
-import { Icon } from '../ui/Icon';
 import { Diagram } from './Diagram';
 import { Esquema } from './Esquema';
 import { DIAGRAMA_CERRADO } from '../../lib/pausaAlTocar';
 import styles from './VisorDeDiagramas.module.css';
+import { Icon } from '../../../packages/widgets-libro-ajedrez/src/index';
 
 const MENCION = 'button.ref-diagrama[data-diagrama]';
 // Botones de lectura en voz alta: tocarlos no cierra el globo.

@@ -1,8 +1,8 @@
 import { ejemplos } from '../data/ejemplos';
-import { replayGame, type GameMove } from '../components/game/replayGame';
 import { sanDelLibro, type Nodo } from './rehypeNotasDePartida';
 import { idDeProsa, idDeVariante, jugadasDeProsa } from './partidaDeProsa';
 import { idDeEjemploDeDiagrama, numerosMencionados } from './mencionesDeDiagramas';
+import { type GameMove, replayGame } from '../../packages/widgets-libro-ajedrez/src/nucleo';
 
 const TITULO = /^h[2-6]$/;
 const PIEZAS: Record<string, string> = { Rey: 'K', Dama: 'Q', Torre: 'R', Alfil: 'B', Caballo: 'N', Peón: '' };

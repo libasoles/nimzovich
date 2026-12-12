@@ -1,14 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ejemplos } from '../../data/ejemplos';
-import { Board } from '../board/Board';
 import diagram from '../board/Diagram.module.css';
 import { alIrA, irA, ultimaPosicion, type IrA } from '../../lib/partidaEnlazada';
-import { Icon } from '../ui/Icon';
-import { Figurinas } from './Figurinas';
-import { Jugada } from './Jugada';
 import { pausaAlTocar } from '../../lib/pausaAlTocar';
-import { clampPly, replayGame, type GameMove } from './replayGame';
 import styles from './PartidaDelLibro.module.css';
+import { Board, Figurinas, type GameMove, Icon, Jugada, clampPly, replayGame } from '../../../packages/widgets-libro-ajedrez/src/index';
 
 const AUTOPLAY_MS = 1400;
 

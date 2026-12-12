@@ -1,14 +1,12 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Figurinas } from "../game/Figurinas";
 import { Chess } from "chessops/chess";
 import { makeFen, parseFen } from "chessops/fen";
 import { parseSquare } from "chessops/util";
 import type { Move } from "chessops/types";
 import type { Key } from "chessground/types";
-import { Board, type BoardProps } from "./Board";
 import { orientationFromText } from "./orientationFromText";
-import { Icon } from "../ui/Icon";
 import styles from "./Diagram.module.css";
+import { Board, type BoardProps, Figurinas, Icon } from '../../../packages/widgets-libro-ajedrez/src/index';
 
 export interface DiagramProps extends BoardProps {
   /** Caption shown under the board (e.g. «Diagrama 3»). */

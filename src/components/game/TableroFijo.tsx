@@ -4,12 +4,8 @@ import { ejemplos, type Ejemplo } from '../../data/ejemplos';
 import { fenDePosicion, idDePosicion, jugadasDeProsa, TITULO_DE_PROSA, varianteDeProsa } from '../../lib/partidaDeProsa';
 import { alcanceDe, rutaDeCaballo } from '../../../packages/rehype-libro-ajedrez/src/index';
 import { alIrA, alResaltar, irA, ultimaFijada, type IrA } from '../../lib/partidaEnlazada';
-import { Board } from '../board/Board';
-import { Icon } from '../ui/Icon';
-import { Figurinas } from './Figurinas';
-import { Jugada } from './Jugada';
-import { clampPly, jugarDesde, replayGame, type GameMove } from './replayGame';
 import styles from './TableroFijo.module.css';
+import { Board, Figurinas, type GameMove, Icon, Jugada, clampPly, jugarDesde, replayGame } from '../../../packages/widgets-libro-ajedrez/src/index';
 
 /**
  * El tablero de una partida fijado al pie de la pantalla. Aparece al tocar una jugada de la prosa enlazada a una

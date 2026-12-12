@@ -3,7 +3,6 @@
  * aquí se le dan el idioma (el español de Antonio Gude), los íconos de las piezas y las posiciones registradas en
  * `ejemplos.ts`. Otro libro hace lo mismo con su propio archivo.
  */
-import { atributosSvg, nodosDePieza } from '../components/game/piezasLucide';
 import { ejemplos } from '../data/ejemplos';
 import { resaltesDelTexto } from '../data/resaltesDelTexto';
 import { idDeEjemploDeDiagrama } from './mencionesDeDiagramas';
@@ -15,6 +14,7 @@ import {
   type OpcionesZonasCitadas,
   type PiezaDeJugada,
 } from '../../packages/rehype-libro-ajedrez/src/index';
+import { atributosSvg, nodosDePieza } from '../../packages/widgets-libro-ajedrez/src/nucleo';
 
 export * from '../../packages/rehype-libro-ajedrez/src/index';
 
