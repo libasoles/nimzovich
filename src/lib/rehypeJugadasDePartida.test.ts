@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ejemplos } from '../data/ejemplos';
 import rehypeFigurinas from './rehypeFigurinas';
 import rehypeJugadasDePartida from './rehypeJugadasDePartida';
 import type { Nodo } from './rehypeNotasDePartida';
@@ -103,6 +104,22 @@ describe('rehypeJugadasDePartida', () => {
       // La línea del diagrama solo juega ...♖c8: ♖xc7 no sigue la línea, así que no se enlaza.
       expect(destinos(prosa)).toEqual([['diagrama-27', 0, 1]]);
     });
+  });
+
+  it('lleva las variantes «si 1. ♖d7 …, sigue 1... ♖c8» al diagrama 30 que el bloque menciona (capítulo 3)', () => {
+    const prosa = p(t('En el diagrama 30 tenemos otro ejemplo. Por ejemplo: 1. ♕g4 g6 2. ♕h4 h5 3. ♕xf6, etc. Con el peón en "g4", sin embargo, las cosas no son tan fáciles, pues si 1. ♖d7 (amenazando 2. ♖1c7), sigue 1... ♖c8. O bien, si 1. ♖1c4 (con la amenaza 2. ♕f7+), 1... ♖f8. El procedimiento correcto es:'));
+    procesar(h3('2. El ataque'), partida('conquista-de-h7'), posicion('esquema-diagrama-30-sin-g4'), prosa);
+    const fen = ejemplos['conquista-de-h7']!.startFen!;
+    expect(enlazadas(prosa).map((b) => [b.dataPartida, b.dataPly])).toEqual([
+      ['esquema-diagrama-30-sin-g4', 1], ['esquema-diagrama-30-sin-g4', 2], ['esquema-diagrama-30-sin-g4', 3], ['esquema-diagrama-30-sin-g4', 4], ['esquema-diagrama-30-sin-g4', 5],
+      [`variante:${fen}|Rd7`, 1], [`variante:${fen}|Rd7 Rc8`, 2], [`variante:${fen}|R1c4`, 1], [`variante:${fen}|R1c4 Rf8`, 2],
+    ]);
+  });
+
+  it('no parte del diagrama mencionado si el bloque modifica su posición (capítulo 6, diagrama 153)', () => {
+    const prosa = p(t('Supongamos que, en el diagrama 153, el caballo negro se encuentra en "c5" en lugar de "f6". Si, sin embargo, 1. a3, entonces 1... a4! 2. b4 ♘b3!'));
+    procesar(h3('1. El peón doblado'), partida('conquista-de-h7'), prosa);
+    expect(enlazadas(prosa)).toEqual([]);
   });
 
   it('enlaza la coronación escrita sin «=» (capítulo 4, «4. f8♕» en el peón protegido)', () => {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Key } from 'chessground/types';
 import { ejemplos, type Ejemplo } from '../../data/ejemplos';
-import { fenDePosicion, idDePosicion, jugadasDeProsa, TITULO_DE_PROSA } from '../../lib/partidaDeProsa';
+import { fenDePosicion, idDePosicion, jugadasDeProsa, TITULO_DE_PROSA, varianteDeProsa } from '../../lib/partidaDeProsa';
 import { alcanceDe } from '../../lib/zonasDelTablero';
 import { alIrA, alResaltar, irA, ultimaFijada, type IrA } from '../../lib/partidaEnlazada';
 import { Board } from '../board/Board';
@@ -245,6 +245,8 @@ interface Libre {
 
 /** Una partida del texto (ver partidaDeProsa.ts) como ejemplo de una sola línea. */
 function ejemploDeProsa(id: string): Ejemplo | undefined {
+  const variante = varianteDeProsa(id);
+  if (variante) return { title: TITULO_DE_PROSA, pdfPage: 0, startFen: variante.fen, lines: [{ title: TITULO_DE_PROSA, moves: variante.moves }] };
   const moves = jugadasDeProsa(id);
   return moves ? { title: TITULO_DE_PROSA, pdfPage: 0, lines: [{ title: TITULO_DE_PROSA, moves }] } : undefined;
 }

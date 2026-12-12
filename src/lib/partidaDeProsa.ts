@@ -29,3 +29,17 @@ export function idDeProsa(sans: readonly string[]): string {
 export function jugadasDeProsa(id: string): string[] | undefined {
   return id.startsWith(PREFIJO) ? id.slice(PREFIJO.length).split(' ').filter(Boolean) : undefined;
 }
+
+const PREFIJO_VARIANTE = 'variante:';
+
+/**
+ * Una variante de la prosa que parte de un diagrama del libro con posición propia («si 1. ♖d7, sigue 1... ♖c8» en el
+ * diagrama 30): el id lleva la FEN y las jugadas (SAN) desde ella.
+ */
+export const idDeVariante = (fen: string, sans: readonly string[]): string => `${PREFIJO_VARIANTE}${fen}|${sans.join(' ')}`;
+
+export function varianteDeProsa(id: string): { fen: string; moves: string[] } | undefined {
+  if (!id.startsWith(PREFIJO_VARIANTE)) return undefined;
+  const [fen = '', jugadas = ''] = id.slice(PREFIJO_VARIANTE.length).split('|');
+  return { fen, moves: jugadas.split(' ').filter(Boolean) };
+}

@@ -66,7 +66,7 @@ El libro enseña una idea, no una partida: no se inventan las respuestas del otr
 
 Ejemplo (capítulo 2): «Volvamos al diagrama 15. Supongamos que las negras juegan el alfil hacia atrás. **1… ♗b6** … **2. ♕d2 0-0 3. 0-0-0 h6?**» y, a continuación, `<DiagramaDelLibro id="diagrama-16"/>`.
 
-Un `<DiagramaDelLibro>` cuyo ejemplo parte de una posición propia (`startFen`, en el ejemplo o en alguna línea) cuenta como partida del apartado: sus jugadas se enlazan igual que las de una `<PartidaDelLibro>`. Los diagramas que parten de la posición inicial quedan fuera a propósito: ya los cubren las partidas del texto (caso 3) y mezclarlos cambiaba enlaces que estaban bien. Las variantes (caso 2) no parten de estos diagramas, porque no empiezan en la posición inicial.
+Un `<DiagramaDelLibro>` cuyo ejemplo parte de una posición propia (`startFen`, en el ejemplo o en alguna línea) cuenta como partida del apartado: sus jugadas se enlazan igual que las de una `<PartidaDelLibro>`. Los diagramas que parten de la posición inicial quedan fuera a propósito: ya los cubren las partidas del texto (caso 3) y mezclarlos cambiaba enlaces que estaban bien. Las variantes (caso 2) solo parten de estos diagramas en el caso 9.
 
 ### 6. Posición descrita en la prosa
 
@@ -109,6 +109,18 @@ Datos del caso 27 (`ejemplos.ts`): `diagrama-27` (el diagrama 27, juegan negras,
 **Efecto colateral que hubo que cerrar.** Al registrar el diagrama 27 como partida del apartado, su «1... ♖c8» coincidía por número y color con el «sigue 1... ♖c8» del texto del diagrama 30 («si 1. ♖d7 (amenazando 2. ♖1c7), sigue 1... ♖c8»). Regla: la primera jugada negra de una posición propia no puede ser la respuesta a una blanca del mismo número que el bloque ya nombró. De paso corrige un enlace que ya estaba mal: en el capítulo 9, «después de 11. ♔f1 0-0!» llevaba «0-0!» al diagrama 120a en vez de a la partida del texto donde ya estaba «11. ♔f1».
 
 Casos del libro que enlaza (todo el libro; el resto del texto quedó igual): cap. 3 «...♖c8», «♗a6» y «♖1d4» (esquema modificado); cap. 8 (`el-jaque-descubierto`) «♖b8+?, por ...♖f8+» (línea del diagrama 111); cap. 9 (`la-cadena-de-peones`) «...fxe4» y «...f4» (diagrama 122); cap. 7 (`la-clavada`) «...h5» (diagrama 88). Tests: bloque «jugadas sueltas, sin número (caso 8)».
+
+### 9. Variante que parte de un diagrama con posición propia
+
+Ejemplo (capítulo 3, apartado 2, diagrama 30): «Con el peón en "g4", sin embargo, las cosas no son tan fáciles, pues si **1. ♖d7** (amenazando 2. ♖1c7), sigue **1... ♖c8**. O bien, si **1. ♖1c4** (con la amenaza 2. ♕f7+), **1... ♖f8**.» Ninguna línea juega esas jugadas, y el caso 2 solo sabía partir de partidas que arrancan en la posición inicial, así que no se enlazaba nada y el tablero fijo no mostraba la posición.
+
+Ahora la variante parte del diagrama que **el propio bloque menciona** («En el diagrama 30 tenemos…») y que tiene posición propia (`startFen`). El id es `variante:<FEN>|<jugadas>` (`idDeVariante` en `partidaDeProsa.ts`; `TableroFijo` lo arma con `startFen`). Reglas, todas conservadoras:
+
+- Solo el diagrama que el bloque nombra; nunca el vecino por cercanía. Si el bloque modifica la posición («Supongamos que, en el diagrama 153, el caballo negro se encuentra en "c5" en lugar de "f6"»: «supongamos» o «en lugar de»), no se enlaza: el diagrama ya no es esa posición. Caso real que lo motivó (capítulo 6).
+- Una variante nueva solo si la numeración coincide con la posición de partida del diagrama (`desfase`: «1.» con blancas, «1…» si la FEN es de negras); si no, se descarta.
+- Una continuación («1... ♖c8») se agrega a la variante anterior del mismo diagrama, con las mismas reglas de legalidad que el caso 2. Las amenazas entre paréntesis («2. ♖1c7») no se enlazan: la posición con la respuesta omitida no se conoce.
+
+Test: «lleva las variantes «si 1. ♖d7 …» al diagrama 30 que el bloque menciona» y «no parte del diagrama mencionado si el bloque modifica su posición». Nuevos enlaces en todo el libro: capítulo 3 (diagrama 30 y diagrama 31, «1. ♕h4 … 1… e3+»), capítulo 4 (diagrama 69, «1. ♔g3»).
 
 ## Cómo diagnosticar una jugada que no es clickeable
 

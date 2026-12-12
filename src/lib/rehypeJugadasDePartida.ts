@@ -1,7 +1,7 @@
 import { ejemplos } from '../data/ejemplos';
 import { replayGame, type GameMove } from '../components/game/replayGame';
 import { sanDelLibro, type Nodo } from './rehypeNotasDePartida';
-import { idDeProsa, jugadasDeProsa } from './partidaDeProsa';
+import { idDeProsa, idDeVariante, jugadasDeProsa } from './partidaDeProsa';
 import { idDeEjemploDeDiagrama, numerosMencionados } from './mencionesDeDiagramas';
 
 const TITULO = /^h[2-6]$/;
@@ -34,6 +34,8 @@ interface Partida {
   titulos: string[];
   /** Si arranca de la posición inicial: solo esas líneas sirven de base a una variante de la prosa. */
   desdeInicio: boolean;
+  /** La posición de partida de cada línea, si no es la inicial (un diagrama o un esquema). */
+  fens?: (string | undefined)[];
   /** Un diagrama que la prosa menciona («véase diagrama 25») sin dibujarlo en el apartado: solo vale desde la mención. */
   mencionado?: boolean;
 }
@@ -57,7 +59,14 @@ function partidaDe(id: string, posicion: number): Partida {
     lineas: ejemplo.lines.map((linea) => replayGame(linea.moves, linea.startFen ?? ejemplo.startFen).moves),
     titulos: ejemplo.lines.map((linea) => linea.title),
     desdeInicio: !ejemplo.startFen && ejemplo.lines.every((linea) => !linea.startFen),
+    fens: ejemplo.lines.map((linea) => linea.startFen ?? ejemplo.startFen),
   };
+}
+
+/** Una variante ya armada en el bloque: las jugadas (SAN) desde la posición inicial o, con `fen`, desde un diagrama. */
+interface Variante {
+  sans: string[];
+  fen?: string;
 }
 
 interface Enlace {
@@ -225,7 +234,12 @@ function abreSecuenciaPropia(bloque: Nodo, partidas: readonly Partida[]): boolea
 function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], propias: ReadonlySet<number>, anclas: readonly Partida[]) {
   let anterior: Enlace | undefined;
   const jugadas = jugadasDe(bloque);
-  const variantes: string[][] = [];
+  const variantes: Variante[] = [];
+  // Las diagramas que el bloque menciona («En el diagrama 30 …») y parten de una posición propia: de ahí parten sus variantes.
+  // Si el bloque modifica la posición («Supongamos que, en el diagrama 153, el caballo negro se encuentra en "c5" en lugar de
+  // "f6"»), el diagrama no es la posición de sus variantes: no se enlazan.
+  const modifica = /\bsupongamos\b|\ben lugar de\b/i.test(texto(bloque));
+  const mencionadas = modifica ? [] : partidas.filter((partida) => !partida.desdeInicio && numerosMencionados(texto(bloque)).some((numero) => idDeEjemploDeDiagrama(numero) === partida.id));
   // Las jugadas de un solo bando que una línea de un esquema (una partida que no parte de la posición inicial) juega tal
   // cual («1. ♘e6+ ♔~ 2. ♘xd8»: el texto omite al rey negro) no son una racha: se enlazan como cualquier jugada.
   const juegaUnEsquema = (jugada: Jugada) => partidas.some((partida) => !partida.desdeInicio && partida.lineas.some((linea) =>
@@ -268,7 +282,7 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
     if (anterior && previa && previa.nodo.tagName === 'button' && jugada.numerada && !continua(previa, jugada)
       && mediaJugada(jugada) <= mediaJugada(previa)
       && candidatos.some((c) => c.partida === anterior!.partida && c.linea === anterior!.linea)
-      && enlazarVariante(jugadas, i, anterior, variantes)) {
+      && enlazarVariante(jugadas, i, anterior, variantes, mencionadas)) {
       continue;
     }
     if (!candidatos.length) {
@@ -278,7 +292,7 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
       const precedente = vecinas.find((partida) => partida.posicion < posicion) ?? vecinas[0];
       const intermedia = precedente && [...propias].some((i) => i > Math.min(precedente.posicion, posicion) && i < Math.max(precedente.posicion, posicion));
       const base = anterior ?? desviada ?? (precedente && !intermedia ? { partida: precedente, linea: 0, ply: 0 } : undefined);
-      if (!enlazarVariante(jugadas, i, base, variantes)) anterior = undefined;
+      if (!enlazarVariante(jugadas, i, base, variantes, mencionadas)) anterior = undefined;
       continue;
     }
     // Si la jugada que sigue a esta continúa la secuencia, se prefiere la línea que también la juega.
@@ -429,7 +443,7 @@ function enlazarSueltas(bloque: Nodo, anclas: readonly Partida[]) {
  * delante). `variantes` guarda las líneas ya armadas, para que una alternativa («5... ♗h5?») o la continuación de otra
  * («6. ♕xf3») parta de la que corresponde. Devuelve si enlazó alguna.
  */
-function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: Enlace | undefined, variantes: string[][]): boolean {
+function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: Enlace | undefined, variantes: Variante[], mencionadas: readonly Partida[] = []): boolean {
   const primera = jugadas[desde]!;
   // Una negra sin número también abre una variante si responde, pegada, a la blanca que la partida sí juega («3. ♘c3 ♘f6»).
   const respuesta = desde > 0 && primera.color === 'black' && primera.pegada && jugadas[desde - 1]!.color === 'white'
@@ -443,21 +457,65 @@ function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: En
   if (previa && previa.nodo.tagName === 'button' && previa.color === 'white' && primera.color === 'white' && primera.numero === previa.numero + 1) return false;
   const previas = (primera.numero - 1) * 2 + (primera.color === 'black' ? 1 : 0);
   // Solo parte de una partida a la que el mismo bloque ya se refirió con una jugada suya.
-  if (!anterior?.partida.desdeInicio || previas === 0) return false;
-  const delJuego = anterior.partida.lineas[anterior.linea]!.map((move) => sanDelLibro(move.san));
   const tramo = [primera, ...tramoDesde(primera, jugadas.slice(desde + 1))].filter((j) => j.nodo.tagName !== 'button');
-  for (const base of [...variantes].reverse().concat([delJuego])) {
-    if (base.length < previas) continue;
-    const prefijo = base.slice(0, previas);
-    const largo = legales([...prefijo, ...tramo.map((jugada) => jugada.san)]) - prefijo.length;
-    if (largo <= 0) continue;
-    const linea = [...prefijo, ...tramo.slice(0, largo).map((jugada) => jugada.san)];
-    const id = idDeProsa(linea);
-    tramo.slice(0, largo).forEach((jugada, n) => volverBoton(jugada.nodo, id, 0, previas + n + 1));
-    variantes.push(linea);
-    return true;
+  if (anterior?.partida.desdeInicio && previas > 0) {
+    const delJuego = anterior.partida.lineas[anterior.linea]!.map((move) => sanDelLibro(move.san));
+    for (const base of [...variantes.filter((v) => !v.fen)].reverse().map((v) => v.sans).concat([delJuego])) {
+      if (base.length < previas) continue;
+      const prefijo = base.slice(0, previas);
+      const largo = legales([...prefijo, ...tramo.map((jugada) => jugada.san)]) - prefijo.length;
+      if (largo <= 0) continue;
+      const linea = [...prefijo, ...tramo.slice(0, largo).map((jugada) => jugada.san)];
+      const id = idDeProsa(linea);
+      tramo.slice(0, largo).forEach((jugada, n) => volverBoton(jugada.nodo, id, 0, previas + n + 1));
+      variantes.push({ sans: linea });
+      return true;
+    }
+    return false;
+  }
+  return enlazarVarianteDesdeDiagrama(tramo, previas, variantes, mencionadas);
+}
+
+/**
+ * Variante que parte de un diagrama del libro con posición propia (capítulo 3, diagrama 30: «si 1. ♖d7 (amenazando
+ * 2. ♖1c7), sigue 1... ♖c8. O bien, si 1. ♖1c4 …, 1... ♖f8»). Solo parte del diagrama que el propio bloque menciona, y
+ * solo hacia su posición de partida («1.» de la posición) o como continuación de otra variante del mismo diagrama
+ * («1... ♖c8» tras «1. ♖d7»). El id lleva la FEN y las jugadas (ver partidaDeProsa.ts).
+ */
+function enlazarVarianteDesdeDiagrama(tramo: readonly Jugada[], previas: number, variantes: Variante[], mencionadas: readonly Partida[]): boolean {
+  const fens = new Set(mencionadas.flatMap((partida) => partida.fens ?? []).filter((fen): fen is string => !!fen));
+  if (!fens.size || !tramo.length) return false;
+  // Continuación de otra variante del mismo diagrama («1... ♖c8» tras «1. ♖d7»).
+  for (const variante of [...variantes].reverse()) {
+    if (!variante.fen || !fens.has(variante.fen)) continue;
+    const largo = previas - desfase(variante.fen);
+    if (largo <= 0 || variante.sans.length < largo) continue;
+    const prefijo = variante.sans.slice(0, largo);
+    if (aplicar(tramo, prefijo, variante.fen, previas, variantes)) return true;
+  }
+  // Una variante nueva, desde la posición del diagrama.
+  for (const fen of fens) {
+    if (previas !== desfase(fen)) continue;
+    if (aplicar(tramo, [], fen, previas, variantes)) return true;
   }
   return false;
+}
+
+/** Cuántas medias jugadas se jugaron antes de la posición de la FEN (la numeración de la prosa es la del libro). */
+function desfase(fen: string): number {
+  const [, turno, , , , jugada] = fen.split(' ');
+  return (Number(jugada ?? 1) - 1) * 2 + (turno === 'b' ? 1 : 0);
+}
+
+function aplicar(tramo: readonly Jugada[], prefijo: readonly string[], fen: string, previas: number, variantes: Variante[]): boolean {
+  const todas = [...prefijo, ...tramo.map((jugada) => jugada.san)];
+  const largo = legales(todas, fen) - prefijo.length;
+  if (largo <= 0) return false;
+  const linea = todas.slice(0, prefijo.length + largo);
+  const id = idDeVariante(fen, linea);
+  tramo.slice(0, largo).forEach((jugada, n) => volverBoton(jugada.nodo, id, 0, previas - desfase(fen) + n + 1));
+  variantes.push({ fen, sans: linea });
+  return true;
 }
 
 function volverBoton(nodo: Nodo, partida: string, linea: number, ply: number) {
@@ -473,10 +531,10 @@ function volverBoton(nodo: Nodo, partida: string, linea: number, ply: number) {
 }
 
 /** Cuántas jugadas de la secuencia son legales desde la posición inicial, hasta la primera que no lo es. */
-function legales(sans: readonly string[]): number {
+function legales(sans: readonly string[], fen?: string): number {
   for (let n = sans.length; n > 0; n--) {
     try {
-      replayGame(sans.slice(0, n));
+      replayGame(sans.slice(0, n), fen);
       return n;
     } catch {
       // Se prueba con una jugada menos.
@@ -675,7 +733,7 @@ function enlazarProsa(bloques: readonly Nodo[]) {
   // variante: parte de la posición de esa secuencia justo antes de la jugada.
   for (const [indice, bloque] of bloques.entries()) {
     const jugadas = jugadasDe(bloque);
-    const variantes: string[][] = [];
+    const variantes: Variante[] = [];
     for (let i = 0; i < jugadas.length; i++) {
       const jugada = jugadas[i]!;
       // La secuencia más reciente que ya empezó cuando aparece la jugada (una anterior del mismo bloque también cuenta:
