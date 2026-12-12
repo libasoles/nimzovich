@@ -2,6 +2,10 @@
 
 Los capítulos llevan solo texto, diagramas y partidas del libro de Nimzovich (traducción de Antonio Gude). No agregues nada que la edición impresa no tenga: ni índices de secciones al comienzo del capítulo, ni meta-comentarios, ni paráfrasis editoriales. La interfaz se explica sola. Si delegás contenido a un subagente, incluí esta regla en el prompt.
 
+## Cotejo con la edición impresa
+
+Antes de dar por terminado un capítulo nuevo o un cambio en una posición, partida o jugada, seguí [Cotejo](docs/cotejo.md). Usá el PDF de Antonio Gude como fuente principal, cotejá las imágenes y la prosa, y comprobá la posición y las jugadas que muestra el lector. En un capítulo nuevo, cotejá todos sus tableros y líneas. Registrá el alcance, las discrepancias y cómo se resolvieron en `extraccion/`. Si delegás contenido, incluí esta regla en el encargo.
+
 ## Diseño
 
 Antes de crear o modificar una página, un capítulo, un tablero o una partida, leé [Diseño](docs/diseno.md). Ahí están la paleta sacada de la tapa, la tipografía, los tableros y el formato de los capítulos. En resumen: el proyecto se basa en Grau pero tiene identidad propia, con tinta violeta, el degradé de la tapa como único gesto fuerte y tableros de arena y pizarra azul, con a1 oscura (nunca violetas). No traslades el oro ni el verde de Grau.
@@ -14,7 +18,7 @@ Toda mención a un diagrama en la prosa («diagrama 2», «véase diagrama 15»,
 
 No bloquees la pantalla del lector. Nada de modales, fondos que tapen la página ni capas que impidan leer, scrollear o tocar el resto. Lo que se abre (diagramas, notas, menús, ayudas) va en un globo no modal anclado al elemento que lo abrió. Se cierra con Esc, con la cruz, tocando fuera o tocando de nuevo el origen. Ver [Diseño](docs/diseno.md#interacción).
 
-Si una jugada de la prosa no es clickeable o se enlaza a la posición equivocada, leé [Enlazado de jugadas](docs/enlazado-de-jugadas.md) antes de tocar `rehypeJugadasDePartida`. Ahí están las heurísticas, los casos del libro que las motivaron y cómo diagnosticar. Nunca se arregla cambiando el texto del capítulo. Al sumar o cambiar una heurística, agregá el caso a ese documento y un test. Ese documento también guía el traslado de estas reglas al libro de Grau.
+Si una jugada de la prosa no es clickeable o se enlaza a la posición equivocada, leé [Enlazado de jugadas](docs/enlazado-de-jugadas.md) antes de tocar `rehypeJugadasDePartida`. Ahí están las heurísticas, los casos del libro que las motivaron y cómo diagnosticar. Primero cotejá la transcripción con el impreso. Si ya coincide, corregí el enlazado sin cambiar el texto del libro. Al sumar o cambiar una heurística, agregá el caso a ese documento y un test. Ese documento también guía el traslado de estas reglas al libro de Grau.
 
 ## Glosario y diccionario
 
