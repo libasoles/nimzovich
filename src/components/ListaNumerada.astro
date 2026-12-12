@@ -1,5 +1,5 @@
 ---
-import ListaLectura from '../../packages/lectura-libro/src/astro/ListaNumerada.astro';
+import ListaLectura from 'lectura-libro/ListaNumerada.astro';
 import { vozDeLectura } from '../lib/vozDeLectura';
 ---
 <ListaLectura voz={vozDeLectura} base={import.meta.env.BASE_URL} {...Astro.props}><slot /></ListaLectura>

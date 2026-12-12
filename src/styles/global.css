@@ -3,7 +3,7 @@
  * piezas y nombre en violeta). Grau es tinta y oro; Nimzovich es el hipermoderno: grotesca
  * expandida para los títulos, tinta violeta, y el degradé de la tapa como único gesto fuerte.
  */
-@import '../../packages/lectura-libro/src/lectura.css';
+@import 'lectura-libro/lectura.css';
 
 :root {
   color-scheme: light;
@@ -16,6 +16,17 @@
   --lectura-linea: var(--line);
   --lectura-fuente: var(--f-display);
   --lectura-top: calc(3.5rem + 4px);
+  /* Tablero fijo y partida del libro (packages/tablero-libro). */
+  --libro-tinta: var(--ink);
+  --libro-tenue: var(--muted);
+  --libro-papel: var(--paper);
+  --libro-panel: var(--panel);
+  --libro-acento: var(--violet);
+  --libro-linea: var(--line);
+  --libro-ambar: var(--amber);
+  --libro-fuente-ui: var(--f-widget);
+  --libro-fuente-titulo: var(--f-display);
+  --libro-fuente-cuerpo: var(--f-body);
 }
 :root {
   /* Neutros: papel y paneles con la calidez de la tapa. */

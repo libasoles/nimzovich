@@ -1,5 +1,5 @@
 ---
-import ParrafoLectura from '../../packages/lectura-libro/src/astro/Parrafo.astro';
+import ParrafoLectura from 'lectura-libro/Parrafo.astro';
 import { vozDeLectura } from '../lib/vozDeLectura';
 ---
 <ParrafoLectura voz={vozDeLectura} base={import.meta.env.BASE_URL} {...Astro.props}><slot /></ParrafoLectura>

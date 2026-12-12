@@ -13,6 +13,7 @@ import rehypeJugadasDePartida from './src/lib/rehypeJugadasDePartida.ts';
 import rehypeResaltado from './src/lib/rehypeResaltado.ts';
 import remarkChessParagraphs from './src/lib/remarkChessParagraphs.ts';
 import { pwa } from './src/pwa/integracion.ts';
+import { alias, carpeta, dedupe, paquetes } from './paquetes.mjs';
 
 export default defineConfig({
   output: 'static',
@@ -29,4 +30,9 @@ export default defineConfig({
   integrations: [react(), mdx(), pwa()],
   server: { host: '127.0.0.1' },
   devToolbar: { enabled: false },
+  vite: {
+    resolve: { alias, dedupe },
+    server: { fs: { allow: ['.', carpeta] } },
+    ssr: { noExternal: paquetes },
+  },
 });

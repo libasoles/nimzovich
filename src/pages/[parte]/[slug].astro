@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BarraLectura from '../../../packages/lectura-libro/src/astro/BarraLectura.astro';
+import BarraLectura from 'lectura-libro/BarraLectura.astro';
 import Parrafo from '../../components/Parrafo.astro';
 import ListaNumerada from '../../components/ListaNumerada.astro';
 import Base from '../../layouts/Base.astro';
@@ -8,7 +8,7 @@ import DefinicionGlosario from '../../components/layout/DefinicionGlosario.astro
 import { VisorDeDiagramas } from '../../components/board/VisorDeDiagramas';
 import { TableroFijo } from '../../components/game/TableroFijo';
 import { diagramasDelLibro } from '../../lib/diagramas';
-import { idDePosicion } from '../../lib/partidaDeProsa';
+import { idDePosicion } from 'tablero-libro/nucleo';
 import { indice } from '../../lib/indice';
 import { chapterHref, sitePath } from '../../lib/sitePath';
 
@@ -70,119 +70,15 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
 </Base>
 
 <script>
-  import { iniciarLectura } from '../../../packages/lectura-libro/src/index';
-  import { alIrA, brevesDe, irA, pedidoDe, resaltarCasillas } from '../../lib/partidaEnlazada';
-  import { opcionesToque } from '../../lib/lectura';
+  import { iniciarLectura } from 'lectura-libro';
+  import { conectarTablero, type PosicionDeDiagrama } from 'tablero-libro';
 
   const texto = document.querySelector('#texto-capitulo');
-  const posiciones: Record<string, { partida: string; linea: number; ply: number; titulo: string }> =
-    JSON.parse(document.querySelector('#posiciones-de-diagramas')?.textContent || '{}');
-  texto?.addEventListener('click', (evento) => {
-    if (!(evento.target instanceof Element)) return;
-    const jugada = evento.target.closest<HTMLButtonElement>('button.jg-partida');
-    if (jugada) tocarJugada(jugada);
-    const casilla = evento.target.closest<HTMLButtonElement>('button.casilla-citada');
-    if (casilla) tocarJugada(casilla);
-    const zona = evento.target.closest<HTMLButtonElement>('button.zona-citada');
-    if (zona) tocarZona(zona);
-  });
+  const posiciones: Record<string, PosicionDeDiagrama> = JSON.parse(document.querySelector('#posiciones-de-diagramas')?.textContent || '{}');
 
-  // Jugadas de la prosa enlazadas a una partida (rehypeJugadasDePartida): llevan el tablero a esa jugada y lo
-  // fijan al pie. Al tocarlas, la jugada sube al tope de la pantalla; al oírlas, el tablero acompaña al audio.
-  const suave = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
-  let jugadaActual: HTMLButtonElement | undefined;
-  let origen: HTMLButtonElement | undefined;
-  /** La descripción de posición que se está oyendo: el tablero se lleva a ella una sola vez. */
-  let posicionOida: Element | undefined;
-
-  function tocarJugada(jugada: HTMLButtonElement) {
-    const pedido = pedidoDe(jugada, 'toque');
-    if (!pedido) return;
-    origen = jugada;
-    irA(pedido);
-    // Después de que el tablero fijo reserve su altura al pie, para que la página tenga lugar para subir.
-    requestAnimationFrame(() => jugada.scrollIntoView({ block: 'start', behavior: suave() }));
-  }
-
-  /** Una columna, fila, diagonal o casilla citada: con posición propia (dentro de una descrita) el tablero fijo va a ella; si no, ilumina lo que muestra. */
-  function tocarZona(zona: HTMLButtonElement) {
-    const casillas = (zona.dataset.casillas ?? '').split(' ');
-    const diagrama = posiciones[zona.dataset.diagrama ?? ''];
-    const pedido = pedidoDe(zona, 'toque');
-    if (pedido) irA(pedido);
-    else if (diagrama) irA({ ...diagrama, fijar: 'toque', casillas, ...(zona.dataset.caballo ? { caballo: true } : {}), ...(brevesDe(zona) ? { breves: brevesDe(zona) } : {}) });
-    else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: true, ...(zona.dataset.caballo ? { caballo: true } : {}), ...(brevesDe(zona) ? { breves: brevesDe(zona) } : {}) });
-    // Con `nearest` la página solo se mueve si el tablero fijo tapa la mención (respeta el scroll-padding al pie).
-    requestAnimationFrame(() => zona.scrollIntoView({ block: 'nearest', behavior: suave() }));
-  }
-
-  /** La mención «diagrama N» que se está oyendo: el tablero fijo, si está abierto, se lleva a ese diagrama una sola vez. */
-  let diagramaOido: Element | undefined;
-  /** La casilla citada que se está oyendo: pulsa una sola vez. */
-  let casillaOida: Element | undefined;
-  /** La zona citada (columna, fila, diagonal, casilla) que se está oyendo: se ilumina una sola vez. */
-  let zonaOida: Element | undefined;
-
-  function oirJugada(elemento: Element) {
-    const mencion = elemento.closest<HTMLElement>('button.ref-diagrama');
-    if (mencion) {
-      if (mencion === diagramaOido) return;
-      diagramaOido = mencion;
-      const destino = posiciones[mencion.dataset.diagrama ?? ''];
-      if (destino) irA({ ...destino, fijar: 'audio', mencion: true });
-      return;
-    }
-    diagramaOido = undefined;
-    // La voz nombra una columna, fila, diagonal o casilla: se ilumina sobre el tablero fijo si ya está abierto.
-    const zona = elemento.closest<HTMLButtonElement>('button.zona-citada');
-    if (zona) {
-      if (zona === zonaOida) return;
-      zonaOida = zona;
-      const pedido = pedidoDe(zona, 'audio');
-      if (pedido) irA(pedido);
-      else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: false, ...(zona.dataset.caballo ? { caballo: true } : {}), ...(brevesDe(zona) ? { breves: brevesDe(zona) } : {}) });
-      return;
-    }
-    zonaOida = undefined;
-    // La voz nombra la casilla de «alfil en "g3"»: el tablero fijo va a esa posición y la casilla pulsa.
-    const citada = elemento.closest<HTMLElement>('.casilla-citada .jg');
-    if (citada) {
-      if (citada === casillaOida) return;
-      casillaOida = citada;
-      const pedido = pedidoDe(citada.closest('button.casilla-citada')!, 'audio');
-      if (pedido) irA(pedido);
-      return;
-    }
-    casillaOida = undefined;
-    // La descripción de una posición («Blancas: ♖g1, …») ya muestra el tablero en esa posición.
-    const jugada = elemento.closest<HTMLElement>('button.jg-partida, .pos-texto');
-    if (!jugada || jugada === jugadaActual || jugada === posicionOida) return;
-    posicionOida = jugada instanceof HTMLButtonElement ? undefined : jugada;
-    const pedido = pedidoDe(jugada, 'audio');
-    if (!pedido) return;
-    origen = jugada instanceof HTMLButtonElement ? jugada : undefined;
-    irA(pedido);
-  }
-
-  // Un solo audio por vez, barra fija y punto guía (packages/lectura-libro). Cada palabra que se oye llega a oirJugada.
-  iniciarLectura({ texto, claveSeguir: 'nimzovich:seguir-lectura', alOir: oirJugada, pausaAlTocar: opcionesToque });
-
-  // Subraya en la prosa la jugada que muestra el tablero: la tocada u oída, o si el tablero se movió por su
-  // cuenta, la jugada equivalente más cercana a la anterior.
-  alIrA(({ partida, linea, ply }) => {
-    // Una jugada hipotética (data-flecha) comparte posición con las demás: solo se subraya si es la que se tocó.
-    const candidatas = Array.from(texto?.querySelectorAll<HTMLButtonElement>(
-      `button.jg-partida[data-partida="${CSS.escape(partida)}"][data-linea="${linea}"][data-ply="${ply}"]`,
-    ) ?? []).filter((boton) => !boton.dataset.flecha || boton === origen);
-    const cerca = (boton: HTMLButtonElement) => Math.abs(boton.getBoundingClientRect().top - (jugadaActual ?? origen)!.getBoundingClientRect().top);
-    const nueva = origen && candidatas.includes(origen) ? origen
-      : jugadaActual || origen ? candidatas.sort((a, b) => cerca(a) - cerca(b))[0] : undefined;
-    origen = undefined;
-    if (!nueva && jugadaActual?.dataset.partida !== partida) return;
-    jugadaActual?.removeAttribute('aria-current');
-    jugadaActual = nueva;
-    jugadaActual?.setAttribute('aria-current', 'step');
-  });
+  // Prosa ↔ tablero fijo ↔ audio: tocar u oír una jugada, casilla, zona o «diagrama N» lleva el tablero fijo ahí.
+  const tablero = conectarTablero({ texto, posiciones });
+  iniciarLectura({ texto, claveSeguir: 'nimzovich:seguir-lectura', alOir: tablero.alOir, pausaAlTocar: tablero.opcionesToque });
 </script>
 
 <script>

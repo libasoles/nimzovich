@@ -12,6 +12,16 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react",
+    "paths": {
+      "widgets-libro-ajedrez": ["./packages/widgets-libro-ajedrez/src/index.ts"],
+      "widgets-libro-ajedrez/nucleo": ["./packages/widgets-libro-ajedrez/src/nucleo.ts"],
+      "rehype-libro-ajedrez": ["./packages/rehype-libro-ajedrez/src/index.ts"],
+      "lectura-libro": ["./packages/lectura-libro/src/index.ts"],
+      "lectura-libro/nucleo": ["./packages/lectura-libro/src/nucleo.ts"],
+      "lectura-libro/*.astro": ["./packages/lectura-libro/src/astro/*.astro"],
+      "tablero-libro": ["./packages/tablero-libro/src/index.ts"],
+      "tablero-libro/nucleo": ["./packages/tablero-libro/src/nucleo.ts"]
+    },
     "types": [
       "node"
     ]

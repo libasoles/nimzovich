@@ -1,6 +1,6 @@
 import { ejemplos } from '../data/ejemplos';
 import { sanDelLibro, type Nodo } from './rehypeNotasDePartida';
-import { idDeProsa, idDeVariante, jugadasDeProsa } from './partidaDeProsa';
+import { idDeProsa, idDeVariante, jugadasDeProsa } from 'tablero-libro/nucleo';
 import { idDeEjemploDeDiagrama, numerosMencionados } from './mencionesDeDiagramas';
 import { type GameMove, replayGame } from '../../packages/widgets-libro-ajedrez/src/nucleo';
 

@@ -1,6 +1,6 @@
 .figure {
   margin: 24px 0 32px;
-  font-family: var(--f-widget);
+  font-family: var(--libro-fuente-ui);
 }
 
 .root {
@@ -54,20 +54,20 @@
 }
 
 .button {
-  font-family: var(--f-widget);
+  font-family: var(--libro-fuente-ui);
   font-size: calc(1.0625rem * var(--font-scale));
   font-weight: 500;
   line-height: 1.1;
   min-height: 40px;
   padding: 6px 14px;
   background: transparent;
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  color: var(--libro-tinta);
+  border: 2px solid var(--libro-tinta);
   border-radius: 0;
   cursor: pointer;
 }
 .button:hover:not(:disabled) {
-  background: var(--panel);
+  background: var(--libro-panel);
 }
 .button:disabled {
   /* 0.55 deja el ícono en ~3:1 sobre el papel: se ve inactivo pero legible. */
@@ -77,20 +77,20 @@
 
 .button.primary {
   width: 100%;
-  background: color-mix(in srgb, var(--amber) 55%, var(--paper));
+  background: color-mix(in srgb, var(--libro-ambar) 55%, var(--libro-papel));
   font-weight: 700;
   font-size: calc(1.3125rem * var(--font-scale));
   min-height: 54px;
   padding: 8px 26px;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 4px 4px 0 var(--libro-tinta);
 }
 .button.primary:hover:not(:disabled),
 .button.primary[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--amber) 32%, var(--paper));
+  background: color-mix(in srgb, var(--libro-ambar) 32%, var(--libro-papel));
 }
 .button.primary:active:not(:disabled) {
   transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 var(--ink);
+  box-shadow: 1px 1px 0 var(--libro-tinta);
 }
 
 .stepper {
@@ -115,9 +115,9 @@
   padding: 4px 6px 4px 4px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  color: var(--ink);
+  color: var(--libro-tinta);
   font-variant-numeric: tabular-nums;
-  scrollbar-color: var(--muted) rgba(0, 0, 0, 0.06);
+  scrollbar-color: var(--libro-tenue) rgba(0, 0, 0, 0.06);
 }
 
 .scrollMore {
@@ -129,14 +129,14 @@
   width: 100%;
   padding: 4px;
   border: 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--libro-linea);
   background: transparent;
-  color: var(--muted);
+  color: var(--libro-tenue);
   cursor: pointer;
 }
 
 .scrollMore:hover:not(:disabled) {
-  background: var(--panel);
+  background: var(--libro-panel);
 }
 
 .scrollMore:disabled {
@@ -160,7 +160,7 @@
 }
 
 .moves::-webkit-scrollbar-thumb {
-  background: var(--muted);
+  background: var(--libro-tenue);
   border-radius: 5px;
 }
 
@@ -174,7 +174,7 @@
 }
 
 .moveNumber {
-  color: var(--muted);
+  color: var(--libro-tenue);
   font-size: calc(0.9rem * var(--font-scale));
   text-align: right;
   padding-right: 0.3rem;
@@ -191,7 +191,7 @@
   font-size: calc(1.25rem * var(--font-scale));
   font-weight: 400;
   line-height: 1.4;
-  color: var(--ink);
+  color: var(--libro-tinta);
   white-space: nowrap;
   cursor: pointer;
   text-decoration: underline transparent;
@@ -201,8 +201,8 @@
 
 .move:hover {
   background: transparent;
-  color: var(--ink);
-  text-decoration-color: var(--muted);
+  color: var(--libro-tinta);
+  text-decoration-color: var(--libro-tenue);
 }
 
 .move[aria-current='step'] {
@@ -213,16 +213,16 @@
 }
 
 .move:focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--libro-tinta);
   outline-offset: 3px;
 }
 
 .move :global(.pieza-icono) {
-  color: var(--muted);
+  color: var(--libro-tenue);
 }
 
 .ellipsis {
-  color: var(--muted);
+  color: var(--libro-tenue);
   padding-left: 0.15rem;
   font-size: calc(1.25rem * var(--font-scale));
 }
@@ -289,9 +289,9 @@
     max-height: 100%;
     display: flex;
     flex-direction: column;
-    border-left: 2px solid var(--line);
-    color: var(--ink);
-    font: calc(1.25rem * var(--font-scale)) / 1.5 var(--f-body);
+    border-left: 2px solid var(--libro-linea);
+    color: var(--libro-tinta);
+    font: calc(1.25rem * var(--font-scale)) / 1.5 var(--libro-fuente-cuerpo);
   }
 }
 
@@ -302,7 +302,7 @@
   align-items: center;
   height: 1.5em;
   margin-left: 8px;
-  color: var(--violet);
+  color: var(--libro-acento);
 }
 
 .comentarioIcono svg {
@@ -314,7 +314,7 @@
   padding: 0 8px 0 18px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: var(--muted) transparent;
+  scrollbar-color: var(--libro-tenue) transparent;
 }
 
 .comentarioTexto p,
@@ -327,4 +327,15 @@
 
 .comentarioTexto > div > :last-child {
   margin-bottom: 0;
+}
+
+/* Pie de la partida: igual que el de los diagramas del libro. */
+.caption {
+  margin: 0.75rem auto 0;
+  max-width: 34rem;
+  /* Casi del tamaño de la prosa: Garamond tiene ojo chico y a 1.06rem el pie quedaba diminuto. */
+  font: calc(clamp(1.1875rem, 2vw, 1.25rem) * var(--font-scale)) / 1.4 var(--libro-fuente-ui);
+  color: var(--libro-tenue);
+  text-align: center;
+  text-wrap: balance;
 }

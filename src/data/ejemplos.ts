@@ -1,28 +1,5 @@
-/** Una flecha del tablero fijo, por ejemplo hacia las casillas que el rey tenía a su alcance. */
-export interface Flecha {
-  from: string;
-  to: string;
-  /** Celeste (por defecto) para las alternativas; verde para la jugada que el libro sigue. */
-  color?: 'celeste' | 'verde';
-}
-
-export interface Linea {
-  title: string;
-  moves: readonly string[];
-  startFen?: string;
-  /** Flechas que se dibujan en la posición que deja cada media jugada (0 es la de partida). */
-  flechas?: Readonly<Record<number, readonly Flecha[]>>;
-}
-
-export interface Ejemplo {
-  title: string;
-  pdfPage: number;
-  startFen?: string;
-  diagramPly?: number;
-  /** FEN impreso de un diagrama parcial o compuesto. */
-  diagramFen?: string;
-  lines: readonly Linea[];
-}
+import type { Ejemplo, Flecha, Linea } from '../../packages/tablero-libro/src/tipos';
+export type { Ejemplo, Flecha, Linea };
 
 const avanceDelPeonC = ['c5', 'Kc7', 'Kd5', 'Kd7', 'c6+', 'Kc7', 'Kc5', 'Kc8', 'Kd6', 'Kd8', 'c7+', 'Kc8', 'Kc6'];
 
