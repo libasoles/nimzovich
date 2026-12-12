@@ -167,8 +167,27 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
     ubicarBarra();
   }
 
+  // Mientras suena la lectura, la pantalla no se apaga (Screen Wake Lock; el sistema lo suelta al ocultar la pestaña).
+  let pantallaActiva: WakeLockSentinel | undefined;
+  function mantenerPantalla(activar: boolean) {
+    if (!activar) {
+      pantallaActiva?.release().catch(() => {});
+      pantallaActiva = undefined;
+      return;
+    }
+    if (pantallaActiva && !pantallaActiva.released) return;
+    navigator.wakeLock?.request('screen').then((candado) => {
+      pantallaActiva = candado;
+      if (audio.paused || audio.ended) mantenerPantalla(false);
+    }).catch(() => {});
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !audio.paused && !audio.ended) mantenerPantalla(true);
+  });
+
   function mostrarEstado() {
     const sonando = !audio.paused && !audio.ended;
+    mantenerPantalla(sonando);
     if (parrafo) marcar(parrafo, sonando);
     if (botonPausa) {
       botonPausa.toggleAttribute('data-pausado', !sonando);
