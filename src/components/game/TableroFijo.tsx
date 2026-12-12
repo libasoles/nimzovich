@@ -195,6 +195,8 @@ export function TableroFijo() {
         </div>
         <div className={styles.lateral}>
           <div className={styles.cabecera}>
+            {/* Expandido y abierto por la lectura automática: el nombre del diagrama, chico, arriba a la izquierda. */}
+            {pedido.mencion && !libre && <p className={styles.nombreDiagrama}><Figurinas>{pedido.titulo ?? ejemplo.title}</Figurinas></p>}
             {/* Flotan en la esquina: solo le quitan ancho al primer renglón del título. */}
             <div className={styles.acciones}>
               <button type="button" className={styles.accion} onClick={desfijar} aria-label="Desfijar el tablero" title="Desfijar">
