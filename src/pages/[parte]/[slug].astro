@@ -43,10 +43,13 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
           <svg class="icono-pausa" viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg>
         </button>
         <button type="button" id="barra-stop" class="barra-lectura-boton barra-lectura-icono" aria-label="Detener" title="Detener">
-          <svg viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><path d="M4 4h8v8H4z" /></svg>
+          <svg viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><path d="M3 3h10v10H3z" /></svg>
+        </button>
+        <button type="button" id="barra-seguir" class="barra-lectura-boton barra-lectura-icono barra-lectura-seguir" aria-pressed="false" aria-label="Seguir la lectura en el texto" title="Seguir la lectura en el texto">
+          <svg viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><circle cx="8" cy="8" r="3.5" /></svg>
         </button>
       </div>
-      <button type="button" id="barra-cerrar" class="barra-lectura-boton" aria-label="Cerrar la barra de lectura" title="Cerrar">
+      <button type="button" id="barra-cerrar" class="barra-lectura-boton barra-lectura-icono barra-lectura-cerrar" aria-label="Cerrar la barra de lectura" title="Cerrar">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     </div>
@@ -118,6 +121,43 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
     document.documentElement.style.setProperty('--alto-barra-lectura', barra.hidden ? '0px' : `${barra.offsetHeight}px`);
   }
   addEventListener('resize', ubicarBarra);
+
+  // Con «seguir» activo, el texto que se narra se mantiene a la vista sin que el lector scrollee.
+  const botonSeguir = document.querySelector<HTMLButtonElement>('#barra-seguir');
+  let seguirTexto = false;
+  try { seguirTexto = localStorage.getItem('nimzovich:seguir-lectura') === '1'; } catch {}
+  botonSeguir?.setAttribute('aria-pressed', String(seguirTexto));
+
+  /** La franja de pantalla donde se lee: entre lo que fija arriba (barra, diagrama) y lo que fija abajo (tablero). */
+  function franjaVisible() {
+    let arriba = Math.max(topbar?.getBoundingClientRect().bottom ?? 0, barra && !barra.hidden ? barra.getBoundingClientRect().bottom : 0);
+    let abajo = innerHeight - (Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tablero-fijo-alto')) || 0);
+    const fijado = document.querySelector('figure[data-pinned]')?.getBoundingClientRect();
+    if (fijado) {
+      if (fijado.top < innerHeight / 2) arriba = Math.max(arriba, fijado.bottom);
+      else abajo = Math.min(abajo, fijado.top);
+    }
+    return { arriba, abajo };
+  }
+
+  /** Si el punto de lectura salió de la franja visible, lleva el texto para que quede a un tercio de ella. */
+  function seguirPunto(forzar = false) {
+    if (!seguirTexto || audio.paused) return;
+    const punto = document.querySelector('.guia-lectura');
+    if (!punto) return;
+    const rect = punto.getBoundingClientRect();
+    const { arriba, abajo } = franjaVisible();
+    const margen = Math.min(72, (abajo - arriba) / 4);
+    if (!forzar && rect.top >= arriba + margen && rect.bottom <= abajo - margen) return;
+    scrollBy({ top: rect.top - (arriba + (abajo - arriba) / 3), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+
+  botonSeguir?.addEventListener('click', () => {
+    seguirTexto = !seguirTexto;
+    botonSeguir.setAttribute('aria-pressed', String(seguirTexto));
+    try { localStorage.setItem('nimzovich:seguir-lectura', seguirTexto ? '1' : '0'); } catch {}
+    seguirPunto(true);
+  });
 
   function mostrarBarra() {
     if (!barra || !barra.hidden) return;
@@ -279,6 +319,7 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
   let zonaOida: Element | undefined;
 
   function oirJugada(elemento: Element) {
+    seguirPunto();
     const mencion = elemento.closest<HTMLElement>('button.ref-diagrama');
     if (mencion) {
       if (mencion === diagramaOido) return;
