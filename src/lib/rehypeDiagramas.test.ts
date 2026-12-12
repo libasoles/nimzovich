@@ -35,6 +35,18 @@ describe('marcarMenciones', () => {
 });
 
 describe('rehypeDiagramas: diagrama siguiente', () => {
+  it('enlaza la figura numerada de una partida interactiva que sigue', () => {
+    const arbol = {
+      type: 'root',
+      children: [
+        { type: 'element', tagName: 'p', children: [{ type: 'text', value: 'Ver diagrama siguiente' }] },
+        { type: 'mdxJsxFlowElement', name: 'PartidaDelLibro', attributes: [{ name: 'id', value: 'superproteccion-jacobsen' }] },
+      ],
+    };
+    rehypeDiagramas()(arbol, { path: 'la-superproteccion.mdx' });
+    expect(arbol.children[0]!.children![1]).toMatchObject({ tagName: 'button', properties: { dataDiagrama: '183' } });
+  });
+
   it('apunta al primer Diagram que sigue y deja texto si no hay', () => {
     const diagrama = (caption: string) => ({
       type: 'mdxJsxFlowElement',

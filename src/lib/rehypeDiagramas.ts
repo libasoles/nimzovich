@@ -1,4 +1,5 @@
 import { basename } from 'node:path';
+import { ejemplos } from '../data/ejemplos';
 import { diagramasDelLibro } from './diagramas';
 import { MENCION, OTRO } from './mencionesDeDiagramas';
 
@@ -14,7 +15,7 @@ interface Nodo {
 
 const OMITIR = new Set(['a', 'button', 'code', 'pre', 'script', 'style', 'svg', 'figcaption', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
 
-// «Ver diagrama siguiente»: apunta al primer `<Diagram>` que viene después en el capítulo.
+// «Ver diagrama siguiente»: apunta a la primera figura numerada que viene después en el capítulo.
 const SIGUIENTE = /(?<![\p{L}\p{N}])diagrama siguiente(?![\p{L}\p{N}])/giu;
 const PIE = /Diagrama (\d+[a-z]?|[IVXL]+)(?:\.|$|")/;
 
@@ -26,8 +27,12 @@ const referencia = (numero: string, contenido: string): Nodo => ({
   children: [texto(contenido)],
 });
 
-/** Número del diagrama que escribe un `<Diagram caption=…/>` de MDX, si es uno. */
+/** Número impreso en una figura del capítulo, incluida una partida con epígrafe de diagrama. */
 function numeroDeDiagrama(nodo: Nodo): string | undefined {
+  if (nodo.name === 'PartidaDelLibro' || nodo.name === 'DiagramaDelLibro') {
+    const id = nodo.attributes?.find((atributo) => atributo.name === 'id')?.value;
+    return typeof id === 'string' ? ejemplos[id]?.title.match(PIE)?.[1] : undefined;
+  }
   if (nodo.name !== 'Diagram') return undefined;
   const caption = nodo.attributes?.find((atributo) => atributo.name === 'caption')?.value;
   const crudo = typeof caption === 'string' ? caption : (caption as { value?: string } | undefined)?.value;

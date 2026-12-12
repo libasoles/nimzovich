@@ -397,6 +397,13 @@ export const glosario: Concepto[] = [
     capitulo: 'el-centro-a-distancia',
   },
   {
+    id: 'casilla-de-reserva',
+    termino: 'Casilla de reserva',
+    definicion: 'Casilla prevista de antemano a la que una pieza puede retirarse si cambia la posición, para seguir cumpliendo su función estratégica.',
+    formas: 'casillas? de reserva',
+    capitulo: 'la-superproteccion',
+  },
+  {
     id: 'movilidad-colectiva',
     termino: 'Movilidad colectiva',
     definicion: 'Capacidad de una masa de peones para avanzar como conjunto. Un peón retrasado puede favorecer ese avance al sostener a los que van delante.',

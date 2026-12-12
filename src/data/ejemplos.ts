@@ -3339,4 +3339,400 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     startFen: '1k6/1n6/3q4/4P3/p7/7P/PQ5K/8 b - - 0 1',
     lines: [{ title: 'Línea del libro', moves: ['a3', 'Qxb7+'] }],
   },
+  // Segunda parte, capítulo 4. La superprotección.
+  'superproteccion-rubinstein': {
+    title: 'Nimzovich – Rubinstein, Karlsbad 1911.',
+    pdfPage: 198,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+          'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'h5', 'g3', 'Rc8', 'Kg2', 'g6', 'h3', 'Be7', 'Qd2', 'a5', 'Rc1', 'Bf8',
+          'Qd1', 'Bh6', 'Rc3', 'O-O', 'g4', 'Nfe7', 'Na3', 'Nb4', 'Nc2', 'Rxc3', 'Bxc3', 'Nxc2', 'Qxc2', 'Rc8', 'Qb2', 'Bb5',
+          'Bxb5', 'Qxb5', 'Bd2', 'Bf8', 'Rc1', 'hxg4', 'hxg4', 'Rc6', 'Qa3', 'Rxc1', 'Qxc1',
+        ],
+      },
+      {
+        title: '14. g4',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+          'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'h5', 'g3', 'Rc8', 'Kg2', 'g6', 'g4', 'Nh4+',
+        ],
+      },
+      {
+        title: '29… ♘f5',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6', 'Bd3', 'cxd4', 'cxd4', 'Bd7', 'Be2', 'Nge7',
+          'b3', 'Nf5', 'Bb2', 'Bb4+', 'Kf1', 'h5', 'g3', 'Rc8', 'Kg2', 'g6', 'h3', 'Be7', 'Qd2', 'a5', 'Rc1', 'Bf8',
+          'Qd1', 'Bh6', 'Rc3', 'O-O', 'g4', 'Nfe7', 'Na3', 'Nb4', 'Nc2', 'Rxc3', 'Bxc3', 'Nxc2', 'Qxc2', 'Rc8', 'Qb2', 'Bb5',
+          'Bxb5', 'Qxb5', 'Bd2', 'Bf8', 'Rc1', 'hxg4', 'hxg4', 'Rc6', 'Qa3', 'Nf5', 'Rxc6', 'Bxa3', 'Rc8+', 'Kg7', 'gxf5',
+        ],
+      },
+    ],
+  },
+  'superproteccion-spielmann': {
+    title: 'Nimzovich – Spielmann, Estocolmo 1920.',
+    pdfPage: 199,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Nf3', 'Nc6', 'c3', 'Qb6', 'Be2', 'cxd4', 'cxd4', 'Nh6', 'Nc3', 'Nf5',
+          'Na4', 'Qa5+', 'Bd2', 'Bb4', 'Bc3', 'Bd7', 'a3', 'Bxc3+', 'Nxc3', 'h5', 'O-O', 'Rc8', 'Qd2', 'Qd8', 'h3', 'Na5',
+          'Rad1', 'Qb6', 'Rfe1', 'Nc4', 'Bxc4', 'Rxc4', 'Ne2', 'Ba4', 'Rc1', 'Bb3', 'Rxc4', 'Bxc4', 'Ng3', 'Ne7',
+        ],
+      },
+      {
+        title: '11… ♗xc3+ y 12… ♕b4',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Nf3', 'Nc6', 'c3', 'Qb6', 'Be2', 'cxd4', 'cxd4', 'Nh6', 'Nc3', 'Nf5',
+          'Na4', 'Qa5+', 'Bd2', 'Bb4', 'Bc3', 'Bxc3+', 'Nxc3', 'Qb4', 'Bb5', 'O-O', 'Bxc6', 'Qxb2', 'Na4', 'Qb4+', 'Qd2',
+        ],
+      },
+      {
+        title: '11… ♗xc3+ y 12… ♕b6',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Nf3', 'Nc6', 'c3', 'Qb6', 'Be2', 'cxd4', 'cxd4', 'Nh6', 'Nc3', 'Nf5',
+          'Na4', 'Qa5+', 'Bd2', 'Bb4', 'Bc3', 'Bxc3+', 'Nxc3', 'Qb6', 'Na4',
+        ],
+      },
+      {
+        title: '16… g5',
+        moves: [
+          'e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'Nf3', 'Nc6', 'c3', 'Qb6', 'Be2', 'cxd4', 'cxd4', 'Nh6', 'Nc3', 'Nf5',
+          'Na4', 'Qa5+', 'Bd2', 'Bb4', 'Bc3', 'Bd7', 'a3', 'Bxc3+', 'Nxc3', 'h5', 'O-O', 'Rc8', 'Qd2', 'Qd8', 'h3', 'g5',
+          'g4', 'hxg4', 'hxg4', 'Nh4', 'Nxh4', 'Rxh4', 'Kg2',
+        ],
+      },
+    ],
+  },
+  'superproteccion-reti-yates': {
+    title: 'Réti – Yates, Nueva York 1924',
+    pdfPage: 199,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Nf3', 'd5', 'c4', 'e6', 'g3', 'Nf6', 'Bg2', 'Bd6', 'b3', 'O-O', 'O-O', 'Re8', 'Bb2', 'Nbd7', 'd3', 'c6',
+          'Nbd2', 'e5', 'cxd5', 'cxd5', 'Rc1', 'Nf8', 'Rc2', 'Bd7', 'Qa1', 'Ng6', 'Rfc1', 'b5', 'Nf1', 'Qb8', 'Ne3', 'a5',
+        ],
+      },
+      {
+        title: '5… c6',
+        moves: [
+          'Nf3', 'd5', 'c4', 'e6', 'g3', 'Nf6', 'Bg2', 'Bd6', 'b3', 'c6',
+        ],
+      },
+      {
+        title: '8. d4',
+        moves: [
+          'Nf3', 'd5', 'c4', 'e6', 'g3', 'Nf6', 'Bg2', 'Bd6', 'b3', 'O-O', 'O-O', 'Re8', 'Bb2', 'Nbd7', 'd4',
+        ],
+      },
+    ],
+  },
+  'superproteccion-schurig-laue': {
+    title: 'Schurig y Laue – Nimzovich',
+    pdfPage: 200,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Nf3', 'e6', 'g3', 'd5', 'Bg2', 'c6', 'b3', 'Bd6', 'Bb2', 'Nf6', 'd3', 'Nbd7', 'Nbd2', 'Qc7', 'O-O', 'a5',
+          'c4', 'b5', 'cxb5', 'cxb5', 'Rc1', 'Qb8', 'Qc2', 'O-O', 'e4', 'Bb7', 'Nd4', 'Rc8', 'Qb1', 'Rxc1', 'Rxc1', 'b4',
+          'Nc6', 'Bxc6', 'Rxc6', 'a4', 'd4', 'Bf8', 'e5', 'Ne8', 'f4', 'Qb5', 'Qc2', 'a3', 'Bc1', 'Bc5', 'Rxc5', 'Nxc5',
+          'dxc5', 'Rc8', 'Nb1', 'Qxc5+', 'Qxc5', 'Rxc5', 'Bxa3', 'bxa3', 'Nxa3', 'Ra5', 'Nc2', 'Rxa2', 'Nd4', 'Rb2', 'f5', 'Nc7',
+          'fxe6', 'Nxe6', 'Nc6', 'd4',
+        ],
+      },
+      {
+        title: '7… e5',
+        moves: [
+          'Nf3', 'e6', 'g3', 'd5', 'Bg2', 'c6', 'b3', 'Bd6', 'Bb2', 'Nf6', 'd3', 'Nbd7', 'Nbd2', 'e5',
+        ],
+      },
+      {
+        title: '12. e4',
+        moves: [
+          'Nf3', 'e6', 'g3', 'd5', 'Bg2', 'c6', 'b3', 'Bd6', 'Bb2', 'Nf6', 'd3', 'Nbd7', 'Nbd2', 'Qc7', 'O-O', 'a5',
+          'c4', 'b5', 'cxb5', 'cxb5', 'Rc1', 'Qb8', 'e4',
+        ],
+      },
+      {
+        title: '19. f4',
+        moves: [
+          'Nf3', 'e6', 'g3', 'd5', 'Bg2', 'c6', 'b3', 'Bd6', 'Bb2', 'Nf6', 'd3', 'Nbd7', 'Nbd2', 'Qc7', 'O-O', 'a5',
+          'c4', 'b5', 'cxb5', 'cxb5', 'Rc1', 'Qb8', 'Qc2', 'O-O', 'e4', 'Bb7', 'Nd4', 'Rc8', 'Qb1', 'Rxc1', 'Rxc1', 'b4',
+          'Nc6', 'Bxc6', 'Rxc6', 'a4', 'f4', 'Bc5+', 'd4', 'Bf8', 'e5',
+        ],
+      },
+      {
+        title: '21… a3',
+        moves: [
+          'Nf3', 'e6', 'g3', 'd5', 'Bg2', 'c6', 'b3', 'Bd6', 'Bb2', 'Nf6', 'd3', 'Nbd7', 'Nbd2', 'Qc7', 'O-O', 'a5',
+          'c4', 'b5', 'cxb5', 'cxb5', 'Rc1', 'Qb8', 'Qc2', 'O-O', 'e4', 'Bb7', 'Nd4', 'Rc8', 'Qb1', 'Rxc1', 'Rxc1', 'b4',
+          'Nc6', 'Bxc6', 'Rxc6', 'a4', 'd4', 'Bf8', 'e5', 'Ne8', 'f4', 'a3',
+        ],
+      },
+      {
+        title: '23. ♗f1',
+        moves: [
+          'Nf3', 'e6', 'g3', 'd5', 'Bg2', 'c6', 'b3', 'Bd6', 'Bb2', 'Nf6', 'd3', 'Nbd7', 'Nbd2', 'Qc7', 'O-O', 'a5',
+          'c4', 'b5', 'cxb5', 'cxb5', 'Rc1', 'Qb8', 'Qc2', 'O-O', 'e4', 'Bb7', 'Nd4', 'Rc8', 'Qb1', 'Rxc1', 'Rxc1', 'b4',
+          'Nc6', 'Bxc6', 'Rxc6', 'a4', 'd4', 'Bf8', 'e5', 'Ne8', 'f4', 'Qb5', 'Qc2', 'a3', 'Bf1',
+        ],
+      },
+      {
+        title: '23… ♘c5',
+        moves: [
+          'Nf3', 'e6', 'g3', 'd5', 'Bg2', 'c6', 'b3', 'Bd6', 'Bb2', 'Nf6', 'd3', 'Nbd7', 'Nbd2', 'Qc7', 'O-O', 'a5',
+          'c4', 'b5', 'cxb5', 'cxb5', 'Rc1', 'Qb8', 'Qc2', 'O-O', 'e4', 'Bb7', 'Nd4', 'Rc8', 'Qb1', 'Rxc1', 'Rxc1', 'b4',
+          'Nc6', 'Bxc6', 'Rxc6', 'a4', 'd4', 'Bf8', 'e5', 'Ne8', 'f4', 'Qb5', 'Qc2', 'a3', 'Bc1', 'Nc5',
+        ],
+      },
+      {
+        title: '25. ♗f1',
+        moves: [
+          'Nf3', 'e6', 'g3', 'd5', 'Bg2', 'c6', 'b3', 'Bd6', 'Bb2', 'Nf6', 'd3', 'Nbd7', 'Nbd2', 'Qc7', 'O-O', 'a5',
+          'c4', 'b5', 'cxb5', 'cxb5', 'Rc1', 'Qb8', 'Qc2', 'O-O', 'e4', 'Bb7', 'Nd4', 'Rc8', 'Qb1', 'Rxc1', 'Rxc1', 'b4',
+          'Nc6', 'Bxc6', 'Rxc6', 'a4', 'd4', 'Bf8', 'e5', 'Ne8', 'f4', 'Qb5', 'Qc2', 'a3', 'Bc1', 'Bc5', 'Rxc5', 'Nxc5',
+          'Bf1',
+        ],
+      },
+      {
+        title: '28. ♗d2 y 31. ♗xg2',
+        moves: [
+          'Nf3', 'e6', 'g3', 'd5', 'Bg2', 'c6', 'b3', 'Bd6', 'Bb2', 'Nf6', 'd3', 'Nbd7', 'Nbd2', 'Qc7', 'O-O', 'a5',
+          'c4', 'b5', 'cxb5', 'cxb5', 'Rc1', 'Qb8', 'Qc2', 'O-O', 'e4', 'Bb7', 'Nd4', 'Rc8', 'Qb1', 'Rxc1', 'Rxc1', 'b4',
+          'Nc6', 'Bxc6', 'Rxc6', 'a4', 'd4', 'Bf8', 'e5', 'Ne8', 'f4', 'Qb5', 'Qc2', 'a3', 'Bc1', 'Bc5', 'Rxc5', 'Nxc5',
+          'dxc5', 'Rc8', 'Nb1', 'Qxc5+', 'Qxc5', 'Rxc5', 'Bd2', 'Rc2', 'Bf1', 'Rxa2', 'Bxb4', 'Rg2+', 'Bxg2', 'a2',
+        ],
+      },
+      {
+        title: '28. ♗d2 y 31. ♔xg2',
+        moves: [
+          'Nf3', 'e6', 'g3', 'd5', 'Bg2', 'c6', 'b3', 'Bd6', 'Bb2', 'Nf6', 'd3', 'Nbd7', 'Nbd2', 'Qc7', 'O-O', 'a5',
+          'c4', 'b5', 'cxb5', 'cxb5', 'Rc1', 'Qb8', 'Qc2', 'O-O', 'e4', 'Bb7', 'Nd4', 'Rc8', 'Qb1', 'Rxc1', 'Rxc1', 'b4',
+          'Nc6', 'Bxc6', 'Rxc6', 'a4', 'd4', 'Bf8', 'e5', 'Ne8', 'f4', 'Qb5', 'Qc2', 'a3', 'Bc1', 'Bc5', 'Rxc5', 'Nxc5',
+          'dxc5', 'Rc8', 'Nb1', 'Qxc5+', 'Qxc5', 'Rxc5', 'Bd2', 'Rc2', 'Bf1', 'Rxa2', 'Bxb4', 'Rg2+', 'Kxg2', 'a2',
+        ],
+      },
+    ],
+  },
+  'superproteccion-freymann': {
+    title: 'Diagrama 181. Las blancas neutralizan el ataque a su rey superprotegiendo un punto central\n¿Cómo lo consiguen?',
+    pdfPage: 201,
+    startFen: 'r1b1k2r/p1q2pb1/2p1p3/3pPnpp/8/3B3P/PPP1QPBB/RN3RK1 b kq - 1 13',
+    diagramPly: 1,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'g4', 'Re1', 'Kf8', 'Nc3', 'Qe7', 'Bxf5', 'exf5', 'Qe3', 'Rh6', 'Ne2', 'c5', 'Nf4',
+        ],
+      },
+      {
+        title: '14. hxg4',
+        moves: [
+          'g4', 'hxg4', 'hxg4', 'Qxg4', 'Rxh2', 'Kxh2', 'Bxe5+',
+        ],
+      },
+    ],
+  },
+  'superproteccion-consultantes': {
+    title: 'Diagrama 182. Consultantes – Nimzovich',
+    pdfPage: 201,
+    startFen: '2kr1b1r/pppq2pp/4pp2/3nP3/2RP4/4BN2/PP2QPPP/1R4K1 b - - 7 14',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Kb8', 'Qd2', 'Rc8', 'Ne1', 'Be7', 'Nd3', 'Rhd8',
+        ],
+      },
+    ],
+  },
+  'superproteccion-jacobsen': {
+    title: 'Diagrama 183.',
+    pdfPage: 202,
+    startFen: '6k1/1r3p1p/6p1/1b1p4/1p1N2PP/4PP2/1P6/1KR5 w - - 0 36',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Rc5', 'Bd7', 'Rxd5', 'Kf8', 'Kc2', 'b3+', 'Kc3', 'Ke7', 'h5', 'Be6', 'Rc5', 'Kd6', 'Rc6+', 'Kd7', 'hxg6', 'hxg6',
+          'Nxe6', 'fxe6', 'Rc5',
+        ],
+      },
+      {
+        title: '36… ♗d3+',
+        moves: [
+          'Rc5', 'Bd3+', 'Kc1', 'Rd7', 'Rc8+',
+        ],
+      },
+      {
+        title: '44… ♔xc6',
+        moves: [
+          'Rc5', 'Bd7', 'Rxd5', 'Kf8', 'Kc2', 'b3+', 'Kc3', 'Ke7', 'h5', 'Be6', 'Rc5', 'Kd6', 'Rc6+', 'Kd7', 'hxg6', 'hxg6',
+          'Nxe6', 'Kxc6', 'Nd8+',
+        ],
+      },
+    ],
+  },
+  'superproteccion-barthmann': {
+    title: 'Diagrama 183a.',
+    pdfPage: 203,
+    startFen: '2r4r/np1bkppp/p3p3/2RpP3/1P1P1P2/P2BK3/4N1PP/7R b - - 0 21',
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'Rc6', 'Rhc1', 'Rhc8', 'g4', 'g6', 'f5', 'gxf5', 'gxf5', 'Rg8', 'f6+', 'Kf8', 'Rg1', 'Rxg1', 'Nxg1', 'Kg8',
+        ],
+      },
+      {
+        title: '21… h5 y 22… g6',
+        moves: [
+          'h5', 'h3', 'g6',
+        ],
+      },
+      {
+        title: '21… h5 y 22… h4',
+        moves: [
+          'h5', 'h3', 'h4', 'Ng1',
+        ],
+      },
+      {
+        title: '25… exf5',
+        moves: [
+          'Rc6', 'Rhc1', 'Rhc8', 'g4', 'g6', 'f5', 'gxf5', 'gxf5', 'exf5', 'Nf4', 'Be6', 'Rg1',
+        ],
+      },
+    ],
+  },
+  'superproteccion-aficionados': {
+    title: 'Tres aficionados suecos – Nimzovich',
+    pdfPage: 203,
+    lines: [
+      {
+        title: 'Línea del libro',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'cxd5', 'Qxd5',
+          'Bxc6', 'Qxc6', 'O-O', 'e6', 'Be3', 'Ne7', 'Qe2', 'Nd5', 'Rfc1', 'Qd7', 'Rc4', 'Kb8', 'Qd2', 'Rc8', 'Ne1', 'Be7',
+          'Nd3', 'Rhd8', 'Qc2', 'f5', 'Rc1', 'g5', 'Nc5', 'Bxc5', 'Rxc5', 'Rg8', 'Qe2', 'h5', 'Bd2', 'h4', 'a4', 'g4',
+          'a5', 'a6', 'b4', 'c6', 'Rb1', 'Qf7', 'Rb3', 'f4', 'Qe4', 'f3', 'Rc1', 'fxg2', 'Kxg2', 'Rcf8', 'Rf1', 'g3',
+          'hxg3', 'hxg3', 'f4', 'Ne7', 'Be1', 'Nf5', 'Rh1', 'Rg4', 'Bxg3', 'Qg6', 'Qe1', 'Nxg3', 'Rxg3', 'Rfxf4', 'Rhh3', 'Rxd4',
+          'Qf2', 'Rxg3+', 'Rxg3', 'Qe4+', 'Kh2', 'Qxe5', 'Kg2', 'Qd5+',
+        ],
+      },
+      {
+        title: '4. f4',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'f4',
+        ],
+      },
+      {
+        title: '8. c5 y 10… ♘h6',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'c5', 'g5',
+          'Qe2', 'Qe6', 'a3', 'Nh6',
+        ],
+      },
+      {
+        title: '8. c5 y 10… ♘b8',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'c5', 'g5',
+          'Qe2', 'Qe6', 'a3', 'Nb8',
+        ],
+      },
+      {
+        title: '13. exf6',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'cxd5', 'Qxd5',
+          'Bxc6', 'Qxc6', 'O-O', 'e6', 'Be3', 'Ne7', 'Qe2', 'Nd5', 'exf6', 'gxf6',
+        ],
+      },
+      {
+        title: '19. b4 b6 y 20… ♗xc5',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'cxd5', 'Qxd5',
+          'Bxc6', 'Qxc6', 'O-O', 'e6', 'Be3', 'Ne7', 'Qe2', 'Nd5', 'Rfc1', 'Qd7', 'Rc4', 'Kb8', 'Qd2', 'Rc8', 'Ne1', 'Be7',
+          'Nd3', 'Rhd8', 'Qc2', 'f5', 'b4', 'b6', 'Nc5', 'Bxc5', 'bxc5', 'c6',
+        ],
+      },
+      {
+        title: '19. b4 b6 y 20… bxc5',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'cxd5', 'Qxd5',
+          'Bxc6', 'Qxc6', 'O-O', 'e6', 'Be3', 'Ne7', 'Qe2', 'Nd5', 'Rfc1', 'Qd7', 'Rc4', 'Kb8', 'Qd2', 'Rc8', 'Ne1', 'Be7',
+          'Nd3', 'Rhd8', 'Qc2', 'f5', 'b4', 'b6', 'Nc5', 'bxc5', 'bxc5+', 'Ka8', 'c6', 'Qe8', 'Ra4', 'Nb6', 'd5', 'Rxd5',
+          'Rxa7+', 'Kxa7', 'Qa4+', 'Kb8', 'Bxb6', 'cxb6', 'Rxb6+', 'Kc7', 'Rb7+', 'Kd8', 'c7+', 'Rxc7', 'Rb8+', 'Rc8', 'Rxc8+', 'Kxc8',
+          'Qxe8+',
+        ],
+      },
+      {
+        title: '21… ♘b6',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'cxd5', 'Qxd5',
+          'Bxc6', 'Qxc6', 'O-O', 'e6', 'Be3', 'Ne7', 'Qe2', 'Nd5', 'Rfc1', 'Qd7', 'Rc4', 'Kb8', 'Qd2', 'Rc8', 'Ne1', 'Be7',
+          'Nd3', 'Rhd8', 'Qc2', 'f5', 'b4', 'b6', 'Nc5', 'bxc5', 'bxc5+', 'Nb6',
+        ],
+      },
+      {
+        title: '19. b4 b5',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'cxd5', 'Qxd5',
+          'Bxc6', 'Qxc6', 'O-O', 'e6', 'Be3', 'Ne7', 'Qe2', 'Nd5', 'Rfc1', 'Qd7', 'Rc4', 'Kb8', 'Qd2', 'Rc8', 'Ne1', 'Be7',
+          'Nd3', 'Rhd8', 'Qc2', 'f5', 'b4', 'b5', 'Rc6', 'Kb7', 'Nc5+', 'Bxc5', 'Rxc5', 'Nb6',
+        ],
+      },
+      {
+        title: '23. ♕xh5',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'cxd5', 'Qxd5',
+          'Bxc6', 'Qxc6', 'O-O', 'e6', 'Be3', 'Ne7', 'Qe2', 'Nd5', 'Rfc1', 'Qd7', 'Rc4', 'Kb8', 'Qd2', 'Rc8', 'Ne1', 'Be7',
+          'Nd3', 'Rhd8', 'Qc2', 'f5', 'Rc1', 'g5', 'Nc5', 'Bxc5', 'Rxc5', 'Rg8', 'Qe2', 'h5', 'Qxh5', 'g4',
+        ],
+      },
+      {
+        title: '30. gxf3 y 31… ♖cf8',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'cxd5', 'Qxd5',
+          'Bxc6', 'Qxc6', 'O-O', 'e6', 'Be3', 'Ne7', 'Qe2', 'Nd5', 'Rfc1', 'Qd7', 'Rc4', 'Kb8', 'Qd2', 'Rc8', 'Ne1', 'Be7',
+          'Nd3', 'Rhd8', 'Qc2', 'f5', 'Rc1', 'g5', 'Nc5', 'Bxc5', 'Rxc5', 'Rg8', 'Qe2', 'h5', 'Bd2', 'h4', 'a4', 'g4',
+          'a5', 'a6', 'b4', 'c6', 'Rb1', 'Qf7', 'Rb3', 'f4', 'Qe4', 'f3', 'gxf3', 'gxf3+', 'Kf1', 'Rcf8',
+        ],
+      },
+      {
+        title: '30. gxf3 y 31… ♖g1+',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'cxd5', 'Qxd5',
+          'Bxc6', 'Qxc6', 'O-O', 'e6', 'Be3', 'Ne7', 'Qe2', 'Nd5', 'Rfc1', 'Qd7', 'Rc4', 'Kb8', 'Qd2', 'Rc8', 'Ne1', 'Be7',
+          'Nd3', 'Rhd8', 'Qc2', 'f5', 'Rc1', 'g5', 'Nc5', 'Bxc5', 'Rxc5', 'Rg8', 'Qe2', 'h5', 'Bd2', 'h4', 'a4', 'g4',
+          'a5', 'a6', 'b4', 'c6', 'Rb1', 'Qf7', 'Rb3', 'f4', 'Qe4', 'f3', 'gxf3', 'gxf3+', 'Kf1', 'Rg1+',
+        ],
+      },
+      {
+        title: '34. ♖xg3',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'cxd5', 'Qxd5',
+          'Bxc6', 'Qxc6', 'O-O', 'e6', 'Be3', 'Ne7', 'Qe2', 'Nd5', 'Rfc1', 'Qd7', 'Rc4', 'Kb8', 'Qd2', 'Rc8', 'Ne1', 'Be7',
+          'Nd3', 'Rhd8', 'Qc2', 'f5', 'Rc1', 'g5', 'Nc5', 'Bxc5', 'Rxc5', 'Rg8', 'Qe2', 'h5', 'Bd2', 'h4', 'a4', 'g4',
+          'a5', 'a6', 'b4', 'c6', 'Rb1', 'Qf7', 'Rb3', 'f4', 'Qe4', 'f3', 'Rc1', 'fxg2', 'Kxg2', 'Rcf8', 'Rf1', 'g3',
+          'hxg3', 'hxg3', 'Rxg3', 'Rxg3+',
+        ],
+      },
+      {
+        title: '35. ♖xg3',
+        moves: [
+          'e4', 'Nc6', 'd4', 'd5', 'e5', 'f6', 'Bb5', 'Bf5', 'Nf3', 'Qd7', 'c4', 'Bxb1', 'Rxb1', 'O-O-O', 'cxd5', 'Qxd5',
+          'Bxc6', 'Qxc6', 'O-O', 'e6', 'Be3', 'Ne7', 'Qe2', 'Nd5', 'Rfc1', 'Qd7', 'Rc4', 'Kb8', 'Qd2', 'Rc8', 'Ne1', 'Be7',
+          'Nd3', 'Rhd8', 'Qc2', 'f5', 'Rc1', 'g5', 'Nc5', 'Bxc5', 'Rxc5', 'Rg8', 'Qe2', 'h5', 'Bd2', 'h4', 'a4', 'g4',
+          'a5', 'a6', 'b4', 'c6', 'Rb1', 'Qf7', 'Rb3', 'f4', 'Qe4', 'f3', 'Rc1', 'fxg2', 'Kxg2', 'Rcf8', 'Rf1', 'g3',
+          'hxg3', 'hxg3', 'f4', 'Ne7', 'Rxg3',
+        ],
+      },
+    ],
+  },
 };

@@ -24,6 +24,7 @@ const OBRAS = [
   'Inmortal del Zugzwang',
   'Sydsvenska Dagbladet Snällposten',
   'Neue Wiener Schachzeitung',
+  'Neueste Schachnachrichten',
   'Rigaer Rundschau',
   'Mi sistema',
   'Theorie und Praxis der Endspiele',
