@@ -39,8 +39,8 @@ const COLUMNAS = new RegExp(String.raw`(?<![\p{L}])columnas?\s+${LETRA}(?:${ENLA
 const PEONES = new RegExp(String.raw`(?<![\p{L}])pe[oó]n(?:es)?\s+${LETRA}(?:${ENLACE}${LETRA})*`, 'giu');
 // «f2-f4-f5», «g4-g5», «g3-e4»: el avance de un peón o la ruta de una pieza, sin comillas ni figura (solo con una posición a la vista).
 const AVANCE = new RegExp(String.raw`(?<![-–])${CASILLA}(?:${GUION}${CASILLA})+(?![-–])`, 'gu');
-// Una casilla del libro sin comillas («tanto el avance d3 como d4», «con a4 y b3»), salvo las jugadas numeradas de una partida sin enlazar («17. c7 c5») y la que va unida por un guion a una jugada de pieza («♖a2-a5», «…g6-g5»).
-const SIN_COMILLAS = new RegExp(String.raw`(?<!${NUMERO_DE_JUGADA}\s*(?:${OTRO_ELEMENTO}|${CASILLA})\s*)(?<!${NUMERO_DE_JUGADA}\s*)(?<!${OTRO_ELEMENTO}${GUION})${CASILLA}`, 'gu');
+// Una casilla del libro sin comillas («tanto el avance d3 como d4», «con a4 y b3»), salvo las jugadas numeradas de una partida sin enlazar («17. c7 c5») (cada una de esas jugadas se ilumina en el tablero de su partida, no aquí).
+const SIN_COMILLAS = new RegExp(String.raw`(?<!${NUMERO_DE_JUGADA}\s*(?:${OTRO_ELEMENTO}|${CASILLA})\s*)(?<!${NUMERO_DE_JUGADA}\s*)${CASILLA}`, 'gu');
 const FILAS = new RegExp(String.raw`(?<![\p{L}])${ORDINAL}(?:${ENLACE}${ORDINAL})*\s+filas?(?![\p{L}])`, 'giu');
 const SUELTA = new RegExp(String.raw`${ABRE}${CASILLA}${CIERRA}`, 'gu');
 
@@ -73,10 +73,9 @@ const clases = (nodo: Nodo): string[] => {
   return Array.isArray(valor) ? valor.map(String) : typeof valor === 'string' ? valor.split(' ') : [];
 };
 const texto = (nodo: Nodo): string => (nodo.type === 'text' ? nodo.value ?? '' : (nodo.children ?? []).map(texto).join(''));
-// Una casilla con la figura de una pieza («♖a2») es una jugada de pieza, no una casilla suelta. La jugada de peón de las negras («…g7») sí: los puntos quedan dentro del botón y no cuentan en el texto lineal.
+// Una casilla del libro: «d3», «♖a2» (el ícono de la pieza no tiene texto) o «…g7» (los puntos quedan dentro del botón y no cuentan en el texto lineal).
 const esCasilla = (nodo: Nodo): boolean =>
-  nodo.type === 'element' && nodo.tagName === 'span' && clases(nodo).includes('jg') && /^(?:…|\.{3})?[a-h][1-8]$/u.test(texto(nodo))
-  && !(nodo.children ?? []).some((hijo) => clases(hijo).includes('jg-fig'));
+  nodo.type === 'element' && nodo.tagName === 'span' && clases(nodo).includes('jg') && /^(?:…|\.{3})?[a-h][1-8]$/u.test(texto(nodo));
 
 /** Los hijos como un solo texto: lo escrito, las casillas entre marcas y una marca por cada otro elemento. */
 function linealizar(hijos: readonly Nodo[]): { lineal: string; segmentos: Segmento[] } {

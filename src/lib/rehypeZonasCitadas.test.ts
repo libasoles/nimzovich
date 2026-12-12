@@ -53,11 +53,11 @@ describe('rehypeZonasCitadas', () => {
     expect(zonas(parrafo)).toEqual([['f2-f4-f5', 'casilla', 'f2 f4 f5'], ['g4-g5', 'casilla', 'g4 g5']]);
   });
 
-  it('una ruta entre columnas distintas («f7-d7») también se marca; una jugada de pieza no', () => {
+  it('una ruta entre columnas distintas («f7-d7») también se marca, igual que una maniobra de pieza con ícono («♖a2-a5»); sin posición a la vista también', () => {
     const fig = el('span', { className: ['jg'] }, el('span', { className: ['jg-fig'] }), t('a2'));
     const con = p(t('En el diagrama 47: '), jg('f7'), t('-'), jg('d7'), t(' y '), fig, t('-'), jg('a5'));
     procesar(con);
-    expect(zonas(con)).toEqual([['f7-d7', 'casilla', 'f7 d7']]);
+    expect(zonas(con)).toEqual([['f7-d7', 'casilla', 'f7 d7'], ['a2-a5', 'casilla', 'a2 a5']]);
     const sin = p(t('Entonces '), jg('f2'), t('-'), jg('f4'), t('.'));
     procesar(sin);
     expect(zonas(sin)).toEqual([['f2-f4', 'casilla', 'f2 f4']]);

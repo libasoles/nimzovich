@@ -20,6 +20,10 @@ No bloquees la pantalla del lector. Nada de modales, fondos que tapen la página
 
 Si una jugada de la prosa no es clickeable o se enlaza a la posición equivocada, leé [Enlazado de jugadas](docs/enlazado-de-jugadas.md) antes de tocar `rehypeJugadasDePartida`. Ahí están las heurísticas, los casos del libro que las motivaron y cómo diagnosticar. Primero cotejá la transcripción con el impreso. Si ya coincide, corregí el enlazado sin cambiar el texto del libro. Al sumar o cambiar una heurística, agregá el caso a ese documento y un test. Ese documento también guía el traslado de estas reglas al libro de Grau.
 
+## Resaltado de casillas
+
+Toda casilla que nombra la prosa se puede tocar para verla en el tablero («d3», «f2-f4-f5», «…g7-g5», «♘d1-e3», «el peón "f"»). Después de `pnpm build`, y antes de dar por terminado un capítulo nuevo o un cambio en el procesado del texto, corré `pnpm audit:resaltado`. Tiene que decir que todas las casillas sueltas están resaltadas. Si lista algo, falta una regla: corregí `rehypeZonasCitadas` y no el texto del libro. Agregá un test y actualizá [Diseño](docs/diseno.md#capítulos) («Zonas citadas»). No esperes a que el lector lo note. Si delegás contenido, incluí esta regla en el encargo.
+
 ## Glosario y diccionario
 
 Los conceptos de ajedrez y de Nimzovich van en `src/data/glosario.ts`; las palabras cultas, poco usadas o propias de la traducción («en cuña»), en `src/data/diccionario.ts`. El texto del capítulo no se toca: el subrayado y el globo salen de `formas`. Al agregar un capítulo, revisá si trae conceptos o palabras nuevas y sumalos. Detalle en [Diseño](docs/diseno.md#capítulos).

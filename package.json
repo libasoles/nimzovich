@@ -10,6 +10,7 @@
     "check": "astro check",
     "test": "vitest run",
     "validate:content": "tsx scripts/validate-content.ts",
+    "audit:resaltado": "tsx scripts/auditar-resaltado.ts",
     "build": "pnpm validate:content && astro build"
   },
   "dependencies": {
