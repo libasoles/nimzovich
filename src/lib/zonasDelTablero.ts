@@ -73,3 +73,39 @@ export function alcanceDe(fen: string, casilla: string): string[] {
   }
   return salida;
 }
+
+/**
+ * El camino más corto (hasta dos saltos) con que un caballo de la posición llega a `destino`: las flechas, de casilla a
+ * casilla. Cuentan los caballos de los dos colores, sin pisar piezas propias (sí capturar); ante igual distancia gana el
+ * del bando que mueve. Sin caballo que llegue (o si ya hay uno en `destino`), nada.
+ */
+export function rutaDeCaballo(fen: string, destino: string): [string, string][] | undefined {
+  const turno = fen.split(' ')[1] === 'b' ? 'b' : 'w';
+  const esPropia = (casilla: string, blanco: boolean) => {
+    const pieza = piezaEn(fen, casilla);
+    return !!pieza && (pieza === pieza.toUpperCase()) === blanco;
+  };
+  const saltos = (desde: string) =>
+    SALTOS.map(([dc, df]) => casillaEn(columnaDe(desde) + dc, filaDe(desde) + df)).filter((c): c is string => !!c);
+  if (piezaEn(fen, destino)?.toLowerCase() === 'n') return undefined;
+  let mejor: { ruta: [string, string][]; propio: boolean } | undefined;
+  for (const fila of fen.split(' ')[0]!.split('/').keys()) {
+    for (let columna = 0; columna < 8; columna++) {
+      const origen = casillaEn(columna, 7 - fila)!;
+      const pieza = piezaEn(fen, origen);
+      if (pieza?.toLowerCase() !== 'n') continue;
+      const blanco = pieza === 'N';
+      const libres = (casilla: string) => !esPropia(casilla, blanco);
+      let ruta: [string, string][] | undefined;
+      if (saltos(origen).includes(destino)) ruta = [[origen, destino]];
+      else {
+        const medio = saltos(origen).find((c) => libres(c) && saltos(c).includes(destino) && libres(destino));
+        if (medio) ruta = [[origen, medio], [medio, destino]];
+      }
+      if (!ruta) continue;
+      const propio = (turno === 'w') === blanco;
+      if (!mejor || ruta.length < mejor.ruta.length || (ruta.length === mejor.ruta.length && propio && !mejor.propio)) mejor = { ruta, propio };
+    }
+  }
+  return mejor?.ruta;
+}

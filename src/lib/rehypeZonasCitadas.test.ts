@@ -189,4 +189,24 @@ describe('rehypeZonasCitadas', () => {
     expect(zonas(titulo)).toEqual([]);
     expect(botones(enlace)).toHaveLength(0);
   });
+
+  it('marca con data-caballo la casilla que sigue a «caballo» y no otra del mismo párrafo', () => {
+    const parrafo = p(
+      t('El primero sería poco flexible (sólo se vislumbra su utilidad en “'), jg('g4'),
+      t('”, con g2-g4), y podría ser atacado por un caballo desde “'), jg('c5'), t('”. El caballo, en cambio, iría a “'), jg('e6'), t('”.'),
+    );
+    procesar(parrafo);
+    const conCaballo = botones(parrafo).filter((b) => b.properties?.dataCaballo).map((b) => b.properties?.dataCasillas);
+    expect(conCaballo).toEqual(['c5']);
+  });
+
+  it('una mención de caballo sin posición propia toma la última jugada enlazada del párrafo anterior (el encabezado de la nota)', () => {
+    const encabezado = p(el('strong', {}, el('button', { className: ['jg-partida'], dataPartida: 'leonhardt-nimzovich', dataLinea: 0, dataPly: 24 }, t('12. Be3 g6!'))));
+    const nota = p(t('Podría ser atacado por un caballo desde “'), jg('c5'), t('”, y la casilla “'), jg('g4'), t('” queda libre.'));
+    const raiz = procesar(encabezado, nota);
+    const [c5, g4] = botones(nota).filter((b) => (b.properties?.className as string[]).includes('zona-citada'));
+    expect(c5!.properties).toMatchObject({ dataCaballo: 'true', dataPartida: 'leonhardt-nimzovich', dataPly: 24 });
+    expect(g4!.properties?.dataPartida).toBeUndefined();
+    expect(raiz.children).toHaveLength(2);
+  });
 });

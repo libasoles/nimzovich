@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Key } from 'chessground/types';
 import { ejemplos, type Ejemplo } from '../../data/ejemplos';
 import { fenDePosicion, idDePosicion, jugadasDeProsa, TITULO_DE_PROSA, varianteDeProsa } from '../../lib/partidaDeProsa';
-import { alcanceDe } from '../../lib/zonasDelTablero';
+import { alcanceDe, rutaDeCaballo } from '../../lib/zonasDelTablero';
 import { alIrA, alResaltar, irA, ultimaFijada, type IrA } from '../../lib/partidaEnlazada';
 import { Board } from '../board/Board';
 import { Icon } from '../ui/Icon';
@@ -52,12 +52,20 @@ export function TableroFijo() {
   useEffect(() => setLibre(undefined), [pedido]);
   /** Las casillas que la prosa cita y pulsan una vez (~1,5 s) al tocarlas u oírlas; `n` reinicia la animación. */
   const [pulso, setPulso] = useState<{ casillas: Key[]; alcance: boolean; n: number }>();
+  /** La casilla adonde llegaría un caballo: su camino se dibuja como flechas unos segundos (`n` reinicia el plazo). */
+  const [caballo, setCaballo] = useState<{ casilla: Key; n: number }>();
+  useEffect(() => {
+    if (!caballo) return;
+    const fin = setTimeout(() => setCaballo(undefined), 4500);
+    return () => clearTimeout(fin);
+  }, [caballo?.n]);
   const pulsos = useRef(0);
   const pedidoActual = useRef(pedido);
   pedidoActual.current = pedido;
   // Un pedido con casillas citadas las hace pulsar; cualquier otro apaga el pulso.
   useEffect(() => {
     setPulso(pedido?.casillas ? { casillas: pedido.casillas as Key[], alcance: !!pedido.alcance, n: ++pulsos.current } : undefined);
+    setCaballo(pedido?.caballo && pedido.casillas?.[0] ? { casilla: pedido.casillas[0] as Key, n: ++pulsos.current } : undefined);
   }, [pedido]);
   useEffect(() => {
     if (!pulso) return;
@@ -67,9 +75,11 @@ export function TableroFijo() {
 
   // Una columna, fila, diagonal o casilla citada sin posición propia: pulsa sobre lo que el tablero muestra ahora o, si
   // está cerrado y el pedido lo permite, sobre un tablero vacío.
-  useEffect(() => alResaltar(({ casillas, abrir }) => {
-    if (pedidoActual.current) setPulso({ casillas: casillas as Key[], alcance: false, n: ++pulsos.current });
-    else if (abrir) setPedido({ partida: idDePosicion(TABLERO_VACIO), linea: 0, ply: 0, fijar: 'toque', titulo: 'Tablero vacío', casillas });
+  useEffect(() => alResaltar(({ casillas, abrir, caballo: conCaballo }) => {
+    if (pedidoActual.current) {
+      setPulso({ casillas: casillas as Key[], alcance: false, n: ++pulsos.current });
+      setCaballo(conCaballo ? { casilla: casillas[0] as Key, n: ++pulsos.current } : undefined);
+    } else if (abrir) setPedido({ partida: idDePosicion(TABLERO_VACIO), linea: 0, ply: 0, fijar: 'toque', titulo: 'Tablero vacío', casillas, ...(conCaballo ? { caballo: true } : {}) });
   }), []);
 
   useEffect(() => alIrA((nuevo) => {
@@ -153,8 +163,10 @@ export function TableroFijo() {
   // La jugada hipotética del texto («3... ♔g8 impediría …») es una flecha sobre la posición, y solo mientras se la mira.
   // Si el libro deja la jugada a elección de dos piezas («♘(♗)xd4»), hay una flecha por cada una.
   const hipotesis: [Key, Key, ('celeste' | 'verde')?][] = pedido.flecha?.map(([desde, hasta]) => [desde as Key, hasta as Key]) ?? [];
-  const flechas = [...delLibro, ...hipotesis];
   const posicion = libre ? libre.fens[libre.indice]! : fens[ply]!;
+  // El camino del caballo a la casilla citada: flechas temporales, calculadas sobre la posición que se ve.
+  const delCaballo: [Key, Key][] = caballo ? (rutaDeCaballo(posicion, caballo.casilla) ?? []).map(([desde, hasta]) => [desde as Key, hasta as Key]) : [];
+  const flechas = [...delLibro, ...hipotesis, ...delCaballo];
   const ultima: GameMove | undefined = libre ? libre.jugadas[libre.indice - 1] : actual;
   function probar(from: Key, to: Key) {
     const hecha = jugarDesde(posicion, from, to);

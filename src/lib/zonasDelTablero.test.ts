@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { alcanceDe, columna, diagonal, fila } from './zonasDelTablero';
+import { replayGame } from '../components/game/replayGame';
+import { alcanceDe, columna, diagonal, fila, rutaDeCaballo } from './zonasDelTablero';
 
 describe('zonasDelTablero', () => {
   it('columna y fila dan las ocho casillas', () => {
@@ -39,5 +40,29 @@ describe('zonasDelTablero', () => {
     expect(alcanceDe('8/8/8/8/3K4/8/8/8 w - - 0 1', 'd4')).toEqual([]);
     expect(alcanceDe('8/8/8/8/3P4/8/8/8 w - - 0 1', 'd4')).toEqual([]);
     expect(alcanceDe('8/8/8/8/8/8/8/8 w - - 0 1', 'd4')).toEqual([]);
+  });
+
+  describe('rutaDeCaballo', () => {
+    it('un salto', () => expect(rutaDeCaballo('4k3/8/8/8/8/3N4/8/4K3 w - - 0 1', 'c5')).toEqual([['d3', 'c5']]));
+    it('dos saltos', () => expect(rutaDeCaballo('4k3/8/8/8/8/2N5/8/4K3 w - - 0 1', 'c5')?.length).toBe(2));
+    it('no pisa piezas propias en el camino', () => {
+      // Con e4 ocupado por un peón propio, el caballo de c3 llega por a4.
+      expect(rutaDeCaballo('4k3/8/8/8/4P3/2N5/8/4K3 w - - 0 1', 'c5')).toEqual([['c3', 'a4'], ['a4', 'c5']]);
+    });
+    it('sin caballo que llegue, o con uno ya en la casilla, nada', () => {
+      expect(rutaDeCaballo('4k3/8/8/8/8/8/8/4K3 w - - 0 1', 'c5')).toBeUndefined();
+      expect(rutaDeCaballo('4k3/8/8/2N5/8/8/8/4K3 w - - 0 1', 'c5')).toBeUndefined();
+    });
+    it('ante igual distancia gana el caballo del bando que mueve', () => {
+      expect(rutaDeCaballo('4k3/8/n7/8/8/3N4/8/4K3 w - - 0 1', 'c5')).toEqual([['d3', 'c5']]);
+      expect(rutaDeCaballo('4k3/8/n7/8/8/3N4/8/4K3 b - - 0 1', 'c5')).toEqual([['a6', 'c5']]);
+    });
+    it('en la partida del libro (Leonhardt – Nimzovich, tras 12…g6) el caballo de c3 llega a c5 en dos saltos', () => {
+      const partida = replayGame('e4 e5 Nf3 d6 d4 Nf6 Nc3 exd4 Nxd4 Be7 Be2 O-O O-O Nc6 Nxc6 bxc6 b3 d5 e5 Ne8 f4 f5 Be3 g6'.split(' '));
+      const ruta = rutaDeCaballo(partida.fens[24]!, 'c5')!;
+      expect(ruta).toHaveLength(2);
+      expect(ruta[0]![0]).toBe('c3');
+      expect(ruta[1]![1]).toBe('c5');
+    });
   });
 });

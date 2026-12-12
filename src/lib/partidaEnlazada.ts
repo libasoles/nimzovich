@@ -20,6 +20,8 @@ export interface IrA {
   alcance?: boolean;
   /** Una jugada que el texto nombra como hipótesis: el tablero la dibuja como flecha sobre la posición, sin jugarla. */
   flecha?: [string, string][];
+  /** La casilla citada es adonde llegaría un caballo («atacado por un caballo desde "c5"»): el tablero dibuja su camino un momento. */
+  caballo?: boolean;
 }
 
 /** Pedido de iluminar casillas sobre lo que el tablero fijo muestre ahora (la zona citada no trae una posición propia). */
@@ -27,6 +29,7 @@ export interface Resaltar {
   casillas: string[];
   /** Si el tablero fijo está cerrado: abrirlo (con un tablero vacío) o dejar pasar el pedido. */
   abrir: boolean;
+  caballo?: boolean;
 }
 
 const EVENTO_RESALTAR = 'tablero:resaltar';
@@ -77,7 +80,7 @@ export function alIrA(escuchar: (pedido: IrA) => void): () => void {
 /** Lee el destino de un button.jg-partida. */
 export function pedidoDe(boton: Element, fijar: IrA['fijar']): IrA | undefined {
   if (!(boton instanceof HTMLElement)) return undefined;
-  const { partida, linea, ply, casilla, casillas, alcance, flecha } = boton.dataset;
+  const { partida, linea, ply, casilla, casillas, alcance, flecha, caballo } = boton.dataset;
   if (!partida || linea === undefined || ply === undefined) return undefined;
   const citadas = casillas ?? casilla;
   return {
@@ -87,6 +90,7 @@ export function pedidoDe(boton: Element, fijar: IrA['fijar']): IrA | undefined {
     ...(fijar ? { fijar } : {}),
     ...(citadas ? { casillas: citadas.split(' ') } : {}),
     ...(alcance ? { alcance: true } : {}),
+    ...(caballo ? { caballo: true } : {}),
     ...(flecha ? { flecha: flecha.split(' ').filter((f) => f.length === 4).map((f) => [f.slice(0, 2), f.slice(2)] as [string, string]) } : {}),
   };
 }

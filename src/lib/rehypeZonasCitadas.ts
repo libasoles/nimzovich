@@ -42,6 +42,8 @@ const AVANCE = new RegExp(String.raw`(?<![-–])${CASILLA}(?:${GUION}${CASILLA})
 // Una casilla del libro sin comillas («tanto el avance d3 como d4», «con a4 y b3»), salvo las jugadas numeradas de una partida sin enlazar («17. c7 c5») (cada una de esas jugadas se ilumina en el tablero de su partida, no aquí).
 const SIN_COMILLAS = new RegExp(String.raw`(?<!${NUMERO_DE_JUGADA}\s*(?:${OTRO_ELEMENTO}|${CASILLA})\s*)(?<!${NUMERO_DE_JUGADA}\s*)${CASILLA}`, 'gu');
 const FILAS = new RegExp(String.raw`(?<![\p{L}])${ORDINAL}(?:${ENLACE}${ORDINAL})*\s+filas?(?![\p{L}])`, 'giu');
+// Una casilla de destino que sigue a «caballo» («un caballo desde «c5»», «el caballo hasta «e6»»): hasta dos palabras en medio y la preposición pegada a la casilla, sin puntuación. «caballo de «d7»» o «caballo en «e6»» dicen dónde está, no adónde llega.
+const CABALLO_ANTES = /(?<![\p{L}])caballos?\s+(?:\p{L}+\s+){0,2}(?:desde|hasta|hacia)\s+(?:la\s+casilla\s+)?$/iu;
 const SUELTA = new RegExp(String.raw`${ABRE}${CASILLA}${CIERRA}`, 'gu');
 
 type Tipo = 'diagonal' | 'columna' | 'fila' | 'casilla';
@@ -54,6 +56,8 @@ interface Mencion {
   etiqueta: string;
   /** Sin comillas ni palabra que la nombre: si la partida enlazó una jugada antes en el párrafo, se ilumina sobre esa posición. */
   previa?: boolean;
+  /** Una casilla suelta que sigue a «caballo» («atacado por un caballo desde "c5"»): el tablero dibuja cómo llegaría un caballo. */
+  caballo?: boolean;
 }
 
 interface Segmento {
@@ -131,6 +135,8 @@ function buscar(lineal: string, hayPosicion: (desde: number) => boolean): Mencio
   for (const m of lineal.matchAll(SUELTA)) {
     const casilla = m[1]!;
     agregar(m, 'casilla', [casilla], `la casilla ${casilla}`);
+    // «un caballo desde "c5"», «un caballo en la casilla "c5"»: el caballo es lo último que se nombra antes de la casilla.
+    if (CABALLO_ANTES.test(lineal.slice(0, m.index))) halladas.find((h) => h.desde === m.index)!.caballo = true;
   }
   for (const m of lineal.matchAll(SIN_COMILLAS)) agregar(m, 'casilla', [m.at(-1)!], `la casilla ${m.at(-1)}`, true);
   return halladas.sort((a, b) => a.desde - b.desde);
@@ -138,7 +144,7 @@ function buscar(lineal: string, hayPosicion: (desde: number) => boolean): Mencio
 
 function boton(mencion: Mencion, posicion: Posicion | undefined, diagrama: string | undefined, hijos: Nodo[], previa?: Posicion): Nodo {
   // Una mención sin comillas se ilumina donde quedó la última jugada enlazada del párrafo, si no la fija una posición descrita.
-  if (mencion.previa && !posicion) posicion = previa;
+  if ((mencion.previa || mencion.caballo) && !posicion) posicion = previa;
   return {
     type: 'element',
     tagName: 'button',
@@ -147,6 +153,7 @@ function boton(mencion: Mencion, posicion: Posicion | undefined, diagrama: strin
       className: ['zona-citada'],
       dataZona: mencion.tipo,
       dataCasillas: mencion.casillas.join(' '),
+      ...(mencion.caballo ? { dataCaballo: 'true' } : {}),
       ariaLabel: `${quitarMarcas(hijos.map(texto).join(''))}: ver ${mencion.etiqueta} en el tablero`,
       ...(posicion ? { dataPartida: posicion.partida, dataLinea: posicion.linea, dataPly: posicion.ply } : diagrama ? { dataDiagrama: diagrama } : {}),
     },
@@ -154,7 +161,7 @@ function boton(mencion: Mencion, posicion: Posicion | undefined, diagrama: strin
   };
 }
 
-function marcar(padre: Nodo, posicion: Posicion | undefined, diagrama: string | undefined) {
+function marcar(padre: Nodo, posicion: Posicion | undefined, diagrama: string | undefined, anterior?: Posicion) {
   const hijos = padre.children ?? [];
   const { lineal, segmentos } = linealizar(hijos);
   // La posición de la última jugada enlazada («1. e4 e5») que precede a la mención en este párrafo.
@@ -166,7 +173,8 @@ function marcar(padre: Nodo, posicion: Posicion | undefined, diagrama: string | 
         return { partida: dataPartida, linea: dataLinea, ply: dataPly };
       }
     }
-    return undefined;
+    // Una mención de caballo («atacado por un caballo desde "c5"») en la nota de una jugada: la de su encabezado, el párrafo anterior.
+    return anterior;
   };
   const menciones = buscar(lineal, (desde) => !!(posicion || diagrama || previaEn(desde)));
   if (!menciones.length) return;
@@ -174,7 +182,7 @@ function marcar(padre: Nodo, posicion: Posicion | undefined, diagrama: string | 
   const salida: Nodo[] = [];
   let actual: { mencion: Mencion; hijos: Nodo[] } | undefined;
   const cerrar = () => {
-    if (actual) salida.push(boton(actual.mencion, posicion, diagrama, actual.hijos, actual.mencion.previa ? previaEn(actual.mencion.desde) : undefined));
+    if (actual) salida.push(boton(actual.mencion, posicion, diagrama, actual.hijos, actual.mencion.previa || actual.mencion.caballo ? previaEn(actual.mencion.desde) : undefined));
     actual = undefined;
   };
 
@@ -204,23 +212,38 @@ function marcar(padre: Nodo, posicion: Posicion | undefined, diagrama: string | 
   padre.children = salida.filter((hijo) => !(hijo.type === 'text' && hijo.value === ''));
 }
 
+/** La posición de la última jugada enlazada (button.jg-partida) dentro de un nodo. */
+function ultimaJugada(nodo: Nodo): Posicion | undefined {
+  for (const hijo of [...(nodo.children ?? [])].reverse()) {
+    const { dataPartida, dataLinea, dataPly } = hijo.properties ?? {};
+    if (hijo.tagName === 'button' && dataPartida !== undefined && clases(hijo).includes('jg-partida')) return { partida: dataPartida, linea: dataLinea, ply: dataPly };
+    const dentro = ultimaJugada(hijo);
+    if (dentro) return dentro;
+  }
+  return undefined;
+}
+
 const OMITIR = new Set(['a', 'button', 'code', 'pre', 'script', 'style', 'svg', 'figcaption', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
 
-function recorrer(nodo: Nodo, posicion: Posicion | undefined, diagrama: string | undefined) {
+function recorrer(nodo: Nodo, posicion: Posicion | undefined, diagrama: string | undefined, anterior?: Posicion) {
   if (nodo.tagName && OMITIR.has(nodo.tagName)) return;
   if (nodo.type === 'element' && clases(nodo).includes('pos-texto') && nodo.properties?.dataPartida !== undefined) {
     posicion = { partida: nodo.properties.dataPartida, linea: nodo.properties.dataLinea, ply: nodo.properties.dataPly };
   }
-  if (nodo.type === 'element') marcar(nodo, posicion, diagrama);
+  if (nodo.type === 'element') marcar(nodo, posicion, diagrama, anterior);
   for (const hijo of nodo.children ?? []) {
-    if (hijo.type === 'element') recorrer(hijo, posicion, diagrama);
+    if (hijo.type === 'element') recorrer(hijo, posicion, diagrama, anterior);
   }
 }
 
 export default function rehypeZonasCitadas() {
   return (arbol: Nodo) => {
+    // La última jugada enlazada del elemento anterior (el encabezado «12. ♗e3 g6!» de la nota que sigue).
+    let anterior: Posicion | undefined;
     for (const hijo of arbol.children ?? []) {
-      if (hijo.type === 'element') recorrer(hijo, undefined, numerosMencionados(texto(hijo))[0]);
+      if (hijo.type !== 'element') continue;
+      recorrer(hijo, undefined, numerosMencionados(texto(hijo))[0], anterior);
+      anterior = ultimaJugada(hijo);
     }
   };
 }

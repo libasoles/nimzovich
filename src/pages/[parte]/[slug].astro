@@ -326,8 +326,8 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
     const diagrama = posiciones[zona.dataset.diagrama ?? ''];
     const pedido = pedidoDe(zona, 'toque');
     if (pedido) irA(pedido);
-    else if (diagrama) irA({ ...diagrama, fijar: 'toque', casillas });
-    else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: true });
+    else if (diagrama) irA({ ...diagrama, fijar: 'toque', casillas, ...(zona.dataset.caballo ? { caballo: true } : {}) });
+    else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: true, ...(zona.dataset.caballo ? { caballo: true } : {}) });
     // Con `nearest` la página solo se mueve si el tablero fijo tapa la mención (respeta el scroll-padding al pie).
     requestAnimationFrame(() => zona.scrollIntoView({ block: 'nearest', behavior: suave() }));
   }
@@ -357,7 +357,7 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
       zonaOida = zona;
       const pedido = pedidoDe(zona, 'audio');
       if (pedido) irA(pedido);
-      else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: false });
+      else resaltarCasillas({ casillas: (zona.dataset.casillas ?? '').split(' '), abrir: false, ...(zona.dataset.caballo ? { caballo: true } : {}) });
       return;
     }
     zonaOida = undefined;
