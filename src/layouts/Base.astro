@@ -20,6 +20,13 @@ const imagen = Astro.site ? new URL(sitePath('/og.png'), Astro.site).href : site
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>{title}</title>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    </script>
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9Z3T5FB"></script>
     <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
