@@ -105,6 +105,13 @@ a:hover { text-decoration-color: currentColor; }
   border-bottom: 1px solid var(--line);
 }
 .barra-lectura[hidden] { display: none; }
+/* Entra deslizándose desde debajo del encabezado (pasa por detrás: su z-index es menor). */
+.barra-lectura:not([hidden]) { animation: barra-lectura-entra 0.28s ease-out; }
+@keyframes barra-lectura-entra {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .barra-lectura:not([hidden]) { animation: none; } }
 .barra-lectura-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-block: 0.2rem; }
 .barra-lectura-grupo { display: flex; gap: 0.5rem; }
 .barra-lectura-boton { display: grid; place-items: center; width: 2.5rem; height: 2.25rem; padding: 0; }
