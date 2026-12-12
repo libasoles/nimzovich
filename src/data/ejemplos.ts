@@ -3163,11 +3163,15 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     lines: [
       { title: '1. ♘h7+', moves: ['Nh7+', 'Ke8', 'Nf6+', 'Kd8'] },
       { title: '1. ♖d7', moves: ['Rd7', 'e1=Q', 'Nh7+'] },
-      {
-        title: 'Con torre negra en «c8»',
-        startFen: '2r2k2/1R6/5N2/8/8/8/2ppp2K/8 w - - 0 1',
-        moves: ['Nh7+', 'Ke8', 'Nf6+', 'Kd8', 'Rd7#'],
-      },
+    ],
+  },
+  'esquema-tablas-torre-caballo-torre-c8': {
+    title: 'Posición esquemática',
+    pdfPage: 38,
+    startFen: '2r2k2/1R6/5N2/8/8/8/2ppp2K/8 w - - 0 1',
+    lines: [
+      { title: '1. ♖d7 ♖c6', moves: ['Rd7', 'Rc6'] },
+      { title: '1. ♘h7+', moves: ['Nh7+', 'Ke8', 'Nf6+', 'Kd8', 'Rd7#'] },
     ],
   },
   'esquema-cuarto-caso': {

@@ -32,6 +32,21 @@ const enlazadas = (nodo: Nodo): Record<string, unknown>[] => [
 ];
 
 describe('rehypeJugadasDePartida', () => {
+  describe('posición que agrega una pieza a un esquema (capítulo 3, apartado 3)', () => {
+    it('lleva «1. ♖d7 … 1... ♖c6» y «1. ♘h7+ …» a la posición con la torre negra en c8, no a la del esquema sin ella', () => {
+      const base = p(t('Blancas: ♔h2, ♖b7, ♘f6. Negras: ♔f8, ♙c2, ♙d2, ♙e2. La solución es:'));
+      const solucion = p(strong('1. ♖d7'));
+      const prosa = p(t('Supongamos que, en la misma posición, existiese también una torre negra en "c8". En tal caso, 1. ♖d7 no serviría (debido a 1... ♖c6), pero puede jugarse, sencillamente, así:'));
+      const linea = p(strong('1. ♘h7+ ♔e8 2. ♘f6+ ♔d8?? 3. ♖d7++'));
+      procesar(h3('3. El mecanismo de tablas'), posicion('esquema-tablas-torre-caballo'), base, solucion, posicion('esquema-tablas-torre-caballo-torre-c8'), prosa, linea);
+
+      const ids = (n: Nodo) => enlazadas(n).map((b) => b.dataPartida);
+      expect(ids(prosa).length).toBeGreaterThan(0);
+      expect(new Set(ids(prosa))).toEqual(new Set(['esquema-tablas-torre-caballo-torre-c8']));
+      expect(new Set(ids(linea))).toEqual(new Set(['esquema-tablas-torre-caballo-torre-c8']));
+    });
+  });
+
   describe('jugadas sueltas, sin número (caso 8)', () => {
     const LIBRO = 'En la posición del diagrama 27 las blancas eligen como objetivo de ataque la casilla "c7". Después de ...♖c8, ataque y defensa se equilibran, pero con un procedimiento análogo al empleado en una columna, trataremos ahora de alterar ese equilibrio a nuestro favor. En consecuencia, supongamos que las blancas tuviesen un alfil en "g3" y las negras un caballo en "g6", entonces se habría logrado el propósito. O bien un alfil en "f1" (en lugar de "g3"), en cuyo caso, con ♗a6 se desplazaría la pieza defensora.';
     const marcadores = () => [posicion('diagrama-27'), posicion('esquema-diagrama-27-alfil-f1'), posicion('esquema-diagrama-27-alfil-g3')];
