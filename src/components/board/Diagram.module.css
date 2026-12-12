@@ -72,10 +72,14 @@
   --board-max: min(500px, 50dvh);
 }
 .figure[data-pinned='top'] {
-  top: calc(60px + env(safe-area-inset-top, 0px));
+  /* Debajo del encabezado y, si está activa, de la barra de lectura (--alto-barra-lectura): al cerrarla, sube. */
+  top: calc(60px + var(--alto-barra-lectura, 0px) + env(safe-area-inset-top, 0px));
+  transition: top 0.28s ease-out;
   box-shadow: 0 6px 10px -8px rgb(0 0 0 / 0.4);
 }
 .figure[data-pinned='bottom'] {
   bottom: env(safe-area-inset-bottom, 0px);
   box-shadow: 0 -6px 10px -8px rgb(0 0 0 / 0.4);
 }
+
+@media (prefers-reduced-motion: reduce) { .figure[data-pinned='top'] { transition: none; } }
