@@ -20,12 +20,12 @@
     "astro": "^7.4.13",
     "chessground": "^9.2.1",
     "chessops": "^0.15.1",
-    "lectura-libro": "git+ssh://git@github.com/libasoles/chess-book-tools.git#v0.3.0&path:/packages/lectura-libro",
+    "lectura-libro": "git+ssh://git@github.com/libasoles/chess-book-tools.git#v0.4.0&path:/packages/lectura-libro",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "rehype-libro-ajedrez": "git+ssh://git@github.com/libasoles/chess-book-tools.git#v0.3.0&path:/packages/rehype-libro-ajedrez",
-    "tablero-libro": "git+ssh://git@github.com/libasoles/chess-book-tools.git#v0.3.0&path:/packages/tablero-libro",
-    "widgets-libro-ajedrez": "git+ssh://git@github.com/libasoles/chess-book-tools.git#v0.3.0&path:/packages/widgets-libro-ajedrez",
+    "rehype-libro-ajedrez": "git+ssh://git@github.com/libasoles/chess-book-tools.git#v0.4.0&path:/packages/rehype-libro-ajedrez",
+    "tablero-libro": "git+ssh://git@github.com/libasoles/chess-book-tools.git#v0.4.0&path:/packages/tablero-libro",
+    "widgets-libro-ajedrez": "git+ssh://git@github.com/libasoles/chess-book-tools.git#v0.4.0&path:/packages/widgets-libro-ajedrez",
     "zod": "^4.6.7"
   },
   "devDependencies": {
