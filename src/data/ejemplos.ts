@@ -353,7 +353,13 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: '1. ♖xh5+', moves: ['Rxh5+'] },
       { title: '1. ♖e5+', moves: ['Re5+'] },
       { title: '1. ♖d3+', moves: ['Rd3+'] },
-      { title: '1. ♖d1+ ♔a7', moves: ['Rd1+', 'Ka7', 'Bxe3'] },
+      // El libro deja libre la jugada del rey («1. ♖d1+ ♔~ 2. ♗xe3»): se elige «a7». Tras 1. ♖d1+ puede ir también a «a6», «b8»,
+      // «c7» y «c8»: flechas celestes a esas y verde a la elegida.
+      {
+        title: '1. ♖d1+ ♔a7',
+        moves: ['Rd1+', 'Ka7', 'Bxe3'],
+        flechas: { 1: [{ from: 'b7', to: 'a6' }, { from: 'b7', to: 'b8' }, { from: 'b7', to: 'c7' }, { from: 'b7', to: 'c8' }, { from: 'b7', to: 'a7', color: 'verde' }] },
+      },
     ],
   },
   'molino-cambio-de-casilla': {
@@ -3160,24 +3166,23 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     ],
   },
   // El peón pasado (capítulo 4). Posiciones que la prosa describe o que el libro dibuja en dos figuras (diagramas 57, 58 y
-  // 63: un FEN con dos reyes por bando, que no se puede jugar) y que aquí se parten en una posición por figura. Los números
-  // de página son aproximados (entre las partidas vecinas).
+  // 63: un FEN con dos reyes por bando, que no se puede jugar) y que aquí se parten en una posición por figura.
   'esquema-bloqueo-vacaciones': {
     title: 'Posición esquemática',
-    pdfPage: 64,
+    pdfPage: 65,
     // «blancas: ♔d1, ♖h4; negras: ♔a8, ♖h8, ♙h5, ♙b4». El libro escribe 1. ♖hb4 por 1. ♖xb4.
     startFen: 'k6r/8/8/7p/1p5R/8/8/3K4 w - - 0 1',
     lines: [{ title: 'Línea del libro', moves: ['Rhb4', 'h4', 'Rb2', 'h3', 'Rh2'] }],
   },
   'esquema-diagrama-57-derecha': {
     title: 'Diagrama 57, figura derecha',
-    pdfPage: 69,
+    pdfPage: 70,
     startFen: '6k1/8/8/5p1p/8/6P1/5PKP/8 w - - 0 1',
     lines: [{ title: 'Línea del libro', moves: ['Kf3', 'Kg7', 'Kf4', 'Kf6', 'h4', 'Kg6', 'Ke5'] }],
   },
   'esquema-diagrama-57-alfiles': {
     title: 'Diagrama 57, figura derecha, con alfiles en «f1» y «f7»',
-    pdfPage: 69,
+    pdfPage: 70,
     startFen: '6k1/5b2/8/5p1p/8/6P1/5PKP/5B2 w - - 0 1',
     lines: [{ title: 'Línea del libro', moves: ['Kf3', 'Kg7', 'Kf4', 'Kf6', 'Bd3', 'Be6'] }],
   },
@@ -3198,7 +3203,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   },
   'esquema-diagrama-58-izquierda': {
     title: 'Diagrama 58, figura izquierda',
-    pdfPage: 70,
+    pdfPage: 71,
     startFen: '8/8/1k6/8/2K5/1P6/8/8 w - - 0 1',
     lines: [
       { title: 'Línea del libro', moves: ['Kb4', 'Ka6', 'Kc5', 'Kb7', 'Kb5', 'Ka7', 'Kc6'] },
@@ -3207,7 +3212,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   },
   'esquema-rodeo-peones': {
     title: 'Posición esquemática',
-    pdfPage: 70,
+    pdfPage: 71,
     // «♔h5, ♙a4, ♙a5, ♙f5 (blancas) – ♔d4, ♙b7, ♙f6 (negras)».
     startFen: '8/1p6/5p2/P4P1K/P2k4/8/8/8 w - - 0 1',
     lines: [{ title: 'Línea del libro', moves: ['Kg6', 'Ke5', 'a6', 'bxa6', 'a5'] }],
@@ -3228,7 +3233,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   },
   'esquema-peon-protegido': {
     title: 'Posición esquemática',
-    pdfPage: 73,
+    pdfPage: 74,
     // «♔a1, ♙f5, ♙g4 (blancas) – ♔e5, ♙g5 (negras)», con las negras en juego.
     startFen: '8/8/8/4kPp1/6P1/8/8/K7 b - - 0 1',
     lines: [{ title: 'Línea del libro', moves: ['Kf4', 'f6', 'Ke5', 'f7', 'Ke6', 'f8=Q'] }],
@@ -3245,7 +3250,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   },
   'esquema-sacrificio-de-desvio': {
     title: 'Posición esquemática',
-    pdfPage: 75,
+    pdfPage: 76,
     // «♔g3, ♙a4, ♙h2 (blancas) – ♔h5, ♙a5 (negras)».
     startFen: '8/8/8/p6k/P7/6K1/7P/8 w - - 0 1',
     lines: [
@@ -3255,7 +3260,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   },
   'esquema-diagrama-63-derecha': {
     title: 'Diagrama 63, figura derecha',
-    pdfPage: 75,
+    pdfPage: 76,
     startFen: '8/8/5k2/7p/4KP1P/8/8/8 w - - 0 1',
     lines: [{ title: 'Línea del libro', moves: ['f5', 'Kf7', 'Ke5', 'Ke7', 'f6+', 'Kf7', 'Kf5', 'Kf8', 'Kg6'] }],
   },
@@ -3281,6 +3286,13 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: '1. ♗xc6', moves: ['Bxc6'] },
       { title: '1. ♗f3', moves: ['Bf3'] },
     ],
+  },
+  'esquema-tiempo-en-la-retirada': {
+    title: 'Posición esquemática',
+    pdfPage: 84,
+    // «♔b1, ♖b3, ♘d2, ♙f3 (blancas) – ♔h8, ♗f6, ♘b6, ♙a7, ♙a5 (negras)».
+    startFen: '7k/p7/1n3b2/p7/8/1R3P2/3N4/1K6 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Ne4', 'a4', 'Rxb6', 'axb6', 'Nxf6'] }],
   },
   'esquema-dama-condenada': {
     title: 'Posición esquemática',

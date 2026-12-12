@@ -20,3 +20,13 @@ Las cinco líneas de los cuatro visores se recorrieron con chessops (`pnpm valid
 ## Locución
 
 «partida n° 11», «partida n° 12» y «tiempo(s)» tienen su lectura en `src/data/locuciones.json`.
+
+## Esquemas de la prosa (casos 1 y 3, y 3a)
+
+Se cotejaron contra las imágenes de PDF 83 y 84 (impresas 81 y 82) las tres posiciones que el libro describe con palabras y que ahora abren el tablero fijo al tocar sus jugadas:
+
+- `esquema-cambio-simple` (PDF 83): ♖e1, ♗e4 (blancas) – ♔g8, ♘c6, ♗b3, ♙f7, ♙g7, ♙h7 (negras). Coincide. Se enlazan 1.♗xc6 y 1.♗f3. No se enlaza 1.♖a1: las blancas no nombran rey y el rey oculto que añade `replayGame` cae en «a1». Tampoco las respuestas 1…♔f8 / 1…g6, que el texto no empareja con una jugada blanca.
+- `esquema-tiempo-en-la-retirada` (PDF 84): ♔b1, ♖b3, ♘d2, ♙f3 – ♔h8, ♗f6, ♘b6, ♙a7, ♙a5. Coincide. Línea 1.♘e4 a4 2.♖xb6 axb6 3.♘xf6.
+- `esquema-dama-condenada` (PDF 84): ♔h2, ♕b2, ♙a2, ♙e5, ♙h3 – ♔b8, ♕d6, ♘b7, ♙a4; juegan negras (1…a3 2.♕xb7+). Coincide.
+
+La posición «♘d4, ♗e3, ♙f3, ♙g3, ♙h3 – ♗e7, ♘d5, ♙f7, ♙g7, ♙h7» (PDF 83) no trae jugadas y queda como texto.
