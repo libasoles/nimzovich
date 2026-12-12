@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { DiagramaDelIndice } from '../../lib/diagramas';
 import { Diagram } from './Diagram';
 import { Esquema } from './Esquema';
-import { DIAGRAMA_CERRADO } from '../../lib/pausaAlTocar';
+import { DIAGRAMA_CERRADO } from '../../../packages/lectura-libro/src/index';
 import styles from './VisorDeDiagramas.module.css';
 import { Icon } from '../../../packages/widgets-libro-ajedrez/src/index';
 

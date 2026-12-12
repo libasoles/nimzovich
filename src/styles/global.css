@@ -3,8 +3,21 @@
  * piezas y nombre en violeta). Grau es tinta y oro; Nimzovich es el hipermoderno: grotesca
  * expandida para los títulos, tinta violeta, y el degradé de la tapa como único gesto fuerte.
  */
+@import '../../packages/lectura-libro/src/lectura.css';
+
 :root {
   color-scheme: light;
+  /* Lectura en voz alta (packages/lectura-libro/src/lectura.css). */
+  --lectura-icono: var(--violet);
+  --lectura-acento: var(--accent);
+  --lectura-tenue: var(--muted);
+  --lectura-tinta: var(--ink);
+  --lectura-papel: var(--paper);
+  --lectura-linea: var(--line);
+  --lectura-fuente: var(--f-display);
+  --lectura-top: calc(3.5rem + 4px);
+}
+:root {
   /* Neutros: papel y paneles con la calidez de la tapa. */
   --paper: #faf7f5;
   --panel: #f3ebe6;
@@ -95,46 +108,6 @@ a:hover { text-decoration-color: currentColor; }
 .wordmark small { font-size: 0.8em; font-weight: 600; letter-spacing: 0.06em; color: #b9aee0; margin-left: 0.45em; text-transform: uppercase; }
 .topbar-tools { display: flex; align-items: center; gap: 0.75rem; }
 .topbar-index { font: 500 1rem var(--f-display); }
-
-/* Barra de lectura: fija bajo el encabezado mientras el usuario no la cierre (pausa, detener, cerrar). */
-.barra-lectura {
-  position: sticky;
-  top: calc(3.5rem + 4px);
-  z-index: 19;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-}
-.barra-lectura[hidden] { display: none; }
-/* Entra deslizándose desde debajo del encabezado (pasa por detrás: su z-index es menor). */
-.barra-lectura:not([hidden]) { animation: barra-lectura-entra 0.28s ease-out; }
-@keyframes barra-lectura-entra {
-  from { transform: translateY(-100%); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .barra-lectura:not([hidden]) { animation: none; } }
-.barra-lectura-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-block: 0.2rem; }
-/* Misma columna que los párrafos (44rem); el icono de play cae bajo el de los párrafos, y la cruz al borde derecho del texto. */
-.barra-lectura-inner { max-width: 44rem; }
-.barra-lectura-grupo { display: flex; gap: 0.1rem; margin-inline-start: -0.5rem; }
-.barra-lectura-boton { display: grid; place-items: center; width: 2.5rem; height: 2.25rem; padding: 0; }
-.barra-lectura-boton svg { fill: currentColor; }
-/* Pausa, detener, seguir y cerrar: solo el icono, sin recuadro. La cruz conserva su tamaño chico. */
-.barra-lectura-icono { width: 2.25rem; height: 2.75rem; border: 0; background: transparent; color: var(--violet); }
-.barra-lectura-icono:not(:disabled):hover { background: transparent; color: var(--accent); }
-.barra-lectura-cerrar { width: 2.25rem; margin-inline-end: -0.7rem; color: var(--ink); }
-/* El punto gris que alterna el seguimiento del texto: apagado es tenue; encendido, pleno y con halo. */
-.barra-lectura-seguir { display: flex; align-items: center; gap: 0.1rem; width: auto; color: var(--muted); }
-.barra-lectura-seguir svg { flex: none; }
-/* Solo con el seguimiento activo, en dos renglones para que no sea larga. */
-.barra-lectura-etiqueta { display: none; font: 500 0.7rem/1.1 var(--f-display); text-align: start; letter-spacing: 0.01em; }
-.barra-lectura-seguir[aria-pressed='true'] .barra-lectura-etiqueta { display: block; }
-.barra-lectura-seguir svg { opacity: 0.4; transition: opacity 0.15s; }
-.barra-lectura-seguir[aria-pressed='true'], .barra-lectura-seguir[aria-pressed='true']:not(:disabled):hover { color: var(--accent); }
-.barra-lectura-seguir[aria-pressed='true'] svg { opacity: 1; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 55%, transparent)); }
-.barra-lectura-icono:disabled { color: var(--muted); opacity: 0.5; }
-.barra-lectura-boton svg[stroke] { fill: none; }
-.barra-lectura-boton .icono-play, .barra-lectura-boton[data-pausado] .icono-pausa { display: none; }
-.barra-lectura-boton[data-pausado] .icono-play { display: block; }
 
 /* Portada: el degradé granulado de la tapa, título en minúscula como en la edición. */
 .cover {
@@ -276,60 +249,8 @@ a:hover { text-decoration-color: currentColor; }
 .prose .ancla-junto-al-titulo { margin-inline-start: 0.35em; color: var(--muted); }
 .prose .ancla-junto-al-titulo::before { content: '#'; }
 .prose p { margin: 0 0 1em; }
-.escuchar-parrafo {
-  display: inline-grid;
-  place-items: center start;
-  width: 1.5rem;
-  height: 2rem;
-  margin-inline-end: 0.15em;
-  padding: 0;
-  border: 0;
-  color: var(--violet);
-  background: transparent;
-  vertical-align: 0.05em;
-}
-.escuchar-parrafo svg { grid-area: 1 / 1; fill: currentColor; }
-.escuchar-parrafo .escuchar-pausa, .escuchar-parrafo[data-reproduciendo] .escuchar-play { display: none; }
-.escuchar-parrafo[data-reproduciendo] .escuchar-pausa { display: block; }
-.escuchar-parrafo:hover, .escuchar-parrafo[data-reproduciendo] { color: var(--accent); }
-/* Punto gris que acompaña la lectura, como en Grau (lo mueve src/lib/guiaLectura.ts). */
-.prose p:has(> .escuchar-parrafo), .prose .lista-con-lectura { position: relative; }
-.guia-lectura {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0.3em;
-  height: 0.3em;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--muted) 55%, white), var(--muted));
-  box-shadow: 0 0 0.45em color-mix(in srgb, var(--muted) 60%, transparent);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform 0.3s cubic-bezier(0.45, 0.05, 0.35, 1),
-    opacity 0.3s;
-}
-.guia-lectura.visible { opacity: 0.8; }
-@media (prefers-reduced-motion: reduce) {
-  .guia-lectura { transition-property: opacity; }
-}
-.error-lectura:not(:empty) {
-  position: fixed;
-  bottom: calc(1rem + var(--tablero-fijo-alto, 0px));
-  inset-inline: 1rem;
-  z-index: 10;
-  width: fit-content;
-  margin-inline: auto;
-  padding: 0.6rem 1rem;
-  background: var(--ink);
-  color: var(--paper);
-  font: 500 0.875rem var(--f-display);
-}
 .prose strong { font-weight: 600; }
 .prose ol, .prose ul { padding-left: 1.4em; }
-/* Una lista numerada se escucha entera: el botón queda a la izquierda de la primera línea. */
-.prose .lista-con-lectura { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; margin: 0 0 1em; }
-.prose .lista-con-lectura > ol { margin: 0; }
 .prose li::marker { color: var(--crimson); font-family: var(--f-display); font-weight: 600; }
 /* Mención «diagrama N»: subrayado discontinuo; abre el diagrama en un globo anclado (rehypeDiagramas + VisorDeDiagramas). */
 .prose .ref-diagrama {

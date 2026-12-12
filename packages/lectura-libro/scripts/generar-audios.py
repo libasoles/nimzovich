@@ -1,4 +1,13 @@
-"""Genera los MP3 locales, y el instante de cada palabra, con las voces en línea de Microsoft Edge."""
+"""Genera los MP3 locales, y el instante de cada palabra, con las voces en línea de Microsoft Edge.
+
+Se corre desde la raíz del proyecto, después de `pnpm build` (la compilación deja en el HTML lo que hay que decir):
+
+    uv run --no-project --with edge-tts packages/lectura-libro/scripts/generar-audios.py capitulos --voz es-MX-JorgeNeural
+
+Lee `dist/**/index.html`, busca cada <p> y <ol> con `data-lectura-id` y escribe `public/audio/lectura/<voz>/<id>.mp3` y
+`<id>.json` (milisegundo en que empieza cada palabra). Lo que ya existe no se vuelve a sintetizar.
+Opciones: --dist y --public cambian las carpetas (por omisión, `dist` y `public/audio`).
+"""
 
 import argparse
 import asyncio
@@ -11,9 +20,9 @@ from tempfile import NamedTemporaryFile
 import edge_tts
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path.cwd()
 PUBLIC = ROOT / "public" / "audio"
-MUESTRA = "Para resumir, diremos que"
+DIST = ROOT / "dist"
 
 
 class Parrafos(HTMLParser):
@@ -86,12 +95,12 @@ async def grabar(trabajos):
         raise SystemExit("\n".join(errores))
 
 
-async def prueba():
-    capitulo = ROOT / "src" / "content" / "capitulos" / "el-centro-y-el-desarrollo.mdx"
+async def prueba(archivo, inicio, destino):
+    """Una frase del libro con cada voz en español, para elegir la del lector (ver la página /voces del libro)."""
     muestra = next(
         linea.replace("*", "")
-        for linea in capitulo.read_text(encoding="utf-8").splitlines()
-        if linea.startswith(MUESTRA)
+        for linea in (ROOT / archivo).read_text(encoding="utf-8").splitlines()
+        if linea.startswith(inicio)
     )
     voces = sorted(
         (voz for voz in await edge_tts.list_voices() if voz["Locale"].startswith("es-")),
@@ -104,7 +113,7 @@ async def prueba():
         (voz["ShortName"], muestra, PUBLIC / "voces" / f"{voz['ShortName']}.mp3")
         for voz in voces
     ])
-    (ROOT / "src" / "data" / "muestra-voces.json").write_text(
+    (ROOT / destino).write_text(
         json.dumps(
             {
                 "texto": muestra,
@@ -122,7 +131,7 @@ async def prueba():
 
 async def capitulos(voz):
     parrafos = Parrafos()
-    for pagina in sorted((ROOT / "dist").glob("*/*/index.html")):
+    for pagina in sorted(DIST.rglob("index.html")):
         parrafos.feed(pagina.read_text(encoding="utf-8"))
     if not parrafos.textos:
         raise SystemExit("No se encontraron párrafos. Ejecutá pnpm build primero.")
@@ -138,9 +147,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("modo", choices=["prueba", "capitulos"])
     parser.add_argument("--voz")
+    parser.add_argument("--muestra-archivo", help="modo prueba: archivo de donde sale la frase")
+    parser.add_argument("--muestra-inicio", help="modo prueba: cómo empieza la línea de la frase")
+    parser.add_argument("--muestra-json", default="src/data/muestra-voces.json", help="modo prueba: dónde se escribe el listado")
     argumentos = parser.parse_args()
     if argumentos.modo == "prueba":
-        asyncio.run(prueba())
+        if not (argumentos.muestra_archivo and argumentos.muestra_inicio):
+            parser.error("La prueba pide --muestra-archivo y --muestra-inicio.")
+        asyncio.run(prueba(argumentos.muestra_archivo, argumentos.muestra_inicio, argumentos.muestra_json))
     elif argumentos.voz and re.fullmatch(r"es-[A-Z]{2}-[A-Za-z0-9]+", argumentos.voz):
         asyncio.run(capitulos(argumentos.voz))
     else:

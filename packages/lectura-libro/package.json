@@ -1,0 +1,16 @@
+{
+  "name": "lectura-libro",
+  "version": "0.0.1",
+  "description": "Lectura en voz alta para libros web: locución del texto (con notación de ajedrez), plugin de rehype que marca lo que se lee, generador de MP3 con las voces de Edge, reproductor con barra fija y punto guía sincronizado palabra por palabra.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./nucleo": "./src/nucleo.ts",
+    "./Parrafo.astro": "./src/astro/Parrafo.astro",
+    "./ListaNumerada.astro": "./src/astro/ListaNumerada.astro",
+    "./BarraLectura.astro": "./src/astro/BarraLectura.astro",
+    "./lectura.css": "./src/lectura.css"
+  },
+  "files": ["src", "scripts"]
+}

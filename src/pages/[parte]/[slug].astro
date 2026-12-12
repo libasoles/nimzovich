@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import BarraLectura from '../../../packages/lectura-libro/src/astro/BarraLectura.astro';
 import Parrafo from '../../components/Parrafo.astro';
 import ListaNumerada from '../../components/ListaNumerada.astro';
 import Base from '../../layouts/Base.astro';
@@ -35,26 +36,7 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
   : []));
 ---
 <Base title={`${chapter.data.title} · Mi sistema`} fontScale>
-  <div class="barra-lectura" id="barra-lectura" role="toolbar" aria-label="Lectura en voz alta" hidden>
-    <div class="wrap barra-lectura-inner">
-      <div class="barra-lectura-grupo">
-        <button type="button" id="barra-pausa" class="barra-lectura-boton barra-lectura-icono" aria-label="Pausar" title="Pausar">
-          <svg class="icono-play" viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>
-          <svg class="icono-pausa" viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg>
-        </button>
-        <button type="button" id="barra-stop" class="barra-lectura-boton barra-lectura-icono" aria-label="Detener" title="Detener">
-          <svg viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><path d="M3 3h10v10H3z" /></svg>
-        </button>
-        <button type="button" id="barra-seguir" class="barra-lectura-boton barra-lectura-icono barra-lectura-seguir" aria-pressed="false" aria-label="Seguir la lectura en el texto" title="Seguir la lectura en el texto">
-          <svg viewBox="0 0 16 16" width="28" height="28" aria-hidden="true"><circle cx="8" cy="8" r="3.5" /></svg>
-          <span class="barra-lectura-etiqueta" aria-hidden="true">seguimiento<br />automático</span>
-        </button>
-      </div>
-      <button type="button" id="barra-cerrar" class="barra-lectura-boton barra-lectura-icono barra-lectura-cerrar" aria-label="Cerrar la barra de lectura" title="Cerrar">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-      </button>
-    </div>
-  </div>
+  <BarraLectura />
   <main id="contenido" class="wrap chapter">
     {conIndice && (
       <aside class="indice-capitulo" aria-label="Secciones del capítulo">
@@ -77,7 +59,6 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
       <DefinicionGlosario />
       <script is:inline type="application/json" id="posiciones-de-diagramas" set:html={JSON.stringify(posiciones)} />
       <TableroFijo client:load />
-      <span id="error-lectura" class="error-lectura" role="status"></span>
       {(prev || next) && (
         <nav class="neighbors" aria-label="Capítulos">
           {prev && <a rel="prev" href={chapterHref(prev.part, prev.id)}><span>Anterior</span>{prev.title}</a>}
@@ -89,212 +70,15 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
 </Base>
 
 <script>
-  import { iniciarGuia } from '../../lib/guiaLectura';
+  import { iniciarLectura } from '../../../packages/lectura-libro/src/index';
   import { alIrA, brevesDe, irA, pedidoDe, resaltarCasillas } from '../../lib/partidaEnlazada';
-  import { pausaAlTocar } from '../../lib/pausaAlTocar';
+  import { opcionesToque } from '../../lib/lectura';
 
   const texto = document.querySelector('#texto-capitulo');
   const posiciones: Record<string, { partida: string; linea: number; ply: number; titulo: string }> =
     JSON.parse(document.querySelector('#posiciones-de-diagramas')?.textContent || '{}');
-  const error = document.querySelector('#error-lectura');
-  const selector = 'button.escuchar-parrafo[data-audio]';
-  const interactivo = 'input, textarea, select, button, summary, a[href], [contenteditable]:not([contenteditable="false"]), [role="button"]';
-  const botones = Array.from(texto?.querySelectorAll<HTMLButtonElement>(selector) ?? []);
-  const audio = new Audio();
-  let parrafo: HTMLButtonElement | undefined;
-  let intento = 0;
-  /** Quita el punto guía del párrafo que suena. */
-  let quitarGuia: (() => void) | undefined;
-
-  function marcar(boton: HTMLButtonElement, sonando: boolean) {
-    boton.setAttribute('aria-label', (sonando ? 'Pausar ' : 'Escuchar ') + (boton.dataset.lee ?? 'párrafo'));
-    boton.toggleAttribute('data-reproduciendo', sonando);
-  }
-
-  const barra = document.querySelector<HTMLElement>('#barra-lectura');
-  const botonPausa = document.querySelector<HTMLButtonElement>('#barra-pausa');
-  const topbar = document.querySelector<HTMLElement>('.topbar');
-
-  /** La barra queda justo debajo del encabezado y reserva su alto para el scroll. */
-  function ubicarBarra() {
-    if (!barra) return;
-    barra.style.top = `${topbar?.getBoundingClientRect().height ?? 0}px`;
-    document.documentElement.style.setProperty('--alto-barra-lectura', barra.hidden ? '0px' : `${barra.offsetHeight}px`);
-  }
-  addEventListener('resize', ubicarBarra);
-
-  // Con «seguir» activo, el texto que se narra se mantiene a la vista sin que el lector scrollee.
-  const botonSeguir = document.querySelector<HTMLButtonElement>('#barra-seguir');
-  // Encendido por defecto; la elección es global (todos los capítulos) y se recuerda entre sesiones.
-  let seguirTexto = true;
-  try { seguirTexto = localStorage.getItem('nimzovich:seguir-lectura') !== '0'; } catch {}
-  botonSeguir?.setAttribute('aria-pressed', String(seguirTexto));
-
-  /** La franja de pantalla donde se lee: entre lo que fija arriba (barra, diagrama) y lo que fija abajo (tablero). */
-  function franjaVisible() {
-    let arriba = Math.max(topbar?.getBoundingClientRect().bottom ?? 0, barra && !barra.hidden ? barra.getBoundingClientRect().bottom : 0);
-    let abajo = innerHeight - (Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tablero-fijo-alto')) || 0);
-    const fijado = document.querySelector('figure[data-pinned]')?.getBoundingClientRect();
-    if (fijado) {
-      if (fijado.top < innerHeight / 2) arriba = Math.max(arriba, fijado.bottom);
-      else abajo = Math.min(abajo, fijado.top);
-    }
-    return { arriba, abajo };
-  }
-
-  /** Si el punto de lectura salió de la franja visible, lleva el texto para que quede a un tercio de ella. */
-  function seguirPunto(forzar = false) {
-    if (!seguirTexto || audio.paused) return;
-    const punto = document.querySelector('.guia-lectura');
-    if (!punto) return;
-    const rect = punto.getBoundingClientRect();
-    const { arriba, abajo } = franjaVisible();
-    const margen = Math.min(72, (abajo - arriba) / 4);
-    if (!forzar && rect.top >= arriba + margen && rect.bottom <= abajo - margen) return;
-    scrollBy({ top: rect.top - (arriba + (abajo - arriba) / 3), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  }
-
-  botonSeguir?.addEventListener('click', () => {
-    seguirTexto = !seguirTexto;
-    botonSeguir.setAttribute('aria-pressed', String(seguirTexto));
-    try { localStorage.setItem('nimzovich:seguir-lectura', seguirTexto ? '1' : '0'); } catch {}
-    seguirPunto(true);
-  });
-
-  function mostrarBarra() {
-    if (!barra || !barra.hidden) return;
-    barra.hidden = false;
-    ubicarBarra();
-  }
-
-  // Mientras suena la lectura, la pantalla no se apaga (Screen Wake Lock; el sistema lo suelta al ocultar la pestaña).
-  let pantallaActiva: WakeLockSentinel | undefined;
-  function mantenerPantalla(activar: boolean) {
-    if (!activar) {
-      pantallaActiva?.release().catch(() => {});
-      pantallaActiva = undefined;
-      return;
-    }
-    if (pantallaActiva && !pantallaActiva.released) return;
-    navigator.wakeLock?.request('screen').then((candado) => {
-      pantallaActiva = candado;
-      if (audio.paused || audio.ended) mantenerPantalla(false);
-    }).catch(() => {});
-  }
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && !audio.paused && !audio.ended) mantenerPantalla(true);
-  });
-
-  function mostrarEstado() {
-    const sonando = !audio.paused && !audio.ended;
-    mantenerPantalla(sonando);
-    if (parrafo) marcar(parrafo, sonando);
-    if (botonPausa) {
-      botonPausa.toggleAttribute('data-pausado', !sonando);
-      botonPausa.setAttribute('aria-label', sonando ? 'Pausar' : 'Reanudar');
-      botonPausa.title = sonando ? 'Pausar' : 'Reanudar';
-      botonPausa.disabled = !parrafo;
-    }
-  }
-
-  /** Detiene y vuelve al inicio del párrafo actual (la pausa, en cambio, conserva el punto). */
-  function detener() {
-    pausar();
-    if (parrafo) audio.currentTime = 0;
-    mostrarEstado();
-  }
-
-  botonPausa?.addEventListener('click', () => {
-    if (!parrafo) return;
-    if (!audio.paused && !audio.ended) pausar();
-    else reproducir(parrafo);
-  });
-  document.querySelector('#barra-stop')?.addEventListener('click', detener);
-  document.querySelector('#barra-cerrar')?.addEventListener('click', () => {
-    detener();
-    if (barra) barra.hidden = true;
-    ubicarBarra();
-  });
-
-  function mostrarError() {
-    mostrarEstado();
-    if (error) error.textContent = 'No se pudo reproducir el audio del párrafo.';
-  }
-
-  function reproducir(boton: HTMLButtonElement) {
-    const archivo = boton.dataset.audio;
-    if (!archivo) return;
-
-    const actual = ++intento;
-    if (error) error.textContent = '';
-    if (parrafo !== boton || audio.error) {
-      if (parrafo) marcar(parrafo, false);
-      parrafo = boton;
-      quitarGuia?.();
-      audio.src = archivo;
-      quitarGuia = iniciarGuia(boton, audio, oirJugada);
-    }
-    audio.play().catch(() => {
-      if (intento === actual) mostrarError();
-    });
-  }
-
-  function pausar() {
-    ++intento; // un play() todavía pendiente se rechaza sin mostrar error
-    audio.pause();
-  }
-
-  function alternar(boton: HTMLButtonElement) {
-    if (boton === parrafo && !audio.paused) {
-      pausar();
-    } else {
-      reproducir(boton);
-    }
-  }
-
-  // Los botones de escuchar quedan aparte: ellos pausan el suyo o pasan a otro párrafo.
-  pausaAlTocar(
-    () => {
-      if (audio.paused) return false;
-      pausar();
-      return true;
-    },
-    (tocado) => !!tocado.closest(`${selector}, #barra-lectura`),
-    // Si se abrió un diagrama, al cerrarlo sigue la lectura, salvo que mientras tanto ya suene otra cosa.
-    () => { if (parrafo && audio.paused && !audio.ended) reproducir(parrafo); },
-  );
-  audio.addEventListener('play', () => {
-    mostrarBarra();
-    mostrarEstado();
-  });
-  audio.addEventListener('pause', mostrarEstado);
-  audio.addEventListener('error', mostrarError);
-  audio.addEventListener('ended', () => {
-    if (!parrafo || !audio.ended) return;
-    const terminado = parrafo;
-    const siguiente = botones.slice(botones.indexOf(terminado) + 1)
-      .find((boton) => !boton.closest('details:not([open])'));
-
-    if (!siguiente) {
-      marcar(terminado, false);
-      quitarGuia?.();
-      quitarGuia = undefined;
-      parrafo = undefined;
-      mostrarEstado();
-      return;
-    }
-    if (document.activeElement === terminado) siguiente.focus({ preventScroll: true });
-    siguiente.scrollIntoView({
-      block: 'center',
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-    });
-    reproducir(siguiente);
-  });
-
   texto?.addEventListener('click', (evento) => {
     if (!(evento.target instanceof Element)) return;
-    const boton = evento.target.closest<HTMLButtonElement>(selector);
-    if (boton) alternar(boton);
     const jugada = evento.target.closest<HTMLButtonElement>('button.jg-partida');
     if (jugada) tocarJugada(jugada);
     const casilla = evento.target.closest<HTMLButtonElement>('button.casilla-citada');
@@ -340,7 +124,6 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
   let zonaOida: Element | undefined;
 
   function oirJugada(elemento: Element) {
-    seguirPunto();
     const mencion = elemento.closest<HTMLElement>('button.ref-diagrama');
     if (mencion) {
       if (mencion === diagramaOido) return;
@@ -381,6 +164,9 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
     irA(pedido);
   }
 
+  // Un solo audio por vez, barra fija y punto guía (packages/lectura-libro). Cada palabra que se oye llega a oirJugada.
+  iniciarLectura({ texto, claveSeguir: 'nimzovich:seguir-lectura', alOir: oirJugada, pausaAlTocar: opcionesToque });
+
   // Subraya en la prosa la jugada que muestra el tablero: la tocada u oída, o si el tablero se movió por su
   // cuenta, la jugada equivalente más cercana a la anterior.
   alIrA(({ partida, linea, ply }) => {
@@ -396,21 +182,6 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
     jugadaActual?.removeAttribute('aria-current');
     jugadaActual = nueva;
     jugadaActual?.setAttribute('aria-current', 'step');
-  });
-
-  document.addEventListener('keydown', (evento) => {
-    if (evento.code !== 'Space' && evento.key !== ' ') return;
-    if (evento.defaultPrevented || evento.repeat || evento.ctrlKey || evento.metaKey || evento.altKey) return;
-    if (evento.target instanceof Element && evento.target.closest(interactivo)) return;
-
-    const boton = parrafo ?? botones.find((candidato) => {
-      if (candidato.closest('details:not([open])')) return false;
-      const caja = (candidato.parentElement ?? candidato).getBoundingClientRect();
-      return caja.height > 0 && caja.bottom > 0 && caja.top < window.innerHeight;
-    });
-    if (!boton) return;
-    evento.preventDefault();
-    alternar(boton);
   });
 </script>
 

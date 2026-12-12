@@ -2,7 +2,8 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ejemplos } from '../../data/ejemplos';
 import diagram from '../board/Diagram.module.css';
 import { alIrA, irA, ultimaPosicion, type IrA } from '../../lib/partidaEnlazada';
-import { pausaAlTocar } from '../../lib/pausaAlTocar';
+import { pausaAlTocar } from '../../../packages/lectura-libro/src/index';
+import { opcionesToque } from '../../lib/lectura';
 import styles from './PartidaDelLibro.module.css';
 import { Board, Figurinas, type GameMove, Icon, Jugada, clampPly, replayGame } from '../../../packages/widgets-libro-ajedrez/src/index';
 import '../../../packages/widgets-libro-ajedrez/src/boardTheme.css';
@@ -208,7 +209,7 @@ export function PartidaDelLibro({ id, notas, lineaInicial = 0 }: {
   const botonPlay = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!playing) return;
-    return pausaAlTocar(() => setPlaying(false), (tocado) => !!botonPlay.current?.contains(tocado), () => setPlaying(true));
+    return pausaAlTocar(() => setPlaying(false), (tocado) => !!botonPlay.current?.contains(tocado), () => setPlaying(true), opcionesToque);
   }, [playing]);
 
   const togglePlay = () => {

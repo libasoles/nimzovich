@@ -2,6 +2,8 @@
 
 **Jorge (México)**, `es-MX-JorgeNeural`, es la voz elegida para los capítulos. Microsoft Edge sintetiza los audios al generarlos. El lector reproduce los MP3 de `public/audio/lectura/`.
 
+El código de la lectura (locución, marcado, reproductor, barra, punto guía, generador de audios, CSS) vive en [packages/lectura-libro](../packages/lectura-libro/README.md), compartido con Kasparov y pensado para los libros que vengan. Ahí está explicado de punta a punta cómo se genera el audio, cómo funciona el play, cómo se sincroniza con el punto de lectura y cómo se relaciona con el tablero fijo. Este documento fija lo propio de este libro.
+
 ## Qué se lee
 
 - Se lee la prosa de cuatro palabras o más, incluidas las jugadas y variantes que aparecen en los párrafos. Los títulos, los diagramas y los textos de menos de cuatro palabras quedan fuera, salvo los renglones de solo jugadas, que se leen aunque sean cortos («4. ♘f3» se lee «caballo efe tres»).
@@ -11,7 +13,7 @@
 ## Cómo se lee el ajedrez
 
 - Nombrá la pieza y la casilla. Las figuras y las iniciales españolas tienen la misma locución. Las columnas se dicen «a, beh, cé, dé, e, efe, ge, áche». Se escriben así porque la voz deletrea «be», «ce» y «de» («be e», «ce e», «de e») en vez de decir la letra. Las filas se escriben en letras para la síntesis.
-- **Entre jugadas seguidas va una pausa.** Una secuencia como `2… e5 3. c3 f6 4. c4? d5` se lee «e cinco, cé tres, efe seis, cé cuatro? dé cinco»: cada jugada se separa de la siguiente con una coma, salvo que ya la cierre un signo como `?` o `!`. La pausa la agrega `paraLocucion` en [locucion.ts](../src/lib/locucion.ts); no la escribas en el capítulo.
+- **Entre jugadas seguidas va una pausa.** Una secuencia como `2… e5 3. c3 f6 4. c4? d5` se lee «e cinco, cé tres, efe seis, cé cuatro? dé cinco»: cada jugada se separa de la siguiente con una coma, salvo que ya la cierre un signo como `?` o `!`. La pausa la agrega `paraLocucion` en [locucion.ts](../packages/lectura-libro/src/locucion.ts); no la escribas en el capítulo.
 - Las capturas usan «por». `+` se lee «jaque» y `++` o `#`, «jaque mate». `Dxb4+` se lee «dama por beh cuatro, jaque».
 - Los enroques se leen «enroque corto» o «enroque largo». Las coronaciones incluyen «corona» y el nombre de la pieza elegida.
 - Los ordinales que abren un punteo, como `1.º` o `1.º)`, se leen «Primero.». Dentro de una oración, «la 5ª línea» se lee «la quinta línea».
@@ -21,7 +23,7 @@
 
 ```sh
 pnpm build
-uv run --no-project --with edge-tts scripts/generar-audios.py capitulos --voz es-MX-JorgeNeural
+uv run --no-project --with edge-tts packages/lectura-libro/scripts/generar-audios.py capitulos --voz es-MX-JorgeNeural
 pnpm build
 ```
 
@@ -29,4 +31,4 @@ La primera compilación deja el texto de locución en `data-lectura-texto` y su 
 
 ## Punto guía
 
-Mientras suena un párrafo o una lista, un punto gris (`.guia-lectura`) se desliza bajo la palabra que se oye, como en Grau. [guiaLectura.ts](../src/lib/guiaLectura.ts) lo mueve y [sincroniaLectura.ts](../src/lib/sincroniaLectura.ts) toma el instante de cada palabra del JSON del audio y lo empareja con lo escrito, porque una jugada se escribe «♘f3» y se oye «caballo efe tres». Si el JSON no está o no coincide, estima: reparte la duración por sílabas, suma pausas por la puntuación y cuenta las jugadas por su locución. Los números de jugada (`.nj`) no cuentan porque no se leen.
+Mientras suena un párrafo o una lista, un punto gris (`.guia-lectura`) se desliza bajo la palabra que se oye, como en Grau. [guiaLectura.ts](../packages/lectura-libro/src/guiaLectura.ts) lo mueve y [sincroniaLectura.ts](../packages/lectura-libro/src/sincroniaLectura.ts) toma el instante de cada palabra del JSON del audio y lo empareja con lo escrito, porque una jugada se escribe «♘f3» y se oye «caballo efe tres». Si el JSON no está o no coincide, estima: reparte la duración por sílabas, suma pausas por la puntuación y cuenta las jugadas por su locución. Los números de jugada (`.nj`) no cuentan porque no se leen.
