@@ -211,7 +211,7 @@ export function PartidaDelLibro({ id, notas, lineaInicial = 0 }: {
   const botonPlay = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!playing) return;
-    return pausaAlTocar(() => setPlaying(false), (tocado) => !!botonPlay.current?.contains(tocado));
+    return pausaAlTocar(() => setPlaying(false), (tocado) => !!botonPlay.current?.contains(tocado), () => setPlaying(true));
   }, [playing]);
 
   const togglePlay = () => {

@@ -175,7 +175,7 @@ export function TableroFijo() {
   };
 
   return (
-    <section ref={panel} className={`${styles.panel} ${expandido ? styles.expandido : ''}`} aria-label={`Tablero fijo: ${libre ? 'Juego libre' : ejemplo.title}`}>
+    <section ref={panel} data-tablero-fijo className={`${styles.panel} ${expandido ? styles.expandido : ''}`} aria-label={`Tablero fijo: ${libre ? 'Juego libre' : ejemplo.title}`}>
       <div className={styles.contenido}>
         <div className={styles.tablero}>
           <Board fen={posicion} onMove={probar} arrows={libre || !flechas.length ? undefined : flechas} pulso={pulso ? { casillas: pulso.casillas, alcance: pulso.alcance ? alcanceDe(posicion, pulso.casillas[0]!) as Key[] : [], n: pulso.n } : undefined} {...(ultima ? { lastMove: [ultima.from, ultima.to] as const } : {})} />

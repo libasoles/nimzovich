@@ -133,8 +133,14 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
 
   // Los botones de escuchar quedan aparte: ellos pausan el suyo o pasan a otro párrafo.
   pausaAlTocar(
-    () => { if (!audio.paused) pausar(); },
+    () => {
+      if (audio.paused) return false;
+      pausar();
+      return true;
+    },
     (tocado) => !!tocado.closest(selector),
+    // Si se abrió un diagrama, al cerrarlo sigue la lectura, salvo que mientras tanto ya suene otra cosa.
+    () => { if (parrafo && audio.paused && !audio.ended) reproducir(parrafo); },
   );
   audio.addEventListener('play', mostrarEstado);
   audio.addEventListener('pause', mostrarEstado);

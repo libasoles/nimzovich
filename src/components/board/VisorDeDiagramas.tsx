@@ -3,6 +3,7 @@ import type { DiagramaDelIndice } from '../../lib/diagramas';
 import { Icon } from '../ui/Icon';
 import { Diagram } from './Diagram';
 import { Esquema } from './Esquema';
+import { DIAGRAMA_CERRADO } from '../../lib/pausaAlTocar';
 import styles from './VisorDeDiagramas.module.css';
 
 const MENCION = 'button.ref-diagrama[data-diagrama]';
@@ -33,6 +34,8 @@ export function VisorDeDiagramas({ diagramas }: { diagramas: Readonly<Record<str
     boton?.setAttribute('aria-expanded', 'true');
     actual.current = boton;
     setOrigen(boton);
+    // Quien lo necesite (la pausa al tocar) se entera de que el globo se cerró.
+    if (!boton && anterior) document.dispatchEvent(new CustomEvent(DIAGRAMA_CERRADO));
   }, []);
 
   useEffect(() => {
