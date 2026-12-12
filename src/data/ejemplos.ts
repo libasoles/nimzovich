@@ -310,6 +310,8 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     lines: [
       { title: '1. ♕f1+', moves: ['Qf1+', 'Ke8', 'Qb5+', 'Kf8', 'Qxc5+', 'Ke8', 'Qe7#'] },
       { title: '1. ♕f2+?', moves: ['Qf2+', 'Ke8', 'Qxc5', 'e3+'] },
+      // «1. ♕h4 … por 1… e3+ y 2… ♖a1++»: el libro omite 2. ♔c1, la única jugada legal tras el jaque del alfil.
+      { title: '1. ♕h4?', moves: ['Qh4', 'e3+', 'Kc1', 'Ra1#'] },
     ],
   },
   'primer-caso-especial': {
@@ -3151,6 +3153,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     lines: [
       { title: 'Línea del libro', moves: ['Rfe7+', 'Kf8', 'Rf7+', 'Kg8', 'Rg7+', 'Kh8', 'Rh7+', 'Kg8', 'Rhg7+', 'Kh8', 'Rh7+', 'Kg8', 'Rdg7+'] },
       { title: '1. ♖de7+?', moves: ['Rde7+', 'Kd8', 'Rd7+', 'Kc8', 'Rc7+', 'Kb8'] },
+      { title: '4. ♖g1??', moves: ['Rfe7+', 'Kf8', 'Rf7+', 'Kg8', 'Rg7+', 'Kh8', 'Rg1', 'Rf2+'] },
     ],
   },
   'esquema-tablas-torre-caballo': {

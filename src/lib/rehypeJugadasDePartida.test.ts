@@ -143,6 +143,27 @@ describe('rehypeJugadasDePartida', () => {
     ]);
   });
 
+  it('enlaza «1. ♕h4 … 1... e3+ y 2... ♖a1++» a la línea 1. ♕h4 del diagrama 31 (capítulo 3)', () => {
+    const prosa = p(t('En el diagrama 31, el punto clave es "e7". Tanto 1. ♕h4 como 1. ♕f2+ fallan de modo lamentable. En el primer caso, por 1... e3+ y 2... ♖a1++, y en el segundo, debido a 1... ♔e8 2. ♕xc5 e3+, etc. La línea de juego correcta es:'));
+    procesar(h3('2. El ataque'), partida('conquista-de-e7'), prosa);
+    expect(enlazadas(prosa).map((b) => [b.dataPartida, b.dataLinea, b.dataPly])).toEqual([
+      ['conquista-de-e7', 2, 1], ['conquista-de-e7', 1, 1], ['conquista-de-e7', 2, 2], ['conquista-de-e7', 2, 4],
+      ['conquista-de-e7', 1, 2], ['conquista-de-e7', 1, 3], ['conquista-de-e7', 1, 4],
+    ]);
+  });
+
+  it('enlaza «si 4. ♖g1??, ♖f2+!» a la línea 4. ♖g1 de las torres dobladas (capítulo 3, segundo caso)', () => {
+    const descripcion = p(t('Blancas: ♔h2, ♖d7, ♖f7, ♙h3. Negras: ♔e8, ♖f1, ♗f3, ♙e5, ♙f4. El jugador con blancas busca las tablas, con 1. ♖fe7+, al comprender que 1. ♖de7+? permitiría al rey negro alcanzar un santuario. Después de:'));
+    const linea = p(strong('1. ♖fe7+ ♔f8 2. ♖f7+ ♔g8 3. ♖g7+ ♔h8 4. ♖h7+,'));
+    const si = p(t('si 4. ♖g1??, ♖f2+!'));
+    const sigue = p(strong('4... ♔g8 5. ♖hg7+! ♔h8 6. ♖h7+ ♔g8'));
+    procesar(h3('2. Las torres dobladas'), posicion('esquema-torres-dobladas'), descripcion, linea, si, sigue);
+    expect(enlazadas(sigue).map((b) => b.dataLinea)).toEqual([0, 0, 0, 0, 0]);
+    expect(enlazadas(si).map((b) => [b.dataPartida, b.dataLinea, b.dataPly])).toEqual([
+      ['esquema-torres-dobladas', 2, 7], ['esquema-torres-dobladas', 2, 8],
+    ]);
+  });
+
   it('no parte del diagrama mencionado si el bloque modifica su posición (capítulo 6, diagrama 153)', () => {
     const prosa = p(t('Supongamos que, en el diagrama 153, el caballo negro se encuentra en "c5" en lugar de "f6". Si, sin embargo, 1. a3, entonces 1... a4! 2. b4 ♘b3!'));
     procesar(h3('1. El peón doblado'), partida('conquista-de-h7'), prosa);
