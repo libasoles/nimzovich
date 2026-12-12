@@ -9,6 +9,7 @@ import rehypeAnclas from './src/lib/rehypeAnclas.ts';
 import rehypeGlosario from './src/lib/rehypeGlosario.ts';
 import rehypeNotasDePartida from './src/lib/rehypeNotasDePartida.ts';
 import rehypeJugadasDePartida from './src/lib/rehypeJugadasDePartida.ts';
+import rehypeCasillasCitadas from './src/lib/rehypeCasillasCitadas.ts';
 import rehypeResaltado from './src/lib/rehypeResaltado.ts';
 import remarkChessParagraphs from './src/lib/remarkChessParagraphs.ts';
 import { pwa } from './src/pwa/integracion.ts';
@@ -22,7 +23,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkChessParagraphs],
-      rehypePlugins: [rehypeNotasDePartida, rehypeLectura, rehypeResaltado, rehypeFigurinas, rehypeJugadasDePartida, rehypeDiagramas, rehypeGlosario, rehypeHeadingIds, rehypeAnclas],
+      rehypePlugins: [rehypeNotasDePartida, rehypeLectura, rehypeResaltado, rehypeFigurinas, rehypeJugadasDePartida, rehypeCasillasCitadas, rehypeDiagramas, rehypeGlosario, rehypeHeadingIds, rehypeAnclas],
     }),
   },
   integrations: [react(), mdx(), pwa()],

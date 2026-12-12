@@ -166,6 +166,8 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
     if (boton) alternar(boton);
     const jugada = evento.target.closest<HTMLButtonElement>('button.jg-partida');
     if (jugada) tocarJugada(jugada);
+    const casilla = evento.target.closest<HTMLButtonElement>('button.casilla-citada');
+    if (casilla) tocarJugada(casilla);
   });
 
   // Jugadas de la prosa enlazadas a una partida (rehypeJugadasDePartida): llevan el tablero a esa jugada y lo
@@ -187,6 +189,8 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
 
   /** La mención «diagrama N» que se está oyendo: el tablero fijo, si está abierto, se lleva a ese diagrama una sola vez. */
   let diagramaOido: Element | undefined;
+  /** La casilla citada que se está oyendo: pulsa una sola vez. */
+  let casillaOida: Element | undefined;
 
   function oirJugada(elemento: Element) {
     const mencion = elemento.closest<HTMLElement>('button.ref-diagrama');
@@ -198,6 +202,16 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
       return;
     }
     diagramaOido = undefined;
+    // La voz nombra la casilla de «alfil en "g3"»: el tablero fijo va a esa posición y la casilla pulsa.
+    const citada = elemento.closest<HTMLElement>('.casilla-citada .jg');
+    if (citada) {
+      if (citada === casillaOida) return;
+      casillaOida = citada;
+      const pedido = pedidoDe(citada.closest('button.casilla-citada')!, 'audio');
+      if (pedido) irA(pedido);
+      return;
+    }
+    casillaOida = undefined;
     // La descripción de una posición («Blancas: ♖g1, …») ya muestra el tablero en esa posición.
     const jugada = elemento.closest<HTMLElement>('button.jg-partida, .pos-texto');
     if (!jugada || jugada === jugadaActual || jugada === posicionOida) return;

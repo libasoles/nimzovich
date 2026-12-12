@@ -31,6 +31,8 @@ export interface BoardProps {
   highlights?: readonly Key[];
   /** Overrides the label generated from the position. */
   label?: string;
+  /** Casilla que pulsa una vez (la prosa la cita); `n` cambia con cada pedido para reiniciar la animación. */
+  pulso?: { casilla: Key; n: number } | undefined;
   /** Last move played, tinted on the board. */
   lastMove?: readonly [Key, Key] | undefined;
   /** Makes the board playable for the side to move; `onMove` receives the squares played. */
@@ -93,7 +95,7 @@ const NONE: readonly never[] = [];
 /** Piece slide duration; also applies to read-only boards (e.g. game replay). */
 export const ANIMATION_MS = 350;
 
-export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumbers = '', markers = NONE, arrows = NONE, highlights = NONE, label, lastMove, onMove, freeMovement = false }: BoardProps) {
+export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumbers = '', markers = NONE, arrows = NONE, highlights = NONE, label, lastMove, pulso, onMove, freeMovement = false }: BoardProps) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
 
@@ -111,6 +113,7 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumb
       const dark = (from.charCodeAt(0) - 97 + Number(from[1]) - 1) % 2 === 0;
       custom.set(from, [custom.get(from), 'last-from', dark ? 'last-from-dark' : ''].filter(Boolean).join(' '));
     }
+    if (pulso) custom.set(pulso.casilla, [custom.get(pulso.casilla), pulso.n % 2 ? 'pulso-a' : 'pulso-b'].filter(Boolean).join(' '));
     return {
       fen,
       orientation,
@@ -174,7 +177,7 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumb
   useEffect(() => {
     api.current?.set(config());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fen, orientation, markers, arrows.flat().join(), highlights, lastMove, !!onMove, freeMovement]);
+  }, [fen, orientation, markers, arrows.flat().join(), highlights, lastMove, pulso?.casilla, pulso?.n, !!onMove, freeMovement]);
 
   const fileBoundary = dividerAfterFile === undefined ? undefined : FILES.indexOf(dividerAfterFile) + 1;
   const dividerPosition = fileBoundary === undefined ? undefined : (orientation === 'white' ? fileBoundary : 8 - fileBoundary) * 12.5;

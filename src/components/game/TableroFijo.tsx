@@ -47,6 +47,15 @@ export function TableroFijo() {
   const [libre, setLibre] = useState<Libre>();
   // Tocar otra jugada de la prosa (o avanzar el audio) vuelve al libro.
   useEffect(() => setLibre(undefined), [pedido]);
+  /** La casilla citada que pulsa una vez (~1,2 s) al tocar u oír «alfil en "g3"»; `n` reinicia la animación. */
+  const [pulso, setPulso] = useState<{ casilla: Key; n: number }>();
+  const pulsos = useRef(0);
+  useEffect(() => {
+    if (!pedido?.casilla) return setPulso(undefined);
+    setPulso({ casilla: pedido.casilla as Key, n: ++pulsos.current });
+    const fin = setTimeout(() => setPulso(undefined), 1300);
+    return () => clearTimeout(fin);
+  }, [pedido]);
 
   useEffect(() => alIrA((nuevo) => {
     // «Véase diagrama N», leído en voz alta: el tablero pasa a ese diagrama y se abre si estaba cerrado, salvo que el
@@ -149,7 +158,7 @@ export function TableroFijo() {
     <section ref={panel} className={`${styles.panel} ${expandido ? styles.expandido : ''}`} aria-label={`Tablero fijo: ${libre ? 'Juego libre' : ejemplo.title}`}>
       <div className={styles.contenido}>
         <div className={styles.tablero}>
-          <Board fen={posicion} onMove={probar} arrows={libre ? undefined : flechas} {...(ultima ? { lastMove: [ultima.from, ultima.to] as const } : {})} />
+          <Board fen={posicion} onMove={probar} arrows={libre ? undefined : flechas} pulso={libre ? undefined : pulso} {...(ultima ? { lastMove: [ultima.from, ultima.to] as const } : {})} />
         </div>
         <div className={styles.lateral}>
           <div className={styles.cabecera}>

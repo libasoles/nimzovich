@@ -307,6 +307,24 @@ a:hover { text-decoration-color: currentColor; }
 .prose .ref-diagrama:hover,
 .prose .ref-diagrama[aria-expanded='true'] { background: none; color: var(--crimson); }
 .prose .ref-diagrama:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+/* Pieza en una casilla citada de una posición descrita («alfil en "g3"»): subrayado fino en pizarra; al tocarla, el tablero fijo la hace pulsar. */
+.prose .casilla-citada {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-decoration: underline solid color-mix(in srgb, var(--slate) 85%, var(--ink));
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.prose .casilla-citada:hover { background: none; color: inherit; text-decoration-thickness: 2px; }
+.prose .casilla-citada:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
 /* Conceptos del glosario (discontinuo) y palabras del diccionario (punteado): abren su definición. */
 .prose .termino {
   display: inline;

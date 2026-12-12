@@ -14,6 +14,8 @@ export interface IrA {
   mencion?: boolean;
   /** Título para una posición que no es un ejemplo de ejemplos.ts (el pie del diagrama). */
   titulo?: string;
+  /** Casilla citada con una pieza en la prosa («alfil en "g3"»): el tablero fijo la hace pulsar una vez. */
+  casilla?: string;
 }
 
 const EVENTO = 'partida:ir';
@@ -54,5 +56,5 @@ export function pedidoDe(boton: Element, fijar: IrA['fijar']): IrA | undefined {
   if (!(boton instanceof HTMLElement)) return undefined;
   const { partida, linea, ply } = boton.dataset;
   if (!partida || linea === undefined || ply === undefined) return undefined;
-  return { partida, linea: Number(linea), ply: Number(ply), ...(fijar ? { fijar } : {}) };
+  return { partida, linea: Number(linea), ply: Number(ply), ...(fijar ? { fijar } : {}), ...(boton.dataset.casilla ? { casilla: boton.dataset.casilla } : {}) };
 }
