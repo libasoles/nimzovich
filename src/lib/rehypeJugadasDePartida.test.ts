@@ -31,6 +31,80 @@ const enlazadas = (nodo: Nodo): Record<string, unknown>[] => [
 ];
 
 describe('rehypeJugadasDePartida', () => {
+  describe('jugadas sueltas, sin número (caso 8)', () => {
+    const LIBRO = 'En la posición del diagrama 27 las blancas eligen como objetivo de ataque la casilla "c7". Después de ...♖c8, ataque y defensa se equilibran, pero con un procedimiento análogo al empleado en una columna, trataremos ahora de alterar ese equilibrio a nuestro favor. En consecuencia, supongamos que las blancas tuviesen un alfil en "g3" y las negras un caballo en "g6", entonces se habría logrado el propósito. O bien un alfil en "f1" (en lugar de "g3"), en cuyo caso, con ♗a6 se desplazaría la pieza defensora.';
+    const marcadores = () => [posicion('diagrama-27'), posicion('esquema-diagrama-27-alfil-f1'), posicion('esquema-diagrama-27-alfil-g3')];
+    const destinos = (nodo: Nodo) => enlazadas(nodo).map(({ dataPartida, dataLinea, dataPly }) => [dataPartida, dataLinea, dataPly]);
+
+    it('lleva «...♖c8» al diagrama 27 y «♗a6» a la posición con el alfil en f1 (capítulo 3, apartado 2)', () => {
+      const prosa = p(t(LIBRO));
+      procesar(h3('2. El ataque progresivo'), prosa, ...marcadores());
+
+      expect(destinos(prosa)).toEqual([['diagrama-27', 0, 1], ['esquema-diagrama-27-alfil-f1', 0, 1]]);
+    });
+
+    it('no enlaza las casillas citadas ni inventa jugadas para el alfil en g3 y el caballo en g6', () => {
+      const prosa = p(t(LIBRO));
+      procesar(h3('2. El ataque progresivo'), prosa, ...marcadores());
+
+      expect(enlazadas(prosa).map((boton) => boton.dataPartida)).not.toContain('esquema-diagrama-27-alfil-g3');
+      expect(enlazadas(prosa)).toHaveLength(2);
+    });
+
+    it('no enlaza una jugada suelta que no es legal en la posición vigente', () => {
+      const prosa = p(t('En la posición del diagrama 27, después de ...♖c8, con ♗b5 se desplazaría la pieza defensora y con ♖d8 se pierde.'));
+      procesar(h3('2. El ataque progresivo'), prosa, ...marcadores());
+
+      expect(destinos(prosa)).toEqual([['diagrama-27', 0, 1]]);
+    });
+
+    it('no confunde listas de casillas con jugadas', () => {
+      const prosa = p(t('En la posición del diagrama 27 el ataque se concentra mediante h3, f3 y g4, y las negras tienen b4, a4, b5, a5 y c8.'));
+      procesar(h3('2. El ataque progresivo'), prosa, ...marcadores());
+
+      expect(enlazadas(prosa)).toEqual([]);
+    });
+
+    it('no toma una lista de piezas («Blancas: ♖d7, ♗f1») por jugadas', () => {
+      const prosa = p(t('En la posición del diagrama 27: Blancas: ♖d7, ♔c1. Negras: ♖a8, ♔g8.'));
+      procesar(h3('2. El ataque progresivo'), prosa, ...marcadores());
+
+      expect(enlazadas(prosa)).toEqual([]);
+    });
+
+    it('«…» fija el color negro: la misma jugada de un bando al que no le toca no se enlaza', () => {
+      const blancas = p(t('En esta posición, con ...♗a6 se desplazaría la pieza defensora.'));
+      procesar(h3('2. El ataque progresivo'), blancas, posicion('esquema-diagrama-27-alfil-f1'));
+      expect(enlazadas(blancas)).toEqual([]);
+
+      const sinPuntos = p(t('En esta posición, con ♗a6 se desplazaría la pieza defensora.'));
+      procesar(h3('2. El ataque progresivo'), sinPuntos, posicion('esquema-diagrama-27-alfil-f1'));
+      expect(destinos(sinPuntos)).toEqual([['esquema-diagrama-27-alfil-f1', 0, 1]]);
+    });
+
+    it('la respuesta numerada a otra jugada del bloque no parte del diagrama 27 (texto del diagrama 30)', () => {
+      const prosa = p(t('si 1. ♖d7 (amenazando 2. ♖1c7), sigue 1... ♖c8. O bien, si 1. ♖1c4 (con la amenaza 2. ♕f7+), 1... ♖f8.'));
+      procesar(h3('2. El ataque progresivo'), posicion('diagrama-27'), prosa);
+
+      expect(enlazadas(prosa).map((boton) => boton.dataPartida)).not.toContain('diagrama-27');
+    });
+
+    it('sin una posición vigente no se enlaza ninguna jugada suelta', () => {
+      const prosa = p(t('Después de ...♖c8, con ♗a6 se desplazaría la pieza defensora.'));
+      procesar(h3('2. El ataque progresivo'), prosa);
+
+      expect(enlazadas(prosa)).toEqual([]);
+    });
+
+    it('el cursor sigue la línea: tras la primera jugada, la próxima se busca en la posición que sigue', () => {
+      const prosa = p(t('En la posición del diagrama 27 las negras juegan ...♖c8 y luego ♖xc7.'));
+      procesar(h3('2. El ataque progresivo'), prosa, ...marcadores());
+
+      // La línea del diagrama solo juega ...♖c8: ♖xc7 no sigue la línea, así que no se enlaza.
+      expect(destinos(prosa)).toEqual([['diagrama-27', 0, 1]]);
+    });
+  });
+
   it('enlaza la coronación escrita sin «=» (capítulo 4, «4. f8♕» en el peón protegido)', () => {
     const linea = p(strong('2... ♔e5!! 3. f7 ♔e6!! 4. f8♕'));
     procesar(h3('El peón protegido'), partida('esquema-peon-protegido'), linea);

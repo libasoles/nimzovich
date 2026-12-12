@@ -154,7 +154,7 @@ export default function rehypeJugadasDePartida() {
       for (let i = inicio; i < fin; i++) {
         if (idDePartida(hijos[i]!)) continue;
         const vigentes = partidas.filter((partida) => !partida.mencionado || partida.posicion <= i);
-        if (vigentes.length) enlazar(hijos[i]!, i, vigentes, propias);
+        if (vigentes.length) enlazar(hijos[i]!, i, vigentes, propias, anclasDe(hijos, i, vigentes));
         bloques.push(hijos[i]!);
       }
       enlazarProsa(bloques);
@@ -222,7 +222,7 @@ function abreSecuenciaPropia(bloque: Nodo, partidas: readonly Partida[]): boolea
   return false;
 }
 
-function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], propias: ReadonlySet<number>) {
+function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], propias: ReadonlySet<number>, anclas: readonly Partida[]) {
   let anterior: Enlace | undefined;
   const jugadas = jugadasDe(bloque);
   const variantes: string[][] = [];
@@ -246,6 +246,11 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
       partida.lineas.forEach((moves, linea) => {
         const indice = moves.findIndex((move) => move.moveNumber === jugada.numero && move.color === jugada.color);
         if (indice < 0 || sanDelLibro(moves[indice]!.san) !== jugada.san) return;
+        // La primera jugada de una posición propia (diagrama o esquema) en que juegan negras no puede ser la respuesta a una
+        // blanca del mismo número que el bloque ya nombró: esa secuencia empezó en otra posición. Caso del libro: «1. ♖d7
+        // (amenazando 2. ♖1c7), sigue 1... ♖c8» en el texto del diagrama 30, con el diagrama 27 (1... ♖c8) en el apartado.
+        if (indice === 0 && !partida.desdeInicio && jugada.color === 'black'
+          && jugadas.slice(0, i).some((previa) => previa.color === 'white' && previa.numero === jugada.numero && previa.numerada)) return;
         if (!vecinas.includes(partida)) {
           const camino = moves.slice(0, indice).map((move) => sanDelLibro(move.san)).join(' ');
           const largas = vecinas.flatMap((vecina) => vecina.lineas.map((l) => l.map((move) => sanDelLibro(move.san)))).filter((sans) => sans.length >= indice);
@@ -326,6 +331,95 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
     volverBoton(jugada.nodo, elegido.partida.id, elegido.linea, elegido.ply);
   }
   enlazarRachas(rachas, partidas);
+  enlazarSueltas(bloque, anclas);
+}
+
+/**
+ * Las posiciones que fija un bloque para sus jugadas sueltas (caso 8): las que parten de una posición propia (un diagrama o
+ * un esquema; las partidas desde el inicio no) y que el bloque nombra de forma explícita: un diagrama mencionado («posición
+ * del diagrama 27») en este bloque o en uno anterior, o un diagrama o esquema que lo acompaña, es decir, con ningún otro
+ * bloque de texto de por medio («<PosicionDelTexto/>» antes o después, aunque haya un <Diagram> en el medio).
+ */
+function anclasDe(hijos: readonly Nodo[], bloque: number, vigentes: readonly Partida[]): Partida[] {
+  const hayTextoEntre = (a: number, b: number) => hijos.slice(Math.min(a, b) + 1, Math.max(a, b))
+    .some((hijo) => hijo.type === 'element' && !!hijo.tagName);
+  return vigentes.filter((partida) => !partida.desdeInicio && (partida.mencionado || !hayTextoEntre(partida.posicion, bloque)))
+    .sort((a, b) => Math.abs(a.posicion - bloque) - Math.abs(b.posicion - bloque));
+}
+
+interface Suelta {
+  nodo: Nodo;
+  san: string;
+  /** Lleva «…» o «...»: la juegan las negras. */
+  negras: boolean;
+}
+
+/**
+ * Las jugadas sin número del bloque que no son casillas ni piezas de una lista: llevan la figura de una pieza, «…»/«...»
+ * o un enroque. Solo las que preceden a la primera jugada numerada (con número, la lectura es la de los casos 1 a 7).
+ * Una enumeración de piezas sin «…» («Blancas: ♖g1, ♗e3, ♙h2») es una posición descrita, no jugadas.
+ */
+function jugadasSueltas(bloque: Nodo): Suelta[] {
+  const candidatas: (Suelta & { pegada: boolean })[] = [];
+  let numerada = false;
+  let pegada = false;
+  const visitar = (nodo: Nodo) => {
+    if (numerada) return;
+    if (nodo.type === 'text') {
+      if (!/^[\s,;]*(?:y|e)?[\s,;]*$/.test(nodo.value ?? '')) pegada = false;
+      return;
+    }
+    if (tiene(nodo, 'nj')) {
+      numerada = true;
+      return;
+    }
+    if (tiene(nodo, 'jg')) {
+      const negras = /^\s*(?:…|\.{3})/.test(texto(nodo));
+      const figura = (nodo.children ?? []).some((hijo) => tiene(hijo, 'jg-fig'));
+      const enroque = /^(?:…|\.{3})?\s*[O0][-–][O0]/.test(texto(nodo));
+      if (nodo.tagName !== 'button' && (figura || negras || enroque)) candidatas.push({ nodo, san: sanDeJugada(nodo), negras, pegada });
+      else if (nodo.tagName !== 'button') candidatas.push({ nodo, san: '', negras: false, pegada });
+      pegada = true;
+      return;
+    }
+    if (nodo.tagName === 'svg' || nodo.tagName === 'button') return;
+    nodo.children?.forEach(visitar);
+  };
+  visitar(bloque);
+  // Una jugada con otra (casilla o pieza) pegada por una coma o una «y» y sin «…» es parte de una enumeración.
+  return candidatas.filter((jugada, i) => jugada.san && (jugada.negras || (!jugada.pegada && !candidatas[i + 1]?.pegada)))
+    .map(({ nodo, san, negras }) => ({ nodo, san, negras }));
+}
+
+/**
+ * Jugadas sin número («Después de ...♖c8», «con ♗a6 se desplazaría la pieza defensora», caso 8). Son conservadoras:
+ *  - el color sale de «…» (negras) o del bando al que le toca en la posición vigente;
+ *  - la posición vigente la fijan las `anclas` del bloque (ver `anclasDe`): una jugada suelta se enlaza solo si es la
+ *    siguiente de la línea que lleva el cursor del bloque (tras enlazar «...♖c8», la próxima se busca en la posición que
+ *    sigue) o la primera jugada de alguna línea de un ancla. Eso la hace legal por construcción;
+ *  - si no coincide con ninguna, no se enlaza y el cursor se pierde: la posición que sigue ya no se conoce.
+ * No se inventan jugadas: lo que el libro no juega desde una posición no se agrega.
+ */
+function enlazarSueltas(bloque: Nodo, anclas: readonly Partida[]) {
+  if (!anclas.length) return;
+  let cursor: Enlace | undefined;
+  for (const suelta of jugadasSueltas(bloque)) {
+    const coincide = (move: GameMove | undefined) => !!move && sanDelLibro(move.san) === suelta.san && (!suelta.negras || move.color === 'black');
+    let elegido = cursor && coincide(cursor.partida.lineas[cursor.linea]![cursor.ply]) ? cursor : undefined;
+    for (const partida of elegido ? [] : anclas) {
+      const linea = partida.lineas.findIndex((moves) => coincide(moves[0]));
+      if (linea >= 0) {
+        elegido = { partida, linea, ply: 0 };
+        break;
+      }
+    }
+    if (!elegido) {
+      cursor = undefined;
+      continue;
+    }
+    cursor = { ...elegido, ply: elegido.ply + 1 };
+    volverBoton(suelta.nodo, elegido.partida.id, elegido.linea, cursor.ply);
+  }
 }
 
 /**

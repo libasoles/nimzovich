@@ -92,6 +92,24 @@ Una mención «diagrama N» cuyo ejemplo (título «Diagrama N. …») parte de 
 
 En el audio, la mención `button.ref-diagrama` hace que el tablero fijo pase al diagrama y se abra si estaba cerrado (`mencion` en `IrA`); si el lector lo desfija mientras sigue el audio, las menciones siguientes no lo vuelven a abrir; el destino sale de `#posiciones-de-diagramas` de la página. Tests: «toma el diagrama mencionado como posición de las jugadas que siguen…».
 
+### 8. Jugadas sueltas, sin número
+
+Ejemplo (capítulo 3, apartado 2): «En la posición del diagrama 27 las blancas eligen como objetivo de ataque la casilla "c7". Después de **...♖c8**, ataque y defensa se equilibran, … supongamos que las blancas tuviesen un alfil en "g3" y las negras un caballo en "g6", entonces se habría logrado el propósito. O bien un alfil en "f1" (en lugar de "g3"), en cuyo caso, con **♗a6** se desplazaría la pieza defensora.»
+
+El libro nombra jugadas sin número. `jugadasDe` las descarta (sin número no hay color ni orden), así que las lee `jugadasSueltas` y las enlaza `enlazarSueltas`, al final de `enlazar`. Es la regla más conservadora del archivo: ante la duda, no se enlaza.
+
+- **Qué cuenta como jugada suelta.** Un `.jg` que precede a la primera jugada numerada del bloque y que lleva la figura de una pieza, un «…»/«...» o es un enroque. Una casilla sola («"g3"», «h3, f3 y g4», «b4, a4, b5, a5») nunca lo es: `rehypeFigurinas` también marca esas casillas como `.jg`, pero sin figura ni puntos no hay notación inequívoca de jugada. Una enumeración sin «…» (la coma o la «y» pega una jugada con otra, como en «Blancas: ♖g1, ♗e3, ♙h2») es una posición descrita, no jugadas.
+- **Color.** «…» fija las negras. Sin «…», el color es el de quien juega en la posición vigente (el de la jugada de la línea con la que coincide).
+- **Posición vigente (`anclasDe`).** Solo la fija un ancla explícita: una partida o esquema que parte de una posición propia (no de la inicial) y que (a) el texto menciona («posición del diagrama 27», mecanismo `mencionado`, en el bloque o en uno anterior) o (b) acompaña al bloque, es decir, sin otro bloque de texto de por medio (un `<PosicionDelTexto/>` justo antes o después, aunque haya un `<Diagram>` en el medio). Sin ancla no se enlaza nada.
+- **Legalidad y cursor.** La jugada se enlaza solo si es la siguiente de la línea que lleva el cursor del bloque o la primera de alguna línea de un ancla (por construcción es legal en esa posición). El cursor nace al enlazar una jugada: tras «...♖c8» (diagrama 27, línea `['Rc8']`), la próxima jugada suelta se busca en la posición que sigue. Si la siguiente no es la que juega la línea, se busca como primera jugada de otro ancla (la posición con el alfil en f1, línea `['Ba6']`); si tampoco, no se enlaza y el cursor se pierde.
+- **No se inventan jugadas.** Con el alfil en g3 y el caballo en g6 el libro dice que «se habría logrado el propósito» sin jugar nada: el esquema (`esquema-diagrama-27-alfil-g3`, línea sin jugadas) se registra para completar la posición, pero ningún botón lleva a él.
+
+Datos del caso 27 (`ejemplos.ts`): `diagrama-27` (el diagrama 27, juegan negras, línea `['Rc8']`), `esquema-diagrama-27-alfil-f1` (posición tras ...♖c8 con un alfil blanco en f1, línea `['Ba6']`) y `esquema-diagrama-27-alfil-g3` (con el alfil en g3 y el caballo negro en g6, sin jugadas). Los tres se marcan con `<PosicionDelTexto/>` después del párrafo, antes del `<Diagram>`; si se pusieran antes, «el bloque que sigue a una posición descrita» ignoraría la mención del diagrama 27 y `marcarPosicion` envolvería el comienzo del párrafo («En la posición …»).
+
+**Efecto colateral que hubo que cerrar.** Al registrar el diagrama 27 como partida del apartado, su «1... ♖c8» coincidía por número y color con el «sigue 1... ♖c8» del texto del diagrama 30 («si 1. ♖d7 (amenazando 2. ♖1c7), sigue 1... ♖c8»). Regla: la primera jugada negra de una posición propia no puede ser la respuesta a una blanca del mismo número que el bloque ya nombró. De paso corrige un enlace que ya estaba mal: en el capítulo 9, «después de 11. ♔f1 0-0!» llevaba «0-0!» al diagrama 120a en vez de a la partida del texto donde ya estaba «11. ♔f1».
+
+Casos del libro que enlaza (todo el libro; el resto del texto quedó igual): cap. 3 «...♖c8», «♗a6» y «♖1d4» (esquema modificado); cap. 8 (`el-jaque-descubierto`) «♖b8+?, por ...♖f8+» (línea del diagrama 111); cap. 9 (`la-cadena-de-peones`) «...fxe4» y «...f4» (diagrama 122); cap. 7 (`la-clavada`) «...h5» (diagrama 88). Tests: bloque «jugadas sueltas, sin número (caso 8)».
+
 ## Cómo diagnosticar una jugada que no es clickeable
 
 1. Leé el bloque en el `.mdx` y escribí la lista de jugadas con número, color, `numerada` y `pegada`. Casi siempre el problema es una de las dos banderas o la ausencia de una base.
@@ -113,6 +131,7 @@ Grau (`../grau/src/lib/rehypeJugadasDePartida.ts`, ~500 líneas) tiene una imple
 | Variantes numeradas que la partida no juega (caso 2) | sí | no |
 | Respaldo a la partida vecina sin jugada previa | sí | no (no hay variantes) |
 | Rachas de un solo bando `b:`/`w:` (caso 4) | sí | no |
+| Jugadas sueltas sin número, ancladas a un diagrama o esquema (caso 8) | sí | no |
 | Lectura de jugadas | marcas de `rehypeFigurinas` (`nj`, `nj-puntos`, `jg`) | propia (`leerJugadas`, `sanDeEspanol`) |
 
 (Tabla según una lectura rápida del código de Grau: confirmalo antes de portar.)

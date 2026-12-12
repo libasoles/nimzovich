@@ -239,6 +239,29 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   },
 
   // Capítulo 3. La séptima y octava filas
+  // Diagrama 27 (juegan negras): el libro nombra «...♖c8» (Ta8-c8) sin número, como primera jugada desde esta posición.
+  'diagrama-27': {
+    title: 'Diagrama 27. La séptima fila',
+    pdfPage: 35,
+    startFen: 'r5k1/p1pR2pp/1p6/8/8/8/PPP3PP/2K5 b - - 0 1',
+    lines: [{ title: '...♖c8', moves: ['Rc8'] }],
+  },
+  // «Después de ...♖c8 (…) un alfil en "f1" (en lugar de "g3"), en cuyo caso, con ♗a6 se desplazaría la pieza defensora»:
+  // la posición tras ...♖c8 con un alfil blanco añadido en f1. El libro no la dibuja.
+  'esquema-diagrama-27-alfil-f1': {
+    title: 'Posición esquemática',
+    pdfPage: 35,
+    startFen: '2r3k1/p1pR2pp/1p6/8/8/8/PPP3PP/2K2B2 w - - 0 1',
+    lines: [{ title: '♗a6', moves: ['Ba6'] }],
+  },
+  // «Supongamos que las blancas tuviesen un alfil en "g3" y las negras un caballo en "g6", entonces se habría logrado el
+  // propósito»: la misma posición tras ...♖c8 con esas dos piezas añadidas. El libro no juega nada desde ella.
+  'esquema-diagrama-27-alfil-g3': {
+    title: 'Posición esquemática',
+    pdfPage: 35,
+    startFen: '2r3k1/p1pR2pp/1p4n1/8/8/6B1/PPP3PP/2K5 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
   'lucha-por-h7': {
     title: 'Diagrama 28. Juegan negras. Lucha por la casilla "h7"',
     pdfPage: 35,
