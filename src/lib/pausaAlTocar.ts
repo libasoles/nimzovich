@@ -29,7 +29,11 @@ export function pausaAlTocar(
     const tocado = evento.target;
     if (!(tocado instanceof Element)) return;
     if (tocado.closest('[data-tablero-fijo] button')) return;
-    if (esControl(tocado)) return;
+    if (esControl(tocado)) {
+      // Un control de la reproducción tomó el mando: cerrar el diagrama ya no la reanuda.
+      pendiente = false;
+      return;
+    }
     const pauso = pausar() !== false;
     pendiente = pauso && !!reanudar && !!tocado.closest('button.ref-diagrama');
   };

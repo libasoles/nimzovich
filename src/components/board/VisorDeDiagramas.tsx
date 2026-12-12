@@ -7,6 +7,8 @@ import { DIAGRAMA_CERRADO } from '../../lib/pausaAlTocar';
 import styles from './VisorDeDiagramas.module.css';
 
 const MENCION = 'button.ref-diagrama[data-diagrama]';
+// Botones de lectura en voz alta: tocarlos no cierra el globo.
+const REPRODUCCION = 'button.escuchar-parrafo, #barra-lectura';
 const MARGEN = 8;
 const SEPARACION = 6;
 // Tope de ajustes del tamaño por apertura (ver dimensionar).
@@ -45,6 +47,8 @@ export function VisorDeDiagramas({ diagramas }: { diagramas: Readonly<Record<str
       if (boton && diagramas[boton.dataset.diagrama ?? '']) {
         // Tocar de nuevo la misma mención lo cierra; tocar otra lo mueve a esa.
         elegir(boton === actual.current ? null : boton);
+      } else if (evento.target.closest(REPRODUCCION)) {
+        // Excepción: poner play (o usar la barra de lectura) no cierra el globo.
       } else if (actual.current && !globo.current?.contains(evento.target)) {
         elegir(null);
       }
