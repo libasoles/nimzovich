@@ -187,6 +187,9 @@ export function TableroFijo() {
     if (libre.indice < libre.jugadas.length) setLibre({ ...libre, indice: libre.indice + 1 });
   };
 
+  /** «Diagrama N», sin el resto del título: solo si lo abrió la lectura automática. */
+  const numeroDeDiagrama = pedido.mencion ? /^Diagrama \d+/.exec(pedido.titulo ?? ejemplo.title)?.[0] : undefined;
+
   return (
     <section ref={panel} data-tablero-fijo className={`${styles.panel} ${expandido ? styles.expandido : ''}`} aria-label={`Tablero fijo: ${libre ? 'Juego libre' : ejemplo.title}`}>
       <div className={styles.contenido}>
@@ -196,7 +199,7 @@ export function TableroFijo() {
         <div className={styles.lateral}>
           <div className={styles.cabecera}>
             {/* Expandido y abierto por la lectura automática: el nombre del diagrama, chico, arriba a la izquierda. */}
-            {pedido.mencion && !libre && <p className={styles.nombreDiagrama}><Figurinas>{pedido.titulo ?? ejemplo.title}</Figurinas></p>}
+            {numeroDeDiagrama && !libre && <p className={styles.nombreDiagrama}>{numeroDeDiagrama}</p>}
             {/* Flotan en la esquina: solo le quitan ancho al primer renglón del título. */}
             <div className={styles.acciones}>
               <button type="button" className={styles.accion} onClick={desfijar} aria-label="Desfijar el tablero" title="Desfijar">
