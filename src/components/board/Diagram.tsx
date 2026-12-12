@@ -7,6 +7,7 @@ import type { Key } from "chessground/types";
 import { orientationFromText } from "./orientationFromText";
 import styles from "./Diagram.module.css";
 import { Board, type BoardProps, Figurinas, Icon } from '../../../packages/widgets-libro-ajedrez/src/index';
+import '../../../packages/widgets-libro-ajedrez/src/boardTheme.css';
 
 export interface DiagramProps extends BoardProps {
   /** Caption shown under the board (e.g. «Diagrama 3»). */

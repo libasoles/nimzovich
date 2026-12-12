@@ -6,7 +6,7 @@
 @import 'chessground/assets/chessground.base.css';
 @import 'chessground/assets/chessground.cburnett.css';
 
-.grau-board {
+:where(.grau-board) {
   --sq-light: var(--sand, #f4e7d2);
   --sq-dark: var(--slate, #6f8fa6);
   --sq-coord-light: #2e1d10;
@@ -18,6 +18,11 @@
   /* Pulso de las casillas citadas: durazno sobre la arena; sobre la pizarra, el mismo durazno cargado de bermellón, para que se lean las dos. */
   --sq-pulso-clara: var(--sq-last);
   --sq-pulso-oscura: color-mix(in srgb, var(--sq-last) 62%, var(--vermilion, #d0502f));
+  /* Borde de 3px del color de primer plano de la sección (un libro puede sumar sombras). */
+  --sq-sombra: 0 0 0 3px var(--fg, var(--ink, #0f0f0e));
+}
+
+.grau-board {
   width: 100%;
   /* En px: el tablero no crece con el tamaño de texto elegido. */
   max-width: var(--board-max, 500px);
@@ -40,8 +45,7 @@
  * el sobrante queda como una franja de borde más gruesa a la derecha y abajo.
  */
 .grau-board cg-container {
-  /* Borde de 3px del color de primer plano de la sección. */
-  box-shadow: 0 0 0 3px var(--fg, var(--ink, #0f0f0e));
+  box-shadow: var(--sq-sombra);
 }
 
 .grau-board .board-overlay {

@@ -5,6 +5,7 @@ import { alIrA, irA, ultimaPosicion, type IrA } from '../../lib/partidaEnlazada'
 import { pausaAlTocar } from '../../lib/pausaAlTocar';
 import styles from './PartidaDelLibro.module.css';
 import { Board, Figurinas, type GameMove, Icon, Jugada, clampPly, replayGame } from '../../../packages/widgets-libro-ajedrez/src/index';
+import '../../../packages/widgets-libro-ajedrez/src/boardTheme.css';
 
 const AUTOPLAY_MS = 1400;
 

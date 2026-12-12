@@ -4,7 +4,6 @@ import type { Config } from 'chessground/config';
 import type { DrawBrushes, DrawShape } from 'chessground/draw';
 import type { Key } from 'chessground/types';
 import { useEffect, useRef } from 'react';
-import './boardTheme.css';
 import { playableMoves } from './playableMoves';
 import { describePosition } from './describePosition';
 
@@ -33,6 +32,8 @@ export interface BoardProps {
   label?: string;
   /** Describes a position for screen readers; the default is Spanish (`describePosition`). */
   describir?: (fen: string) => string;
+  /** Clase del contenedor del tablero: la del tema que el libro importa (`grau-board` con `boardTheme.css`). */
+  clase?: string;
   /** Casillas que pulsan una vez (la prosa las cita) y, más suave, las que `alcance` suma; `n` cambia con cada pedido para reiniciar la animación. */
   pulso?: { casillas: readonly Key[]; alcance: readonly Key[]; n: number } | undefined;
   /** Last move played, tinted on the board. */
@@ -107,7 +108,7 @@ const NONE: readonly never[] = [];
 /** Piece slide duration; also applies to read-only boards (e.g. game replay). */
 export const ANIMATION_MS = 350;
 
-export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumbers = '', markers = NONE, arrows = NONE, highlights = NONE, label, describir = describePosition, lastMove, pulso, onMove, freeMovement = false }: BoardProps) {
+export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumbers = '', markers = NONE, arrows = NONE, highlights = NONE, label, describir = describePosition, clase = 'grau-board', lastMove, pulso, onMove, freeMovement = false }: BoardProps) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
 
@@ -205,7 +206,7 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumb
   const numbersLabel = numbers.map(([, file, rank, number]) => `${file}${rank} (${number})`).join(', ');
 
   return (
-    <div className="grau-board" role="img" aria-label={label ?? (numbersLabel ? `${positionLabel} Numeración de casillas: ${numbersLabel}.` : positionLabel)}>
+    <div className={clase} role="img" aria-label={label ?? (numbersLabel ? `${positionLabel} Numeración de casillas: ${numbersLabel}.` : positionLabel)}>
       <div ref={host} aria-hidden="true" />
       <div className="board-overlay" aria-hidden="true">
         {dividerPosition !== undefined && <span className="board-divider" style={{ left: `${dividerPosition}%` }} />}

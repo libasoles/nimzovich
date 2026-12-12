@@ -6,6 +6,7 @@ import { alcanceDe, rutaDeCaballo } from '../../../packages/rehype-libro-ajedrez
 import { alIrA, alResaltar, irA, ultimaFijada, type IrA } from '../../lib/partidaEnlazada';
 import styles from './TableroFijo.module.css';
 import { Board, Figurinas, type GameMove, Icon, Jugada, clampPly, jugarDesde, replayGame } from '../../../packages/widgets-libro-ajedrez/src/index';
+import '../../../packages/widgets-libro-ajedrez/src/boardTheme.css';
 
 /**
  * El tablero de una partida fijado al pie de la pantalla. Aparece al tocar una jugada de la prosa enlazada a una

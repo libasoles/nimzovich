@@ -36,8 +36,8 @@ export function describePosition(fen: string): string {
   };
 
   return [
-    `Blancas: ${side('white')}.`,
-    `Negras: ${side('black')}.`,
+    `Blancas: ${side('white') || 'sin piezas'}.`,
+    `Negras: ${side('black') || 'sin piezas'}.`,
     hasTurn ? `Juegan las ${turn === 'white' ? 'blancas' : 'negras'}.` : '',
   ]
     .filter(Boolean)

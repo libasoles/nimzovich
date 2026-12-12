@@ -26,6 +26,10 @@ export interface ConfigLibro {
   vocabulario: {
     /** «diagrama», «diagramas». */
     diagrama: string;
+    /** Cómo se escribe el número o identificador de un diagrama («15», «15a», «IV» en un libro; «A3», «A35a» en otro). */
+    identificadorDeDiagrama: string;
+    /** El identificador y la palabra «diagrama» distinguen mayúsculas de minúsculas (para que «diagrama a1», una casilla, no cuente como mención). */
+    diagramaDistingueMayusculas: boolean;
     /** Las piezas que una mención nombra («alfil», «caballos», «peón», «pieza»). */
     piezas: string;
     /** Solo los plurales de `piezas`: «torres en "f1" y "d2"» marca las dos casillas. */
@@ -95,6 +99,8 @@ export const configEspanol: ConfigLibro = {
   tipografia: { apertura: '“"«', cierre: '”"»', guiones: '-–' },
   vocabulario: {
     diagrama: 'diagramas?',
+    identificadorDeDiagrama: String.raw`\d+[a-z]?|[IVXL]+`,
+    diagramaDistingueMayusculas: false,
     piezas: 'alfil(?:es)?|caballos?|torres?|damas?|reyes|rey|peón|peones|pieza',
     piezasEnPlural: 'alfiles|caballos|torres|damas|reyes|peones',
     colores: 'blancos?|blancas?|negros?|negras?',

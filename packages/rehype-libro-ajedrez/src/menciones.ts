@@ -6,11 +6,10 @@ import type { ConfigLibro } from './config';
  * como la posición de lo que sigue.
  */
 export function crearMenciones(config: ConfigLibro) {
-  const { diagrama, enlaceDeNumeros } = config.vocabulario;
-  const numero = String.raw`\d+[a-z]?|[IVXL]+`;
+  const { diagrama, enlaceDeNumeros, identificadorDeDiagrama: numero, diagramaDistingueMayusculas } = config.vocabulario;
   const MENCION = new RegExp(
     String.raw`(?<![\p{L}\p{N}])(?<palabra>${diagrama}\s+)(?<primero>${numero})(?<resto>(?:\s*${enlaceDeNumeros}\s*(?:${numero}))*)(?![\p{L}\p{N}])`,
-    'giu',
+    diagramaDistingueMayusculas ? 'gu' : 'giu',
   );
   const OTRO = new RegExp(numero, 'g');
 
