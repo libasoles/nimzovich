@@ -47,6 +47,22 @@ describe('rehypeZonasCitadas', () => {
     expect(botones(parrafo)[0]!.properties?.dataDiagrama).toBe('47');
   });
 
+  it('el avance de un peón («f2-f4-f5») ilumina sus casillas cuando el párrafo muestra una posición', () => {
+    const parrafo = p(t('En el diagrama 47 el método es: '), jg('f2'), t('-'), jg('f4'), t('-'), jg('f5'), t(', '), jg('g4'), t('-'), jg('g5'), t('.'));
+    procesar(parrafo);
+    expect(zonas(parrafo)).toEqual([['f2-f4-f5', 'casilla', 'f2 f4 f5'], ['g4-g5', 'casilla', 'g4 g5']]);
+  });
+
+  it('un avance entre columnas distintas, una jugada de pieza o un párrafo sin posición no se marcan', () => {
+    const fig = el('span', { className: ['jg'] }, el('span', { className: ['jg-fig'] }), t('a2'));
+    const con = p(t('En el diagrama 47: '), jg('f7'), t('-'), jg('d7'), t(' y '), fig, t('-'), jg('a5'));
+    procesar(con);
+    expect(zonas(con)).toEqual([]);
+    const sin = p(t('Entonces '), jg('f2'), t('-'), jg('f4'), t('.'));
+    procesar(sin);
+    expect(zonas(sin)).toEqual([]);
+  });
+
   it('un peón con letra sin posición a la vista queda como texto', () => {
     const parrafo = p(t('Entonces el peón "f" avanza.'));
     procesar(parrafo);

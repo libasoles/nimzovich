@@ -35,6 +35,8 @@ const DIAGONAL_DE_A = new RegExp(String.raw`(?<=diagonal(?:es)?\s*\()de\s+${ABRE
 const COLUMNAS = new RegExp(String.raw`(?<![\p{L}])columnas?\s+${LETRA}(?:${ENLACE}${LETRA})*`, 'giu');
 // «el peón "f"», «los peones "g" y "h"»: la columna donde está el peón (solo con una posición a la vista: ver `buscar`).
 const PEONES = new RegExp(String.raw`(?<![\p{L}])pe[oó]n(?:es)?\s+${LETRA}(?:${ENLACE}${LETRA})*`, 'giu');
+// «f2-f4-f5», «g4-g5»: el avance de un peón por su columna, sin comillas ni figura (solo con una posición a la vista).
+const AVANCE = new RegExp(String.raw`(?<![-–])${CASILLA}(?:${GUION}${CASILLA})+(?![-–])`, 'gu');
 const FILAS = new RegExp(String.raw`(?<![\p{L}])${ORDINAL}(?:${ENLACE}${ORDINAL})*\s+filas?(?![\p{L}])`, 'giu');
 const SUELTA = new RegExp(String.raw`${ABRE}${CASILLA}${CIERRA}`, 'gu');
 
@@ -65,8 +67,10 @@ const clases = (nodo: Nodo): string[] => {
   return Array.isArray(valor) ? valor.map(String) : typeof valor === 'string' ? valor.split(' ') : [];
 };
 const texto = (nodo: Nodo): string => (nodo.type === 'text' ? nodo.value ?? '' : (nodo.children ?? []).map(texto).join(''));
+// Una casilla con la figura de una pieza («♖a2») es una jugada de pieza, no una casilla suelta.
 const esCasilla = (nodo: Nodo): boolean =>
-  nodo.type === 'element' && nodo.tagName === 'span' && clases(nodo).includes('jg') && /^[a-h][1-8]$/u.test(texto(nodo));
+  nodo.type === 'element' && nodo.tagName === 'span' && clases(nodo).includes('jg') && /^[a-h][1-8]$/u.test(texto(nodo))
+  && !(nodo.children ?? []).some((hijo) => clases(hijo).includes('jg-fig'));
 
 /** Los hijos como un solo texto: lo escrito, las casillas entre marcas y una marca por cada otro elemento. */
 function linealizar(hijos: readonly Nodo[]): { lineal: string; segmentos: Segmento[] } {
@@ -107,6 +111,11 @@ function buscar(lineal: string, conPosicion: boolean): Mencion[] {
   for (const m of conPosicion ? lineal.matchAll(PEONES) : []) {
     const letras = [...m[0].matchAll(new RegExp(LETRA, 'gu'))].map((l) => l[1]!.toLowerCase());
     agregar(m, 'columna', letras.flatMap(columna), letras.length > 1 ? `los peones ${lista(letras)}` : `el peón ${letras[0]}`);
+  }
+  for (const m of conPosicion ? lineal.matchAll(AVANCE) : []) {
+    const casillas = [...m[0].matchAll(new RegExp(CASILLA, 'gu'))].map((c) => c[1]!);
+    if (new Set(casillas.map((c) => c[0])).size !== 1) continue;
+    agregar(m, 'casilla', [...new Set(casillas)], `el avance ${casillas.join('-')}`);
   }
   for (const m of lineal.matchAll(FILAS)) {
     const numeros = [...m[0].matchAll(new RegExp(ORDINAL, 'giu'))].map((o) => ORDINALES.findIndex((n) => n.normalize('NFD').replace(/\p{M}/gu, '') === o[0].toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')) + 1);
