@@ -17,6 +17,24 @@ import styles from './TableroFijo.module.css';
  */
 /** Clave de `descartadas` para todas las menciones de diagramas: desfijar una vale para las siguientes. */
 const MENCIONES = 'mencion-de-diagrama';
+/** Tamaño elegido del tablero (compacto o expandido), global al sitio: se abre en el último que se usó. */
+const CLAVE_EXPANDIDO = 'nimzovich:tablero-fijo-expandido';
+
+function leerExpandido(): boolean {
+  try {
+    return localStorage.getItem(CLAVE_EXPANDIDO) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function guardarExpandido(valor: boolean) {
+  try {
+    localStorage.setItem(CLAVE_EXPANDIDO, valor ? '1' : '0');
+  } catch {
+    // Sin storage: el cambio vale solo en esta página.
+  }
+}
 
 export function TableroFijo() {
   const [pedido, setPedido] = useState<IrA | undefined>(() => ultimaFijada());
@@ -24,7 +42,7 @@ export function TableroFijo() {
   const descartadas = useRef(new Set<string>());
   const panel = useRef<HTMLElement>(null);
   /** Tablero agrandado: ocupa todo el ancho en móvil y es algo mayor en escritorio; solo deja las flechas y la jugada. */
-  const [expandido, setExpandido] = useState(false);
+  const [expandido, setExpandido] = useState(() => (typeof localStorage === 'undefined' ? false : leerExpandido()));
   /** Lo que el lector probó sobre el tablero: desde la posición del libro, sus jugadas y las posiciones que dejaron. */
   const [libre, setLibre] = useState<Libre>();
   // Tocar otra jugada de la prosa (o avanzar el audio) vuelve al libro.
@@ -143,7 +161,10 @@ export function TableroFijo() {
               <button
                 type="button"
                 className={styles.accion}
-                onClick={() => setExpandido(!expandido)}
+                onClick={() => {
+                  guardarExpandido(!expandido);
+                  setExpandido(!expandido);
+                }}
                 aria-label={expandido ? 'Reducir el tablero' : 'Agrandar el tablero'}
                 aria-pressed={expandido}
                 title={expandido ? 'Reducir' : 'Agrandar'}
