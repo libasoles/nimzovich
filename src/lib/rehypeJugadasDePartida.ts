@@ -133,6 +133,10 @@ export default function rehypeJugadasDePartida() {
       // esté en otro apartado o capítulo, salvo que el texto describa otro tablero. Vale desde el bloque que lo menciona.
       for (let i = inicio; i < fin; i++) {
         if (idDePartida(hijos[i]!)) continue;
+        // El bloque que sigue a una posición descrita en la prosa («<PosicionDelTexto/>») habla de ella: si de paso nombra un
+        // diagrama («véase diagrama 62»), esa mención no le quita las jugadas que siguen.
+        const anterior = hijos.slice(inicio, i).reverse().find((hijo) => hijo.type !== 'text' || (hijo.value ?? '').trim());
+        if (anterior?.name === 'PosicionDelTexto') continue;
         for (const numero of numerosMencionados(texto(hijos[i]!))) {
           const id = idDeEjemploDeDiagrama(numero);
           if (!id || partidas.some((partida) => partida.id === id)) continue;

@@ -139,6 +139,16 @@ describe('rehypeJugadasDePartida', () => {
     ]);
   });
 
+  it('un diagrama que nombra de paso la prosa de una posición descrita no le quita las jugadas que siguen (capítulo 4, «el sacrificio de desvío»)', () => {
+    const descripcion = p(t('Cuando el avance sacrifica el peón (véase diagrama 62). Otro ejemplo: ♔g3, ♙a4, ♙h2 (blancas) – ♔h5, ♙a5 (negras). El camino directo es 1. ♔f4 ♔h4 2. ♔e5 ♔h3, y tablas tras:'));
+    const linea = p(strong('1. ♔f4! ♔h4 2. ♔e5 ♔h3'));
+    procesar(h3('7. El avance'), posicion('esquema-sacrificio-de-desvio'), descripcion, linea);
+
+    expect(enlazadas(linea).map(({ dataPartida, dataPly }) => [dataPartida, dataPly])).toEqual([
+      ['esquema-sacrificio-de-desvio', 1], ['esquema-sacrificio-de-desvio', 2], ['esquema-sacrificio-de-desvio', 3], ['esquema-sacrificio-de-desvio', 4],
+    ]);
+  });
+
   it('elige la variante que coincide con la jugada', () => {
     const prosa = p(t('Si 3... ♕xd5, sigue 4. ♘c3, y si 3... ♘xd5, 4. e4, y en ambos casos'));
     procesar(h3('El cambio'), partida('el-cambio'), prosa);

@@ -3157,4 +3157,104 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
       { title: 'Con peón en «e6»', startFen: 'q4k2/6RR/4P3/8/8/8/r7/8 w - - 0 1', moves: ['e7+', 'Ke8', 'Rh8+', 'Kd7'] },
     ],
   },
+  // El peón pasado (capítulo 4). Posiciones que la prosa describe o que el libro dibuja en dos figuras (diagramas 57, 58 y
+  // 63: un FEN con dos reyes por bando, que no se puede jugar) y que aquí se parten en una posición por figura. Los números
+  // de página son aproximados (entre las partidas vecinas).
+  'esquema-bloqueo-vacaciones': {
+    title: 'Posición esquemática',
+    pdfPage: 64,
+    // «blancas: ♔d1, ♖h4; negras: ♔a8, ♖h8, ♙h5, ♙b4». El libro escribe 1. ♖hb4 por 1. ♖xb4.
+    startFen: 'k6r/8/8/7p/1p5R/8/8/3K4 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Rhb4', 'h4', 'Rb2', 'h3', 'Rh2'] }],
+  },
+  'esquema-diagrama-57-derecha': {
+    title: 'Diagrama 57, figura derecha',
+    pdfPage: 69,
+    startFen: '6k1/8/8/5p1p/8/6P1/5PKP/8 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Kf3', 'Kg7', 'Kf4', 'Kf6', 'h4', 'Kg6', 'Ke5'] }],
+  },
+  'esquema-diagrama-57-alfiles': {
+    title: 'Diagrama 57, figura derecha, con alfiles en «f1» y «f7»',
+    pdfPage: 69,
+    startFen: '6k1/5b2/8/5p1p/8/6P1/5PKP/5B2 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Kf3', 'Kg7', 'Kf4', 'Kf6', 'Bd3', 'Be6'] }],
+  },
+  'esquema-diagrama-57-izquierda': {
+    title: 'Diagrama 57, figura izquierda',
+    pdfPage: 70,
+    startFen: '8/8/2p1K3/k1P5/8/8/8/8 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Kd7', 'Kb5', 'Kd6'] },
+      { title: '1. ♔d6?', moves: ['Kd6', 'Kb5'] },
+    ],
+  },
+  'esquema-diagrama-58-derecha': {
+    title: 'Diagrama 58, figura derecha',
+    pdfPage: 70,
+    startFen: '8/5k2/4p3/4P2K/8/8/8/8 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Kh6', 'Kf8', 'Kg6', 'Ke7', 'Kg7', 'Ke8', 'Kf6', 'Kd7', 'Kf7'] }],
+  },
+  'esquema-diagrama-58-izquierda': {
+    title: 'Diagrama 58, figura izquierda',
+    pdfPage: 70,
+    startFen: '8/8/1k6/8/2K5/1P6/8/8 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Kb4', 'Ka6', 'Kc5', 'Kb7', 'Kb5', 'Ka7', 'Kc6'] },
+      { title: 'O bien 1… ♔c6', moves: ['Kb4', 'Kc6', 'Ka5', 'Kb7', 'Kb5', 'Ka7', 'Kc6'] },
+    ],
+  },
+  'esquema-rodeo-peones': {
+    title: 'Posición esquemática',
+    pdfPage: 70,
+    // «♔h5, ♙a4, ♙a5, ♙f5 (blancas) – ♔d4, ♙b7, ♙f6 (negras)».
+    startFen: '8/1p6/5p2/P4P1K/P2k4/8/8/8 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Kg6', 'Ke5', 'a6', 'bxa6', 'a5'] }],
+  },
+  'esquema-bloqueo-reserva': {
+    title: 'Posición esquemática',
+    pdfPage: 71,
+    // «♔c4, ♙b4 (blancas) – ♔c6 (negras)».
+    startFen: '8/8/2k5/8/1PK5/8/8/8 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['b5+', 'Kb6', 'Kb4', 'Kb7', 'Kc5', 'Kc7', 'b6+', 'Kb7', 'Kb5', 'Kb8', 'Kc6', 'Kc8', 'b7+', 'Kb8', 'Kb6'] }],
+  },
+  'esquema-bloqueo-reserva-b5': {
+    title: 'Posición esquemática',
+    pdfPage: 71,
+    // «♔c5, ♙b5 (blancas) – ♔b7 (negras)», con las negras en juego.
+    startFen: '8/1k6/8/1PK5/8/8/8/8 b - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Kb8', 'Kb6'] }],
+  },
+  'esquema-peon-protegido': {
+    title: 'Posición esquemática',
+    pdfPage: 73,
+    // «♔a1, ♙f5, ♙g4 (blancas) – ♔e5, ♙g5 (negras)», con las negras en juego.
+    startFen: '8/8/8/4kPp1/6P1/8/8/K7 b - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Kf4', 'f6', 'Ke5', 'f7', 'Ke6', 'f8=Q'] }],
+  },
+  'esquema-peon-alejado': {
+    title: 'Posición esquemática',
+    pdfPage: 74,
+    // «♔e4, ♙a4, ♙c4, ♙h2 (blancas) – ♔d6, ♙a5, ♙e5, ♙g7 (negras)».
+    startFen: '8/6p1/3k4/p3p3/P1P1K3/8/7P/8 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['h4', 'g6', 'c5+', 'Kxc5', 'Kxe5', 'Kb4', 'Kf6', 'Kxa4', 'Kxg6', 'Kb3', 'h5'] },
+      { title: '1. c5+?', moves: ['c5+', 'Kxc5', 'Kxe5'] },
+    ],
+  },
+  'esquema-sacrificio-de-desvio': {
+    title: 'Posición esquemática',
+    pdfPage: 75,
+    // «♔g3, ♙a4, ♙h2 (blancas) – ♔h5, ♙a5 (negras)».
+    startFen: '8/8/8/p6k/P7/6K1/7P/8 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Kf4', 'Kh4', 'Ke5', 'Kh3', 'Kd6'] },
+      { title: '1. h4??', moves: ['h4', 'Kg6', 'Kf4', 'Kh5', 'Ke5', 'Kxh4', 'Kd5', 'Kg5', 'Kc4', 'Kf5', 'Kb5', 'Ke6', 'Kxa5', 'Kd7', 'Kb6', 'Kc8', 'Ka7', 'Kc7'] },
+    ],
+  },
+  'esquema-diagrama-63-derecha': {
+    title: 'Diagrama 63, figura derecha',
+    pdfPage: 75,
+    startFen: '8/8/5k2/7p/4KP1P/8/8/8 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['f5', 'Kf7', 'Ke5', 'Ke7', 'f6+', 'Kf7', 'Kf5', 'Kf8', 'Kg6'] }],
+  },
 };

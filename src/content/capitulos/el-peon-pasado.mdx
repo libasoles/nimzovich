@@ -27,10 +27,24 @@ examples:
   - nimzovich-nilsson
   - nimzovich-behting
   - nimzovich-von-freymann
+  - esquema-bloqueo-vacaciones
+  - esquema-diagrama-57-alfiles
+  - esquema-diagrama-57-derecha
+  - esquema-diagrama-58-derecha
+  - esquema-diagrama-57-izquierda
+  - esquema-rodeo-peones
+  - esquema-diagrama-58-izquierda
+  - esquema-bloqueo-reserva
+  - esquema-bloqueo-reserva-b5
+  - esquema-peon-protegido
+  - esquema-peon-alejado
+  - esquema-sacrificio-de-desvio
+  - esquema-diagrama-63-derecha
 ---
 
 import { Diagram } from '../../components/board/Diagram';
 import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+import PosicionDelTexto from '../../components/game/PosicionDelTexto.astro';
 
 ## 1. A modo de orientación
 
@@ -242,6 +256,8 @@ Como ejemplos, veamos a continuación los siguientes:
 
 Para el apartado a), véase la partida entre Nimzovich – Nilsson (página 77)
 
+<PosicionDelTexto id="esquema-bloqueo-vacaciones" />
+
 En cuanto al apartado b), consideremos la siguiente posición (blancas: ♔d1,♖h4; negras: ♔a8,♖h8, ♙h5, ♙b4). En esta sencilla posición, la torre bloqueadora se toma unas breves vacaciones.
 
 **1. ♖hb4**
@@ -441,6 +457,8 @@ El rey debe jugar aquí el papel de líder, algo así como el que marca el ritmo
 
 Si sigue habiendo más fuerzas en combate, el peón negro de "f6" quedará expuesto a múltiples ataques, que pueden obligar a las fuerzas defensoras a adoptar posiciones incómodas. Cuando se trata de un duelo mano a mano entre ambos reyes, sin otras piezas sobre el tablero, el arma exhaustiva, el Zugzwang, estará a disposición del atacante.
 
+<PosicionDelTexto id="esquema-diagrama-57-alfiles" />
+
 Como ejemplo, supongamos que en la figura derecha del diagrama 57 se añade un alfil blanco en "f1" y otro negro en "f7".
 
 **1. ♔f3 ♔g7 2. ♔f4**
@@ -450,6 +468,8 @@ La posición ideal.
 **2... ♔f6 3. ♗d3 ♗e6**
 
 La diferencia cualitativa entre el alfil blanco (en "d3") y su contrapartida, el negro (en "e6"), dedicado a la defensa del peón de "f5", ejerce un considerable peso en la balanza.
+
+<PosicionDelTexto id="esquema-diagrama-57-derecha" />
 
 Ahora detengámonos de nuevo en la figura derecha del diagrama 57.
 
@@ -467,17 +487,23 @@ Las blancas ganan. El ataque frontal se ha convertido en un movimiento de rodeo,
 
 <Diagram client:visible fen="8/5k2/1k2p3/4P2K/2K5/1P6/8/8 w - - 0 1" caption={"Diagrama 58. Derecha: el rey blanco \"rodea\" al rey enemigo. Izquierda: el rey blanco logra conquistar la casilla \"b5\""} dividerAfterFile="d" />
 
+<PosicionDelTexto id="esquema-diagrama-58-derecha" />
+
 Que el ataque de rodeo es muy fuerte en el final podemos ilustrarlo con los ejemplos de los diagramas 57 (figura izquierda) y 58 (figura derecha). En este último caso sigue:
 
 **1. ♔h6 ♔f8 2. ♔g6 ♔e7 3. ♔g7 ♔e8 4. ♔f6 ♔d7 5. ♔f7**
 
 Obsérvese la manera tortuosa en que se acerca el rey blanco, operando con el Zugzwang como arma.
 
+<PosicionDelTexto id="esquema-diagrama-57-izquierda" />
+
 En el diagrama 57 (figura izquierda), la continuación es ésta:
 
 **1. ♔d7! ♔b5 2. ♔d6,**
 
 ganando. No sirve, en cambio, 1. ♔d6?, porque entonces sigue 1... ♔b5, y las blancas no tienen una buena jugada, encontrándose, a su vez, en Zugzwang, o lo que es lo mismo –diríamos–, en una camisa de fuerza.
+
+<PosicionDelTexto id="esquema-rodeo-peones" />
 
 Por último, consideremos la posición siguiente: ♔h5, ♙a4, ♙a5, ♙f5 (blancas) – ♔d4, ♙b7, ♙f6 (negras).
 
@@ -486,6 +512,8 @@ Por último, consideremos la posición siguiente: ♔h5, ♙a4, ♙a5, ♙f5 (bl
 Aquí las blancas sacrificaron un peón para pasar el turno a su oponente, que se ve ahora en la desagradable obligación de tener que jugar.
 
 Ahora que hemos visto la importancia de la maniobra de rodeo, que, por cierto, sólo puede tener éxito contra un objeto inmovilizado (¡lo que a su vez limita los movimientos de su propio rey!), nos resultará comprensible por qué debemos tomarnos la molestia de ejecutar esta maniobra en tres fases, que incluye ese tipo de ataque.
+
+<PosicionDelTexto id="esquema-diagrama-58-izquierda" />
 
 Consideraremos ahora esa maniobra en tres fases, en una posición en la que no hay peones contrarios (véase diagrama 58, figura izquierda). La cuestión aquí radica en cómo ganar la casilla "b5" para el rey blanco. ¿Por qué precisamente la casilla "b5"? Porque con el rey en "b5", las blancas se aseguran el avance de su peón hasta "b6". Si el rey alcanza dicho punto, sólo tiene que efectuar un movimiento lateral (digamos, a "c5"), y el peón llegará sin problemas a la casilla "b6". Así pues, la casilla "b6" es la primera casilla no controlada por las blancas, en el camino del peón hacia su destino final. Las casillas "b4" y "b5" ya están dominadas por el rey blanco en "c4". Procedemos, por tanto, a lanzar un ataque frontal a la casilla "b5".
 
@@ -508,6 +536,8 @@ En la posición a que hemos llegado, la última jugada puede considerarse como u
 **3... ♔a7 4. ♔c6**
 
 Seguido de ♔b6.
+
+<PosicionDelTexto id="esquema-bloqueo-reserva" />
 
 La aplicación de este método a la defensa aún es más sencillo. En la posición ♔c4, ♙b4 (blancas) – ♔c6 (negras), el bando defensor puede hacer tablas porque el rey blanco no se encuentra delante de su peón. Lo único que tienen que hacer las negras es impedir que el rey blanco asuma el papel de líder, y también que después de la casilla de bloqueo, la casilla "reserva" de bloqueo es la posición más segura (con un peón blanco en "b4", la casilla de bloqueo es "b5", siendo "b6" la casilla de bloqueo "reserva"). En la posición mencionada, seguiría:
 
@@ -536,6 +566,8 @@ Bloqueo reserva.
 Ahogado.
 
 Para evitar toda posibilidad de malentendidos, repitamos que con un peón blanco en "b6", la casilla de bloqueo reserva es "b8". Si el peón está en "b5", la casilla de bloqueo reserva es "b7".
+
+<PosicionDelTexto id="esquema-bloqueo-reserva-b5" />
 
 En la posición ♔c5, ♙b5 (blancas) – ♔b7 (negras), 1... ♔b8?? sería una horrible jugada, porque dejaría todo el campo libre al rey blanco, que podría entonces asumir su papel de líder.
 
@@ -601,6 +633,8 @@ Captura forzada, pues el avance 3... b4 no serviría de ayuda, ya que uno de los
 
 Cierto que hemos visto en nuestros días a jugadores de poca experiencia que ignoran esa inmunidad.
 
+<PosicionDelTexto id="esquema-peon-protegido" />
+
 En la posición siguiente: ♔a1, ♙f5, ♙g4 (blancas) – ♔e5, ♙g5 (negras), el segundo jugador, con una mueca agradable en su cara, iluminado con el fragor de la batalla, se dirige al peón "g" blanco. Después de los movimientos:
 
 **1... ♔f4 2. f6,**
@@ -618,6 +652,8 @@ Podemos formular un caso así del siguiente modo: La fuerza de un peón pasado p
 En el diagrama 62, tenemos que el peón libre "h" es alejado (es decir, el más distante del centro del tablero).
 
 Tras el cambio indirecto de los dos peones pasados (después de las jugadas 1. h5+ ♔h6 2. ♔f5 ♔xh5 3. ♔xf6), el rey negro queda fuera de juego y el blanco, por el contrario, está centralizado, lo que resulta decisivo. Cuánto más distante se encuentre el peón pasado, mayor triunfo constituye, por las posibilidades de desviar las fuerzas enemigas. Pero lo mismo que cualquier triunfo, es una carta que debe reservarse y no ser jugada con precipitación. Tal será nuestra regla al respecto. El cambio de peones que dejó descolocado el rey negro sólo es la parte preliminar del viaje del rey blanco que siguió. Ese viaje, sin embargo, debería ser minuciosamente planificado antes de que se produzca el avance del peón. Compárese con la siguiente posición: ♔e4, ♙a4, ♙c4, ♙h2 (blancas) – ♔d6, ♙a5, ♙e5, ♙g7 (negras). Las blancas tienen el peón pasado distante "c". Su inmediato avance, sin embargo, sería un claro error, ya que tras los movimientos 1. c5+ ♔xc5 2. ♔xe5, el viaje del rey a "g7" sería una pura pérdida de tiempo, puesto que su compañero de viaje, el peón "h", no llega a tiempo. La jugada correcta es la siguiente:
+
+<PosicionDelTexto id="esquema-peon-alejado" />
 
 **1. h4**
 
@@ -653,6 +689,8 @@ b) Cuando el peón pasado habilita, al avanzar, la casilla evacuada para otra pi
 
 <Diagram client:visible fen="8/p7/2k2k2/7p/2PKKP1P/8/P7/8 w - - 0 1" caption={"Diagrama 63. Derecha: El avance del peón \"f\" Cede la casilla \"f4\" a su rey. Izquierda: ¡Una sesión de espiritismo!"} dividerAfterFile="d" />
 
+<PosicionDelTexto id="esquema-diagrama-63-derecha" />
+
 El juego sigue así:
 
 **1. f5 ♔f7 2. ♔e5 ♔e7 3. f6+ ♔f7 4. ♔f5 ♔f8!**
@@ -662,6 +700,8 @@ El peón "f" no tiene futuro.
 **5. ♔g6!**
 
 Ganando el peón "h". Aquí el avance sólo fue hecho para desviar al rey negro, a fin de que el rey blanco pudiese entrar en contacto con el peón "h" enemigo.
+
+<PosicionDelTexto id="esquema-sacrificio-de-desvio" />
 
 c) Cuando el avance se produce con intención de sacrificar el peón, de forma que el rey contrario sea decisivamente alejado del teatro de la acción (véase diagrama 62). Otro ejemplo es el siguiente: ♔g3, ♙a4, ♙h2 (blancas) – ♔h5, ♙a5 (negras). Aquí el peón "h" se ofrece en sacrificio, a morir por la Patria. Sólo queda decidir cómo y, sobre todo, dónde, puesto que el efecto del sacrificio de desviación varía en relación directa en función de la distancia entre el cebo y el rey enemigo, ya que no resultaría ventajoso avanzar el peón "h", porque entonces la distancia sería menor. El camino directo es jugar el rey de inmediato hacia el otro flanco: 1. ♔f4 ♔h4 2. ♔e5 ♔h3 3. ♔d6, etc. Sería muy malo 1. h4?? (¡no contento con sacrificarse, el peón se sirve en bandeja! Considero esto una gentileza excesiva). Después de 1. h4?? seguiría 1... ♔g6 2. ♔f4 ♔h5 3. ♔e5 ♔xh4 4. ♔d5 ♔g5 5. ♔c4 ♔f5 6. ♔b5 ♔e6 7. ♔xa5 ♔d7 8. ♔b6 (amenazando 9. ♔b7) 8... ♔c8 9. ♔a7 ♔c7, conteniendo al rey blanco y sellando tablas tras:
 
