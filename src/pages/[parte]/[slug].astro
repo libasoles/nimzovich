@@ -35,6 +35,22 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
   : []));
 ---
 <Base title={`${chapter.data.title} · Mi sistema`} fontScale>
+  <div class="barra-lectura" id="barra-lectura" role="toolbar" aria-label="Lectura en voz alta" hidden>
+    <div class="wrap barra-lectura-inner">
+      <div class="barra-lectura-grupo">
+        <button type="button" id="barra-pausa" class="barra-lectura-boton" aria-label="Pausar" title="Pausar">
+          <svg class="icono-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>
+          <svg class="icono-pausa" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg>
+        </button>
+        <button type="button" id="barra-stop" class="barra-lectura-boton" aria-label="Detener" title="Detener">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4h8v8H4z" /></svg>
+        </button>
+      </div>
+      <button type="button" id="barra-cerrar" class="barra-lectura-boton" aria-label="Cerrar la barra de lectura" title="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+  </div>
   <main id="contenido" class="wrap chapter">
     {conIndice && (
       <aside class="indice-capitulo" aria-label="Secciones del capítulo">
@@ -91,9 +107,53 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
     boton.toggleAttribute('data-reproduciendo', sonando);
   }
 
-  function mostrarEstado() {
-    if (parrafo) marcar(parrafo, !audio.paused && !audio.ended);
+  const barra = document.querySelector<HTMLElement>('#barra-lectura');
+  const botonPausa = document.querySelector<HTMLButtonElement>('#barra-pausa');
+  const topbar = document.querySelector<HTMLElement>('.topbar');
+
+  /** La barra queda justo debajo del encabezado y reserva su alto para el scroll. */
+  function ubicarBarra() {
+    if (!barra) return;
+    barra.style.top = `${topbar?.getBoundingClientRect().height ?? 0}px`;
+    document.documentElement.style.setProperty('--alto-barra-lectura', barra.hidden ? '0px' : `${barra.offsetHeight}px`);
   }
+  addEventListener('resize', ubicarBarra);
+
+  function mostrarBarra() {
+    if (!barra || !barra.hidden) return;
+    barra.hidden = false;
+    ubicarBarra();
+  }
+
+  function mostrarEstado() {
+    const sonando = !audio.paused && !audio.ended;
+    if (parrafo) marcar(parrafo, sonando);
+    if (botonPausa) {
+      botonPausa.toggleAttribute('data-pausado', !sonando);
+      botonPausa.setAttribute('aria-label', sonando ? 'Pausar' : 'Reanudar');
+      botonPausa.title = sonando ? 'Pausar' : 'Reanudar';
+      botonPausa.disabled = !parrafo;
+    }
+  }
+
+  /** Detiene y vuelve al inicio del párrafo actual (la pausa, en cambio, conserva el punto). */
+  function detener() {
+    pausar();
+    if (parrafo) audio.currentTime = 0;
+    mostrarEstado();
+  }
+
+  botonPausa?.addEventListener('click', () => {
+    if (!parrafo) return;
+    if (!audio.paused && !audio.ended) pausar();
+    else reproducir(parrafo);
+  });
+  document.querySelector('#barra-stop')?.addEventListener('click', detener);
+  document.querySelector('#barra-cerrar')?.addEventListener('click', () => {
+    detener();
+    if (barra) barra.hidden = true;
+    ubicarBarra();
+  });
 
   function mostrarError() {
     mostrarEstado();
@@ -138,11 +198,14 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
       pausar();
       return true;
     },
-    (tocado) => !!tocado.closest(selector),
+    (tocado) => !!tocado.closest(`${selector}, #barra-lectura`),
     // Si se abrió un diagrama, al cerrarlo sigue la lectura, salvo que mientras tanto ya suene otra cosa.
     () => { if (parrafo && audio.paused && !audio.ended) reproducir(parrafo); },
   );
-  audio.addEventListener('play', mostrarEstado);
+  audio.addEventListener('play', () => {
+    mostrarBarra();
+    mostrarEstado();
+  });
   audio.addEventListener('pause', mostrarEstado);
   audio.addEventListener('error', mostrarError);
   audio.addEventListener('ended', () => {
@@ -156,6 +219,7 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
       quitarGuia?.();
       quitarGuia = undefined;
       parrafo = undefined;
+      mostrarEstado();
       return;
     }
     if (document.activeElement === terminado) siguiente.focus({ preventScroll: true });

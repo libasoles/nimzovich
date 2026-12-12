@@ -80,7 +80,7 @@ export function VisorDeDiagramas({ diagramas }: { diagramas: Readonly<Record<str
       const bordes = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'] as const;
       const costados = bordes.reduce((total, propiedad) => total + Number.parseFloat(estilo[propiedad]), 0);
       // La barra superior es sticky: el globo no la tapa.
-      techo = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0) + MARGEN;
+      techo = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0, document.querySelector<HTMLElement>('#barra-lectura:not([hidden])')?.getBoundingClientRect().bottom ?? 0) + MARGEN;
       const tope = Math.min(LADO_MAXIMO, window.innerWidth - 2 * MARGEN - costados);
       const minimo = Math.min(LADO_MINIMO, tope);
       for (let pasada = 0; pasada < PASADAS; pasada += 1) {

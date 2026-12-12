@@ -59,7 +59,7 @@
     const ancla = origen.getBoundingClientRect();
     const { width, height } = globo.getBoundingClientRect();
     // La barra superior es sticky: el globo no la tapa.
-    const techo = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0) + MARGEN;
+    const techo = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0, document.querySelector<HTMLElement>('#barra-lectura:not([hidden])')?.getBoundingClientRect().bottom ?? 0) + MARGEN;
     const debajo = window.innerHeight - ancla.bottom - SEPARACION - MARGEN >= height || ancla.top - techo - SEPARACION < height;
     const izquierda = Math.min(
       Math.max(MARGEN, ancla.left + ancla.width / 2 - width / 2),
