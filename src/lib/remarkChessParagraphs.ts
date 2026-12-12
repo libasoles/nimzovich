@@ -1,4 +1,4 @@
-import { inicioJugada } from '../../packages/lectura-libro/src/nucleo';
+import { inicioJugada } from 'lectura-libro/nucleo';
 
 interface MarkdownNode {
   type: string;

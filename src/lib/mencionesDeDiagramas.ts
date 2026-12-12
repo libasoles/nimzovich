@@ -1,5 +1,5 @@
 import { ejemplos } from '../data/ejemplos';
-import { configEspanol, crearMenciones } from '../../packages/rehype-libro-ajedrez/src/index';
+import { configEspanol, crearMenciones } from 'rehype-libro-ajedrez';
 
 /**
  * Menciones a diagramas en la prosa («diagrama 15», «diagramas 3 y 4», «diagramas 165-167», «diagrama IV»), con el

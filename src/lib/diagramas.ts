@@ -2,8 +2,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ESQUEMAS, type ModoEsquema } from '../components/board/esquemas';
 import { ejemplos } from '../data/ejemplos';
-import type { BoardProps } from '../../packages/widgets-libro-ajedrez/src/index';
-import { replayGame } from '../../packages/widgets-libro-ajedrez/src/nucleo';
+import type { BoardProps } from 'widgets-libro-ajedrez';
+import { replayGame } from 'widgets-libro-ajedrez/nucleo';
 
 /** Lo necesario para mostrar un diagrama del libro fuera de su lugar (al tocar «diagrama N»). */
 export interface DiagramaDelIndice {

@@ -1,4 +1,4 @@
-import type { Ejemplo, Flecha, Linea } from '../../packages/tablero-libro/src/tipos';
+import type { Ejemplo, Flecha, Linea } from 'tablero-libro/nucleo';
 export type { Ejemplo, Flecha, Linea };
 
 const avanceDelPeonC = ['c5', 'Kc7', 'Kd5', 'Kd7', 'c6+', 'Kc7', 'Kc5', 'Kc8', 'Kd6', 'Kd8', 'c7+', 'Kc8', 'Kc6'];

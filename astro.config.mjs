@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import { opcionesCasillasCitadas, opcionesFigurinas, opcionesZonasCitadas, rehypeCasillasCitadas, rehypeFigurinas, rehypeZonasCitadas } from './src/lib/libroAjedrez.ts';
 import rehypeDiagramas from './src/lib/rehypeDiagramas.ts';
-import { rehypeLectura } from './packages/lectura-libro/src/nucleo.ts';
+import { rehypeLectura } from 'lectura-libro/nucleo';
 import locuciones from './src/data/locuciones.json' with { type: 'json' };
 import rehypeAnclas from './src/lib/rehypeAnclas.ts';
 import rehypeGlosario from './src/lib/rehypeGlosario.ts';
@@ -13,7 +13,8 @@ import rehypeJugadasDePartida from './src/lib/rehypeJugadasDePartida.ts';
 import rehypeResaltado from './src/lib/rehypeResaltado.ts';
 import remarkChessParagraphs from './src/lib/remarkChessParagraphs.ts';
 import { pwa } from './src/pwa/integracion.ts';
-import { alias, carpeta, dedupe, paquetes } from './paquetes.mjs';
+// Los paquetes compartidos (chess-book-tools) son código fuente: Vite los compila dentro del libro.
+const paquetes = ['widgets-libro-ajedrez', 'rehype-libro-ajedrez', 'lectura-libro', 'tablero-libro'];
 
 export default defineConfig({
   output: 'static',
@@ -31,8 +32,8 @@ export default defineConfig({
   server: { host: '127.0.0.1' },
   devToolbar: { enabled: false },
   vite: {
-    resolve: { alias, dedupe },
-    server: { fs: { allow: ['.', carpeta] } },
+    resolve: { dedupe: ['react', 'react-dom', 'chessground', 'chessops'] },
     ssr: { noExternal: paquetes },
+    optimizeDeps: { exclude: paquetes.filter((nombre) => nombre !== 'rehype-libro-ajedrez') },
   },
 });

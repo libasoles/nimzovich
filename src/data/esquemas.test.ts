@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ejemplos } from './ejemplos';
-import { replayGame } from '../../packages/widgets-libro-ajedrez/src/nucleo';
+import { replayGame } from 'widgets-libro-ajedrez/nucleo';
 
 describe('esquemas de la prosa', () => {
   const esquemas = Object.entries(ejemplos).filter(([id]) => id.startsWith('esquema-'));

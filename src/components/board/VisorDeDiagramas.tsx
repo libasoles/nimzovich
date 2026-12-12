@@ -4,7 +4,7 @@ import { Diagram } from './Diagram';
 import { Esquema } from './Esquema';
 import { DIAGRAMA_CERRADO } from 'lectura-libro';
 import styles from './VisorDeDiagramas.module.css';
-import { Icon } from '../../../packages/widgets-libro-ajedrez/src/index';
+import { Icon } from 'widgets-libro-ajedrez';
 
 const MENCION = 'button.ref-diagrama[data-diagrama]';
 // Botones de lectura en voz alta: tocarlos no cierra el globo.

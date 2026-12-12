@@ -2,7 +2,7 @@ import { ejemplos } from '../data/ejemplos';
 import { sanDelLibro, type Nodo } from './rehypeNotasDePartida';
 import { idDeProsa, idDeVariante, jugadasDeProsa } from 'tablero-libro/nucleo';
 import { idDeEjemploDeDiagrama, numerosMencionados } from './mencionesDeDiagramas';
-import { type GameMove, replayGame } from '../../packages/widgets-libro-ajedrez/src/nucleo';
+import { type GameMove, replayGame } from 'widgets-libro-ajedrez/nucleo';
 
 const TITULO = /^h[2-6]$/;
 const PIEZAS: Record<string, string> = { Rey: 'K', Dama: 'Q', Torre: 'R', Alfil: 'B', Caballo: 'N', Peón: '' };

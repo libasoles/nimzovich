@@ -1,7 +1,7 @@
 import { ejemplos, type Ejemplo } from '../data/ejemplos';
 
-import type { Nodo } from '../../packages/rehype-libro-ajedrez/src/index';
-import { replayGame } from '../../packages/widgets-libro-ajedrez/src/nucleo';
+import type { Nodo } from 'rehype-libro-ajedrez';
+import { replayGame } from 'widgets-libro-ajedrez/nucleo';
 
 export type { Nodo };
 

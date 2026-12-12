@@ -7,7 +7,7 @@
 
 :root {
   color-scheme: light;
-  /* Lectura en voz alta (packages/lectura-libro/src/lectura.css). */
+  /* Lectura en voz alta (lectura-libro/lectura.css). */
   --lectura-icono: var(--violet);
   --lectura-acento: var(--accent);
   --lectura-tenue: var(--muted);
@@ -16,7 +16,7 @@
   --lectura-linea: var(--line);
   --lectura-fuente: var(--f-display);
   --lectura-top: calc(3.5rem + 4px);
-  /* Tablero fijo y partida del libro (packages/tablero-libro). */
+  /* Tablero fijo y partida del libro (tablero-libro). */
   --libro-tinta: var(--ink);
   --libro-tenue: var(--muted);
   --libro-papel: var(--paper);

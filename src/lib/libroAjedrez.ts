@@ -13,10 +13,10 @@ import {
   type OpcionesFigurinas,
   type OpcionesZonasCitadas,
   type PiezaDeJugada,
-} from '../../packages/rehype-libro-ajedrez/src/index';
-import { atributosSvg, nodosDePieza } from '../../packages/widgets-libro-ajedrez/src/nucleo';
+} from 'rehype-libro-ajedrez';
+import { atributosSvg, nodosDePieza } from 'widgets-libro-ajedrez/nucleo';
 
-export * from '../../packages/rehype-libro-ajedrez/src/index';
+export * from 'rehype-libro-ajedrez';
 
 /** El ícono de una pieza como nodo svg (Lucide: ver `piezasLucide.ts`). */
 function icono(pieza: PiezaDeJugada): HastNode {

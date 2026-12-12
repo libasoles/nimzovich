@@ -1,4 +1,4 @@
-import { columna, diagonal, type ResalteDelTexto } from '../../packages/rehype-libro-ajedrez/src/index';
+import { columna, diagonal, type ResalteDelTexto } from 'rehype-libro-ajedrez';
 
 /**
  * Frases del libro que describen una zona del tablero sin nombrarla con una casilla o una columna («el alfil de "b7" domina
