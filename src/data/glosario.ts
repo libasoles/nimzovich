@@ -1,10 +1,7 @@
+import type { Entrada } from 'lexico-libro';
+
 /** Concepto de ajedrez o del sistema de Nimzovich que aparece en el texto. */
-export interface Concepto {
-  id: string;
-  termino: string;
-  definicion: string;
-  /** Expresión regular (sin anclas) con las formas que se subrayan en el texto. */
-  formas: string;
+export interface Concepto extends Entrada {
   /** Id del capítulo donde se explica el concepto o donde aparece por primera vez. */
   capitulo: string;
 }

@@ -2,7 +2,7 @@
 import Lexico from '../components/layout/Lexico.astro';
 import { diccionario } from '../data/diccionario';
 
-const entradas = diccionario.map(({ id, palabra, definicion, formas }) => ({ id, termino: palabra, definicion, formas }));
+const entradas = diccionario;
 ---
 <Lexico
   titulo="Diccionario"

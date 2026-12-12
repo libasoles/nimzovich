@@ -7,14 +7,15 @@ import rehypeDiagramas from './src/lib/rehypeDiagramas.ts';
 import { rehypeLectura } from 'lectura-libro/nucleo';
 import locuciones from './src/data/locuciones.json' with { type: 'json' };
 import rehypeAnclas from './src/lib/rehypeAnclas.ts';
-import rehypeGlosario from './src/lib/rehypeGlosario.ts';
+import { rehypeLexico } from 'lexico-libro';
+import { terminos } from './src/lib/lexico.ts';
 import rehypeNotasDePartida from './src/lib/rehypeNotasDePartida.ts';
 import rehypeJugadasDePartida from './src/lib/rehypeJugadasDePartida.ts';
 import rehypeResaltado from './src/lib/rehypeResaltado.ts';
 import remarkChessParagraphs from './src/lib/remarkChessParagraphs.ts';
 import { pwa } from './src/pwa/integracion.ts';
 // Los paquetes compartidos (chess-book-tools) son código fuente: Vite los compila dentro del libro.
-const paquetes = ['widgets-libro-ajedrez', 'rehype-libro-ajedrez', 'lectura-libro', 'tablero-libro'];
+const paquetes = ['widgets-libro-ajedrez', 'rehype-libro-ajedrez', 'lectura-libro', 'tablero-libro', 'lexico-libro'];
 
 export default defineConfig({
   output: 'static',
@@ -25,7 +26,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkChessParagraphs],
-      rehypePlugins: [rehypeNotasDePartida, [rehypeLectura, { locuciones }], rehypeResaltado, [rehypeFigurinas, opcionesFigurinas], rehypeJugadasDePartida, [rehypeCasillasCitadas, opcionesCasillasCitadas], [rehypeZonasCitadas, opcionesZonasCitadas], rehypeDiagramas, rehypeGlosario, rehypeHeadingIds, rehypeAnclas],
+      rehypePlugins: [rehypeNotasDePartida, [rehypeLectura, { locuciones }], rehypeResaltado, [rehypeFigurinas, opcionesFigurinas], rehypeJugadasDePartida, [rehypeCasillasCitadas, opcionesCasillasCitadas], [rehypeZonasCitadas, opcionesZonasCitadas], rehypeDiagramas, [rehypeLexico, { terminos }], rehypeHeadingIds, rehypeAnclas],
     }),
   },
   integrations: [react(), mdx(), pwa()],
