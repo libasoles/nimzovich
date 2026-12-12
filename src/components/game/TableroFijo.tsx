@@ -199,9 +199,14 @@ export function TableroFijo() {
         <div className={styles.lateral}>
           <div className={styles.cabecera}>
             {/* Expandido y abierto por la lectura automática: el nombre del diagrama, chico, arriba a la izquierda. */}
-            {numeroDeDiagrama && !libre && <p className={styles.nombreDiagrama}>{numeroDeDiagrama}</p>}
+            {numeroDeDiagrama && <p className={styles.nombreDiagrama}>Juego libre</p>}
             {/* Flotan en la esquina: solo le quitan ancho al primer renglón del título. */}
             <div className={styles.acciones}>
+              {libre && (
+                <button type="button" className={styles.accion} onClick={() => setLibre(undefined)} aria-label="Restablecer posición" title="Restablecer posición">
+                  <Icon name="reset" size={22} />
+                </button>
+              )}
               <button type="button" className={styles.accion} onClick={desfijar} aria-label="Desfijar el tablero" title="Desfijar">
                 <Icon name="pinOff" size={22} />
               </button>
@@ -226,7 +231,7 @@ export function TableroFijo() {
                   <span className={styles.numero}>{ultima.moveNumber}{ultima.color === 'black' ? '…' : '.'}</span>
                   <span className={styles.san}><Jugada move={ultima} showNumber={false} /></span>
                 </>
-              ) : vacio ? null : 'Posición inicial'}
+              ) : vacio ? null : (numeroDeDiagrama ?? 'Posición inicial')}
             </p>
           </div>
           {/* Las flechas, siempre al pie de la columna, a la altura del borde inferior del tablero. */}
@@ -239,7 +244,7 @@ export function TableroFijo() {
                     <span className={styles.numero}>{ultima.moveNumber}{ultima.color === 'black' ? '…' : '.'}</span>
                     <span className={styles.san}><Jugada move={ultima} showNumber={false} /></span>
                   </>
-                ) : vacio ? null : 'Posición inicial'}
+                ) : vacio ? null : (numeroDeDiagrama ?? 'Posición inicial')}
               </p>
             )}
             <button type="button" className={styles.paso} onClick={siguiente} disabled={libre ? libre.indice === libre.jugadas.length : ply === total} aria-label="Jugada siguiente"><Icon name="chevronRight" size={24} /></button>
