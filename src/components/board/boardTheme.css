@@ -15,6 +15,9 @@
   --sq-mark-no: rgb(163 33 58 / 0.88);
   --sq-highlight: var(--last-move, #f0b9a0);
   --sq-last: var(--last-move, #f0b9a0);
+  /* Pulso de las casillas citadas: durazno sobre la arena; sobre la pizarra, el mismo durazno cargado de bermellón, para que se lean las dos. */
+  --sq-pulso-clara: var(--sq-last);
+  --sq-pulso-oscura: color-mix(in srgb, var(--sq-last) 62%, var(--vermilion, #d0502f));
   width: 100%;
   /* En px: el tablero no crece con el tamaño de texto elegido. */
   max-width: var(--board-max, 500px);
@@ -102,10 +105,12 @@
  * color de la última jugada y se apagan solas. Las que domina la pieza citada (`alcance-*`) pulsan más suave. Dos nombres
  * de animación iguales para que un nuevo pedido la reinicie. Con movimiento reducido quedan fijas ese rato.
  */
-.grau-board cg-board square.pulso-a { background: var(--sq-last); animation: casilla-pulso-a 1.5s ease-out both; }
-.grau-board cg-board square.pulso-b { background: var(--sq-last); animation: casilla-pulso-b 1.5s ease-out both; }
-.grau-board cg-board square.alcance-a { background: var(--sq-last); animation: casilla-alcance-a 1.5s ease-out both; }
-.grau-board cg-board square.alcance-b { background: var(--sq-last); animation: casilla-alcance-b 1.5s ease-out both; }
+.grau-board cg-board square.pulso-a { background: var(--sq-pulso-clara); animation: casilla-pulso-a 1.5s ease-out both; }
+.grau-board cg-board square.pulso-b { background: var(--sq-pulso-clara); animation: casilla-pulso-b 1.5s ease-out both; }
+.grau-board cg-board square.alcance-a { background: var(--sq-pulso-clara); animation: casilla-alcance-a 1.5s ease-out both; }
+.grau-board cg-board square.alcance-b { background: var(--sq-pulso-clara); animation: casilla-alcance-b 1.5s ease-out both; }
+/* Sobre las casillas oscuras (pizarra). */
+.grau-board cg-board square.pulso-oscura { background: var(--sq-pulso-oscura); }
 @keyframes casilla-pulso-a { 0% { opacity: 0; } 20% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes casilla-pulso-b { 0% { opacity: 0; } 20% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes casilla-alcance-a { 0% { opacity: 0; } 20% { opacity: 0.55; } 60% { opacity: 0.55; } 100% { opacity: 0; } }

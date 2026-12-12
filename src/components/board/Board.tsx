@@ -115,8 +115,10 @@ export function Board({ fen, orientation = 'white', dividerAfterFile, squareNumb
     }
     if (pulso) {
       const par = pulso.n % 2 ? 'a' : 'b';
-      for (const casilla of pulso.alcance) custom.set(casilla, [custom.get(casilla), `alcance-${par}`].filter(Boolean).join(' '));
-      for (const casilla of pulso.casillas) custom.set(casilla, [custom.get(casilla), `pulso-${par}`].filter(Boolean).join(' '));
+      // a1 es oscura; el pulso lleva el tono de su casilla (durazno sobre la arena, más intenso sobre la pizarra).
+      const oscura = (casilla: Key) => ((casilla.charCodeAt(0) - 97 + Number(casilla[1]) - 1) % 2 === 0 ? 'pulso-oscura' : '');
+      for (const casilla of pulso.alcance) custom.set(casilla, [custom.get(casilla), `alcance-${par}`, oscura(casilla)].filter(Boolean).join(' '));
+      for (const casilla of pulso.casillas) custom.set(casilla, [custom.get(casilla), `pulso-${par}`, oscura(casilla)].filter(Boolean).join(' '));
     }
     return {
       fen,
