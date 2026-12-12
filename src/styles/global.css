@@ -121,7 +121,11 @@ a:hover { text-decoration-color: currentColor; }
 .barra-lectura-icono:not(:disabled):hover { background: transparent; color: var(--accent); }
 .barra-lectura-cerrar { width: 2.25rem; margin-inline-end: -0.4rem; color: var(--ink); }
 /* El punto gris que alterna el seguimiento del texto: apagado es tenue; encendido, pleno y con halo. */
-.barra-lectura-seguir { color: var(--muted); }
+.barra-lectura-seguir { display: flex; align-items: center; gap: 0.1rem; width: auto; color: var(--muted); }
+.barra-lectura-seguir svg { flex: none; }
+/* Solo con el seguimiento activo, en dos renglones para que no sea larga. */
+.barra-lectura-etiqueta { display: none; font: 500 0.7rem/1.1 var(--f-display); text-align: start; letter-spacing: 0.01em; }
+.barra-lectura-seguir[aria-pressed='true'] .barra-lectura-etiqueta { display: block; }
 .barra-lectura-seguir svg { opacity: 0.4; transition: opacity 0.15s; }
 .barra-lectura-seguir[aria-pressed='true'] svg { opacity: 1; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--muted) 70%, transparent)); }
 .barra-lectura-icono:disabled { color: var(--muted); opacity: 0.5; }
