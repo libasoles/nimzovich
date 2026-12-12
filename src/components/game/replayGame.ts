@@ -74,7 +74,11 @@ function conReyesOcultos(setup: Setup): { pos: Chess; ocultos: Square[] } {
     for (const { casilla } of libres) {
       const probada = setup.board.clone();
       probada.set(casilla, { role: 'king', color });
-      if (Chess.fromSetup({ ...setup, board: probada }).isErr) continue;
+      // Si falta también el rey rival (diagrama 46: solo peones y un caballo), este todavía no está y chessops lo
+      // reporta primero: ese error no descarta la casilla; el rey rival se prueba después con este ya puesto.
+      const prueba = Chess.fromSetup({ ...setup, board: probada });
+      const faltaElOtro = setup.board.pieces(color === 'white' ? 'black' : 'white', 'king').isEmpty();
+      if (prueba.isErr && !(faltaElOtro && prueba.error.message === 'ERR_KINGS')) continue;
       setup.board.set(casilla, { role: 'king', color });
       ocultos.push(casilla);
       break;

@@ -43,6 +43,11 @@ describe('replayGame', () => {
     const game = replayGame(['Kd2'], '4k3/8/8/8/8/8/8/4K3 w - - 0 1');
     expect(game.fens[1]).toBe('4k3/8/8/8/8/8/3K4/8 b - - 1 1');
   });
+
+  it('shows a position with no kings at all (diagrama 46, capítulo 4) without inventing them', () => {
+    const fen = '8/6p1/2p1n3/P2pP2P/6P1/1P6/8/8 w - - 0 1';
+    expect(replayGame([], fen).fens).toEqual([fen]);
+  });
 });
 
 describe('clampPly', () => {
