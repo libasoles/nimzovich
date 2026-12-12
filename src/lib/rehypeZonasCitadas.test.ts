@@ -40,6 +40,19 @@ describe('rehypeZonasCitadas', () => {
     expect(zonas(parrafo)).toHaveLength(1);
   });
 
+  it('«el peón "f"» ilumina su columna cuando el párrafo muestra una posición (capítulo 4, diagrama 47)', () => {
+    const parrafo = p(t('En el diagrama 47, de los tres peones blancos del ala de rey, el peón "f" es el único que no tiene oponente.'));
+    procesar(parrafo);
+    expect(zonas(parrafo)).toEqual([['peón "f"', 'columna', 'f1 f2 f3 f4 f5 f6 f7 f8']]);
+    expect(botones(parrafo)[0]!.properties?.dataDiagrama).toBe('47');
+  });
+
+  it('un peón con letra sin posición a la vista queda como texto', () => {
+    const parrafo = p(t('Entonces el peón "f" avanza.'));
+    procesar(parrafo);
+    expect(zonas(parrafo)).toEqual([]);
+  });
+
   it('una columna seguida de otra cosa solo toma la letra', () => {
     const parrafo = p(t('la columna “d” y la gran diagonal'));
     procesar(parrafo);

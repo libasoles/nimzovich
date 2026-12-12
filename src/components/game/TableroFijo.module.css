@@ -148,7 +148,7 @@
   display: none;
 }
 .expandido {
-  padding: 4px 0 calc(8px + env(safe-area-inset-bottom));
+  padding: 4px 16px calc(8px + env(safe-area-inset-bottom));
 }
 .expandido .contenido {
   flex-direction: column;
@@ -166,7 +166,7 @@
   order: -1;
   display: flex;
   justify-content: flex-end;
-  padding-inline: 8px;
+  padding-inline: 0;
 }
 .expandido .cabecera > :not(.acciones) {
   display: none;
@@ -184,7 +184,7 @@
 .expandido .pasos {
   align-items: center;
   justify-content: space-between;
-  padding-inline: 16px;
+  padding-inline: 0;
 }
 .expandido .jugadaPaso {
   display: block;

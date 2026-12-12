@@ -33,6 +33,8 @@ const DIAGONAL_CON_COMILLAS = new RegExp(String.raw`(?:diagonal(?:es)?\s+${COLOR
 const DIAGONAL_SIN_COMILLAS = new RegExp(String.raw`diagonal(?:es)?\s+${COLOR}${CASILLA}${GUION}${CASILLA}`, 'giu');
 const DIAGONAL_DE_A = new RegExp(String.raw`(?<=diagonal(?:es)?\s*\()de\s+${ABRE}${CASILLA}${CIERRA}\s+a\s+${ABRE}${CASILLA}${CIERRA}`, 'giu');
 const COLUMNAS = new RegExp(String.raw`(?<![\p{L}])columnas?\s+${LETRA}(?:${ENLACE}${LETRA})*`, 'giu');
+// «el peón "f"», «los peones "g" y "h"»: la columna donde está el peón (solo con una posición a la vista: ver `buscar`).
+const PEONES = new RegExp(String.raw`(?<![\p{L}])pe[oó]n(?:es)?\s+${LETRA}(?:${ENLACE}${LETRA})*`, 'giu');
 const FILAS = new RegExp(String.raw`(?<![\p{L}])${ORDINAL}(?:${ENLACE}${ORDINAL})*\s+filas?(?![\p{L}])`, 'giu');
 const SUELTA = new RegExp(String.raw`${ABRE}${CASILLA}${CIERRA}`, 'gu');
 
@@ -81,7 +83,7 @@ function linealizar(hijos: readonly Nodo[]): { lineal: string; segmentos: Segmen
 const quitarMarcas = (s: string) => s.replace(/[]/gu, '');
 const lista = (letras: readonly string[]) => (letras.length > 1 ? `${letras.slice(0, -1).join(', ')} y ${letras.at(-1)}` : letras[0]);
 
-function buscar(lineal: string): Mencion[] {
+function buscar(lineal: string, conPosicion: boolean): Mencion[] {
   const halladas: Mencion[] = [];
   const agregar = (m: RegExpMatchArray, tipo: Tipo, casillas: string[], etiqueta: string) => {
     if (!casillas.length) return;
@@ -101,6 +103,10 @@ function buscar(lineal: string): Mencion[] {
   for (const m of lineal.matchAll(COLUMNAS)) {
     const letras = [...m[0].matchAll(new RegExp(LETRA, 'gu'))].map((l) => l[1]!.toLowerCase());
     agregar(m, 'columna', letras.flatMap(columna), letras.length > 1 ? `las columnas ${lista(letras)}` : `la columna ${letras[0]}`);
+  }
+  for (const m of conPosicion ? lineal.matchAll(PEONES) : []) {
+    const letras = [...m[0].matchAll(new RegExp(LETRA, 'gu'))].map((l) => l[1]!.toLowerCase());
+    agregar(m, 'columna', letras.flatMap(columna), letras.length > 1 ? `los peones ${lista(letras)}` : `el peón ${letras[0]}`);
   }
   for (const m of lineal.matchAll(FILAS)) {
     const numeros = [...m[0].matchAll(new RegExp(ORDINAL, 'giu'))].map((o) => ORDINALES.findIndex((n) => n.normalize('NFD').replace(/\p{M}/gu, '') === o[0].toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')) + 1);
@@ -132,7 +138,7 @@ function boton(mencion: Mencion, posicion: Posicion | undefined, diagrama: strin
 function marcar(padre: Nodo, posicion: Posicion | undefined, diagrama: string | undefined) {
   const hijos = padre.children ?? [];
   const { lineal, segmentos } = linealizar(hijos);
-  const menciones = buscar(lineal);
+  const menciones = buscar(lineal, !!(posicion || diagrama));
   if (!menciones.length) return;
 
   const salida: Nodo[] = [];
