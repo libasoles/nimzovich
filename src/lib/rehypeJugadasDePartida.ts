@@ -280,9 +280,10 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
           && jugadas.slice(0, i).some((previa) => previa.color === 'white' && previa.numero === jugada.numero && previa.numerada)) return;
         // La jugada que continúa, media jugada tras media jugada, el último enlace del bloque anterior («1. ♖xg7+», «El objetivo
         // es "h7"», «1... ♔xg7 2. ♖c7+ …») sigue esa partida aunque no sea vecina.
-        const continuaAlPrevio = anterior
-          ? anterior.partida === partida && anterior.linea === linea && anterior.ply === indice
-          : previo?.dataPartida === partida.id && previo.dataLinea === linea && previo.dataPly === indice;
+        // Vale también una línea hermana que comparte el camino con la del último enlace («2… ♔f8» tras 2… ♔h8).
+        const ref = anterior ? { id: anterior.partida.id, linea: anterior.linea, ply: anterior.ply } : previo ? { id: String(previo.dataPartida), linea: Number(previo.dataLinea), ply: Number(previo.dataPly) } : undefined;
+        const continuaAlPrevio = !!ref && ref.id === partida.id && ref.ply >= indice
+          && moves.slice(0, indice).every((move, n) => partida.lineas[ref.linea]![n] && sanDelLibro(partida.lineas[ref.linea]![n]!.san) === sanDelLibro(move.san));
         if (!vecinas.includes(partida) && !continuaAlPrevio) {
           const camino = moves.slice(0, indice).map((move) => sanDelLibro(move.san)).join(' ');
           const largas = vecinas.flatMap((vecina) => vecina.lineas.map((l) => l.map((move) => sanDelLibro(move.san)))).filter((sans) => sans.length >= indice);
@@ -491,6 +492,14 @@ function enlazarVariante(jugadas: readonly Jugada[], desde: number, anterior: En
       return true;
     }
     return false;
+  }
+  // Variante de una partida que parte de una posición propia («Si 2... ♔f8, también habría ganado 3. ♕xh7» en el diagrama 30):
+  // parte de la línea que el bloque ya enlazó.
+  const fenBase = anterior && !mencionadas.length && !anterior.partida.desdeInicio ? anterior.partida.fens?.[anterior.linea] : undefined;
+  if (anterior && fenBase) {
+    const largo = previas - desfase(fenBase);
+    const sans = anterior.partida.lineas[anterior.linea]!.map((move) => sanDelLibro(move.san));
+    if (largo >= 0 && sans.length >= largo && sans[largo] !== primera.san && aplicar(tramo, sans.slice(0, largo), fenBase, previas, variantes)) return true;
   }
   return enlazarVarianteDesdeDiagrama(tramo, previas, variantes, mencionadas);
 }

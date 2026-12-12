@@ -129,6 +129,20 @@ describe('rehypeJugadasDePartida', () => {
     ]);
   });
 
+  it('enlaza «2... ♔f8 3. ♕h6+ … 6. ♕g7++» a la línea 2… ♔f8 del diagrama 30 (capítulo 3)', () => {
+    const prosa = p(t('En el diagrama 30 tenemos otro ejemplo. Por ejemplo: 1. ♕g4 g6 2. ♕h5 h5 3. ♕xf6, etc. El procedimiento correcto es:'));
+    const primera = p(strong('1. ♖xg7+'));
+    const resto = p(strong('1... ♔xg7 2. ♖c7+ ♔h8 3. ♕xh7++'));
+    const comentario = p(t('La captura en "g7" amplió el radio de acción sobre la séptima fila, hasta "h7". Si 2... ♔f8, también habría ganado 3. ♕xh7, puesto que las negras no pueden defender por ningún medio la séptima fila. Más preciso, no obstante, sería utilizar la dama con ganancia de tiempo. Así, después de 2... ♔f8, 3. ♕h6+ ♔e8 4. ♕e3+ ♔f8 5. ♕e7+ (penetrando en séptima, con "resonancia acústica") 5... ♔g8 6. ♕g7++. Esta última maniobra merece un comentario.'));
+    procesar(h3('2. El ataque'), partida('conquista-de-h7'), posicion('esquema-diagrama-30-sin-g4'), prosa, primera, p(t('El objetivo es "h7".')), resto, comentario, partida('tomar-el-caballo-con-jaque'));
+    const fen = ejemplos['conquista-de-h7']!.startFen!;
+    expect(enlazadas(comentario).map((b) => [b.dataPartida, b.dataLinea, b.dataPly])).toEqual([
+      ['conquista-de-h7', 1, 4], [`variante:${fen}|Rxg7 Kxg7 Rc7 Kf8 Qxh7`, 0, 5],
+      ['conquista-de-h7', 1, 4], ['conquista-de-h7', 1, 5], ['conquista-de-h7', 1, 6], ['conquista-de-h7', 1, 7],
+      ['conquista-de-h7', 1, 8], ['conquista-de-h7', 1, 9], ['conquista-de-h7', 1, 10], ['conquista-de-h7', 1, 11],
+    ]);
+  });
+
   it('no parte del diagrama mencionado si el bloque modifica su posición (capítulo 6, diagrama 153)', () => {
     const prosa = p(t('Supongamos que, en el diagrama 153, el caballo negro se encuentra en "c5" en lugar de "f6". Si, sin embargo, 1. a3, entonces 1... a4! 2. b4 ♘b3!'));
     procesar(h3('1. El peón doblado'), partida('conquista-de-h7'), prosa);
