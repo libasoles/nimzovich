@@ -113,13 +113,15 @@ a:hover { text-decoration-color: currentColor; }
 }
 @media (prefers-reduced-motion: reduce) { .barra-lectura:not([hidden]) { animation: none; } }
 .barra-lectura-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-block: 0.2rem; }
-.barra-lectura-grupo { display: flex; gap: 0.1rem; }
+/* Misma columna que los párrafos (44rem); el icono de play cae bajo el de los párrafos, y la cruz al borde derecho del texto. */
+.barra-lectura-inner { max-width: 44rem; }
+.barra-lectura-grupo { display: flex; gap: 0.1rem; margin-inline-start: -0.5rem; }
 .barra-lectura-boton { display: grid; place-items: center; width: 2.5rem; height: 2.25rem; padding: 0; }
 .barra-lectura-boton svg { fill: currentColor; }
 /* Pausa, detener, seguir y cerrar: solo el icono, sin recuadro. La cruz conserva su tamaño chico. */
 .barra-lectura-icono { width: 2.25rem; height: 2.75rem; border: 0; background: transparent; color: var(--violet); }
 .barra-lectura-icono:not(:disabled):hover { background: transparent; color: var(--accent); }
-.barra-lectura-cerrar { width: 2.25rem; margin-inline-end: -0.4rem; color: var(--ink); }
+.barra-lectura-cerrar { width: 2.25rem; margin-inline-end: -0.7rem; color: var(--ink); }
 /* El punto gris que alterna el seguimiento del texto: apagado es tenue; encendido, pleno y con halo. */
 .barra-lectura-seguir { display: flex; align-items: center; gap: 0.1rem; width: auto; color: var(--muted); }
 .barra-lectura-seguir svg { flex: none; }
