@@ -124,8 +124,9 @@ const posiciones = Object.fromEntries(Object.entries(diagramas).flatMap(([numero
 
   // Con «seguir» activo, el texto que se narra se mantiene a la vista sin que el lector scrollee.
   const botonSeguir = document.querySelector<HTMLButtonElement>('#barra-seguir');
-  let seguirTexto = false;
-  try { seguirTexto = localStorage.getItem('nimzovich:seguir-lectura') === '1'; } catch {}
+  // Encendido por defecto; la elección es global (todos los capítulos) y se recuerda entre sesiones.
+  let seguirTexto = true;
+  try { seguirTexto = localStorage.getItem('nimzovich:seguir-lectura') !== '0'; } catch {}
   botonSeguir?.setAttribute('aria-pressed', String(seguirTexto));
 
   /** La franja de pantalla donde se lee: entre lo que fija arriba (barra, diagrama) y lo que fija abajo (tablero). */
