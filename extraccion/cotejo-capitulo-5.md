@@ -30,3 +30,8 @@ Se cotejaron contra las imágenes de PDF 83 y 84 (impresas 81 y 82) las tres pos
 - `esquema-dama-condenada` (PDF 84): ♔h2, ♕b2, ♙a2, ♙e5, ♙h3 – ♔b8, ♕d6, ♘b7, ♙a4; juegan negras (1…a3 2.♕xb7+). Coincide.
 
 La posición «♘d4, ♗e3, ♙f3, ♙g3, ♙h3 – ♗e7, ♘d5, ♙f7, ♙g7, ♙h7» (PDF 83) no trae jugadas y queda como texto.
+
+## «Como en la partida n° 12» (2026-12-13)
+
+Impresa 81 / PDF 83, apartado 2: Gude imprime «como en la partida n° 12, donde el caballo de "e3" protegía las casillas "g4" y "f5"». La partida n° 12 (Leonhardt – Nimzovich) nunca tiene un caballo en e3. Hays (PDF 63) dice «as in game No. 14 where the Ne3 "protects" the points g4 and f5», y la n° 14, Nimzovich – Behting, juega 6. ♘e3!. Se conservó el texto de Gude y la mención se registró en `src/data/partidasMencionadas.ts` hacia `nimzovich-behting` tras 6. ♘e3 (media jugada 11).
+

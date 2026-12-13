@@ -448,6 +448,21 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   },
 
   // Capítulo 6. Los elementos estratégicos en el final
+  'esquema-centralizacion-rey-1': {
+    title: 'Posición esquemática',
+    pdfPage: 87,
+    // «Primer ejemplo: ♔g1 (blancas) – ♖e8 (negras). Sólo se indican los principales actores. El rey juega ♔f2».
+    startFen: '4r3/8/8/8/8/8/8/6K1 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Kf2'] }],
+  },
+  'esquema-centralizacion-rey-2': {
+    title: 'Posición esquemática',
+    pdfPage: 88,
+    // «Segundo ejemplo: ♔g1, ♖d2, ♙b2, ♙f4, ♙g3, ♙h2 (blancas) – ♔g8, ♖b3, ♙b7, ♙g7, ♙h7 (negras)». Las maniobras
+    // ♔f2-e2 y ♔d2-c2 no se juegan: el libro omite las respuestas negras y ♔d2 pisaría la torre de "d2".
+    startFen: '6k1/1p4pp/8/8/5P2/1r4P1/1P1R3P/6K1 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
   'rubinstein-nimzovich-karlsbad': {
     title: 'Diagrama 75. Rubinstein – Nimzovich, Karlsbad 1907. Lucha de los reyes por las casillas centrales',
     pdfPage: 88,

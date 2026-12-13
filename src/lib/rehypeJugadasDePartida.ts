@@ -229,16 +229,32 @@ const DESCRIBE_LA_POSICION = /Blancas:|En la posición|(?<=Si modificamos la pos
  */
 function marcarPosicion(bloque: Nodo, id: string) {
   const hijos = bloque.children ?? [];
+  const corta = (hijo: Nodo) => hijo.type === 'element' && (tiene(hijo, 'nj') || hijo.tagName === 'button');
+  const finDesde = (desde: number) => {
+    let hasta = desde + 1;
+    while (hasta < hijos.length && !corta(hijos[hasta]!)) hasta++;
+    return hasta;
+  };
   const desde = hijos.findIndex((hijo) => hijo.type === 'text' && DESCRIBE_LA_POSICION.test(hijo.value ?? ''));
-  if (desde < 0) return;
+  if (desde < 0) {
+    // «Primer ejemplo: ♔g1 (blancas) – ♖e8 (negras)», «consideremos la posición siguiente: ♔h5, ♙a4 … (blancas) – …»: sin
+    // «Blancas:», la posición empieza en la primera pieza con casilla de una lista que nombra «(blancas)».
+    const lista = hijos.findIndex((hijo) => hijo.type === 'element' && tiene(hijo, 'jg') && (hijo.children ?? []).some((h) => tiene(h, 'jg-fig')));
+    if (lista < 0) return;
+    const hasta = finDesde(lista);
+    if (!hijos.slice(lista + 1, hasta).some((hijo) => hijo.type === 'text' && /\(blancas\)/.test(hijo.value ?? ''))) return;
+    const marca: Nodo = {
+      type: 'element',
+      tagName: 'span',
+      properties: { className: ['pos-texto'], dataPartida: id, dataLinea: 0, dataPly: 0 },
+      children: hijos.slice(lista, hasta),
+    };
+    bloque.children = [...hijos.slice(0, lista), marca, ...hijos.slice(hasta)];
+    return;
+  }
   const inicial = hijos[desde]!;
   const corte = DESCRIBE_LA_POSICION.exec(inicial.value!)!.index;
-  let hasta = desde + 1;
-  while (hasta < hijos.length) {
-    const hijo = hijos[hasta]!;
-    if (hijo.type === 'element' && (tiene(hijo, 'nj') || hijo.tagName === 'button')) break;
-    hasta++;
-  }
+  const hasta = finDesde(desde);
   const tramo: Nodo[] = [{ type: 'text', value: inicial.value!.slice(corte) }, ...hijos.slice(desde + 1, hasta)];
   const marca: Nodo = {
     type: 'element',

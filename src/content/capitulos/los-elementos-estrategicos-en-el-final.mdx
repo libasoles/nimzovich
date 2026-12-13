@@ -6,6 +6,8 @@ pdfPages: [87, 98]
 printedPages: [85, 96]
 status: completo
 examples:
+  - esquema-centralizacion-rey-1
+  - esquema-centralizacion-rey-2
   - rubinstein-nimzovich-karlsbad
   - el-refugio
   - refugio-en-d6
@@ -26,6 +28,7 @@ import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
 import EsquemaFinal from '../../components/board/EsquemaFinal.astro';
 import MarcoDiagrama79 from '../../components/board/MarcoDiagrama79.astro';
 import NotaDiagrama85 from '../../components/NotaDiagrama85.astro';
+import PosicionDelTexto from '../../components/game/PosicionDelTexto.astro';
 
 {/* PDF 87 · impresa 85 */}
 
@@ -49,9 +52,13 @@ Así pues, aun si decidimos olvidarnos por completo de Rinck o Troitzky, el fina
 
 La gran movilidad del rey es una de las principales características de toda la estrategia en el final. Mientras que en el medio juego el rey es un mero observador, en el final pasa a ser un protagonista. Esto se consigue a menudo centralizándolo, según esta regla: Cuando se entra en el final, el rey se pone en marcha, puede moverse hacia el centro del tablero, pues desde una posición central puede desplazarse a derecha o izquierda, atacar o participar en la lucha de cualquier flanco.
 
+<PosicionDelTexto id="esquema-centralizacion-rey-1" />
+
 Primer ejemplo: ♔g1 (blancas) – ♖e8 (negras). Sólo se indican los principales actores. El rey juega ♔f2, acercándose al centro y protegiendo su base (casillas "e1" y "e2"), impidiendo que la torre enemiga penetre.
 
 {/* PDF 88 · impresa 86 */}
+
+<PosicionDelTexto id="esquema-centralizacion-rey-2" />
 
 Segundo ejemplo: ♔g1, ♖d2, ♙b2, ♙f4, ♙g3, ♙h2 (blancas) – ♔g8, ♖b3, ♙b7, ♙g7, ♙h7 (negras). También en este caso las primeras jugadas son ♔f2-e2 y, dada la posición, las blancas tienen la opción de elegir ya el flanco de dama como campo de acción, por lo que pueden seguir con ♔d2-c2, protegiendo el peón "b" y liberando a la torre, que ahora puede emprender algo activo, por ejemplo, ♖d7.
 

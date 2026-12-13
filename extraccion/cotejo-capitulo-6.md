@@ -34,3 +34,8 @@ El Markdown conserva las lecturas del impreso. El MDX y los visores incorporan l
 ## Audio
 
 La compilación incluye 139 botones de lectura, uno por cada uno de los 138 párrafos elegibles y otro para la lista introductoria de cinco ítems. Los botones apuntan a 138 MP3 válidos de Jorge (México), 137 nuevos y uno compartido con capítulos ya publicados. El mismo audio sirve para las dos apariciones de «Las blancas se rindieron.».
+
+## Posiciones descritas del apartado 1a (2026-12-13)
+
+Se cotejaron a 110 ppp las listas de piezas del «Primer ejemplo» (impresa 85 / PDF 87: ♔g1 – ♖e8) y del «Segundo ejemplo» (impresa 86 / PDF 88: ♔g1, ♖d2, ♙b2, ♙f4, ♙g3, ♙h2 – ♔g8, ♖b3, ♙b7, ♙g7, ♙h7). Coinciden con la transcripción. No tenían posición registrada: el lector solo resaltaba casillas sueltas. Se agregaron `esquema-centralizacion-rey-1` (línea «♔f2») y `esquema-centralizacion-rey-2` (sin jugadas: el libro da ♔f2-e2 y ♔d2-c2 sin respuestas negras, y ♔d2 pisaría la torre de "d2"), con su `<PosicionDelTexto/>`.
+

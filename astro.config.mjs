@@ -11,6 +11,7 @@ import { rehypeLexico } from 'lexico-libro';
 import { terminos } from './src/lib/lexico.ts';
 import rehypeNotasDePartida from './src/lib/rehypeNotasDePartida.ts';
 import rehypeJugadasDePartida from './src/lib/rehypeJugadasDePartida.ts';
+import rehypePartidasMencionadas from './src/lib/rehypePartidasMencionadas.ts';
 import rehypeResaltado from './src/lib/rehypeResaltado.ts';
 import remarkChessParagraphs from './src/lib/remarkChessParagraphs.ts';
 import { pwa } from './src/pwa/integracion.ts';
@@ -26,7 +27,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkChessParagraphs],
-      rehypePlugins: [rehypeNotasDePartida, [rehypeLectura, { locuciones }], rehypeResaltado, [rehypeFigurinas, opcionesFigurinas], rehypeJugadasDePartida, [rehypeCasillasCitadas, opcionesCasillasCitadas], [rehypeZonasCitadas, opcionesZonasCitadas], rehypeDiagramas, [rehypeLexico, { terminos }], rehypeHeadingIds, rehypeAnclas],
+      rehypePlugins: [rehypeNotasDePartida, [rehypeLectura, { locuciones }], rehypeResaltado, [rehypeFigurinas, opcionesFigurinas], rehypeJugadasDePartida, rehypePartidasMencionadas, [rehypeCasillasCitadas, opcionesCasillasCitadas], [rehypeZonasCitadas, opcionesZonasCitadas], rehypeDiagramas, [rehypeLexico, { terminos }], rehypeHeadingIds, rehypeAnclas],
     }),
   },
   integrations: [react(), mdx(), pwa()],

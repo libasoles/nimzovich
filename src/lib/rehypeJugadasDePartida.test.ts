@@ -375,6 +375,25 @@ describe('rehypeJugadasDePartida', () => {
     expect(dentro(prosa)).toContain('Como último ejemplo, consideremos este esquema. Blancas: ');
   });
 
+  it('marca una lista «… (blancas) – … (negras)» sin «Blancas:» y enlaza la jugada suelta que sigue (capítulo 6, «Primer ejemplo»)', () => {
+    const prosa = p(t('Primer ejemplo: ♔g1 (blancas) – ♖e8 (negras). Sólo se indican los principales actores. El rey juega ♔f2, acercándose al centro.'));
+    procesar(h3('1. La centralización'), posicion('esquema-centralizacion-rey-1'), t('\n'), prosa);
+
+    const marca = prosa.children!.find((hijo) => hijo.properties?.className?.toString() === 'pos-texto')!;
+    expect(marca.properties).toMatchObject({ dataPartida: 'esquema-centralizacion-rey-1', dataLinea: 0, dataPly: 0 });
+    const dentro = (nodo: Nodo): string => (nodo.type === 'text' ? nodo.value! : (nodo.children ?? []).map(dentro).join(''));
+    expect(dentro(marca)).toMatch(/^g1 \(blancas\) – e8 \(negras\)\. .*El rey juega $/);
+    expect(dentro(prosa).startsWith('Primer ejemplo: g1')).toBe(true);
+    expect(enlazadas(prosa).map(({ dataPartida, dataPly }) => [dataPartida, dataPly])).toEqual([['esquema-centralizacion-rey-1', 1]]);
+  });
+
+  it('no marca como posición una pieza suelta sin «(blancas)»', () => {
+    const prosa = p(t('El rey juega ♔f2, acercándose al centro.'));
+    procesar(h3('1. La centralización'), posicion('esquema-centralizacion-rey-2'), t('\n'), prosa);
+
+    expect(prosa.children!.some((hijo) => hijo.properties?.className?.toString() === 'pos-texto')).toBe(false);
+  });
+
   it('muestra la posición modificada del diagrama 27 desde que el texto nombra lo que se añade', () => {
     const prosa = p(t('Si modificamos la posición del diagrama, añadiendo una torre blanca en "d1", retirando el peón de "h2". El curso lógico del juego sería 1. ♖d8+ ♖xd8 2. ♖xd8+ ♘f8, y las blancas conquistan la séptima fila con 3. ♖c8 c5 4. ♖c7.'));
     procesar(h3('2. El ataque'), posicion('esquema-diagrama-27-modificado'), t('\n'), prosa);
