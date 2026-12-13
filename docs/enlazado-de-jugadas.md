@@ -171,7 +171,7 @@ Ejemplo (capítulo 5, «El cambio»): «…o puede prevenirse una posible aproxi
 
 Se registra a mano en `src/data/partidasMencionadas.ts` (capítulo, `frase` tal cual, `partida` de `ejemplos.ts`, `linea` y `ply`). `rehypePartidasMencionadas` (corre después de `rehypeJugadasDePartida` y antes de `rehypeCasillasCitadas`) envuelve la frase en un `span.pos-texto` con esa posición: las casillas y zonas que nombra se iluminan sobre ella y, al oírla, el tablero fijo la abre. Si la frase no aparece en el capítulo, el build falla. La frase debe cubrir solo lo que habla de esa posición (no el resto de la oración).
 
-Al registrar, leé la partida citada y elegí la media jugada en que se cumple lo que dice el texto. Si el número impreso no coincide con la partida que describe, cotejá Hays y anotalo: aquí Gude imprime «n° 12» (Leonhardt – Nimzovich, sin caballo en e3), Hays dice «game No. 14» y es Nimzovich – Behting tras 6. ♘e3!. El texto conserva la lectura de Gude; el registro lleva a la n° 14. Tests: `rehypePartidasMencionadas.test.ts`.
+Al registrar, leé la partida citada y elegí la media jugada en que se cumple lo que dice el texto. Si el número impreso no coincide con la partida que describe, cotejá Hays y anotalo: aquí el impreso trae «n° 12» (Leonhardt – Nimzovich, sin caballo en e3), Hays dice «game No. 14» y es Nimzovich – Behting tras 6. ♘e3!. El texto conserva la lectura impresa; el registro lleva a la n° 14. Tests: `rehypePartidasMencionadas.test.ts`.
 
 ## Cómo diagnosticar una jugada que no es clickeable
 
@@ -212,7 +212,7 @@ Si el desempate por jugadas seguidas no alcanza, porque las líneas juegan la se
 
 ## Coronación sin «=»
 
-Capítulo 4, el peón protegido: «**2... ♔e5!! 3. f7 ♔e6!! 4. f8♕**». El libro (traducción de Gude) corona sin «=»: la figura va pegada a la casilla («f8♕», «a8♕+», «bxa8♕», «...a1♕»). `rehypeFigurinas` solo conocía «f8=♕»: marcaba `f8` como jugada y dejaba la dama suelta, así que `sanDeJugada` daba «f8» y no coincidía con «f8=Q» de la partida (sin botón en la última jugada).
+Capítulo 4, el peón protegido: «**2... ♔e5!! 3. f7 ♔e6!! 4. f8♕**». El libro corona sin «=»: la figura va pegada a la casilla («f8♕», «a8♕+», «bxa8♕», «...a1♕»). `rehypeFigurinas` solo conocía «f8=♕»: marcaba `f8` como jugada y dejaba la dama suelta, así que `sanDeJugada` daba «f8» y no coincidía con «f8=Q» de la partida (sin botón en la última jugada).
 
 La regla (`JUGADA` y `FIGURA_EN_JUGADA`): sin «=» solo vale una figura Unicode (♕♖♗♘ y las negras, no el rey, el peón ni letras) pegada a una casilla de la fila 8 o 1. La figura se dibuja con su ícono (`jg-fig`) dentro de la jugada y `sanDeJugada` la devuelve como letra («f8Q»), que `sanDelLibro` compara con «f8=Q». La locución ya aceptaba la coronación con o sin «=» y el texto de lectura no cambia. «e4♘» o «a3♕» siguen sueltos. Test: «toma la figura de coronación pegada a la casilla» (`rehypeFigurinas.test.ts`) y «enlaza la coronación escrita sin «=»» (`rehypeJugadasDePartida.test.ts`).
 

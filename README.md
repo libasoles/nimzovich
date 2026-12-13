@@ -12,7 +12,7 @@ El lector se sirve en `http://127.0.0.1:4321`. Para verificar el proyecto, usá 
 
 El índice está en `src/lib/indice.ts`, los capítulos en `src/content/capitulos/` y los diagramas, partidas y variantes en `src/data/ejemplos.ts`. Las jugadas se guardan como SAN, y las posiciones iniciales personalizadas como FEN. Cada capítulo registra páginas impresas, páginas del PDF y los ID de sus ejemplos. Las flechas izquierda y derecha permiten recorrer un ejemplo desde el teclado cuando su tablero o sus controles tienen el foco.
 
-El código reutiliza componentes del proyecto Grau bajo GPL-3.0. El PDF local y la traducción de Antonio Gude pertenecen a la edición fuente. La licencia del código se aplica al software.
+El código reutiliza componentes del proyecto Grau bajo GPL-3.0. El PDF local y la traducción pertenecen a la edición fuente. La licencia del código se aplica al software.
 
 GitHub Actions publica el lector en GitHub Pages con cada push a `main`.
 

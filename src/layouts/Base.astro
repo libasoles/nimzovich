@@ -13,7 +13,7 @@ interface Props {
   /** Capítulo abierto: el menú «Índice» lista sus secciones bajo su título. */
   capitulo?: { id: string; secciones: { slug: string; text: string; depth: number }[] };
 }
-const { title, fontScale = false, description = 'Mi sistema, de Nimzovich. Traducción de Antonio Gude.', capitulo } = Astro.props;
+const { title, fontScale = false, description = 'Mi sistema, de Nimzovich.', capitulo } = Astro.props;
 const imagen = Astro.site ? new URL(sitePath('/og.png'), Astro.site).href : sitePath('/og.png');
 ---
 <!doctype html>

@@ -1,6 +1,6 @@
 # Mapa de *Mi sistema*
 
-Edición de La Casa del Ajedrez, traducción de Antonio Gude. Las páginas del PDF se cuentan desde 1. En las páginas numeradas del cuerpo, el número impreso es el del PDF menos dos. Los inicios de los capítulos se cotejaron contra sus encabezados.
+Edición de La Casa del Ajedrez. Las páginas del PDF se cuentan desde 1. En las páginas numeradas del cuerpo, el número impreso es el del PDF menos dos. Los inicios de los capítulos se cotejaron contra sus encabezados.
 
 | Sección | Inicio en el PDF | Inicio impreso |
 | --- | ---: | ---: |

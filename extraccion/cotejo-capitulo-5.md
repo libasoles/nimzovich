@@ -33,5 +33,5 @@ La posición «♘d4, ♗e3, ♙f3, ♙g3, ♙h3 – ♗e7, ♘d5, ♙f7, ♙g7,
 
 ## «Como en la partida n° 12» (2026-12-13)
 
-Impresa 81 / PDF 83, apartado 2: Gude imprime «como en la partida n° 12, donde el caballo de "e3" protegía las casillas "g4" y "f5"». La partida n° 12 (Leonhardt – Nimzovich) nunca tiene un caballo en e3. Hays (PDF 63) dice «as in game No. 14 where the Ne3 "protects" the points g4 and f5», y la n° 14, Nimzovich – Behting, juega 6. ♘e3!. Se conservó el texto de Gude y la mención se registró en `src/data/partidasMencionadas.ts` hacia `nimzovich-behting` tras 6. ♘e3 (media jugada 11).
+Impresa 81 / PDF 83, apartado 2: el impreso trae «como en la partida n° 12, donde el caballo de "e3" protegía las casillas "g4" y "f5"». La partida n° 12 (Leonhardt – Nimzovich) nunca tiene un caballo en e3. Hays (PDF 63) dice «as in game No. 14 where the Ne3 "protects" the points g4 and f5», y la n° 14, Nimzovich – Behting, juega 6. ♘e3!. Se conservó el texto impreso y la mención se registró en `src/data/partidasMencionadas.ts` hacia `nimzovich-behting` tras 6. ♘e3 (media jugada 11).
 

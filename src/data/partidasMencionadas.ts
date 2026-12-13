@@ -20,9 +20,9 @@ export interface PartidaMencionada {
 }
 
 export const partidasMencionadas: readonly PartidaMencionada[] = [
-  // Capítulo 5 (El cambio), impresa 81 / PDF 83: Gude imprime «n° 12» (Leonhardt – Nimzovich, sin caballo en e3), pero la
+  // Capítulo 5 (El cambio), impresa 81 / PDF 83: el impreso trae «n° 12» (Leonhardt – Nimzovich, sin caballo en e3), pero la
   // partida es la n° 14, Nimzovich – Behting, tras 6. ♘e3!: Hays dice «game No. 14 where the Ne3 "protects" the points g4
-  // and f5» (PDF 63). Se conserva el texto de Gude y la mención lleva a la n° 14 (ver extraccion/cotejo-capitulo-5.md).
+  // and f5» (PDF 63). Se conserva el texto impreso y la mención lleva a la n° 14 (ver extraccion/cotejo-capitulo-5.md).
   {
     capitulo: 'el-cambio',
     frase: 'partida n° 12, donde el caballo de "e3" protegía las casillas "g4" y "f5"',

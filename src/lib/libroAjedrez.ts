@@ -1,6 +1,6 @@
 /**
  * El punto de unión entre este libro y el paquete `rehype-libro-ajedrez` (packages/): el paquete no sabe nada de Nimzovich;
- * aquí se le dan el idioma (el español de Antonio Gude), los íconos de las piezas y las posiciones registradas en
+ * aquí se le dan el idioma (el español de la traducción), los íconos de las piezas y las posiciones registradas en
  * `ejemplos.ts`. Otro libro hace lo mismo con su propio archivo.
  */
 import { ejemplos } from '../data/ejemplos';

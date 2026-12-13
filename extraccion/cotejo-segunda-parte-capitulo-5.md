@@ -1,6 +1,6 @@
 # Cotejo del capítulo 5 de la segunda parte
 
-Fuente principal, traducción de Antonio Gude, páginas impresas 203–212 (PDF 205–214). Se examinaron las diez páginas y las once posiciones, del diagrama 185 al 195. Se transcribieron los pies y las partidas y se reprodujeron las líneas principales con el validador del lector.
+Fuente principal, la traducción española, páginas impresas 203–212 (PDF 205–214). Se examinaron las diez páginas y las once posiciones, del diagrama 185 al 195. Se transcribieron los pies y las partidas y se reprodujeron las líneas principales con el validador del lector.
 
 | Diagramas | Páginas impresas / PDF | Posiciones |
 | --- | --- | --- |
@@ -16,5 +16,5 @@ El diagrama 191 coincide en piezas y turno con la posición después de 31. ♔g
 
 ## Discrepancias del impreso
 
-- En el pie del diagrama 185, Gude nombra «d4» como pivote. La prosa inmediata llama pivote a «d5» y el caballo del diagrama está en d5. Se conservan el pie y la prosa tal como aparecen.
+- En el pie del Diagrama 185, el impreso nombra «d4» como pivote. La prosa inmediata llama pivote a «d5» y el caballo del diagrama está en d5. Se conservan el pie y la prosa tal como aparecen.
 - En la variante de la partida 44, impresa 209 / PDF 211, el texto impreso da 36. ♖g1 ♘g5+ 37. ♔g4 ♕xf3+, o bien 37. ♔h4 ♕h2+. Estas continuaciones se conservan en la prosa.

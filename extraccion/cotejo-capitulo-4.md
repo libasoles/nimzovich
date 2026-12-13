@@ -32,7 +32,7 @@ Las líneas del impreso se leyeron en las páginas citadas y se reprodujeron des
 
 ## Diagrama 48 y «1...d4 2.♘(♗)xd4» (PDF 58–59)
 
-Se leyeron las páginas 58 y 59 del PDF de Gude. Diagrama 48 (impreso p. 57, PDF 59, juegan negras): ♚h8, ♜d8, ♝b7, ♞f6, ♟d5 (negras); ♘b3, ♗f2, ♔g1 (blancas). Coincide con el FEN del capítulo. El impreso, en negrita, dice «1...d4 2.♘(♗)xd4»; la prosa de la p. 56 confirma que el peón puede ser bloqueado «con ♘d4 o ♗d4». Se registró `diagrama-48` (línea «1... d4») y la jugada ambigua se muestra con dos flechas (b3-d4 y f2-d4) sin jugar ninguna. Sin discrepancias.
+Se leyeron las páginas 58 y 59 del PDF. Diagrama 48 (impreso p. 57, PDF 59, juegan negras): ♚h8, ♜d8, ♝b7, ♞f6, ♟d5 (negras); ♘b3, ♗f2, ♔g1 (blancas). Coincide con el FEN del capítulo. El impreso, en negrita, dice «1...d4 2.♘(♗)xd4»; la prosa de la p. 56 confirma que el peón puede ser bloqueado «con ♘d4 o ♗d4». Se registró `diagrama-48` (línea «1... d4») y la jugada ambigua se muestra con dos flechas (b3-d4 y f2-d4) sin jugar ninguna. Sin discrepancias.
 
 ## Pendiente o fuera de alcance
 

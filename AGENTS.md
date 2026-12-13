@@ -1,10 +1,10 @@
 ## Contenido de los capítulos
 
-Los capítulos llevan solo texto, diagramas y partidas del libro de Nimzovich (traducción de Antonio Gude). No agregues nada que la edición impresa no tenga: ni índices de secciones al comienzo del capítulo, ni meta-comentarios, ni paráfrasis editoriales. La interfaz se explica sola. Si delegás contenido a un subagente, incluí esta regla en el prompt.
+Los capítulos llevan solo texto, diagramas y partidas del libro de Nimzovich (traducción española). No agregues nada que la edición impresa no tenga: ni índices de secciones al comienzo del capítulo, ni meta-comentarios, ni paráfrasis editoriales. La interfaz se explica sola. Si delegás contenido a un subagente, incluí esta regla en el prompt.
 
 ## Cotejo con la edición impresa
 
-Antes de dar por terminado un capítulo nuevo o un cambio en una posición, partida o jugada, seguí [Cotejo](docs/cotejo.md). Usá el PDF de Antonio Gude como fuente principal, cotejá las imágenes y la prosa, y comprobá la posición y las jugadas que muestra el lector. En un capítulo nuevo, cotejá todos sus tableros y líneas. Registrá el alcance, las discrepancias y cómo se resolvieron en `extraccion/`. Si delegás contenido, incluí esta regla en el encargo.
+Antes de dar por terminado un capítulo nuevo o un cambio en una posición, partida o jugada, seguí [Cotejo](docs/cotejo.md). Usá el PDF de la traducción española como fuente principal, cotejá las imágenes y la prosa, y comprobá la posición y las jugadas que muestra el lector. En un capítulo nuevo, cotejá todos sus tableros y líneas. Registrá el alcance, las discrepancias y cómo se resolvieron en `extraccion/`. Si delegás contenido, incluí esta regla en el encargo.
 
 ## Diseño
 
