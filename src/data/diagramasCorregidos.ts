@@ -13,14 +13,6 @@ export interface DiagramaCorregido {
   diagrama: string;
 }
 
-export const diagramasCorregidos: readonly DiagramaCorregido[] = [
-  // Impresa 160 / PDF 162: «Supongamos que, en el diagrama 131, el peón "d" blanco se encuentra en "d5" (en lugar de
-  // "d3")…». El impreso conserva el número de Hays (#131, PDF 131 de la edición inglesa), que en su numeración es el diagrama
-  // 144, el esquema de los peones doblados del párrafo anterior. Su diagrama 131 es Capablanca – Martínez.
-  {
-    capitulo: 'el-peon-doblado-y-la-restriccion',
-    frase: 'Supongamos que, en el diagrama 131, el peón "d" blanco se encuentra en "d5"',
-    impreso: '131',
-    diagrama: '144',
-  },
-];
+// Vacío: la única errata conocida («diagrama 131» por 144, El peón doblado, PDF 162) se corrigió en el texto a pedido del
+// usuario (ver extraccion/cotejo-condiciones-previas.md). El mecanismo queda para erratas que convenga conservar.
+export const diagramasCorregidos: readonly DiagramaCorregido[] = [];

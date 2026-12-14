@@ -3964,7 +3964,7 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   'esquema-diagrama-144-modificado': {
     title: 'Diagrama 144, con el peón blanco en d5, ♔g1, ♖e2, ♔f8 y ♖c8',
     pdfPage: 162,
-    // «Supongamos que, en el diagrama 131 [errata por 144, ver diagramasCorregidos.ts], el peón "d" blanco se encuentra en
+    // «Supongamos que, en el diagrama 144 [el impreso dice 131, ver extraccion/cotejo-condiciones-previas.md], el peón "d" blanco se encuentra en
     // "d5" (en lugar de "d3"), el rey blanco en "g1", y que hay una torre blanca en "e2". Las negras, por su parte, tienen
     // el rey en "f8" y una torre en "c8"… con 1... c6 2. dxc6 ♖xc6, o bien 2. c4 cxd5 3. cxd5 ♖c3, seguido de ...♖a3».
     startFen: '2r2k2/ppp2ppp/3p4/3Pp3/4P3/2P5/P1P1RPPP/6K1 b - - 0 1',

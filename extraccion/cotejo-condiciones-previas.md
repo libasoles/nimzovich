@@ -33,7 +33,7 @@ Todas coinciden con la transcripción del sitio, salvo lo que sigue.
 - **El peón «d» aislado, PDF 192.** El impreso trae «♗b4, ♙c5 (blancas) – ♘e6, ♙c6 (negras)» (la «aparente inferioridad» del alfil). El sitio tenía «♘b4». Se restituyó «♗b4» y se regeneró el audio del párrafo con Jorge.
 - **El peón pasado, PDF 65.** El impreso trae «1.♖xb4» (la torre de «h4» toma el peón de «b4»). El sitio tenía «1. ♖hb4» y un comentario en `ejemplos.ts` que lo atribuía al libro. Se restituyó «1. ♖xb4» (texto, línea `Rxb4` y comentario) y se regeneró el audio del renglón.
 - **La cadena de peones, PDF 128.** El texto da un peón negro en «b6»; `cadena-base-d6` lo tenía en «b7». Hays lo dibuja (diagrama 110b, pág. 97) con el peón en «b6». Se corrigió la FEN; las líneas siguen siendo legales. El impreso trae además «♗e5» entre las negras, errata por «♙e5» (Hays dibuja un peón; el sitio ya decía «♙e5»).
-- **El peón doblado, PDF 162.** «Supongamos que, en el diagrama 131…»: El impreso conserva el número de Hays; en su numeración es el diagrama 144. Se conserva el texto y `diagramasCorregidos.ts` hace que la mención abra el 144.
+- **El peón doblado, PDF 162.** «Supongamos que, en el diagrama 131…»: El impreso conserva el número de Hays; en su numeración es el diagrama 144. Por decisión del usuario se corrigió el texto a «diagrama 144» (2026-12-13) y se regeneró el audio del párrafo.
 - **Las columnas abiertas, PDF 30.** «♘c6» entre las blancas de la posición italiana, errata ya anotada en `ejemplos.ts` (el caballo va de c3 a f5).
 
 ## Partidas y diagramas citados como condición (`partidasMencionadas.ts`)

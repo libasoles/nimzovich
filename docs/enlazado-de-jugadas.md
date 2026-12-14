@@ -185,7 +185,7 @@ Otras formas del registro:
 
 ### Diagrama con errata de número
 
-Capítulo «El peón doblado y la restricción» (impresa 160, PDF 162): «Supongamos que, en el diagrama 131, el peón "d" blanco…». El impreso conserva el número de Hays (#131); en su numeración es el diagrama 144, y su diagrama 131 es Capablanca – Martínez. El texto no cambia: `src/data/diagramasCorregidos.ts` registra la frase, el número impreso y el correcto, y `rehypeDiagramas` (`corregirErratas`) hace que el botón abra el 144. Si la frase no aparece, el build falla. Test: `corregirErratas` en `rehypeDiagramas.test.ts`.
+Si el impreso cita un diagrama con el número equivocado y se decide conservar el texto, `src/data/diagramasCorregidos.ts` registra la frase, el número impreso y el correcto, y `rehypeDiagramas` (`corregirErratas`) hace que el botón abra el correcto. Si la frase no aparece, el build falla. Test: `corregirErratas` en `rehypeDiagramas.test.ts`. Hoy el registro está vacío: el único caso, «Supongamos que, en el diagrama 131…» (El peón doblado, impresa 160, PDF 162), se corrigió en el texto a «diagrama 144» por decisión del usuario. El impreso había conservado el número de Hays (#131), y su diagrama 131 es Capablanca – Martínez.
 
 ## Cómo diagnosticar una jugada que no es clickeable
 
