@@ -23,11 +23,11 @@ El código de la lectura (locución, marcado, reproductor, barra, punto guía, g
 
 ```sh
 pnpm build
-uv run --no-project --with edge-tts node_modules/lectura-libro/scripts/generar-audios.py capitulos --voz es-MX-JorgeNeural
+uv run --no-project --with edge-tts node_modules/lectura-libro/scripts/generar-audios.py capitulos --voz es-MX-JorgeNeural --podar
 pnpm build
 ```
 
-La primera compilación deja el texto de locución en `data-lectura-texto` y su huella en `data-lectura-id`. Un cambio en la locución genera una huella nueva y el generador reutiliza los audios que siguen vigentes. Junto a cada `<huella>.mp3` guarda `<huella>.json`, con el milisegundo en que la voz empieza cada palabra. Si a un MP3 le falta el JSON, lo vuelve a sintetizar y solo reemplaza el audio si no dura lo mismo. Después de regenerar, verificá que cada párrafo elegible y cada lista numerada tengan su MP3, su JSON y su botón.
+La primera compilación deja el texto de locución en `data-lectura-texto` y su huella en `data-lectura-id`. Un cambio en la locución genera una huella nueva y el generador reutiliza los audios que siguen vigentes. Junto a cada `<huella>.mp3` guarda `<huella>.json`, con el milisegundo en que la voz empieza cada palabra. Si a un MP3 le falta el JSON, lo vuelve a sintetizar y solo reemplaza el audio si no dura lo mismo. Después de regenerar, verificá que cada párrafo elegible y cada lista numerada tengan su MP3, su JSON y su botón. `--podar` borra los MP3, JSON y `.tmp` que ningún párrafo usa: no quedan audios viejos en el repo.
 
 ## Punto guía
 
