@@ -2,6 +2,8 @@ import { basename } from 'node:path';
 import { ejemplos } from '../data/ejemplos';
 import { diagramasDelLibro } from './diagramas';
 import { MENCION, OTRO } from './mencionesDeDiagramas';
+import { diagramasCorregidos } from '../data/diagramasCorregidos';
+import { patronDe } from './rehypePartidasMencionadas';
 
 interface Nodo {
   type: string;
@@ -84,6 +86,39 @@ export function marcarMenciones(value: string, existe: (numero: string) => boole
   return nodos;
 }
 
+const textoDe = (nodo: Nodo): string => (nodo.type === 'text' ? nodo.value ?? '' : (nodo.children ?? []).map(textoDe).join(''));
+
+/** Las menciones con una errata de numeración (`diagramasCorregidos.ts`) abren el diagrama al que se refiere el texto. */
+export function corregirErratas(arbol: Nodo, capitulo: string, erratas = diagramasCorregidos): void {
+  const pendientes = erratas.filter((errata) => errata.capitulo === capitulo);
+  const recorrer = (nodo: Nodo) => {
+    if (nodo.tagName === 'p' || nodo.tagName === 'li') {
+      for (const errata of [...pendientes]) {
+        if (!patronDe(errata.frase).test(textoDe(nodo))) continue;
+        const boton = buscarBoton(nodo, errata.impreso);
+        if (!boton) continue;
+        boton.properties!.dataDiagrama = errata.diagrama;
+        pendientes.splice(pendientes.indexOf(errata), 1);
+      }
+      return;
+    }
+    nodo.children?.forEach(recorrer);
+  };
+  recorrer(arbol);
+  if (pendientes.length) {
+    throw new Error(`diagramasCorregidos: no se encontró ${pendientes.map((e) => `«${e.frase}» (${e.capitulo})`).join(', ')}`);
+  }
+}
+
+function buscarBoton(nodo: Nodo, numero: string): Nodo | undefined {
+  if (nodo.tagName === 'button' && (nodo.properties?.className as string[] | undefined)?.includes('ref-diagrama') && nodo.properties?.dataDiagrama === numero) return nodo;
+  for (const hijo of nodo.children ?? []) {
+    const encontrado = buscarBoton(hijo, numero);
+    if (encontrado) return encontrado;
+  }
+  return undefined;
+}
+
 /** Convierte las menciones «diagrama N» de la prosa en botones que abren ese diagrama. */
 export default function rehypeDiagramas() {
   return (arbol: Nodo, archivo: { path?: string }) => {
@@ -106,6 +141,7 @@ export default function rehypeDiagramas() {
       });
     };
     recorrer(arbol);
+    corregirErratas(arbol, capitulo || '');
     // Sin diagrama a continuación, la mención vuelve a ser texto plano.
     for (const boton of pendientes) {
       const contenido = boton.children![0]!.value!;

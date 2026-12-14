@@ -670,4 +670,48 @@ describe('rehypeJugadasDePartida', () => {
     expect(r.slice(0, 3)).toEqual([[2, 1], [2, 2], [2, 3]]);
     expect(r.slice(3)).toEqual([[3, 1], [3, 2], [3, 3], [3, 4]]);
   });
+
+  describe('listas de piezas que describen una posición (caso 6, por contenido)', () => {
+    const marcas = (nodo: Nodo): Nodo[] => [
+      ...(nodo.properties?.className?.toString() === 'pos-texto' ? [nodo] : []),
+      ...(nodo.children ?? []).flatMap(marcas),
+    ];
+    const dentro = (nodo: Nodo): string => (nodo.type === 'text' ? nodo.value! : (nodo.children ?? []).map(dentro).join(''));
+
+    it('marca una lista sin marcador con la partida del apartado que tiene esas piezas (capítulo 5, Rosselli – Rubinstein)', () => {
+      const prosa = p(t('Tras algunas tentativas infructuosas de Rubinstein en la columna "c", se llegó a la posición siguiente: ♔d3, ♖f1, ♗a5, ♙a4, ♙b3, ♙d4, ♙f2, ♙g3 (blancas) – ♔g6, ♖e7, ♘e4, ♙a6, ♙b5, ♙d5, ♙f5, ♙g4 (negras). Entonces siguió:'));
+      procesar(h3('Rosselli – Rubinstein'), partida('rosselli-rubinstein'), prosa);
+
+      const [marca, ...otras] = marcas(prosa);
+      expect(otras).toEqual([]);
+      expect(marca!.properties).toMatchObject({ dataPartida: 'rosselli-rubinstein', dataLinea: 1, dataPly: 0 });
+      expect(dentro(marca!)).toMatch(/^d3, f1, .*\(negras\)\. Entonces siguió:$/);
+    });
+
+    it('no marca una lista que ninguna posición del apartado tiene entera', () => {
+      const prosa = p(t('Por ejemplo: ♔h1, ♖e7, ♙b6 (blancas) – ♔h8, ♖d8 (negras).'));
+      procesar(h3('Rosselli – Rubinstein'), partida('rosselli-rubinstein'), prosa);
+
+      expect(marcas(prosa)).toEqual([]);
+    });
+
+    it('separa dos posiciones de un mismo párrafo y lleva «1. ♘d4» a la segunda (capítulo 6, la isla de piezas)', () => {
+      const prosa = p(t('Tomemos, por ejemplo, la posición ♔e1, ♘b3, ♙a5, ♙e2, ♙f2, ♙g3, ♙h2 (blancas) – ♔f8, ♗g6, ♙a6, ♙d6, ♙f7, ♙g7, ♙h7 (negras). Aquí las blancas tienen dos opciones. Un ejemplo muy simple lo tenemos en la posición ♔e2, ♘c2, ♙e3, ♙f2, ♙g2, ♙h3 (blancas) – ♔f8, ♖d8, ♙f7, ♙g7, ♙h7 (negras). Después de 1. ♘d4, seguido de ♔d3, tenemos la isla.'));
+      procesar(h3('b) Centralización de piezas menores'), posicion('esquema-centralizacion-caballo'), t('\n'), prosa, t('\n'), posicion('esquema-isla-de-piezas'));
+
+      expect(marcas(prosa).map((marca) => marca.properties!.dataPartida)).toEqual(['esquema-centralizacion-caballo', 'esquema-isla-de-piezas']);
+      expect(dentro(marcas(prosa)[0]!)).not.toContain('e2, c2');
+      expect(enlazadas(prosa).find((boton) => boton.dataPly === 1 && boton.dataPartida === 'esquema-isla-de-piezas')).toBeDefined();
+    });
+
+    it('«Supongamos que, en el diagrama 153, …» abre la posición modificada desde la suposición', () => {
+      const prosa = p(t('Supongamos que, en el diagrama 153, el caballo negro se encuentra en "c5" en lugar de "f6". Entonces tendríamos un caso típico. Si ahora 1. ♘xc5, sigue 1... bxc5.'));
+      procesar(h3('(b) La restricción de una mayoría cualitativa'), posicion('esquema-diagrama-153-modificado'), t('\n'), prosa);
+
+      const [marca] = marcas(prosa);
+      expect(marca!.properties!.dataPartida).toBe('esquema-diagrama-153-modificado');
+      expect(dentro(marca!)).toMatch(/^Supongamos que, en el diagrama 153, .*Si ahora $/);
+      expect(enlazadas(prosa).map(({ dataPartida, dataPly }) => [dataPartida, dataPly])).toEqual([['esquema-diagrama-153-modificado', 1], ['esquema-diagrama-153-modificado', 2]]);
+    });
+  });
 });

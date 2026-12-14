@@ -210,6 +210,12 @@ export default function rehypeJugadasDePartida() {
         const siguiente = hijos.slice(i + 1, fin).find((hijo) => hijo.type !== 'text' || (hijo.value ?? '').trim());
         if (siguiente) marcarPosicion(siguiente, idDePartida(nodo)!);
       }
+      // Las listas de piezas («♔e5, ♖g1, ♙d5 (blancas) – ♔d8, ♖a2 (negras)») que no marcó un <PosicionDelTexto/>: si una
+      // partida o un esquema del apartado tiene todas esas piezas en esas casillas, la lista lleva esa posición.
+      for (let i = inicio; i < fin; i++) {
+        if (idDePartida(hijos[i]!) || hijos[i]!.type !== 'element') continue;
+        marcarPorContenido(hijos[i]!, partidas.filter((partida) => !partida.mencionado || partida.posicion <= i), i);
+      }
       inicio = fin + 1;
     };
     hijos.forEach((nodo, i) => {
@@ -220,7 +226,9 @@ export default function rehypeJugadasDePartida() {
 }
 
 // «Si modificamos la posición del diagrama, añadiendo …»: la posición empieza en lo que se añade (cero ancho tras la coma).
-const DESCRIBE_LA_POSICION = /Blancas:|En la posición|(?<=Si modificamos la posición del diagrama,\s)/;
+// «Supongamos que, en el diagrama 153, el caballo negro…», «Imaginemos que en el diagrama 16, los alfiles…»: la posición
+// modificada de un diagrama empieza en la suposición (solo en el bloque que sigue a su <PosicionDelTexto/>).
+const DESCRIBE_LA_POSICION = /Blancas:|En la posición|(?<=Si modificamos la posición del diagrama,\s)|[Ss]upongamos que|[Ii]maginemos que/;
 
 /**
  * Envuelve en un <span class="pos-texto"> el tramo con que la prosa describe una posición («Blancas: ♖g1, ♗e3, ♙h2. Negras: …»,
@@ -235,13 +243,20 @@ function marcarPosicion(bloque: Nodo, id: string) {
     while (hasta < hijos.length && !corta(hijos[hasta]!)) hasta++;
     return hasta;
   };
+  // Un párrafo con dos posiciones («Veamos: ♗h1 (blancas) – ♗c6, ♔b7 (negras). … Veamos: ♖g6 (blancas) – …»): la
+  // primera termina donde empieza la lista de la segunda (ver `marcarPorContenido`).
+  const listas = listasDePiezas(hijos);
+  const siguienteLista = (desde: number) => {
+    const propia = listas.find((lista) => lista.hasta > desde);
+    return (propia && listas.find((lista) => lista.desde >= propia.hasta)?.desde) ?? hijos.length;
+  };
   const desde = hijos.findIndex((hijo) => hijo.type === 'text' && DESCRIBE_LA_POSICION.test(hijo.value ?? ''));
   if (desde < 0) {
     // «Primer ejemplo: ♔g1 (blancas) – ♖e8 (negras)», «consideremos la posición siguiente: ♔h5, ♙a4 … (blancas) – …»: sin
     // «Blancas:», la posición empieza en la primera pieza con casilla de una lista que nombra «(blancas)».
     const lista = hijos.findIndex((hijo) => hijo.type === 'element' && tiene(hijo, 'jg') && (hijo.children ?? []).some((h) => tiene(h, 'jg-fig')));
     if (lista < 0) return;
-    const hasta = finDesde(lista);
+    const hasta = Math.min(finDesde(lista), siguienteLista(lista));
     if (!hijos.slice(lista + 1, hasta).some((hijo) => hijo.type === 'text' && /\(blancas\)/.test(hijo.value ?? ''))) return;
     const marca: Nodo = {
       type: 'element',
@@ -254,7 +269,7 @@ function marcarPosicion(bloque: Nodo, id: string) {
   }
   const inicial = hijos[desde]!;
   const corte = DESCRIBE_LA_POSICION.exec(inicial.value!)!.index;
-  const hasta = finDesde(desde);
+  const hasta = Math.min(finDesde(desde), siguienteLista(desde));
   const tramo: Nodo[] = [{ type: 'text', value: inicial.value!.slice(corte) }, ...hijos.slice(desde + 1, hasta)];
   const marca: Nodo = {
     type: 'element',
@@ -264,6 +279,114 @@ function marcarPosicion(bloque: Nodo, id: string) {
   };
   const antes: Nodo[] = corte > 0 ? [{ type: 'text', value: inicial.value!.slice(0, corte) }] : [];
   bloque.children = [...hijos.slice(0, desde), ...antes, marca, ...hijos.slice(hasta)];
+}
+
+/** Una pieza con su casilla en una lista que describe una posición («♔e5», «♙d5»): la letra (P para el peón) y la casilla. */
+interface PiezaEnCasilla {
+  pieza: string;
+  casilla: string;
+}
+
+function piezaEnCasilla(nodo: Nodo): PiezaEnCasilla | undefined {
+  if (nodo.tagName !== 'span' || !tiene(nodo, 'jg')) return undefined;
+  const figura = (nodo.children ?? []).find((hijo) => tiene(hijo, 'jg-fig'));
+  const letra = figura && piezaDe(figura);
+  const casilla = (nodo.children ?? []).filter((hijo) => hijo.type === 'text').map(texto).join('').trim();
+  return letra !== undefined && /^[a-h][1-8]$/.test(casilla) ? { pieza: letra || 'P', casilla } : undefined;
+}
+
+/** Lo que puede separar dos piezas de una lista: comas, «y», «(blancas) –», «. Negras:». */
+const SEPARADOR = /^(?:[\s,;.–-]|\by\b|\((?:blancas|negras)\)|(?:[Bb]lancas|[Nn]egras):)*$/;
+const NOMBRA_BANDO = /\((?:blancas|negras)[):]|(?:[Bb]lancas|[Nn]egras):/;
+
+/**
+ * Las listas de piezas con casilla con que la prosa describe una posición («♔e5, ♖g1, ♙d5 (blancas) – ♔d8, ♖a2 (negras)»,
+ * «Blancas: ♔h2, ♖b7. Negras: ♔f8», «(blancas: ♔d1,♖h4; negras: ♔a8, ♖h8)»): dos piezas o más, separadas solo por comas,
+ * «y» o el nombre del bando, y que nombran al bando («(blancas)», «Negras:») entre ellas, justo antes o justo después. Una
+ * jugada con número no es parte de una lista. `desde` y `hasta` son índices de `hijos` (`hasta`, el siguiente a la última pieza).
+ */
+function listasDePiezas(hijos: readonly Nodo[]): { desde: number; hasta: number; piezas: PiezaEnCasilla[] }[] {
+  const listas: { desde: number; hasta: number; piezas: PiezaEnCasilla[]; separadores: string }[] = [];
+  let actual: (typeof listas)[number] | undefined;
+  let entre = '';
+  hijos.forEach((hijo, i) => {
+    const pieza = piezaEnCasilla(hijo);
+    // «1. ♘e3»: con número es una jugada, no una pieza de la lista.
+    const previo = hijos.slice(0, i).reverse().find((otro) => otro.type !== 'text' || (otro.value ?? '').trim());
+    const numerada = !!previo && tiene(previo, 'nj');
+    if (pieza && !numerada) {
+      if (actual && SEPARADOR.test(entre)) {
+        actual.piezas.push(pieza);
+        actual.hasta = i + 1;
+        actual.separadores += entre;
+      } else {
+        const previo = hijos[i - 1];
+        actual = { desde: i, hasta: i + 1, piezas: [pieza], separadores: previo?.type === 'text' ? (previo.value ?? '').slice(-12) : '' };
+        listas.push(actual);
+      }
+      entre = '';
+      return;
+    }
+    if (hijo.type === 'text') {
+      if (actual && actual.hasta === i) actual.separadores += (hijo.value ?? '').slice(0, 12);
+      entre += hijo.value ?? '';
+      return;
+    }
+    actual = undefined;
+  });
+  return listas.filter((lista) => lista.piezas.length >= 2 && NOMBRA_BANDO.test(lista.separadores));
+}
+
+/** La primera posición (línea y media jugada) de una partida con todas esas piezas en esas casillas, sin mirar el color. */
+function posicionConPiezas(id: string, piezas: readonly PiezaEnCasilla[]): Enlace2 | undefined {
+  const ejemplo = ejemplos[id]!;
+  for (const [linea, datos] of ejemplo.lines.entries()) {
+    const { fens } = replayGame(datos.moves, datos.startFen ?? ejemplo.startFen);
+    const ply = fens.findIndex((fen) => piezas.every(({ pieza, casilla }) => piezaDeFen(fen, casilla)?.toUpperCase() === pieza));
+    if (ply >= 0) return { id, linea, ply };
+  }
+  return undefined;
+}
+
+function piezaDeFen(fen: string, casilla: string): string | undefined {
+  const fila = fen.split(' ')[0]!.split('/')[8 - Number(casilla[1])] ?? '';
+  let columna = 0;
+  for (const letra of fila) {
+    if (/\d/.test(letra)) columna += Number(letra);
+    else if (columna++ === casilla.charCodeAt(0) - 97) return letra;
+  }
+  return undefined;
+}
+
+/**
+ * Una lista de piezas que no marcó un <PosicionDelTexto/> («Tras algunas tentativas…, se llegó a la posición siguiente:
+ * ♔d3, ♖f1, … (blancas) – … (negras)», o la segunda posición de un párrafo): si una partida o un esquema del apartado tiene
+ * todas esas piezas en esas casillas (en su posición de partida o más adelante en una de sus líneas), la lista va en un
+ * <span class="pos-texto"> con esa posición, hasta la primera jugada numerada o la lista siguiente. Gana la partida más
+ * cercana al bloque. Sin coincidencia completa, no se marca nada.
+ */
+function marcarPorContenido(bloque: Nodo, partidas: readonly Partida[], posicion: number) {
+  const hijos = bloque.children ?? [];
+  const listas = listasDePiezas(hijos);
+  if (!listas.length) return;
+  const cercanas = [...partidas].sort((a, b) => Math.abs(a.posicion - posicion) - Math.abs(b.posicion - posicion));
+  const salida: Nodo[] = [];
+  let i = 0;
+  for (const [n, lista] of listas.entries()) {
+    const destino = cercanas.map((partida) => posicionConPiezas(partida.id, lista.piezas)).find(Boolean);
+    if (!destino) continue;
+    let hasta = lista.hasta;
+    const tope = listas[n + 1]?.desde ?? hijos.length;
+    while (hasta < tope && !(hijos[hasta]!.type === 'element' && (tiene(hijos[hasta]!, 'nj') || hijos[hasta]!.tagName === 'button'))) hasta++;
+    salida.push(...hijos.slice(i, lista.desde), {
+      type: 'element',
+      tagName: 'span',
+      properties: { className: ['pos-texto'], dataPartida: destino.id, dataLinea: destino.linea, dataPly: destino.ply },
+      children: hijos.slice(lista.desde, hasta),
+    });
+    i = hasta;
+  }
+  bloque.children = [...salida, ...hijos.slice(i)];
 }
 
 /**
@@ -408,6 +531,14 @@ function enlazar(bloque: Nodo, posicion: number, partidas: readonly Partida[], p
           break;
         }
       }
+    }
+    // La última lista de piezas que precede a la jugada en el bloque («… ♔e2, ♘c2, … (negras). Después de 1. ♘d4»): la
+    // jugada es de la posición que tiene esas piezas, aunque otra del apartado juegue lo mismo.
+    if (candidatos.length > 1) {
+      const indice = (bloque.children ?? []).indexOf(jugada.nodo);
+      const lista = listasDePiezas(bloque.children ?? []).filter((otra) => indice >= 0 && otra.hasta <= indice).at(-1);
+      const descritas = lista ? candidatos.filter((c) => posicionConPiezas(c.partida.id, lista.piezas)) : [];
+      if (descritas.length && descritas.length < candidatos.length) candidatos.splice(0, candidatos.length, ...descritas);
     }
     // Se sigue en la línea de la jugada anterior; si no, la partida más cercana y su primera línea.
     const elegido = candidatos.find((c) => anterior && c.partida === anterior.partida && c.linea === anterior.linea)

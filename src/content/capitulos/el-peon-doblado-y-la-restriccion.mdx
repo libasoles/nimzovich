@@ -25,10 +25,16 @@ examples:
   - doblado-rubinstein
   - doblado-rosselli
   - doblado-johner
+  - esquema-diagrama-144-modificado
+  - esquema-diagrama-153-modificado
+  - esquema-peones-colgantes
+  - esquema-cuna
+  - esquema-mayoria-cualitativa
 ---
 
 import { Diagram } from '../../components/board/Diagram';
 import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+import PosicionDelTexto from '../../components/game/PosicionDelTexto.astro';
 
 ## 1 La afinidad entre *peón doblado* y *restricción*
 
@@ -39,6 +45,8 @@ La restricción es concebible sin la presencia de peones doblados contrarios, pe
 <Diagram client:visible fen="8/ppp2ppp/3p4/4p3/4P3/2PP4/P1P2PPP/8 w - - 0 1" caption={"Diagrama 144. Esquema. Después de d3-d4-d5, el avance c3-c4-c5 se para con ...b6, pues no existe un peón \"b\" blanco que pueda colaborar en la ruptura"} />
 
 Veamos, por ejemplo, el diagrama 144. Si en lugar de "c2", las blancas tuviesen un peón en "b2", sería posible el avance d4-d5, seguido de c4, b4 y c5. En la posición del diagrama, sin embargo, al no existir un peón "b", toda tentativa de transferir el ataque (véase capítulo sobre la cadena de peones) será inútil. Al avance d4-d5 y c4, la respuesta será ...b6, y el ulterior avance c4-c5 resultará imposible de llevar a cabo. Lo que hemos aprendido acerca de la principal debilidad de peones doblados compactos (que podemos calificar como debilidad activa o dinámica) nos permite formular esta regla: que es gratificante incitar al poseedor de la masa de peones, cuyo valor atacante se ve disminuido por la presencia de peones doblados, a que avance los peones. En el caso que estamos considerando, y si las blancas realizan el avance d3-d4, las negras, actuando conforme al espíritu de la regla, deberían inducir a su oponente a proseguir acciones en el centro. Mientras se dediquen a frenar el avance d3-d4, el defecto estructural de los peones doblados no se pondrá claramente de manifiesto. Sólo con el avance se revelarán las debilidades.
+
+<PosicionDelTexto id="esquema-diagrama-144-modificado" />
 
 Debemos diferenciar una debilidad activa de otra pasiva (estática). Esta última, a diferencia de nuestro ejemplo anterior, se pone en evidencia lanzando nuestros peones adelante en un asalto. Supongamos que, en el diagrama 131, el peón "d" blanco se encuentra en "d5" (en lugar de "d3"), el rey blanco en "g1", y que hay una torre blanca en "e2". Las negras, por su parte, tienen el rey en "f8" y una torre en "c8". Aquí, la debilidad estática del peón doblado es grande, pues con 1... c6 2. dxc6 ♖xc6, o bien 2. c4 cxd5 3. cxd5 ♖c3, seguido de ...♖a3, las negras logran ventaja. La regla, por tanto, es: Cuando un peón doblado constituye una debilidad pasiva, lo indicado es un avance contra dicho peón, pues el desdoblamiento del peón no debe causarnos inquietud. El mal sólo se habrá disipado a medias. Parte de la debilidad ha desaparecido, pero por la que queda detrás (el segundo peón), su poseedor sentirá profundos remordimientos.
 
@@ -360,6 +368,8 @@ Hubo un tiempo en que se me atacaba continuamente, con el propósito de ridiculi
 
 Consideremos algunos ejemplos.
 
+<PosicionDelTexto id="esquema-peones-colgantes" />
+
 Blancas: ♔g1, ♖c1, ♖f1, ♗e2, ♘f3, ♙a2, ♙b2, ♙d4, ♙e3, ♙f2, ♙g2, ♙h2.
 
 Negras: ♔g8, ♖d7, ♖f8, ♗b7, ♘f6, ♙a5, ♙b6, ♙c6, ♙d5, ♙f7, ♙g7, ♙h7.
@@ -550,7 +560,11 @@ Es imposible representar el germen de la restricción a base de diagramas, de mo
 
 ¿En qué consiste la idea de la restricción? La idea de la restricción radica en la forma de neutralizar el peón enemigo, a cuyo efecto utilizaremos la columna abierta y dos posibles casillas de bloqueo: en caso del avance ...e4, la jugada f4, seguida de un eventual ♗e3 para bloquear el peón "e" negro en esa casilla y, por otra parte, si las negras efectúan el avance ...f4, la idea es impedir todo avance ulterior con ♘e4. Este caballo, gracias a su radio de acción, hará que la tentativa de ataque del segundo jugador resulte difícil de llevar a cabo. De eso se deduce que el germen de la acción restrictiva es una columna abierta, combinada, además, con dos posibilidades de bloqueo.
 
+<PosicionDelTexto id="esquema-cuna" />
+
 A una mayoría central no se le debe permitir que avance mucho, pues de otro modo la cuña ejercerá amenazas demasiado penosas. Por ejemplo, en la posición ♔g1, ♙f2, ♙g2, ♙h2 (blancas) – ♙e4, ♙f4, ♙g7, ♙h7 (negras), con el número de piezas añadidas que al lector se le ocurra, las negras, con ...f3 (la cuña), amenazan cortar las líneas de comunicación de las blancas entre sus peones "g" y "h" y el resto de la segunda fila, y el ataque negro puede entonces reputarse como muy fuerte. Por consiguiente, es necesario fijar una mayoría central enemiga en su cuarta fila (por ejemplo, con los peones negros en "e5" y "f5" y uno blanco en "f3").
+
+<PosicionDelTexto id="esquema-mayoria-cualitativa" />
 
 El concepto de la mayoría cualitativa es fácil de asimilar para cualquiera que haya entendido bien el tema de la cadena de peones. En la posición, con peones blancos en "a2", "b2", "c3", "d4", "e5", "f4", "g4" y "h3", y negros en "a7", "b7", "c5", "d5", "e6", "f7", "g7" y "h7", las blancas tienen una mayoría cualitativa en el flanco de rey, y las negras en el de dama. La mayoría más avanzada hacia el campo contrario se considera, como es natural, cualitativamente superior.
 
@@ -623,6 +637,8 @@ Las blancas se rindieron.
 En este punto remito al lector a mis partidas contra Teichmann (n° 2, página 41) y Blackburne (n° 34, página 170).
 
 ### (b) La restricción de una mayoría cualitativa
+
+<PosicionDelTexto id="esquema-diagrama-153-modificado" />
 
 Supongamos que, en el diagrama 153, el caballo negro se encuentra en "c5" en lugar de "f6". Entonces tendríamos un caso típico de restricción de una mayoría cualitativa. Si ahora 1. ♘xc5, sigue 1... bxc5, y el avance de las blancas está contenido. Si, sin embargo, 1. a3, con idea de seguir 2. b4, entonces 1... a4! 2. b4 ♘b3!, y este fuerte caballo compensa la posibilidad de que las blancas lleguen a jugar c5. El estudiante debe tomar nota de que la acción del peón "a" negro está compuesta por partes iguales de efecto pasivo y agresivo, ya que este peón (o el peón de "h5" en el diagrama 157) es el verdadero pilar de toda la maniobra restrictiva. En ambas posiciones, el avance del peón blanco de "a3" (o, respectivamente, el de "h3") será respondido avanzando, a su vez, el peón de banda (...a4 o ...h4).
 

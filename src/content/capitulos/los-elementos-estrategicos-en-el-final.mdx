@@ -21,6 +21,10 @@ examples:
   - thomas-nimzovich
   - post-alekhine
   - cohn-nimzovich
+  - esquema-centralizacion-caballo
+  - esquema-isla-de-piezas
+  - esquema-caballo-zugzwang
+  - esquema-sexta-fila
 ---
 
 import { Diagram } from '../../components/board/Diagram';
@@ -88,7 +92,11 @@ Las blancas se rindieron. En este ejemplo hemos podido ver el avance hacia el ce
 
 #### b) Centralización de piezas menores
 
+<PosicionDelTexto id="esquema-centralizacion-caballo" />
+
 La centralización no debe considerarse una prerrogativa exclusivamente real. Las demás piezas también muestran una tendencia similar. Tomemos, por ejemplo, la posición ♔e1, ♘b3, ♙a5, ♙e2, ♙f2, ♙g3, ♙h2 (blancas) – ♔f8, ♗g6, ♙a6, ♙d6, ♙f7, ♙g7, ♙h7 (negras). Aquí las blancas tienen dos opciones: ♔d2-c3-d4 o ♘d4, seguido de e3. Como en el ejemplo anterior, la centralización del rey tiene un doble efecto: 1) Desde "d4", mantiene vigilados ambos flancos; 2) limita la libertad del rey enemigo, impidiéndole, por ejemplo, que llegue a "d5" (por "e6"). Si la torre contraria siguiese sobre el tablero, constituiría una muralla para su propio rey, que tomaría una posición central detrás del caballo. Tartakower, el ingenioso autor de *La partida de ajedrez hipermoderna*, llamaría a esta situación una isla de piezas. Un ejemplo muy simple lo tenemos en la posición ♔e2, ♘c2, ♙e3, ♙f2, ♙g2, ♙h3 (blancas) – ♔f8, ♖d8, ♙f7, ♙g7, ♙h7 (negras). Después de 1. ♘d4, seguido de ♔d3, tenemos la isla central de piezas formada por rey, caballo y peón de "e3".
+
+<PosicionDelTexto id="esquema-isla-de-piezas" />
 
 #### c) Centralización de la dama
 
@@ -208,6 +216,8 @@ situando la torre detrás del peón pasado. En esa posición, la influencia de l
 
 {/* PDF 92 · impresa 90 */}
 
+<PosicionDelTexto id="esquema-caballo-zugzwang" />
+
 Cuando se trata de evaluar la diferencia de actividad entre una pieza atacante o defensora, no basta con fijarse en las torres, sino que también hay que considerar las piezas menores. La debilidad de un caballo defensor radica en el hecho de que ejerce una función unilateral, pues no puede moverse y permanece atado al punto defensivo cuya misión le ha sido confiada. Esta característica favorece la aparición del *Zugzwang*. En la posición ♔e5, ♘c4, ♙a4, ♙b5, ♙g5 (blancas) – ♔e7, ♘c8, ♙a5, ♙b6, ♙g6 (negras), el segundo jugador, si es mano, sucumbe al *Zugzwang*. Si juegan blancas, por otra parte, sólo en apariencia sufren de un mal similar, pues el ágil caballo puede plantear todo tipo de amenazas. Las blancas juegan:
 
 **1. ♘e3**
@@ -277,6 +287,8 @@ Para seguir con ♖g5 y f4. La ocupación de la casilla "g5" resulta decisiva, t
 Otro ejemplo lo tenemos en mi partida con Allan Nilsson (véase diagrama 69). Aunque en ella no sucedió nada, tal vez el peón "h" blanco mostraba sus ansias de avanzar, pero al pasarse esto por alto, la torre consiguió penetrar en la octava fila.
 
 {/* PDF 94 · impresa 92 */}
+
+<PosicionDelTexto id="esquema-sexta-fila" />
 
 En la posición ♔g5, ♖c1, ♙a2, ♙b2, ♙d4, ♙f4 (blancas) – ♔g7, ♖d7, ♙a7, ♙b7, ♙f5, ♙g6 (negras), el blanco concede a sus peones bula para avanzar: b4, a4, b5, a5, b6 y, finalmente, la invasión ♖c7. Si esta amenaza se para con ...b6, entonces es posible ♖c6, de modo que, volviendo al diagrama 79a, la sexta fila se ha condensado en un solo punto concreto: "g6".
 

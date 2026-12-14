@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { diagramasDelLibro } from './diagramas';
-import rehypeDiagramas, { marcarMenciones } from './rehypeDiagramas';
+import rehypeDiagramas, { corregirErratas, marcarMenciones } from './rehypeDiagramas';
 
 const existe = (numero: string) => ['2', '3', '4', '15', '15a', 'III', 'V'].includes(numero);
 
@@ -92,5 +92,22 @@ describe('diagramasDelLibro', () => {
     expect(diagramas.get('III')?.fen).toBe('r2qk2r/p1pbbppp/2pp1n2/8/3NP3/8/PPP2PPP/RNBQ1RK1 w kq - 0 10');
     expect(diagramas.get('198')?.fen).toBe('2b1r1k1/5p2/3p2pp/p1pP4/2P5/5PP1/PN3KP1/5R2 b - - 0 34');
     expect(diagramas.get('26')?.fen).toBe('r6r/pppbk1p1/2p2pP1/5P2/4P3/8/PPP1N3/2KR3R w - - 0 1');
+  });
+});
+
+describe('corregirErratas', () => {
+  const boton = (numero: string) => ({ type: 'element', tagName: 'button', properties: { className: ['ref-diagrama'], dataDiagrama: numero }, children: [{ type: 'text', value: `diagrama ${numero}` }] });
+  const errata = { capitulo: 'c', frase: 'Supongamos que, en el diagrama 131, el peón', impreso: '131', diagrama: '144' };
+
+  it('lleva la mención con errata al diagrama al que se refiere el texto, sin cambiar el texto (diagrama 131 por 144)', () => {
+    const mencion = boton('131');
+    const arbol = { type: 'root', children: [{ type: 'element', tagName: 'p', children: [{ type: 'text', value: 'Supongamos que, en el ' }, mencion, { type: 'text', value: ', el peón "d" blanco' }] }] };
+    corregirErratas(arbol, 'c', [errata]);
+    expect(mencion.properties.dataDiagrama).toBe('144');
+    expect(mencion.children[0]!.value).toBe('diagrama 131');
+  });
+
+  it('falla si la mención registrada no está en el capítulo', () => {
+    expect(() => corregirErratas({ type: 'root', children: [] }, 'c', [errata])).toThrow(/no se encontró/);
   });
 });

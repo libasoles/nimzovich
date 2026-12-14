@@ -1545,7 +1545,8 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   'cadena-base-d6': {
     title: 'La base de la cadena negra es el peón "d6"',
     pdfPage: 128,
-    startFen: '1k3r2/ppp3pp/3p1p1n/2PPpP2/1P2P3/7P/PN1K2P1/2R5 w - - 0 1',
+    // Peón negro en «b6», como dicen el impreso (PDF 128) y el diagrama 110b de Hays; el impreso trae «♗e5» por «♙e5» (errata).
+    startFen: '1k3r2/p1p3pp/1p1p1p1n/2PPpP2/1P2P3/7P/PN1K2P1/2R5 w - - 0 1',
     lines: [
       { title: 'Línea del libro', moves: [
         'cxd6', 'cxd6', 'Rc6', 'Nf7', 'Nc4', 'Rd8', 'a4',
@@ -3200,9 +3201,9 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
   'esquema-bloqueo-vacaciones': {
     title: 'Posición esquemática',
     pdfPage: 65,
-    // «blancas: ♔d1, ♖h4; negras: ♔a8, ♖h8, ♙h5, ♙b4». El libro escribe 1. ♖hb4 por 1. ♖xb4.
+    // «blancas: ♔d1, ♖h4; negras: ♔a8, ♖h8, ♙h5, ♙b4». El impreso trae 1. ♖xb4 (PDF 65).
     startFen: 'k6r/8/8/7p/1p5R/8/8/3K4 w - - 0 1',
-    lines: [{ title: 'Línea del libro', moves: ['Rhb4', 'h4', 'Rb2', 'h3', 'Rh2'] }],
+    lines: [{ title: 'Línea del libro', moves: ['Rxb4', 'h4', 'Rb2', 'h3', 'Rh2'] }],
   },
   'esquema-diagrama-57-derecha': {
     title: 'Diagrama 57, figura derecha',
@@ -3796,5 +3797,232 @@ export const ejemplos: Readonly<Record<string, Ejemplo>> = {
     title: "lasker-burn",
     pdfPage: 211,
     lines: [{ title: "Línea del libro", moves: ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6", "Ba4", "Nf6", "O-O", "Be7", "Re1", "b5", "Bb3", "d6", "c3", "Na5", "Bc2", "c5", "d4", "Qc7", "Nbd2", "Nc6", "Nf1", "O-O", "Ne3", "Bg4", "Nxg4", "Nxg4", "h3", "Nf6", "Be3", "Nd7", "Qe2", "Bf6", "Rad1", "Ne7", "Bb1", "Nb6", "a3", "Ng6", "g3", "Rfe8", "d5", "Nd7", "Kg2", "Qd8", "h4", "Be7", "h5", "Ngf8", "Rh1", "h6", "Rdg1", "Nh7", "Kf1", "Kh8", "Rh2", "Rg8", "Ne1", "Rb8", "Nc2", "a5", "Bd2", "Bf6", "f3", "Nb6", "Rf2", "Nc8", "Kg2", "Qd7", "Kh1", "Ne7", "Rh2", "Rb7", "Rf1", "Re8", "Ne3", "Ng8", "f4", "Bd8", "Qf3", "c4", "a4", "Bb6", "axb5", "Qxb5", "Nf5", "Qd7", "Qg4", "f6", "Bc2", "Bc5", "Ra1", "Reb8", "Bc1", "Qc7", "Ba4", "Qb6", "Rg2", "Rf7", "Qe2", "Qa6", "Bc6", "Ne7", "Nxe7", "Rxe7", "Ra4", "exf4", "gxf4", "f5", "e5", "Nf6", "Rxc4", "Ng4", "Rxc5", "Qxe2", "Rxe2", "dxc5", "d6", "Ra7", "e6", "Ra6", "e7", "Nf6", "d7", "Nxd7", "Bxd7"] }],
+  },
+
+  // Posiciones que la prosa da pieza por pieza sin diagrama, registradas al revisar las condiciones previas del texto
+  // (2026-12-13; ver extraccion/cotejo-condiciones-previas.md). Cada una tiene su <PosicionDelTexto/> en el capítulo.
+  // Un esquema que no nombra uno de los reyes lo lleva oculto (ver replayGame).
+
+  // Capítulo 5. El cambio.
+  'esquema-defensor-centralizado': {
+    title: 'Posición esquemática',
+    pdfPage: 83,
+    // «En la posición ♘d4, ♙e3, ♙f3, ♙g3, ♙h3 (blancas) – ♗e7, ♙d5, ♙f7, ♙g7, ♙h7 (negras)». Sin jugadas.
+    startFen: '8/4bppp/8/3p4/3N4/4PPPP/8/8 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+  'esquema-lucha-de-cambios': {
+    title: 'Posición esquemática',
+    pdfPage: 85,
+    // «♖e1, ♗c2, ♘e4, ♙f3, ♙g2, ♙h2, y otras piezas en posiciones aleatorias (blancas) – ♖f8, ♗g6, ♘f6, ♙e5, ♙g7, ♙h7,
+    // etc. (negras)». Sin jugadas: el libro no dice cómo sigue la «carnicería en el punto "e4"».
+    startFen: '5r2/6pp/5nb1/4p3/4N3/5P2/2B3PP/4R3 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+
+  // Capítulo 4. El peón pasado.
+  'esquema-elasticidad-caballo': {
+    title: 'Posición esquemática',
+    pdfPage: 65,
+    // «(por ejemplo, blancas: ♘d4, ♙e3, ♙f2; negras: ♗b7, ♙d5)». Sin jugadas.
+    startFen: '8/1b6/8/3p4/3N4/4P3/5P2/8 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+  'esquema-rey-bloqueador': {
+    title: 'Posición esquemática',
+    pdfPage: 67,
+    // «♔g4, ♗d1, ♙g5 (blancas); ♔g6, ♘a7 (negras). El jaque 1. ♗c2+ expulsa al rey negro de "g6"».
+    startFen: '8/n7/6k1/6P1/6K1/8/8/3B4 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Bc2+'] }],
+  },
+  'esquema-ataque-frontal': {
+    title: 'Posición esquemática',
+    pdfPage: 70,
+    // «Por ejemplo: ♔f5 (blancas); ♙f6 (negras). Esta posición frontal es el ideal…». Sin jugadas.
+    startFen: '8/8/5p2/5K2/8/8/8/8 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+
+  // Capítulo 9. La cadena de peones.
+  'esquema-ejercicio-base-d4': {
+    title: 'Posición esquemática',
+    pdfPage: 129,
+    // «Empleando la disposición de peones a2, b2, f2, g2, h2 (blancas) - a7, b7, f7, g7, h7 (negras), trate de explotar la
+    // ventaja de la debilidad del peón blanco "d4" en el final». Se agrega el peón de «d4» que nombra la consigna (Hays
+    // remite a la disposición de peones de su diagrama 110c, el 120a de la edición española).
+    startFen: '8/pp3ppp/8/8/3P4/8/PP3PPP/8 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+
+  // Capítulo 7. La clavada.
+  'esquema-semiclavada': {
+    title: 'Posición esquemática',
+    pdfPage: 100,
+    // «Veamos: ♗h1 (blancas) – ♗c6, ♔b7 (negras). Aquí, el alfil de "c6" está semiclavado». Sin jugadas.
+    startFen: '8/1k6/2b5/8/8/8/8/7B w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+  'esquema-peon-clavado-columna': {
+    title: 'Posición esquemática',
+    pdfPage: 100,
+    // «Veamos: ♖g6 (blancas) – ♙g7, ♔g8 (negras)». Sin jugadas.
+    startFen: '6k1/6p1/6R1/8/8/8/8/8 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+
+  // Capítulo 3. La séptima y octava filas.
+  'esquema-septima-absoluta': {
+    title: 'Posición esquemática',
+    pdfPage: 37,
+    // «Ejemplo: torre blanca en "a7", rey negro en "f8" y peón negro en "f6"». Sin jugadas.
+    startFen: '5k2/R7/5p2/8/8/8/8/8 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+  'esquema-septima-peon-pasado': {
+    title: 'Posición esquemática',
+    pdfPage: 37,
+    // «Por ejemplo: ♔h1, ♖e7, ♙b6 (blancas) – ♔h8, ♖d8 (negras). Las blancas juegan b7, después de lo cual no puede
+    // impedirse ♖c7 y ♖c8+». Sin jugadas: el libro no da las respuestas negras.
+    startFen: '3r3k/4R3/1P6/8/8/8/8/7K w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+
+  // Capítulo 2. Las columnas abiertas.
+  'esquema-diagrama-16-modificado': {
+    title: 'Diagrama 16, sin los alfiles de b6 y e3 y con los peones negros en g6 y h7',
+    pdfPage: 25,
+    // «Imaginemos que en el diagrama 16, los alfiles de "b6" y "e3" no existen, el peón "h" negro se encuentra en "h7" y
+    // el peón "g" negro en "g6"»: la posición del diagrama 16 (tras 3… h6) con esos cambios. «Después de h4, … quizá
+    // jugando 1. ♘d5»: el libro no da la respuesta negra a h4.
+    startFen: 'r1bq1rk1/ppp2p1p/2np1np1/4p3/2B1P3/2NP1N2/PPPQ1PPP/2KR3R w - - 0 1',
+    lines: [{ title: 'h4 y ♘d5', moves: ['h4', 'w:Nd5'] }],
+  },
+
+  // Capítulo 6. Los elementos estratégicos en el final.
+  'esquema-centralizacion-caballo': {
+    title: 'Posición esquemática',
+    pdfPage: 88,
+    // «♔e1, ♘b3, ♙a5, ♙e2, ♙f2, ♙g3, ♙h2 (blancas) – ♔f8, ♗g6, ♙a6, ♙d6, ♙f7, ♙g7, ♙h7 (negras)». Las dos opciones
+    // del libro (♔d2-c3-d4 o ♘d4, seguido de e3) no traen respuestas negras: la segunda se juega con «w:».
+    startFen: '5k2/5ppp/p2p2b1/P7/8/1N4P1/4PP1P/4K3 w - - 0 1',
+    lines: [{ title: '♘d4, seguido de e3', moves: ['w:Nd4', 'w:e3'] }],
+  },
+  'esquema-isla-de-piezas': {
+    title: 'Posición esquemática',
+    pdfPage: 88,
+    // «♔e2, ♘c2, ♙e3, ♙f2, ♙g2, ♙h3 (blancas) – ♔f8, ♖d8, ♙f7, ♙g7, ♙h7 (negras). Después de 1. ♘d4, seguido de ♔d3».
+    startFen: '3r1k2/5ppp/8/8/8/4P2P/2N1KPP1/8 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Nd4', 'w:Kd3'] }],
+  },
+  'esquema-caballo-zugzwang': {
+    title: 'Posición esquemática',
+    pdfPage: 92,
+    // «En la posición ♔e5, ♘c4, ♙a4, ♙b5, ♙g5 (blancas) – ♔e7, ♘c8, ♙a5, ♙b6, ♙g6 (negras) … Las blancas juegan: 1. ♘e3.
+    // O 1. ♔d5, con la amenaza 2. ♘e5».
+    startFen: '2n5/4k3/1p4p1/pP2K1P1/P1N5/8/8/8 w - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['Ne3'] },
+      { title: '1. ♔d5', moves: ['Kd5'] },
+    ],
+  },
+  'esquema-sexta-fila': {
+    title: 'Posición esquemática',
+    pdfPage: 94,
+    // «En la posición ♔g5, ♖c1, ♙a2, ♙b2, ♙d4, ♙f4 (blancas) – ♔g7, ♖d7, ♙a7, ♙b7, ♙f5, ♙g6 (negras), el blanco concede a
+    // sus peones bula para avanzar: b4, a4, b5, a5, b6 y, finalmente, la invasión ♖c7». Sin jugadas: no hay respuestas.
+    startFen: '8/pp1r2k1/6p1/5pK1/3P1P2/8/PP6/2R5 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+
+  // Segunda parte, capítulo 1. El centro a distancia.
+  'esquema-final-de-alfiles': {
+    title: 'Posición esquemática',
+    pdfPage: 161,
+    // «En una posición, por ejemplo, como ésta: ♔e5, ♗h3, ♙a2, ♙c3, ♙f4, ♙h2 (blancas) – ♔e7, ♗f7, ♙a6, ♙d5, ♙e6, ♙h7
+    // (negras). Las blancas juegan 1. f5 exf5 2. ♗xf5».
+    startFen: '8/4kb1p/p3p3/3pK3/5P2/2P4B/P6P/8 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['f5', 'exf5', 'Bxf5'] }],
+  },
+
+  // Segunda parte, capítulo 3. El peón «d» aislado.
+  'esquema-alfil-contra-caballo': {
+    title: 'Posición esquemática',
+    pdfPage: 192,
+    // «En la posición ♗g2, ♙c5 (blancas) – ♘b8, ♙c6 (negras), con otras piezas y peones distribuidos por el tablero».
+    startFen: '1n6/8/2p5/2P5/8/8/6B1/8 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+  'esquema-alfil-inferior': {
+    title: 'Posición esquemática',
+    pdfPage: 192,
+    // «su aparente inferioridad en la posición ♗b4, ♙c5 (blancas) – ♘e6, ♙c6 (negras)».
+    startFen: '8/8/2p1n3/2P5/1B6/8/8/8 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+
+  // Segunda parte, capítulo 2. El peón doblado y la restricción.
+  'esquema-diagrama-144-modificado': {
+    title: 'Diagrama 144, con el peón blanco en d5, ♔g1, ♖e2, ♔f8 y ♖c8',
+    pdfPage: 162,
+    // «Supongamos que, en el diagrama 131 [errata por 144, ver diagramasCorregidos.ts], el peón "d" blanco se encuentra en
+    // "d5" (en lugar de "d3"), el rey blanco en "g1", y que hay una torre blanca en "e2". Las negras, por su parte, tienen
+    // el rey en "f8" y una torre en "c8"… con 1... c6 2. dxc6 ♖xc6, o bien 2. c4 cxd5 3. cxd5 ♖c3, seguido de ...♖a3».
+    startFen: '2r2k2/ppp2ppp/3p4/3Pp3/4P3/2P5/P1P1RPPP/6K1 b - - 0 1',
+    lines: [
+      { title: 'Línea del libro', moves: ['c6', 'dxc6', 'Rxc6'] },
+      { title: '2. c4', moves: ['c6', 'c4', 'cxd5', 'cxd5', 'Rc3', 'b:Ra3'] },
+    ],
+  },
+  'esquema-diagrama-153-modificado': {
+    title: 'Diagrama 153, con el caballo negro en c5',
+    pdfPage: 176,
+    // «Supongamos que, en el diagrama 153, el caballo negro se encuentra en "c5" en lugar de "f6"… Si ahora 1. ♘xc5, sigue
+    // 1... bxc5… Si, sin embargo, 1. a3, con idea de seguir 2. b4, entonces 1... a4! 2. b4 ♘b3!». Juegan blancas.
+    startFen: 'r4rk1/2pbqppp/1p1p4/p1nPp3/2P1P3/1PNN1P2/P1Q3PP/R4RK1 w - - 0 1',
+    lines: [
+      { title: '1. ♘xc5', moves: ['Nxc5', 'bxc5'] },
+      { title: '1. a3', moves: ['a3', 'a4', 'b4', 'Nb3'] },
+    ],
+  },
+  'esquema-peones-colgantes': {
+    title: 'Posición esquemática',
+    pdfPage: 170,
+    // «Blancas: ♔g1, ♖c1, ♖f1, ♗e2, ♘f3, ♙a2, ♙b2, ♙d4, ♙e3, ♙f2, ♙g2, ♙h2. Negras: ♔g8, ♖d7, ♖f8, ♗b7, ♘f6, ♙a5, ♙b6,
+    // ♙c6, ♙d5, ♙f7, ♙g7, ♙h7. En esta posición esquemática, las blancas juegan ♖fd1, en espera de la respuesta ...c5, a
+    // fin de, tras dxc5, bxc5, aprovechar las columnas "c" y "d"».
+    startFen: '5rk1/1b1r1ppp/1pp2n2/p2p4/3P4/4PN2/PP2BPPP/2R2RK1 w - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['Rfd1', 'c5', 'dxc5', 'bxc5'] }],
+  },
+  'esquema-cuna': {
+    title: 'Posición esquemática',
+    pdfPage: 174,
+    // «en la posición ♔g1, ♙f2, ♙g2, ♙h2 (blancas) – ♙e4, ♙f4, ♙g7, ♙h7 (negras), … las negras, con ...f3 (la cuña)».
+    startFen: '8/6pp/8/8/4pp2/8/5PPP/6K1 b - - 0 1',
+    lines: [{ title: 'Línea del libro', moves: ['f3'] }],
+  },
+  'esquema-mayoria-cualitativa': {
+    title: 'Posición esquemática',
+    pdfPage: 174,
+    // «En la posición, con peones blancos en "a2", "b2", "c3", "d4", "e5", "f4", "g4" y "h3", y negros en "a7", "b7", "c5",
+    // "d5", "e6", "f7", "g7" y "h7"». Sin jugadas.
+    startFen: '8/pp3ppp/4p3/2ppP3/3P1PP1/2P4P/PP6/8 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+
+  // Segunda parte, capítulo 4. La superprotección.
+  'esquema-superproteccion-columna': {
+    title: 'Posición esquemática',
+    pdfPage: 198,
+    // «Por ejemplo, en una columna abierta: ♖d1, ♘c3, ♙e4 (blancas) – ♙c7, ♙d6 (negras). El caballo del puesto avanzado
+    // (tras ♘c3-d5)». Sin jugadas.
+    startFen: '8/2p5/3p4/8/4P3/2N5/8/3R4 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
+  },
+  'esquema-superproteccion-base': {
+    title: 'Posición esquemática',
+    pdfPage: 202,
+    // «Por ejemplo: ♙d4, ♙e5 (blancas) – ♙d5, ♙e6 (negras). El peón de "d4", en tanto que base de la cadena».
+    startFen: '8/8/4p3/3pP3/3P4/8/8/8 w - - 0 1',
+    lines: [{ title: 'Sin jugadas', moves: [] }],
   },
 };

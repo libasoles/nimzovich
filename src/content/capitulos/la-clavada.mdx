@@ -27,12 +27,15 @@ examples:
   - clavada-fluss
   - clavada-rubinstein
   - clavada-103
+  - esquema-semiclavada
+  - esquema-peon-clavado-columna
 ---
 
 import { Diagram } from '../../components/board/Diagram';
 import { DiagramaClavada as DiagramaDelLibro, TableroDividido } from '../../components/board/DiagramaClavada';
 import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
 import EsquemaClavada from '../../components/board/EsquemaClavada.astro';
+import PosicionDelTexto from '../../components/game/PosicionDelTexto.astro';
 
 {/* PDF 99 · impresa 97 */}
 
@@ -58,7 +61,11 @@ La pieza clavada no puede moverse, pues de hacerlo, la pieza tapada quedaría ex
 
 <DiagramaDelLibro client:visible id="clavada-88" />
 
+<PosicionDelTexto id="esquema-semiclavada" />
+
 Un caballo clavado siempre lo está totalmente. De otras piezas diríamos que sólo pueden ser semiclavadas por otra de su mismo tipo. Veamos: ♗h1 (blancas) – ♗c6, ♔b7 (negras). Aquí, el alfil de "c6" está semiclavado, ya que tiene la opción de desplazarse a cualquier casilla de la diagonal "c6-h1". Un peón sólo puede estar totalmente clavado por una pieza que lo ataque en diagonal. Si la clavada se produce sobre una columna, la pieza que clava debe bloquear el peón clavado si pretende forzar su inmovilidad. Veamos: ♖g6 (blancas) – ♙g7, ♔g8 (negras). Pero tal inmovilidad no guarda relación con la clavada, pues podría también ser consecuencia del bloqueo.
+
+<PosicionDelTexto id="esquema-peon-clavado-columna" />
 
 El poder defensivo de una pieza clavada es sólo ilusorio. Aparenta hacer un gesto defensivo, pero en realidad está impedida e inmóvil. Podemos, por tanto, dejar una pieza nuestra atacada por una pieza clavada, pues ésta no se atrevería a ponerle sus manos encima. En el diagrama 89 tenemos un ejemplo en el que las jugadas ganadoras ♕xa6+ y ♕xg3+ son fáciles de encontrar. Lo único que hemos de hacer es asegurarnos de que el peón de "b7" o el alfil de "f4" estén realmente clavados. Si tal es el caso, entonces las casillas que parecen estar protegidas ("a6", "g3") se encuentran, en realidad, a nuestra merced. Así, aunque tales puntos parezcan estar defendidos, lo cierto es que son tan libres como el aire para nuestras fuerzas. ¡Bien fácil! Y, sin embargo, ¡el aficionado poco curtido antes metería su cabeza en las fauces de un león, que dejar su dama atacada por una pieza contraria!
 

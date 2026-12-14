@@ -28,6 +28,8 @@ examples:
   - esquema-cuarto-caso
   - esquema-quinto-caso
   - esquema-romper-contacto
+  - esquema-septima-absoluta
+  - esquema-septima-peon-pasado
 ---
 
 import { Diagram } from '../../components/board/Diagram';
@@ -139,9 +141,13 @@ También podríamos formular el problema así: las blancas deben conquistar la c
 4. **La incursión en séptima**
 5. **Juego combinado en la 7ª y 8ª filas (maniobra envolvente en un rincón del tablero)**
 
+<PosicionDelTexto id="esquema-septima-absoluta" />
+
 Por séptima *absoluta* entendemos que nuestro control de la séptima fila confina el rey en la última fila. Ejemplo: torre blanca en "a7", rey negro en "f8" y peón negro en "f6". Si el peón estuviese en "f7", el control de la séptima no sería absoluto.
 
 ### 1. Séptima *absoluta*, con peones pasados
+
+<PosicionDelTexto id="esquema-septima-peon-pasado" />
 
 El bando que posee la séptima absoluta gana casi siempre. Por ejemplo: ♔h1, ♖e7, ♙b6 (blancas) – ♔h8, ♖d8 (negras). Las blancas juegan b7, después de lo cual no puede impedirse ♖c7 y ♖c8+. Si el rey negro estuviese situado en "g6", la partida sería tablas.
 

@@ -24,10 +24,12 @@ examples:
   - distancia-grunfeld
   - distancia-kline
   - distancia-levenfish
+  - esquema-final-de-alfiles
 ---
 
 import { Diagram } from '../../components/board/Diagram';
 import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+import PosicionDelTexto from '../../components/game/PosicionDelTexto.astro';
 
 ## 1 La relación entre los elementos y el juego de posición
 
@@ -787,6 +789,8 @@ Ahora las negras optan por el otro flanco.
 **22. ♖xc3 gxf4 23. gxf4 ♗d7 24. c6 ♕xd4 25. ♖xd4 ♗e8 26. ♗h3 ♖f6 27. c7**
 
 Me hubiera gustado más que la decisión tuviese lugar en un final de alfiles, en lugar de que el desenlace fuese protagonizado por el peón pasado. En una posición, por ejemplo, como ésta: ♔e5, ♗h3, ♙a2, ♙c3, ♙f4, ♙h2 (blancas) – ♔e7, ♗f7, ♙a6, ♙d5, ♙e6, ♙h7 (negras). Las blancas juegan 1. f5 exf5 2. ♗xf5, y ganan el peón "d" y con él la partida. Entonces tendríamos la idea general de forma más acusada, a saber, primero mantener los peones "e" y "d" restringidos, luego bloquearlos y, por fin, destruirlos. Pero tal y como se jugó, la partida fue muy instructiva (obsérvense las jugadas 13, 16 y 18).
+
+<PosicionDelTexto id="esquema-final-de-alfiles" />
 
 **27... ♖c8 28. ♖xd5 ♖xc7 29. ♗xe6+**
 

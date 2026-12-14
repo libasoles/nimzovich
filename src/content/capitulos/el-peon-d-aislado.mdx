@@ -21,10 +21,13 @@ examples:
   - aislado-michel-tartakower
   - aislado-nimzovich-taubenhaus
   - aislado-rubinstein-znosko-borovsky
+  - esquema-alfil-contra-caballo
+  - esquema-alfil-inferior
 ---
 
 import { Diagram } from '../../components/board/Diagram';
 import { PartidaDelLibro } from '../../components/game/PartidaDelLibro';
+import PosicionDelTexto from '../../components/game/PosicionDelTexto.astro';
 
 1. El peón "d" aislado
 2. El par de peones aislados "c6, d5"
@@ -355,7 +358,11 @@ Y, eventualmente, seguirá un jaque de caballo en "b2" o "b4", y el rey negro co
 
 Ruego al lector que examine las posiciones de los diagramas 171 y 171a, como los dos polos opuestos entre los cuales se encuentran todos los demás casos de la lucha de alfil y caballo. La principal virtud del alfil es que puede realizar largos desplazamientos. Su principal defecto radica en su impotencia para controlar las casillas de color opuesto.
 
-En la posición ♗g2, ♙c5 (blancas) – ♘b8, ♙c6 (negras), con otras piezas y peones distribuidos por el tablero, la ventaja del alfil es tan poco demostrable como su aparente inferioridad en la posición ♘b4, ♙c5 (blancas) – ♘e6, ♙c6 (negras). En ambos casos, se trata de la preponderancia estratégica (es decir, la ventaja que da la posición activa o pasiva de las piezas, analizada en su momento), lo que constituye el factor clave, no la posible superioridad inherente al tipo de arma en cuestión.
+<PosicionDelTexto id="esquema-alfil-contra-caballo" />
+
+En la posición ♗g2, ♙c5 (blancas) – ♘b8, ♙c6 (negras), con otras piezas y peones distribuidos por el tablero, la ventaja del alfil es tan poco demostrable como su aparente inferioridad en la posición ♗b4, ♙c5 (blancas) – ♘e6, ♙c6 (negras). En ambos casos, se trata de la preponderancia estratégica (es decir, la ventaja que da la posición activa o pasiva de las piezas, analizada en su momento), lo que constituye el factor clave, no la posible superioridad inherente al tipo de arma en cuestión.
+
+<PosicionDelTexto id="esquema-alfil-inferior" />
 
 Repetimos que la principal debilidad del alfil radica en su incapacidad para atacar o defender casillas de color opuesto, y que su fuerza principal radica en su facilidad para realizar largos desplazamientos. Ahora podemos comprender ya por qué dos alfiles que operan conjuntamente son tan fuertes. La razón está clara: su fuerza se ve multiplicada, y la debilidad de cada uno se neutraliza porque el otro lo complementa. Apenas es posible, sobre el papel, bosquejar las variadas situaciones en que dos alfiles pueden hacerse desagradables. Trataremos, no obstante, de exponer las más importantes.
 

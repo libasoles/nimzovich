@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Nodo } from './rehypeNotasDePartida';
-import rehypePartidasMencionadas, { marcarMencion } from './rehypePartidasMencionadas';
+import rehypePartidasMencionadas, { marcarMencion, posicionDeMencion } from './rehypePartidasMencionadas';
 
 const t = (value: string): Nodo => ({ type: 'text', value });
 const jg = (value: string): Nodo => ({ type: 'element', tagName: 'span', properties: { className: ['jg'] }, children: [t(value)] });
@@ -24,6 +24,28 @@ describe('rehypePartidasMencionadas', () => {
   it('no corta un elemento por la mitad', () => {
     const parrafo = p(t('la partida n° 12, donde el caballo de "'), jg('e3 y más'), t('"'));
     expect(marcarMencion(parrafo, { ...mencion, frase: 'partida n° 12, donde el caballo de "e3' })).toBe(false);
+  });
+
+  it('ignora las figuras de la frase, acepta «...» por «…» y, con alFinal, sigue hasta el final del párrafo', () => {
+    const fig = (casilla: string): Nodo => ({ type: 'element', tagName: 'span', properties: { className: ['jg'] }, children: [{ type: 'element', tagName: 'span', properties: { className: ['jg-fig'] }, children: [] }, t(casilla)] });
+    const parrafo = p(t('Antes. Después de 1. '), fig('d4'), t(', seguido de …'), jg('f5'), t('. Y más texto.'));
+    const ok = marcarMencion(parrafo, { capitulo: 'x', frase: 'Después de 1. ♘d4, seguido de ...f5', alFinal: true, partida: 'esquema-isla-de-piezas', ply: 0 });
+    expect(ok).toBe(true);
+    const marca = parrafo.children!.find((hijo) => (hijo.properties?.className as string[] | undefined)?.includes('pos-texto'))!;
+    expect(texto(marca)).toBe('Después de 1. d4, seguido de …f5. Y más texto.');
+  });
+
+  it('busca dentro de una posición ya marcada y el tramo interior lleva su propia posición', () => {
+    const exterior: Nodo = { type: 'element', tagName: 'span', properties: { className: ['pos-texto'], dataPartida: 'a' }, children: [t('Veamos: g6 (blancas) – g7, g8 (negras). Pero')] };
+    const parrafo = p(t('Texto. '), exterior);
+    expect(marcarMencion(parrafo, { capitulo: 'x', frase: 'g6 (blancas) – g7, g8 (negras)', partida: 'b', ply: 0 })).toBe(true);
+    const interior = exterior.children!.find((hijo) => hijo.tagName === 'span')!;
+    expect(interior.properties).toMatchObject({ dataPartida: 'b', dataPly: 0 });
+  });
+
+  it('con «diagrama», lleva la posición del diagrama del libro (su FEN si no tiene partida)', () => {
+    expect(posicionDeMencion({ capitulo: 'la-cadena-de-peones', frase: 'x', diagrama: '116' }, 'la-cadena-de-peones')).toMatchObject({ dataPartida: 'posicion:8/1p3p2/4p3/3pP3/2pP4/2P5/1P6/8 b - - 0 1', dataPly: 0 });
+    expect(posicionDeMencion({ capitulo: 'el-peon-doblado-y-la-restriccion', frase: 'x', diagrama: '158' })).toMatchObject({ dataPartida: 'doblado-van-vliet', dataPly: 0 });
   });
 
   it('falla el build si la frase registrada no está en el capítulo', () => {
