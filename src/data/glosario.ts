@@ -284,7 +284,7 @@ export const glosario: Concepto[] = [
   {
     id: 'mayoria-de-peones',
     termino: 'Mayoría de peones',
-    definicion: 'Superioridad numérica de peones en un sector del tablero. Según Nimzovich, una mayoría sana y con movilidad debe poder crear un peón pasado.',
+    definicion: 'Superioridad numérica de peones en un sector del tablero. Una mayoría sana, cuyos avances no están neutralizados por el rival, debe poder crear un peón pasado.',
     formas: 'mayor[ií]a(?: sana| enemiga)? de peones|mayor[ií]a en el flanco de (?:rey|dama)',
     capitulo: 'el-peon-pasado',
   },

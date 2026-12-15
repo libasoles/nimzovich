@@ -164,7 +164,7 @@ export const resumenes: readonly Resumen[] = [
         titulo: 'Cómo se crea un peón pasado',
         puntos: [
           'Un peón es pasado si ningún peón enemigo puede frenarlo en su camino a la coronación, ya sea en su propia columna o desde una vecina. Una pieza enemiga puede bloquearlo y el peón sigue siendo pasado.',
-          'Una mayoría sana puede crear un peón pasado. El candidato es el peón que tiene libre su propia columna. Avanzalo primero y usá los demás para apoyarlo.',
+          'Una mayoría sana de peones, cuyos avances no están neutralizados, puede crear un peón pasado. El candidato es el peón que tiene libre su propia columna. Avanzalo primero y usá los demás para apoyarlo.',
         ],
       },
       {

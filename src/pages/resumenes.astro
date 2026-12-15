@@ -8,8 +8,13 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import BarraLectura from 'lectura-libro/BarraLectura.astro';
+import DefinicionLexico from 'lexico-libro/DefinicionLexico.astro';
+import { partidorDeConceptos } from 'lexico-libro';
 import { paraLocucion } from 'lectura-libro/nucleo';
 import { vozDeLectura } from '../lib/vozDeLectura';
+import { terminos } from '../lib/lexico';
+
+const partir = partidorDeConceptos(terminos);
 
 // Cada viñeta tiene su propio audio; los títulos no se leen.
 function lecturaDe(punto: string) {
@@ -48,7 +53,7 @@ const grupos = indice
                     {lectura.audio && <button type="button" class="escuchar-parrafo" data-audio={lectura.audio} aria-label="Escuchar viñeta">
                       <svg class="escuchar-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>
                       <svg class="escuchar-pausa" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg>
-                    </button>}{punto}
+                    </button>}{partir(punto).map(({ texto, termino }) => termino ? <button type="button" class="termino" data-termino={termino.tipo} data-entrada={termino.id} data-nombre={termino.termino} data-definicion={termino.definicion} aria-expanded="false" aria-controls="definicion-lexico">{texto}</button> : texto)}
                   </p></li>;
                 })}
               </ul>
@@ -57,6 +62,7 @@ const grupos = indice
         </details>
       </section>
     ))}
+    <DefinicionLexico />
   </main>
 </Base>
 

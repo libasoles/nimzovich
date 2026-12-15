@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { expresionDeFormas, revisarEntradas } from 'lexico-libro';
+import { expresionDeFormas, partidorDeConceptos, revisarEntradas } from 'lexico-libro';
 import { describe, expect, it } from 'vitest';
 import { diccionario } from '../data/diccionario';
 import { glosario } from '../data/glosario';
+import { resumenes } from '../data/resumenes';
 import { indice } from './indice';
 import { terminos } from './lexico';
 
@@ -32,5 +33,16 @@ describe('glosario y diccionario', () => {
 
   it('incluye «en cuña» en el diccionario', () => {
     expect(diccionario.some(({ formas }) => expresionDeFormas(formas).test('en cuña'))).toBe(true);
+  });
+
+  it('reconoce los conceptos en las viñetas sin alterar su texto', () => {
+    const partir = partidorDeConceptos(terminos);
+    const puntos = resumenes.flatMap(({ secciones }) => secciones.flatMap(({ puntos }) => puntos));
+    for (const punto of puntos) expect(partir(punto).map(({ texto }) => texto).join('')).toBe(punto);
+    const mayoria = puntos.find((punto) => punto.includes('mayoría sana de peones'))!;
+    expect(partir(mayoria)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ texto: 'mayoría sana de peones', termino: expect.objectContaining({ id: 'mayoria-de-peones' }) }),
+      expect.objectContaining({ texto: 'peón pasado', termino: expect.objectContaining({ id: 'peon-pasado' }) }),
+    ]));
   });
 });
