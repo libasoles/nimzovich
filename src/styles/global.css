@@ -440,6 +440,11 @@ a:hover { text-decoration-color: currentColor; }
 .resumenes section { border-bottom: 1px solid var(--line); }
 .resumenes details[open] { padding-bottom: 1.5rem; }
 .resumenes summary { padding-block: 1rem; cursor: pointer; }
+.resumenes summary { list-style: none; }
+.resumenes summary::-webkit-details-marker { display: none; }
+.resumenes .resumen-chevron { display: inline-block; vertical-align: -0.2em; transition: transform 0.2s; }
+.resumenes details[open] .resumen-chevron { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .resumenes .resumen-chevron { transition: none; } }
 .resumenes summary:hover { color: var(--crimson); }
 .resumenes summary h2 { display: inline; margin: 0 0 0 0.35rem; font-size: calc(1.1rem * var(--font-scale)); color: inherit; }
 .resumenes h3 { margin: 1.25rem 0 0.5rem; font: 600 calc(1rem * var(--font-scale))/1.3 var(--f-display); color: var(--ink); }

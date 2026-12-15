@@ -40,7 +40,7 @@ const grupos = indice
     {grupos.map(({ id, order, title, resumen, lectura }) => (
       <section id={`capitulo-${id}`} aria-labelledby={`titulo-${id}`}>
         <details>
-          <summary><h2 id={`titulo-${id}`}>{order}. {title}</h2></summary>
+          <summary><svg class="resumen-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg><h2 id={`titulo-${id}`}>{order}. {title}</h2></summary>
           <p class="resumen-escuchar" data-lectura-id={lectura.id} data-lectura-texto={lectura.texto}>
             {lectura.audio && (
               <button type="button" class="escuchar-parrafo" data-audio={lectura.audio} data-lee="resumen" aria-label="Escuchar resumen">
