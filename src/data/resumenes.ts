@@ -214,4 +214,40 @@ export const resumenes: readonly Resumen[] = [
       },
     ],
   },
+  {
+    capitulo: 'el-cambio',
+    secciones: [
+      {
+        titulo: 'El cambio y la ganancia de tiempo',
+        puntos: [
+          'No cambies piezas de manera indiscriminada: buscá un motivo concreto. El tiempo interviene en cada operación de cambio.',
+          'Un cambio puede abrir o conquistar una columna sin dar al rival tiempo para prevenir la invasión.',
+        ],
+      },
+      {
+        titulo: 'La eliminación de un defensor',
+        puntos: [
+          'Buscá eliminar las piezas que sostienen un peón, un bloqueador o un puesto avanzado, o que protegen una pieza vulnerable.',
+          'Un defensor también puede proteger casillas, impedir una invasión o resguardar al rey. Una pieza centralizada puede defender un amplio territorio con su radio de acción.',
+          'Una serie de cambios puede abrir una columna y eliminar sucesivamente a los defensores que impiden aprovecharla.',
+        ],
+      },
+      {
+        titulo: 'Ahorrar la retirada y aprovechar una pieza condenada',
+        puntos: [
+          'Si una pieza está atacada, considerá cambiarla en vez de retirarla, sobre todo cuando puedas aprovechar el tiempo ahorrado.',
+          'Si una pieza mayor está condenada, buscá obtener material o alguna otra ventaja antes de perderla.',
+        ],
+      },
+      {
+        titulo: 'Cuándo y cómo cambiar',
+        puntos: [
+          'Con superioridad material, la simplificación suele ser favorable. La amenaza de cambiar puede obligar al rival a abandonar una posición fuerte.',
+          'Una pieza bien situada puede provocar una lucha de cambios: un bando busca eliminarla y el otro la protege y sobreprotege.',
+          'El dominio de una columna permite provocar cambios, porque el rival puede preferirlos a dejar entrar las piezas enemigas.',
+          'Los peones y las casillas débiles pueden desaparecer mediante cambios. Evaluá qué debilidades quedan después de la simplificación.',
+        ],
+      },
+    ],
+  },
 ];
