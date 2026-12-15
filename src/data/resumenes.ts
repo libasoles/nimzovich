@@ -45,7 +45,7 @@ export const resumenes: readonly Resumen[] = [
           'Es una maniobra en dos partes: primero se atrae la pieza que retoma a una casilla donde quedará expuesta; después se explota esa posición con una jugada de desarrollo.',
           'El rival está obligado a retomar, para no alterar el equilibrio material ni el centro. Esa obligación retrasa su desarrollo, salvo que la captura sea a la vez una jugada de desarrollo.',
           'El cambio y la ganancia de tiempo están orgánicamente vinculados. Posponer la maniobra no sirve de nada.',
-          'Cambiar el caballo que ya gastó jugadas por la pieza recién desarrollada favorece a quien cambia.',
+          'Cambiar una pieza que ya gastó jugadas por una pieza recién desarrollada favorece a quien cambia.',
         ],
       },
       {
