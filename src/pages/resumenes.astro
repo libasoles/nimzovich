@@ -11,12 +11,9 @@ import BarraLectura from 'lectura-libro/BarraLectura.astro';
 import { paraLocucion } from 'lectura-libro/nucleo';
 import { vozDeLectura } from '../lib/vozDeLectura';
 
-// Un solo audio por resumen de capítulo: el título, cada sección y sus puntos, de corrido.
-const conPunto = (frase: string) => (/[.!?…:;]$/.test(frase) ? frase : `${frase}.`);
-function lecturaDe(titulo: string, secciones: readonly { titulo: string; puntos: readonly string[] }[]) {
-  const texto = paraLocucion(
-    [conPunto(titulo), ...secciones.flatMap((s) => [conPunto(s.titulo), ...s.puntos.map(conPunto)])].join(' '),
-  );
+// Cada viñeta tiene su propio audio; los títulos no se leen.
+function lecturaDe(punto: string) {
+  const texto = paraLocucion(punto);
   const id = createHash('sha256').update(texto).digest('hex').slice(0, 20);
   const archivo = `/audio/lectura/${vozDeLectura}/${id}.mp3`;
   const hay = existsSync(join(process.cwd(), 'public', archivo));
@@ -26,8 +23,7 @@ function lecturaDe(titulo: string, secciones: readonly { titulo: string; puntos:
 const disponibles = new Set((await getCollection('capitulos')).map((capitulo) => capitulo.id));
 const grupos = indice
   .map((capitulo) => ({ ...capitulo, resumen: resumenes.find(({ capitulo: id }) => id === capitulo.id) }))
-  .filter(({ id, resumen }) => resumen && disponibles.has(id))
-  .map((grupo) => ({ ...grupo, lectura: lecturaDe(`${grupo.order}. ${grupo.title}`, grupo.resumen!.secciones) }));
+  .filter(({ id, resumen }) => resumen && disponibles.has(id));
 ---
 <Base title="Resúmenes · Mi sistema" fontScale>
   <BarraLectura />
@@ -37,25 +33,24 @@ const grupos = indice
       <h1>Resúmenes</h1>
     </header>
     <p class="lexico-intro">Los principios de cada capítulo, sección por sección.</p>
-    {grupos.map(({ id, order, title, resumen, lectura }) => (
+    {grupos.map(({ id, order, title, resumen }) => (
       <section id={`capitulo-${id}`} aria-labelledby={`titulo-${id}`}>
         <details>
           <summary>
             <svg class="resumen-chevron" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg><h2 id={`titulo-${id}`}>{order}. {title}</h2></summary>
-          <p class="resumen-escuchar" data-lectura-id={lectura.id} data-lectura-texto={lectura.texto}>
-            {lectura.audio && (
-              <button type="button" class="escuchar-parrafo" data-audio={lectura.audio} data-lee="resumen" aria-label="Escuchar resumen">
-                <svg class="escuchar-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>
-                <svg class="escuchar-pausa" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg>
-                <span>Reproducir</span>
-              </button>
-            )}
-          </p>
           {resumen!.secciones.map(({ titulo, puntos }) => (
             <>
               <h3>{titulo}</h3>
               <ul>
-                {puntos.map((punto) => <li>{punto}</li>)}
+                {puntos.map((punto) => {
+                  const lectura = lecturaDe(punto);
+                  return <li><p data-lectura-id={lectura.id} data-lectura-texto={lectura.texto}>
+                    {lectura.audio && <button type="button" class="escuchar-parrafo" data-audio={lectura.audio} aria-label="Escuchar viñeta">
+                      <svg class="escuchar-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>
+                      <svg class="escuchar-pausa" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg>
+                    </button>}{punto}
+                  </p></li>;
+                })}
               </ul>
             </>
           ))}
