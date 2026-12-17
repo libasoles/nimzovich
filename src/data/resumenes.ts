@@ -63,7 +63,6 @@ export const resumenes: readonly Resumen[] = [
           'Los peones centrales que pueden avanzar libremente son un arma ofensiva, porque amenazan con expulsar a las piezas rivales.',
           'Cuando un peón central ataca una pieza, conviene buscar una casilla donde esta pueda mantenerse. Si debe seguir retirándose, su bando pierde tiempo en moverla una y otra vez.',
           'Las casillas de banda no son buenas para los caballos, con alguna excepción puntual.',
-          'Si se puede sostener el centro sin desventajas, es más sensato mantenerlo intacto que frenar el avance con retiradas.',
           'Para mantener el centro hay que reforzarlo con un peón, porque el peón es un defensor nato. Si lo defiende una pieza, esta queda restringida, y eso refuerza al peón pero no al centro en abstracto.',
           'Restricción del peón central rival: se lo mantiene bajo vigilancia, con todas las piezas movilizadas, hasta poder eliminarlo. El bando contrario hará lo posible por forzar su avance o conservar su movilidad.',
           'Entrega del centro: se cede el centro con una réplica que disuelve la formación central de peones del rival.',
