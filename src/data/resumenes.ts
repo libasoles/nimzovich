@@ -147,7 +147,7 @@ export const resumenes: readonly Resumen[] = [
       {
         titulo: 'Los cinco casos especiales de la séptima fila',
         puntos: [
-          'Séptima absoluta con peón pasado. La torre confina al rey rival en la última fila, lo que suele permitir que el peón pasado decida la partida.',
+          'Séptima absoluta con peón pasado. Una torre domina la séptima fila y mantiene al rey rival encerrado en la última, sin dejarlo escapar. Si además hay un peón pasado propio, el rey rival no puede acercarse para detenerlo, lo que suele dar una ventaja decisiva.',
           'Perpetuo con torres dobladas. Una torre da jaques y la otra vigila la fuga del rey. La torre vigilante debe mantenerse en su puesto.',
           'Perpetuo de torre y caballo. El caballo repite los jaques mientras la torre corta la escapatoria del rey.',
           'Incursión en séptima. Las torres desalojan al rey del rincón con jaques. La torre que queda en el rincón de la séptima necesita protección para impedir el regreso del rey.',
