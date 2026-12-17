@@ -13,6 +13,74 @@ export interface Resumen {
 
 export const resumenes: readonly Resumen[] = [
   {
+    capitulo: 'los-elementos-estrategicos-en-el-final',
+    secciones: [
+      {
+        titulo: 'La centralización en el final',
+        puntos: [
+          'En el final, el rey puede participar activamente en la lucha. Acercarlo al centro le permite acudir a cualquiera de los flancos, atacar peones y limitar el avance del rey rival.',
+          'Antes de avanzar con el rey hay que comprobar que no pueda ser atacado o expulsado. Una casilla central también puede ser útil para un caballo o una dama: desde allí pueden actuar sobre distintos sectores del tablero.',
+          'Una dama centralizada puede proteger peones mientras el rey avanza hacia el campo rival para atacar otros objetivos.',
+        ],
+      },
+      {
+        titulo: 'El refugio y el puente',
+        puntos: [
+          'En los finales de torres, un rey que acompaña a un peón pasado puede necesitar una casilla donde ponerse a salvo de los jaques de la torre rival. Nimzovich llama refugio a esa casilla.',
+          'Construir un puente consiste en colocar una pieza entre el rey propio y la torre rival para detener los jaques. Así el rey puede avanzar o apartarse para dejar pasar a su peón.',
+        ],
+      },
+      {
+        titulo: 'La actividad de las piezas',
+        puntos: [
+          'En el final, una torre activa puede atacar peones, restringir al rey rival y colaborar en ambos flancos. Una torre obligada a defender un solo peón puede quedar sin libertad para realizar esas tareas.',
+          'En algunas posiciones conviene entregar un peón para activar la torre, si la actividad conseguida compensa la pérdida.',
+          'La regla de Tarrasch recomienda situar la torre detrás de un peón pasado, sea propio o rival: desde allí puede apoyar su avance o atacarlo a medida que avanza.',
+          'Una pieza atada a la defensa de un punto tiene menos libertad que una pieza activa. Esa falta de movilidad puede llevar al rival a una posición en la que cualquier jugada empeore su situación, llamada zugzwang.',
+        ],
+      },
+      {
+        titulo: 'La coordinación y el avance conjunto',
+        puntos: [
+          'En el final conviene coordinar el rey, las piezas y los peones para que se apoyen entre sí. Un peón que avanza demasiado lejos de sus defensores puede quedar vulnerable.',
+          'Al avanzar un peón, la casilla que deja libre puede quedar débil. El rey o una pieza pueden ocuparla para cubrirla y acompañar el avance.',
+          'Dominar una columna o una fila puede servir para preparar la entrada de una torre en una casilla concreta del campo rival. En el final, esa oportunidad puede surgir gradualmente al avanzar los peones y desplazar defensores.',
+        ],
+      },
+    ],
+  },
+  {
+    capitulo: 'la-clavada',
+    secciones: [
+      {
+        titulo: 'Qué es una clavada',
+        puntos: [
+          'Una clavada ocurre cuando una torre, un alfil o una dama ataca una pieza rival que protege a otra situada detrás, en la misma fila, columna o diagonal. Si la pieza del medio se mueve, deja expuesta a la pieza que estaba detrás.',
+          'Si la pieza de atrás es el rey, no está permitido mover la pieza clavada de modo que el rey quede en jaque. Si es una pieza valiosa, como la dama, el movimiento puede ser legal, pero perderla puede resultar demasiado costoso.',
+          'Nimzovich distingue la pieza totalmente clavada, que no puede moverse sin abandonar la línea de la clavada, de la semiclavada, que todavía puede desplazarse por esa línea. Un caballo clavado no puede permanecer en la misma línea al moverse.',
+          'Una clavada puede producir una ganancia inmediata o restringir una pieza durante varias jugadas. Incluso si desaparece, puede reaparecer más adelante y formar parte de un plan.',
+        ],
+      },
+      {
+        titulo: 'Cómo aprovechar una clavada',
+        puntos: [
+          'Una pieza clavada puede parecer que defiende una casilla o una pieza, pero tal vez no pueda capturar sin dejar expuesta a la pieza que protege. Antes de aprovecharlo, hay que comprobar que no pueda moverse por la línea de la clavada ni desclavarse.',
+          'Para ganar una pieza clavada se pueden sumar atacantes o eliminar sus defensores. Un peón que la ataca puede ser especialmente peligroso, porque la pieza clavada quizá no pueda escapar.',
+          'Un cambio en la casilla de la clavada puede obligar a una pieza rival más valiosa o con menos movilidad a recapturar allí. También puede eliminar un defensor y permitir que otra pieza propia continúe el ataque sin darle tiempo al rival para desclavarse.',
+        ],
+      },
+      {
+        titulo: 'Cómo responder a una clavada',
+        puntos: [
+          'Una forma de deshacer una clavada es mover la pieza que está detrás de la pieza clavada o interponer otra pieza protegida en la línea de ataque. También se puede atacar o cambiar la pieza que clava.',
+          'Avanzar peones para expulsar una pieza que clava puede debilitar las casillas alrededor del rey. Conviene valorar si el rival puede aprovechar esas debilidades, especialmente mediante una apertura del centro.',
+          'No siempre hay que deshacer una clavada de inmediato. Según la posición, se puede seguir desarrollando, preparar la desclavada con otras piezas o aceptar un cambio que altere los peones a cambio de actividad en el centro.',
+          'Antes de mantener una clavada o intentar deshacerla, hay que comprobar las amenazas concretas de ambos bandos y elegir el momento oportuno para actuar.',
+        ],
+      },
+    ],
+  },
+  {
     capitulo: 'el-centro-y-el-desarrollo',
     secciones: [
       {

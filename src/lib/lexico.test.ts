@@ -39,9 +39,9 @@ describe('glosario y diccionario', () => {
     const partir = partidorDeConceptos(terminos);
     const puntos = resumenes.flatMap(({ secciones }) => secciones.flatMap(({ puntos }) => puntos));
     for (const punto of puntos) expect(partir(punto).map(({ texto }) => texto).join('')).toBe(punto);
-    const mayoria = puntos.find((punto) => punto.includes('mayoría sana de peones'))!;
+    const mayoria = puntos.find((punto) => punto.includes('mayoría de peones'))!;
     expect(partir(mayoria)).toEqual(expect.arrayContaining([
-      expect.objectContaining({ texto: 'mayoría sana de peones', termino: expect.objectContaining({ id: 'mayoria-de-peones' }) }),
+      expect.objectContaining({ texto: 'mayoría de peones', termino: expect.objectContaining({ id: 'mayoria-de-peones' }) }),
       expect.objectContaining({ texto: 'peón pasado', termino: expect.objectContaining({ id: 'peon-pasado' }) }),
     ]));
   });
