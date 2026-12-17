@@ -65,7 +65,7 @@ export const resumenes: readonly Resumen[] = [
           'Las casillas de banda no son buenas para los caballos, con alguna excepción puntual.',
           'Para sostener un peón central, conviene defenderlo con otro peón. Si lo defiende una pieza, esta queda atada a su defensa y puede quedar expuesta a un ataque si el rival cambia el peón.',
           'Restricción del peón central rival: se lo mantiene bajo vigilancia, con todas las piezas movilizadas, hasta poder eliminarlo. El bando contrario hará lo posible por forzar su avance o conservar su movilidad.',
-          'Entrega del centro: se cede el centro con una réplica que disuelve la formación central de peones del rival.',
+          'Si se cambia un peón central propio y el rival conserva uno que puede avanzar, hay que impedir su avance o buscar la oportunidad de eliminarlo.',
           'Hay que atender al problema del centro como tal, y no solo a la ubicación de una pieza.',
         ],
       },
