@@ -163,13 +163,13 @@ export const resumenes: readonly Resumen[] = [
         titulo: 'Cómo se crea un peón pasado',
         puntos: [
           'Un peón es pasado si ningún peón enemigo puede frenarlo en su camino a la coronación, ya sea en su propia columna o desde una vecina. Una pieza enemiga puede bloquearlo y el peón sigue siendo pasado.',
-          'Una mayoría sana de peones, cuyos avances no están neutralizados, puede crear un peón pasado. El candidato es el peón que tiene libre su propia columna. Conviene avanzarlo primero y usar los demás para apoyarlo.',
+          'Una mayoría de peones significa tener más peones que el rival en un sector del tablero. Es sana si esos peones pueden avanzar y apoyarse entre sí, sin quedar bloqueados por los peones rivales. Esa mayoría puede crear un peón pasado: el candidato suele ser el que no tiene un peón rival delante en su columna. Conviene darle la iniciativa y usar los demás para apoyarlo.',
         ],
       },
       {
         titulo: 'Por qué bloquear el peón pasado',
         puntos: [
-          'Hay que ocupar con una pieza la casilla inmediatamente delante del peón. Si solo se vigila esa casilla, el peón puede avanzar y hasta sacrificarse para abrir líneas o liberar casillas para las piezas que lo apoyan.',
+          'Para bloquear un peón pasado rival, hay que ocupar con una pieza la casilla situada inmediatamente delante de él. Si solo se vigila esa casilla, el peón puede avanzar y hasta sacrificarse para abrir líneas o liberar casillas para las piezas que lo apoyan.',
           'El propio peón pasado protege al bloqueador de los ataques frontales por la columna. La casilla de bloqueo puede convertirse en un punto débil para el rival.',
           'Al inmovilizar el peón, también se puede restringir a las piezas enemigas que quedan detrás de él.',
         ],
