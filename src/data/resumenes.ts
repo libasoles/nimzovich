@@ -107,7 +107,7 @@ export const resumenes: readonly Resumen[] = [
         puntos: [
           'Si un peón rival bloquea la columna y está protegido por otro peón, se puede avanzar un peón propio para atacar y cambiar al defensor. Así el obstáculo queda sin la protección de otro peón y resulta más fácil atacarlo.',
           'En el ataque progresivo se acumulan piezas contra un peón sin apoyo de otro peón. Se puede superar la defensa desviando, cambiando o atacando a un defensor.',
-          'La presión inicial puede estorbar a los defensores y preparar un ataque revolucionario, que sacrifica material para quitar el peón y abrir paso a la invasión.',
+          'En el ataque revolucionario se sacrifica material para eliminar el peón que bloquea la columna y permitir que otra pieza invada la posición rival. Por ejemplo, una torre puede capturar el peón y entregarse para que la otra torre entre y dé mate.',
         ],
       },
       {
