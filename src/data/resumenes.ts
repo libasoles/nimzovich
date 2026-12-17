@@ -43,7 +43,7 @@ export const resumenes: readonly Resumen[] = [
         titulo: 'El cambio como medio para ganar tiempo',
         puntos: [
           'La maniobra consiste en sacrificar una pieza o un peón para atraer una pieza rival a una casilla vulnerable y luego atacarla con una jugada de desarrollo.',
-          'El rival está obligado a retomar, para no alterar el equilibrio material ni el centro. Esa obligación retrasa su desarrollo, salvo que la captura sea a la vez una jugada de desarrollo.',
+          'Tras la captura, el rival está obligado a recapturar para no quedar con una pieza o un peón de menos, o para conservar su presencia en el centro. Esa recaptura retrasa su desarrollo, salvo que también sirva para desarrollar una pieza.',
           'El cambio y la ganancia de tiempo están orgánicamente vinculados. Posponer la maniobra no sirve de nada.',
           'Cambiar una pieza que ya gastó jugadas por una pieza recién desarrollada favorece a quien cambia.',
         ],
