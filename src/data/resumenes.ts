@@ -140,7 +140,7 @@ export const resumenes: readonly Resumen[] = [
         titulo: 'Ataque progresivo, ataque revolucionario y resonancia acústica',
         puntos: [
           'En el ataque progresivo se acumulan fuerzas sobre el objetivo o se desplaza a un defensor. Si el peón atacado avanza, conviene mantener la torre en séptima y atacarlo por detrás.',
-          'En el ataque revolucionario se sacrifica material para eliminar un peón y extender el ataque hasta una casilla vecina.',
+          'En el ataque revolucionario se entrega una pieza para eliminar un peón que protege al rey rival. Al desaparecer ese peón, otra pieza puede atacar una casilla que antes estaba defendida. Por ejemplo, una torre se sacrifica en g7 para que la dama pueda dar mate en h7.',
           'La «resonancia acústica» consiste en conquistar el objetivo con una serie de jaques forzosos. Así se gana tiempo y se impide la reacción del rival.',
         ],
       },
