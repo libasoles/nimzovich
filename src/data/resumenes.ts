@@ -234,7 +234,7 @@ export const resumenes: readonly Resumen[] = [
       {
         titulo: 'Ahorrar la retirada y aprovechar una pieza condenada',
         puntos: [
-          'Si una pieza está atacada, se puede considerar cambiarla en vez de retirarla, sobre todo cuando se pueda aprovechar el tiempo ahorrado.',
+          'Si una pieza está atacada, se puede cambiar por una pieza rival en vez de retirarla. Al obligar al rival a recapturar, el cambio puede dar tiempo para ejecutar otra amenaza antes de que el rival la defienda.',
           'Si una pieza mayor está condenada, conviene obtener material o alguna otra ventaja antes de perderla.',
         ],
       },
