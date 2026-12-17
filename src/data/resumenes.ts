@@ -61,7 +61,7 @@ export const resumenes: readonly Resumen[] = [
         titulo: 'El centro y su fuerza desmovilizadora. Cómo y cuándo contener el avance del centro enemigo. La entrega del centro',
         puntos: [
           'Los peones centrales que pueden avanzar libremente son un arma ofensiva, porque amenazan con expulsar a las piezas rivales.',
-          'La pregunta clave es si la pieza atacada podrá mantener su puesto y así ahorrar los tiempos.',
+          'Cuando un peón central ataca una pieza, conviene buscar una casilla donde esta pueda mantenerse. Si debe seguir retirándose, su bando pierde tiempo en moverla una y otra vez.',
           'Las casillas de banda no son buenas para los caballos, con alguna excepción puntual.',
           'Si se puede sostener el centro sin desventajas, es más sensato mantenerlo intacto que frenar el avance con retiradas.',
           'Para mantener el centro hay que reforzarlo con un peón, porque el peón es un defensor nato. Si lo defiende una pieza, esta queda restringida, y eso refuerza al peón pero no al centro en abstracto.',
