@@ -42,10 +42,10 @@ export const resumenes: readonly Resumen[] = [
       {
         titulo: 'El cambio como medio para ganar tiempo',
         puntos: [
-          'La maniobra consiste en sacrificar una pieza o un peón para atraer una pieza rival a una casilla vulnerable y luego atacarla con una jugada de desarrollo.',
+          'La maniobra consiste en capturar una pieza o un peón para atraer una pieza rival a una casilla vulnerable y luego atacarla con una jugada de desarrollo.',
           'Tras la captura, el rival está obligado a recapturar para no quedar con una pieza o un peón de menos, o para conservar su presencia en el centro. Esa recaptura retrasa su desarrollo, salvo que también sirva para desarrollar una pieza.',
           'El cambio y la ganancia de tiempo están orgánicamente vinculados. Posponer la maniobra no sirve de nada.',
-          'Cambiar una pieza que ya gastó jugadas por una pieza recién desarrollada favorece a quien cambia.',
+          'Conviene evitar el cambio de una pieza que se movió varias veces por una pieza rival recién desarrollada: al perderla, también se pierde el tiempo invertido en moverla.',
         ],
       },
       {
@@ -53,7 +53,7 @@ export const resumenes: readonly Resumen[] = [
         puntos: [
           'Si el desarrollo está amenazado, la solución es una medida radical (liquidar) y no las medias tintas.',
           'Hay que resolver la tensión en el centro. Las jugadas artificiales o frívolas no valen, porque en la fase de desarrollo no hay tiempo para ellas.',
-          'No se debe cambiar a ciegas ni sin motivo. Jugar varias veces una misma pieza para cambiarla por una rival que aún no se movió es un error típico de principiante. Solo procede cambiar para ganar tiempo o para liquidar.',
+          'No se debe cambiar a ciegas ni sin motivo. Jugar varias veces una misma pieza para cambiarla por una rival que aún no se movió es un error típico de principiante. Solo conviene cambiar para ganar tiempo o para liquidar.',
           'No hay que lanzarse a la caza de peones en plena apertura.',
         ],
       },
@@ -93,7 +93,7 @@ export const resumenes: readonly Resumen[] = [
       {
         titulo: 'Cómo abrir una columna',
         puntos: [
-          'Por vía pacífica se abre al retomar con un peón después de que el rival cambie una pieza centralizada.',
+          'Por vía pacífica se abre al recapturar con un peón después de que el rival cambie una pieza centralizada.',
           'Por vía agresiva se avanza un peón para forzar un cambio y abrir la columna contigua a la del peón rival. Un peón de enroque adelantado ofrece un objetivo para esta maniobra.',
         ],
       },
@@ -134,13 +134,13 @@ export const resumenes: readonly Resumen[] = [
         titulo: 'Cuándo invadir y qué atacar',
         puntos: [
           'La invasión por una columna abierta suele concretarse en el final, aunque puede prepararse desde el medio juego. Sirve tanto para dar mate como para ganar un final.',
-          'Al entrar en séptima, elige de entrada un objetivo concreto, sea un peón o una casilla, y concentra el juego en él.',
+          'Al entrar en séptima, conviene elegir un objetivo concreto, sea un peón o una casilla, y concentrar el juego en él.',
         ],
       },
       {
         titulo: 'Ataque progresivo, ataque revolucionario y resonancia acústica',
         puntos: [
-          'En el ataque progresivo se acumulan fuerzas sobre el objetivo o se desplaza a un defensor. Si el peón atacado avanza, mantén la torre en séptima y atácalo por detrás.',
+          'En el ataque progresivo se acumulan fuerzas sobre el objetivo o se desplaza a un defensor. Si el peón atacado avanza, conviene mantener la torre en séptima y atacarlo por detrás.',
           'En el ataque revolucionario se sacrifica material para eliminar un peón y extender el ataque hasta una casilla vecina.',
           'La «resonancia acústica» consiste en conquistar el objetivo con una serie de jaques forzosos. Así se gana tiempo y se impide la reacción del rival.',
         ],
@@ -149,7 +149,7 @@ export const resumenes: readonly Resumen[] = [
         titulo: 'Los cinco casos especiales de la séptima fila',
         puntos: [
           'Séptima absoluta con peón pasado. La torre confina al rey rival en la última fila, lo que suele permitir que el peón pasado decida la partida.',
-          'Perpetuo con torres dobladas. Una torre da jaques y la otra vigila la fuga del rey. Mantén a la torre vigilante en su puesto.',
+          'Perpetuo con torres dobladas. Una torre da jaques y la otra vigila la fuga del rey. La torre vigilante debe mantenerse en su puesto.',
           'Perpetuo de torre y caballo. El caballo repite los jaques mientras la torre corta la escapatoria del rey.',
           'Incursión en séptima. Las torres desalojan al rey del rincón con jaques. La torre que queda en el rincón de la séptima necesita protección para impedir el regreso del rey.',
           'Maniobra envolvente en séptima y octava. Las torres desalojan al rey del rincón y abren paso a la octava. El rey procura mantener atacada a una de las torres y volver al rincón. Las torres pueden ganar material en la octava, romper ese contacto para dar mate o repetir la amenaza de mate para ganar tiempos.',
@@ -164,29 +164,29 @@ export const resumenes: readonly Resumen[] = [
         titulo: 'Cómo se crea un peón pasado',
         puntos: [
           'Un peón es pasado si ningún peón enemigo puede frenarlo en su camino a la coronación, ya sea en su propia columna o desde una vecina. Una pieza enemiga puede bloquearlo y el peón sigue siendo pasado.',
-          'Una mayoría sana de peones, cuyos avances no están neutralizados, puede crear un peón pasado. El candidato es el peón que tiene libre su propia columna. Avánzalo primero y usa los demás para apoyarlo.',
+          'Una mayoría sana de peones, cuyos avances no están neutralizados, puede crear un peón pasado. El candidato es el peón que tiene libre su propia columna. Conviene avanzarlo primero y usar los demás para apoyarlo.',
         ],
       },
       {
         titulo: 'Por qué bloquear el peón pasado',
         puntos: [
-          'Ocupa con una pieza la casilla inmediatamente delante del peón. Si solo vigilas esa casilla, el peón puede avanzar y hasta sacrificarse para abrir líneas o liberar casillas para las piezas que lo apoyan.',
+          'Hay que ocupar con una pieza la casilla inmediatamente delante del peón. Si solo se vigila esa casilla, el peón puede avanzar y hasta sacrificarse para abrir líneas o liberar casillas para las piezas que lo apoyan.',
           'El propio peón pasado protege al bloqueador de los ataques frontales por la columna. La casilla de bloqueo puede convertirse en un punto débil para el rival.',
-          'Al inmovilizar el peón, también puedes restringir a las piezas enemigas que quedan detrás de él.',
+          'Al inmovilizar el peón, también se puede restringir a las piezas enemigas que quedan detrás de él.',
         ],
       },
       {
         titulo: 'Qué hace fuerte al bloqueador',
         puntos: [
           'Un buen bloqueador detiene el peón y crea amenazas desde su puesto. Su elasticidad le permite salir si puede conseguir algo concreto, retomar a tiempo el bloqueo en otra casilla o dejar que una pieza de apoyo lo releve.',
-          'Refuerza la casilla de bloqueo antes de que el rival acumule atacantes. La sobreprotección facilita el relevo y el bloqueo temprano le da al bloqueador más margen para maniobrar.',
+          'Conviene reforzar la casilla de bloqueo antes de que el rival acumule atacantes. La sobreprotección facilita el relevo y el bloqueo temprano le da al bloqueador más margen para maniobrar.',
         ],
       },
       {
         titulo: 'Cómo luchar contra el bloqueador',
         puntos: [
-          'Si al capturar al bloqueador obligas a una pieza menos eficaz a retomar en su casilla, el relevo puede devolverle movilidad al peón.',
-          'Para desalojar al bloqueador, concentra fuerzas sobre él. Cambia o desvía a sus defensores. En el medio juego también puedes mantenerlos ocupados con otras amenazas.',
+          'Si al capturar al bloqueador se obliga a una pieza menos eficaz a recapturar en su casilla, el relevo puede devolverle movilidad al peón.',
+          'Para desalojar al bloqueador, se pueden concentrar fuerzas sobre él y cambiar o desviar a sus defensores. En el medio juego también se los puede mantener ocupados con otras amenazas.',
         ],
       },
       {
@@ -199,17 +199,17 @@ export const resumenes: readonly Resumen[] = [
       {
         titulo: 'Los peones pasados privilegiados',
         puntos: [
-          'Dos peones pasados unidos se cubren mutuamente las casillas de avance cuando están en la misma fila. Avanza uno cuando el rival carezca de un bloqueo firme y adelanta al compañero en cuanto puedas reunirlos. El rey puede cubrir la brecha entre ambos.',
+          'Dos peones pasados unidos se cubren mutuamente las casillas de avance cuando están en la misma fila. Si el rival carece de un bloqueo firme, se puede avanzar uno y adelantar al compañero en cuanto sea posible reunirlos. El rey puede cubrir la brecha entre ambos.',
           'El peón pasado protegido por otro peón puede atar al rey rival. Si este captura al peón de apoyo, el pasado puede escapar hacia la coronación.',
-          'El peón pasado alejado puede desviar al rey rival. Antes de entregarlo, calcula el recorrido de tu rey por el otro flanco y adelanta el peón que lo acompañará si hace falta. El zugzwang puede forzar al rival a mover un peón que estorba ese recorrido.',
+          'El peón pasado alejado puede desviar al rey rival. Antes de entregarlo, conviene calcular el recorrido del propio rey por el otro flanco y adelantar el peón que lo acompañará si hace falta. El zugzwang puede forzar al rival a mover un peón que estorba ese recorrido.',
         ],
       },
       {
         titulo: 'Cuándo avanzar un peón pasado',
         puntos: [
-          'Avánzalo si gana opciones reales de coronar o si pasa a controlar casillas esenciales. Antes de moverlo, comprueba qué bloqueo puede establecer el rival.',
+          'Conviene avanzar el peón si gana posibilidades reales de coronar o si pasa a controlar casillas esenciales. Antes de moverlo, hay que comprobar qué bloqueo puede establecer el rival.',
           'El avance también puede liberar una casilla para una pieza propia, en especial para que el rey se acerque a un peón enemigo.',
-          'Si el peón sirve de cebo para desviar al rey rival, elige el momento y la casilla del sacrificio para obligarlo a perder el mayor tiempo posible.',
+          'Si el peón sirve de señuelo para desviar al rey rival, conviene elegir el momento y la casilla del sacrificio para obligarlo a perder el mayor tiempo posible.',
         ],
       },
     ],
@@ -220,14 +220,14 @@ export const resumenes: readonly Resumen[] = [
       {
         titulo: 'El cambio y la ganancia de tiempo',
         puntos: [
-          'No cambies piezas de manera indiscriminada: busca un motivo concreto. El tiempo interviene en cada operación de cambio.',
+          'No conviene cambiar piezas de manera indiscriminada: hay que buscar un motivo concreto. El tiempo interviene en cada operación de cambio.',
           'Un cambio puede abrir o conquistar una columna sin dar al rival tiempo para prevenir la invasión.',
         ],
       },
       {
         titulo: 'La eliminación de un defensor',
         puntos: [
-          'Busca eliminar las piezas que sostienen un peón, un bloqueador o un puesto avanzado, o que protegen una pieza vulnerable.',
+          'Conviene eliminar las piezas que sostienen un peón, un bloqueador o un puesto avanzado, o que protegen una pieza vulnerable.',
           'Un defensor también puede proteger casillas, impedir una invasión o resguardar al rey. Una pieza centralizada puede defender un amplio territorio con su radio de acción.',
           'Una serie de cambios puede abrir una columna y eliminar sucesivamente a los defensores que impiden aprovecharla.',
         ],
@@ -235,8 +235,8 @@ export const resumenes: readonly Resumen[] = [
       {
         titulo: 'Ahorrar la retirada y aprovechar una pieza condenada',
         puntos: [
-          'Si una pieza está atacada, considera cambiarla en vez de retirarla, sobre todo cuando puedas aprovechar el tiempo ahorrado.',
-          'Si una pieza mayor está condenada, busca obtener material o alguna otra ventaja antes de perderla.',
+          'Si una pieza está atacada, se puede considerar cambiarla en vez de retirarla, sobre todo cuando se pueda aprovechar el tiempo ahorrado.',
+          'Si una pieza mayor está condenada, conviene obtener material o alguna otra ventaja antes de perderla.',
         ],
       },
       {
@@ -245,7 +245,7 @@ export const resumenes: readonly Resumen[] = [
           'Con superioridad material, la simplificación suele ser favorable. La amenaza de cambiar puede obligar al rival a abandonar una posición fuerte.',
           'Una pieza bien situada puede provocar una lucha de cambios: un bando busca eliminarla y el otro la protege y sobreprotege.',
           'El dominio de una columna permite provocar cambios, porque el rival puede preferirlos a dejar entrar las piezas enemigas.',
-          'Los peones y las casillas débiles pueden desaparecer mediante cambios. Evalúa qué debilidades quedan después de la simplificación.',
+          'Los peones y las casillas débiles pueden desaparecer mediante cambios. Hay que evaluar qué debilidades quedan después de la simplificación.',
         ],
       },
     ],
