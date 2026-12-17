@@ -119,9 +119,9 @@ export const resumenes: readonly Resumen[] = [
       {
         titulo: 'El puesto avanzado',
         puntos: [
-          'Es una casilla en campo enemigo, en una columna abierta y protegida por un peón propio. Sirve de base de ataque y puede inducir al rival a debilitarse para desalojar la pieza.',
-          'En el centro conviene un caballo. En el flanco, una pieza pesada, porque el caballo tiene allí menos alcance.',
-          'Si el rival cambia la pieza del puesto avanzado, la recaptura debe aportar una ventaja equivalente.',
+          'Un puesto avanzado es una casilla en territorio rival, situada en una columna abierta y protegida por un peón propio. Allí se puede instalar una pieza para atacar desde cerca; para expulsarla, el rival puede verse obligado a mover peones y debilitar su posición.',
+          'Si el puesto avanzado está en el centro, suele convenir un caballo. Si está en un flanco, suele ser preferible una torre o la dama, porque el caballo tiene menos alcance cerca del borde del tablero.',
+          'Si el rival captura la pieza del puesto avanzado, la recaptura puede compensar su pérdida de otra manera. Por ejemplo, un peón que recaptura puede quedar en una posición fuerte o abrir nuevas posibilidades de ataque.',
         ],
       },
     ],
@@ -132,8 +132,8 @@ export const resumenes: readonly Resumen[] = [
       {
         titulo: 'Cuándo invadir y qué atacar',
         puntos: [
-          'La invasión por una columna abierta suele concretarse en el final, aunque puede prepararse desde el medio juego. Sirve tanto para dar mate como para ganar un final.',
-          'Al entrar en séptima, conviene elegir un objetivo concreto, sea un peón o una casilla, y concentrar el juego en él.',
+          'La invasión por una columna abierta suele concretarse en el final, aunque puede prepararse desde el medio juego. Una torre en la séptima u octava fila puede amenazar al rey rival o capturar peones y conseguir una ventaja para el final.',
+          'Al llevar una torre a la séptima fila, conviene tener un objetivo concreto: por ejemplo, atacar un peón rival o conquistar una casilla desde la que se pueda avanzar el ataque. No hace falta capturar una pieza al entrar; el plan puede requerir varias jugadas.',
         ],
       },
       {
