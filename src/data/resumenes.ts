@@ -92,8 +92,8 @@ export const resumenes: readonly Resumen[] = [
       {
         titulo: 'Cómo abrir una columna',
         puntos: [
-          'Por vía pacífica se abre al recapturar con un peón después de que el rival cambie una pieza centralizada.',
-          'Por vía agresiva se avanza un peón para forzar un cambio y abrir la columna contigua a la del peón rival. Un peón de enroque adelantado ofrece un objetivo para esta maniobra.',
+          'Por vía pacífica: si el rival captura una pieza situada en el centro, se puede recapturar con un peón. Al desplazarse, ese peón deja libre su columna para la torre.',
+          'Por vía agresiva: se avanza un peón para atacar a un peón rival y provocar un cambio. Si el peón propio captura y abandona su columna, la torre puede usarla. Un peón adelantado frente al rey enrocado puede servir de objetivo para este avance.',
         ],
       },
       {
