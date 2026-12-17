@@ -256,7 +256,7 @@ export const glosario: Concepto[] = [
   {
     id: 'resonancia-acustica',
     termino: 'Resonancia acústica',
-    definicion: 'Nombre figurado de Nimzovich para una conquista con jaque. Al obligar al rival a responder, la pieza que avanza puede alcanzar su objetivo sin darle tiempo para organizar la defensa.',
+    definicion: 'Nimzovich llama así a avanzar hacia un objetivo dando jaques. Como el rival debe responder a cada jaque, no tiene oportunidad de organizar su defensa mientras la pieza atacante mejora su posición.',
     formas: 'resonancia ac[uú]stica',
     capitulo: 'la-septima-y-octava-filas',
   },
