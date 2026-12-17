@@ -93,19 +93,19 @@ export const resumenes: readonly Resumen[] = [
         titulo: 'Cómo abrir una columna',
         puntos: [
           'Por vía pacífica: si el rival captura una pieza situada en el centro, se puede recapturar con un peón. Al desplazarse, ese peón deja libre su columna para la torre.',
-          'Por vía agresiva: se avanza un peón para atacar a un peón rival y provocar un cambio. Si el peón propio captura y abandona su columna, la torre puede usarla. Un peón adelantado frente al rey enrocado puede servir de objetivo para este avance.',
+          'Por vía agresiva: se avanza un peón para atacar a un peón rival y provocar un cambio que abra una columna para la torre. Por ejemplo, ante un peón negro en h6, las blancas pueden avanzar su peón de g hasta g5: tanto si este captura en h6 como si el peón negro captura en g5 y las blancas recapturan con una pieza, se abre la columna g.',
         ],
       },
       {
         titulo: 'El objetivo de la invasión',
         puntos: [
-          'El objetivo es penetrar en la séptima u octava filas. Si el acceso está mal defendido, la incursión puede dar lugar a una maniobra envolvente.',
+          'El objetivo es penetrar en la séptima u octava fila. Desde allí, una torre o dama puede desplazarse por detrás de las defensas rivales, atacando al rey o a otras piezas desde distintos lados: eso es una maniobra envolvente.',
         ],
       },
       {
         titulo: 'Cómo quitar el peón que estorba',
         puntos: [
-          'Si lo protege otro peón, se socava su apoyo con un avance de peones.',
+          'Si un peón rival bloquea la columna y está protegido por otro peón, se puede avanzar un peón propio para atacar y cambiar al defensor. Así el obstáculo queda sin la protección de otro peón y resulta más fácil atacarlo.',
           'En el ataque progresivo se acumulan piezas contra un peón sin apoyo de otro peón. Se puede superar la defensa desviando, cambiando o atacando a un defensor.',
           'La presión inicial puede estorbar a los defensores y preparar un ataque revolucionario, que sacrifica material para quitar el peón y abrir paso a la invasión.',
         ],
