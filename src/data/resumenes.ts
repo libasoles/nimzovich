@@ -72,9 +72,9 @@ export const resumenes: readonly Resumen[] = [
       {
         titulo: 'La captura de peones en la apertura. Un peón central puede tomarse, si su captura no supone un riesgo excesivo',
         puntos: [
-          'Nunca se debe capturar peones con el desarrollo sin finalizar. Hay una sola excepción.',
-          'Ante un gambito se puede rehusar, o aceptar sin la idea de conservar el peón, sino para someter el centro rival a una prueba o para contragolpear en el centro.',
-          'Un peón central puede tomarse si la captura no supone un riesgo excesivo. Lo ideal es el objetivo, no la ganancia material: ganar un peón de flanco no suele ser buen negocio, pero ganar uno central da la posibilidad de expandirse donde se libra la lucha de la apertura.',
+          'En la apertura, conviene desarrollar las piezas antes de salir a ganar peones. Una excepción es la captura de un peón central, si ayuda a conquistar el centro y no implica un riesgo excesivo.',
+          'Ante un gambito, se puede rechazar el peón ofrecido o aceptarlo. Si se acepta, el objetivo puede ser disputar el centro, sin empeñarse en conservar el peón.',
+          'Capturar un peón central puede ser valioso porque facilita la ocupación del centro. En cambio, ganar un peón alejado del centro suele aportar menos a la lucha por el desarrollo.',
           'Hay que eliminar un peón central del rival cuando se puede.',
         ],
       },
